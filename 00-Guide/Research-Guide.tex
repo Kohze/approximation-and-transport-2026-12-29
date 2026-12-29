@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,tabularx,tikz}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\definecolor{pale}{HTML}{EBF5F3}
+\definecolor{rust}{HTML}{913F2D}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Approximation and transport. A guide to the research drafts}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} APPROXIMATION AND TRANSPORT}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH GUIDE \quad / \quad 29 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research drafts \quad / \quad Independent review pending}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\lead}[2]{\pdfbookmark[1]{#2}{pageguide\thepage}{\color{sea}\small\sffamily\bfseries #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\dpd}{\dim_{\mathrm P}}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\lead{01 \quad / \quad DECISION}{Which papers to review first}
+\panel{\textbf{Start with 01 and 09.}
+The original strict-inequality result asks how large the exceptional set
+is. These drafts ask which exact orders can coexist and what the
+orders fail to reveal about counts of rational points.
+One independent check of the underlying construction would inform both.}
+
+\sub{Four review assignments}
+\begin{tabularx}{\linewidth}{@{}p{23mm}X@{}}
+\toprule
+\textbf{Drafts} & \textbf{Central question and recommendation}\\
+\midrule
+\tagg{01 + 09} & Can a sparse sequence of prescribed approximations exclude
+all unwanted exceptional limits? Verify the common construction first.
+Consolidate the overlap before deciding between one long article and
+two shorter ones.\\[4pt]
+\tagg{12 + 14} & Can dimension be computed directly from the observed
+successive minima? Start with the cell lemma in 14. It gives a short
+route to a new accuracy problem and tests the optimization behind 12.
+The main results can be reviewed independently of 11.\\[4pt]
+\tagg{10} & Which joint patterns occur in all congruence classes at once?
+The geometric example is easy to inspect. The simultaneous realization
+and critical gauge law are the higher-risk steps. Keep this paper
+separate from the exponents paper.\\[4pt]
+\tagg{07} & How much arithmetic information survives cancellation in
+transport costs? Review the uniform error through unbounded excursions
+and the inverse theorem separately. This is the strongest candidate
+for an independent probability review.\\
+\bottomrule
+\end{tabularx}
+
+\sub{Shorter routes into the collection}
+For a concrete example with a strict boundary, read \tagg{05} at
+the six-dimensional data. For a comparatively short independent
+dimension question, read \tagg{13}. For a probability argument starting
+with an exact identity for a single distribution, read \tagg{08}.
+
+\sub{How to use this guide}
+The two-digit numbers refer to folders, independent of review order.
+Pages 2--5 give the central claims and specific ways to challenge them.
+Page 6 separates the original results, new formal checks and written
+proofs. The collection's \texttt{README.md} links each PDF, source
+file and review note. These are editorial judgments about research
+potential. Correctness, originality, attribution and publication
+readiness all require independent assessment.
+\newpage
+\lead{02 \quad / \quad ORDINARY AND MIXED ORDERS}{From exponents to counting}
+For irrational $x$, let $t$ be the limsup of $-\log\|qx\|/\log q$.
+The mixed exponent at prime $p$ includes the additional term
+$\nu_p(q)\log p/\log q$ inside the limsup. Prescribe its value
+$t+\delta_p$ at every prime and put $\Delta=\sup_p\delta_p$.
+The drafts use this normalization throughout. The usual irrationality
+exponent for errors $|x-a/q|$ is $1+t$.
+
+\sub{01 \quad An exact level set at every prime}
+For finite $t\ge1$ and arbitrary gaps in $[0,1]$, the proposed
+dimensions are
+\[
+             \dhaus E(t,\delta)=\frac{2-\Delta}{1+t},
+                    \qquad \dpd E(t,\delta)=1.
+\]
+At $t=2$, $\Delta=1/2$ this gives $1/2$ and $1$. A second question
+concerns products of prime norms. A gain of $1/r$ can be invisible
+on every proper subset of $r$ primes. A finite linear program tests
+the joint restrictions.
+
+\textbf{Review first.} In Section 3, follow one parent interval through
+the count of reduced centres and the mass estimate at an intermediate
+scale. For the exclusion step, check why a forbidden limit triggers
+one fixed finite-prime test. The family of primes may grow, and
+weight can escape to infinity in the product topology.
+
+\sub{09 \quad What the orders miss}
+The profile $H(d)$ records loss of uniformity through the shortest
+vector of a rescaled grid. Here $d$ ranges over nonnegative summable
+prime weights of sum at most one. The proposed range and level-set
+dimensions are
+\[
+  0\le H(d)\le1-\|d\|_1,\qquad
+  |H(d)-H(e)|\le\|d-e\|_1,\qquad
+  \dhaus X_H=1-\sup H,\quad \dpd X_H=1.
+\]
+The profile determines the orders with weights tending to zero.
+The converse fails. Universal returns at subcritical parameters fill
+the part of the accumulation set left unspecified by 01. At critical
+parameters a separate cover condition governs empty subsequences.
+
+\textbf{Review first.} Verify the distinction between infinitely many
+returns and an asymptotic along all scales. Then trace the invariant
+from a primitive point to the envelope of elementary profiles and back.
+Test the boundary case where the Lipschitz bound is attained.
+
+\panel{\textbf{Correction in the final versions.}
+The minorant for a gauge $h$ on the line is
+$h_*(u)=u\inf_{0<v\le u} h(v)/v$. Subdivision uses smaller
+intervals. Earlier snapshots reversed the range of this infimum.
+The individual oscillating-gauge criterion and the simultaneous
+countable statement have different hypotheses.}
+
+
+\newpage
+\lead{03 \quad / \quad HARMONIC ANALYSIS}{What a measure sees}
+\sub{02 \quad The full spectrum and the support question}
+One probability is proposed to attain the whole capped spectrum
+$D_\theta=[2-(2-\theta)\Delta]/(1+t)$ while giving the exact level
+set probability one. A stronger question asks that every point of the
+closed support belong to that set. Section 8 gives the entire compact
+spectrum in the shaded range below.
+\begin{center}
+\begin{tikzpicture}[x=1.95cm,y=3.45cm,font=\small]
+\fill[sea!13] (1,1)--(2,.5) -- plot[domain=2:5,samples=60] (\x,{1/\x}) -- (5,1)--(1,1)--cycle;
+\foreach \x in {1,2,3,4,5}{
+ \draw[ink!17] (\x,0)--(\x,1);
+ \node[below] at (\x,0){$\x$};}
+\foreach \y/\tick in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw[ink!17] (1,\y)--(5,\y);
+ \node[left] at (1,\y){$\tick$};}
+\draw[->,ink] (1,0)--(5.3,0) node[right]{$t$};
+\draw[->,ink] (1,0)--(1,1.14) node[above]{$\Delta$};
+\draw[sea,very thick] (1,1)--(2,.5) plot[domain=2:5,samples=60] (\x,{1/\x});
+\fill[ink] (2,.5) circle(2pt);
+\node[ink,above right] at (2.05,.5) {$\Delta\ge\max\{1/t,(3-t)/2\}$};
+\node[ink] at (2.28,.165){\footnotesize partial bounds};
+\end{tikzpicture}
+\end{center}
+At the marked point the proposed compact spectrum runs from $1/3$
+to $1/2$. The curve is a sufficient boundary from the proof.
+Below it, sharpness of the entire compact spectrum remains open here.
+Review the Fourier projection on a single residue class and the
+two different orders of expanding the cutoffs. The scalar optimization
+is checked separately in Lean.
+
+\sub{04 \quad Constants and normality}
+The integral test for the stated class of slow decay rates separates
+forced normality almost everywhere from a compact set of absolutely
+non-normal numbers. Section 10 of 02 combines this with a second
+measure. For $t>1$ the same maximal-gap profile and the same positive
+ordinary liminf can coexist with opposite normality behaviours.
+Check the normality quantifier in each statement. A pointwise claim
+on the support needs a separate construction.
+
+\sub{10 \quad The entire limit set of congruence counts}
+For a fixed $t>1$ and dyadic scales, one prescription controls
+primitive counts in all residue classes in the vague topology.
+The alternatives include area and weighted parallel lines.
+The proposed nontrivial exact prescriptions have Hausdorff dimension
+$2/(1+t)$ and packing dimension one. The area-only case at fixed order
+has a different critical measure test.
+
+\textbf{Review first.} Reproduce the final square-root-of-two example
+and its mod-two restriction. Next inspect how the two axes are joined
+under a change of scale. Check the conditional exclusion estimate
+in the many-scale construction. The simultaneous Fourier and interval
+estimates give a full-mass conclusion.
+\newpage
+\lead{04 \quad / \quad THE JOINT SPECTRUM}{From the tuple to its trajectory}
+\sub{03 and 05 \quad What can happen in one period?}
+\tagg{03} fixes the uniform tuple and the number of infinite ordinary
+orders. The remaining finite data obey a common linear feasibility
+test once the last ordinary parameter is sufficiently large.
+The threshold can be large. Check the intermediate prefix ratios in
+the return construction, especially as one adjacent inequality
+approaches equality.
+
+\tagg{05} fixes the Dirichlet uniform data and studies periodic
+realizations. The separate lower bounds suffice through dimension
+five. Starting in dimension six an open family can miss its infimum.
+One example gives the ray $(42/25,\infty)$. A 100-piece certificate
+at $1.6801$ is included. Check the order of the contacts and the
+strict conditions at a tie. Replacing the strict inequalities by weak
+ones can change the answer.
+
+\sub{11 and 12 \quad Which time histories carry dimension?}
+\tagg{11} describes joint limits of the normalized trajectory and
+its empirical laws. The finite graph retains a clock. Check
+the time distortion and the long windows crossing a join.
+The earlier project construction of a finite approximation of
+classical exponents is acknowledged in the paper.
+
+\tagg{12} optimizes the contraction between ordered rows $a\le b$.
+Each pair of coordinates contributes the length of the common
+part of its two height intervals. The proposed optimum is
+\[
+        \sum_{i=1}^{d}(d-i)(b_i-a_i)
+                    +\sum_{i<j}(b_i-a_j)_+.
+\]
+Process the disjoint height components from highest to lowest
+and sweep upwards inside each. Check both joins and the passage
+to shrinking relative cell sizes. The main dimension formula uses
+the published variational principle. The effective results also
+use 11 and concern approximation of a closed set, without a
+pointwise error guarantee for an exact fibre.
+
+\sub{13 and 14 \quad Frequencies and accuracy}
+\tagg{13} asks how the time spent at different excursion depths
+changes dimension. It covers dimension two and a specified edge
+in higher dimensions. For ordinary exponent three the example
+has Hausdorff dimension varying from $1/4$ to $1/2$.
+
+\tagg{14} fixes a reference trajectory and varies the permitted error.
+Section 2.3 proposes an explicit answer to the individual template
+question on p.\,24 of \href{https://arxiv.org/pdf/1901.06602\#page=24}{Das, Fishman, Simmons and Urbański} for one row or one column.
+One planar example has four different dimensions at the same power.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tolerance between logarithms & Hausdorff & Packing\\\midrule
+$o(\sqrt q)$ & $5/8$ & $7/8$\\
+$O(\sqrt q)$ & $3/4$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At a fixed positive exponent below one the common dimension curve
+in the error constant, when it exists in the planar diagonal case,
+determines the distribution of rescaled heights. Check the right
+derivative at an atom and the separate argument at zero.
+
+
+\newpage
+\lead{05 \quad / \quad PROBABILITY}{What survives subtraction of two costs?}
+The three probability drafts study population quadratic transport
+to the same standard Gaussian. They differ in what is varied and
+in the assumptions needed to interpret the difference.
+\sub{06 \quad A fixed perturbation}
+Starting with a rate assumption on the unperturbed distance, a
+single noise law tests a stricter arithmetic condition. The response
+as a function of amplitude carries a family of frequencies and
+heights in the jumps of a derivative. A two-sign law at the golden
+ratio connects the sizes of these jumps with ideal counts in
+$\mathbb Q(\sqrt5)$.
+
+\textbf{Review first.} Apply tail truncation to the difference of the
+costs. Verify the phase near each characteristic-function peak and
+the uniformity needed to pass between the local and global estimates.
+The quantitative result assumes additional hypotheses. The plotted
+examples do not certify its accuracy requirement.
+
+\sub{07 \quad Two amplitudes}
+For a scalar projection of a finite lattice law the scale is
+$s_n=n^{-d/2}$. The observed difference is
+\[
+  s_n^{-2}\big[ W_2^2(S_n+c s_nY_*,\gamma)
+                    -W_2^2(S_n+2c s_nY_*,\gamma)\big].
+\]
+The proposed relative comparison remains valid as the lattice leaves
+compact sets. A fixed population curve on any open time interval
+determines a lattice with injective first projection up to transverse
+orthogonal transformations. The finite observation times depend on
+the compact family, and conditioning can be poor.
+
+\panel{\textbf{An exact obstruction.}
+Over the whole time axis the proposed invariant of an arbitrary
+lattice consists of the pairs $(|x|,|y|^2)$ with multiplicity.
+This suffices through dimension three. The Conway--Sloane example
+in dimension four preserves every absolute coordinate and still
+gives two nonisometric lattices. The obstruction concerns the
+limiting curve. No equality of finite-sample transport costs follows.}
+
+\textbf{Review first.} Separate the tilt integral and its tail estimates
+from the inverse problem. In Section 4 check the distributional
+derivative induction when switch times are dense. Then check how
+two dilations of the first quadratic term force one common isometry.
+
+\sub{08 \quad Rare Bernoulli shifts}
+An exact quantile-pair identity recovers semibounded inputs up to
+translation in a rare limit. For standardized sums an exponentially
+small perturbation probability instead reads a capped lower
+large-deviation rate. Review inversion with only a one-sided
+exponential moment, and distinguish uniqueness from numerical
+stability. These tests are particularly sensitive to population error.
+\newpage
+\lead{06 \quad / \quad EVIDENCE}{What has been checked}
+\sub{How the seven original papers enter}
+\begin{tabularx}{\linewidth}{@{}X p{38mm}@{}}
+\toprule
+\textbf{Original research question} & \textbf{Related drafts}\\
+\midrule
+Strict separation of ordinary and mixed orders & 01, 02, 04, 09, 10\\
+Joint spectrum of uniform intermediate exponents & 03, 05, 11--14\\
+Polynomial rates and exact costs in the CLT & 06--08\\
+Almost periodic costs and number fields & 06, 07\\
+Two-planes in dimension five & 03, 05, 11\\
+Cancellation across Wasserstein orders & 06, 07\\
+Extreme values and stable laws & 07, 08\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+These are connections by research question. In particular 07 studies
+excursions of a perturbed statistic, and 08 changes the probability
+of a shift. Neither supplies a new stable-law theorem for the original
+statistic. The connections are described in the individual manuscripts.
+
+\sub{Three different kinds of evidence}
+\textbf{Original formal results.}
+The original strict-inequality theorem for one fixed prime was
+replayed in Lean. In the original joint uniform paper the replay
+covers two finite lemmas. The full uniform characterization still
+requires a review of its written proof.
+
+\textbf{New formal results.}
+These include the all-prime Hausdorff upper bound on the unit
+interval, conditional sieve and mass estimates, properties of the
+corrected gauge minorant and selected finite lemmas in other drafts.
+See \texttt{checks/README.md} for the mapping. The complete lower
+construction, Fourier analysis, variational arguments and transport
+theorems have no full formal verification here.
+
+\textbf{Computations.}
+Exact arithmetic, brute force, optimization and numerical comparisons
+test different parts of the arguments. For example, the endpoint
+optimization in 12 was compared against an integer dynamic program
+on 2,666,170 pairs. The 07 example checks a finite obstruction
+by exhaustive arithmetic. The approximate plots have no role as
+proofs of a limit.
+
+\panel{\textbf{Recommended decision.}
+Commission a proof review of the common construction in 01 and 09,
+the cell optimization in 12 and 14, and the uniform comparison in 07.
+Before submission, check the most similar published results and the
+project's earlier notes claim by claim, consolidate shared proofs,
+and resolve authorship and disclosure.}
+\smallskip
+
+{\small Prepared with OpenAI Codex. Public research draft, version 1.0.0.
+Independent mathematical and bibliographic review is pending.}
+\end{document}

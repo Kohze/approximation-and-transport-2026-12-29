@@ -1,0 +1,18 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+40d746dd9b006b2be2b3d35449b78ebeb4b74136bb8e5257a5e14a013ecb7ff8 Cones.lean
+lean -j3 -DwarningAsError=true -o 09-Counts\lean\build\Cones.olean Cones.lean
+'MixedRecurrence.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRecurrence.cone_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRecurrence.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRecurrence.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+9.6 seconds
+leanchecker -v --fresh Cones
+replaying Cones with --fresh
+
+176.6 seconds
+Kernel replay passed.

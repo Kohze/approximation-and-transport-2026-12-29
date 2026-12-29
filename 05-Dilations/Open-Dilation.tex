@@ -1,0 +1,1378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Least dilations on the Dirichlet fibre}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Least dilations on the Dirichlet fibre}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Least dilations on the Dirichlet fibre\\[3pt]
+of the intermediate spectrum\par}
+\end{center}
+\begin{abstract}
+We prescribe every ordinary intermediate exponent of an ordinary
+self-similar $d$-system, with all uniform exponents at their Dirichlet
+values. We give finite linear tests for the possible dilations.
+The set is empty or a ray, and the tests determine its endpoint
+and whether the endpoint belongs to the ray. The joint parameter
+set is semialgebraic. Through dimension five the largest separate
+bound is attained. In each dimension at least six an open set of ordinary
+tuples has an excluded endpoint strictly larger than all the
+separate lower bounds. We compute the leading constant in the
+logarithmic growth of the least number of pieces there. More
+generally a finite procedure restricts the growth at an excluded
+endpoint to logarithmic order or an inverse integer root
+of the distance, with the latter possibility confined to explicit
+resonances. The argument reduces a path to at most $d(2d-1)$
+rises of tied blocks and controls the cost of resolving each rise
+into ordinary pieces.
+\end{abstract}
+
+\section{The question}
+
+A $d$-system is a continuous piecewise linear ordered list
+$0\le P_1(q)\le\cdots\le P_d(q)$ of sum $q$ on a half-line.
+Its pieces are locally finite. On each, one entry increases at speed
+one while all others are constant. On changing from index $i$ to
+$j>i$, all entries from $i$ through $j$ must agree. We allow
+persistent ties. Properness means $P_1(q)\to\infty$.
+For $1\le i<d$ put $S_i=\sum_{j\le i}P_j$ and write
+\[
+  p_i=\limsup_{q\to\infty} S_i(q)/q,\qquad
+  V_i=\limsup_{q\to\infty} q/S_i(q).
+\]
+In the setting of Roy \cite[Proposition 3.1 and Theorem 4.2]{Roy}
+these are $1/(1+\pp_{d-1-i})$ and $1+\omega_{d-1-i}$ for a
+rationally independent direction in $\R^d$. We work throughout on
+the uniform fibre $p_i=i/d$. A dilation is a real number $L>1$
+such that $P(Lq)=L P(q)$ for all sufficiently large $q$. A system
+with a dilation is called self-similar. Periods and their piece counts
+refer to the model systems. They need not be invariants of an
+individual direction representing the same exponents.
+
+There is a useful exact normalization. In a periodic realization
+on this fibre, $S_1/q$ attains $1/d$, so all coordinates agree
+there. Conversely, visiting the diagonal once in a period suffices
+for all $p_i=i/d$ by ordering. Between consecutive scaled copies of
+such a point every coordinate lies in $[c,cL]$ for the common
+initial value $c$. Conversely a finite legal path between these two
+diagonal points repeats by dilation since the join occurs at a full tie.
+On each period the ratios $q/S_i$ attain their maxima $V_i$.
+In particular the separate bounds are
+\begin{equation}\label{individual}
+            L\ge D_i:=\frac{i(V_i-1)}{d-i}.
+\end{equation}
+We ask what these individual tests can miss even if the ordinary
+tuple is realizable by a self-similar system.
+
+Roy \cite{Roy} gave the ordinary spectrum and used generalized
+systems in which tied blocks can rise. Approximation by
+self-similar systems and the topology of spectra are studied
+in \cite{Topology}. Rivard-Cooke and Roy \cite{RR} showed that
+semialgebraicity can fail for more general families of functionals.
+The fixed-dilation problem in \cite{two} concerns a single pair of
+exponents, including uniform values away from the Dirichlet
+value. The restriction here gives access to a diagonal point.
+Our question concerns \emph{exact} periodic realizations by
+ordinary systems. A uniform approximation of a generalized
+system does not by itself preserve the period and its extrema.
+
+\begin{theorem}[Dilation test]\label{test}
+Let $d\ge2$ and let $V_1,\ldots,V_{d-1}$ be finite.
+A proper self-similar realization on this fibre exists if and
+only if $iV_i>d$ for all $i$ and
+\begin{equation}\label{strict}
+ iV_i>(i+1)V_{i+1},\qquad
+ \frac1{V_{i+1}}<\frac1{V_i}+\frac{1-1/V_i}{d-i}
+                     \quad (1\le i<d-1).
+\end{equation}
+In this case the set of dilations equals the set of least
+dilations. It is $[\lambda,\infty)$ or $(\lambda,\infty)$, with
+\[
+        1<\max_i D_i\le\lambda\le\prod_i D_i .
+\]
+For fixed $V$, a finite union of systems of linear equalities,
+strict and weak inequalities determines the ray. One may use
+$d-1$ intermediate states in $\R^d$ and the scalar $L$.
+For rational $V$, the endpoint is rational and its membership is
+decidable by rational linear programming. With $V$ variable the
+set of $(V,L)$ is semialgebraic.
+\end{theorem}
+
+For admissible data let $N(L)$ be the minimum number of maximal
+linear pieces per period among realizations of least dilation $L$.
+We cut at a diagonal point, which is always a change of moving
+index.
+
+\begin{theorem}[Cost at the endpoint]\label{rates}
+As $E=L-\lambda$ decreases to zero from above, $N(L)$ stays
+bounded if the endpoint belongs to the ray. If the endpoint is
+excluded, then either
+\[
+         N(L)\asymp\log(1/E)
+       \quad\text{or}\quad
+         N(L)\asymp E^{-1/h}\quad\text{for an integer } h\ge1 .
+\]
+The second alternative requires $V_i=(b-a+1)/(i-a+1)$ for some
+$1\le a\le i<b\le d$. A finite test on faces of polytopes gives
+the order, with constants allowed to depend on $V$. We do not
+assert that every alternative occurs.
+\end{theorem}
+
+The next example locates the obstruction at three distinct
+times of a period. Section~\ref{openfamily} gives a full-dimensional
+open family with the same behaviour.
+
+\begin{theorem}\label{main}
+Take $d=6$, $p_i=i/6$ and
+\begin{equation}\label{data}
+ (V_1,V_2,V_3,V_4,V_5)=
+       \left(9,\frac{530}{141},\frac52,\frac{1590}{953},\frac{33}{25}\right).
+\end{equation}
+The set of least dilations of proper self-similar systems with these
+data is exactly $(L_*,\infty)$ where $L_*=42/25$. No realization
+has $L_*$ even as a nonleast dilation. In contrast
+$\max_i D_i=8/5$.
+
+As $L\downarrow L_*$,
+\begin{equation}\label{cost}
+  N(L)=2\left(\frac1{\log(V_2-1)}
+             +\frac1{\log(1/(V_4-1))}\right)
+                 \log\frac1{L-L_*}+O(1).
+\end{equation}
+All logarithms are natural.
+\end{theorem}
+
+The state that explains both conclusions is
+\begin{equation}\label{pin}
+                  X_*=(210,213,213,317,317,320).
+\end{equation}
+At this state the middle three quotients reach their specified
+values simultaneously. The two pairs of equal coordinates prevent
+entry and exit at the required cost. We derive the state from the
+constraints before using it in a construction.
+
+\section{Joining two prescribed states}\label{join}
+
+Write $|x|=\sum_j x_j$ and
+\[
+      A_i(x)=V_i S_i(x)-|x|,\qquad
+      K=\{0<x_1\le\cdots\le x_d,\ A_i(x)\ge0\ (1\le i<d)\}.
+\]
+In this section assume just $V_i>1$. We allow empty paths.
+For a path in $K$, equality $A_i=0$ at an interior time requires
+the incoming index to exceed $i$ and the outgoing index to be at
+most $i$. Indeed the derivative of $A_i$ is $-1$ or $V_i-1$.
+
+A \emph{block rise} of $[a,b]$ increases the equal coordinates
+$a,\ldots,b$ together at speed $1/(b-a+1)$ each. Other entries
+are fixed. We call $a\le i<b$ internal cuts. The rise is
+\emph{resolvable} if it has positive length, its endpoints are
+in $K$ and every internal cut has strictly positive slack at
+both endpoints. To join two rises $[a,b]$, $[c,e]$, require a
+tie from $a$ through $e$ if $a<e$. This rule uses the last and
+first indices of the descending moves in the following lemma.
+
+\begin{lemma}\label{resolve}
+A resolvable rise on $J$ admits an ordinary realization in $K$
+with the same endpoints, starting at index $b$ and ending at $a$,
+in at most
+\begin{equation}\label{integral}
+        C\left(1+\sum_{a\le i<b}\int_J\frac{dq}{A_i(q)}\right)
+\end{equation}
+pieces. The slacks in this formula are those of the block rise.
+Throughout this section $C$ may depend on $V,d$.
+\end{lemma}
+\begin{proof}
+When $a=b$ there is nothing to resolve. Otherwise partition $J$
+so that on each subinterval the sum of integrals is at most
+a small fixed $\epsilon>0$. Equal masses for the continuous
+positive density suffice with at most one plus the total mass
+divided by $\epsilon$ subintervals. If a subinterval has length
+$H$, then for each internal cut
+\[
+       H\le\epsilon\max A_i\le\epsilon(\min A_i+M H)
+\]
+there, where $M=1+\max V_i$. Choose $\epsilon$ so this implies
+$H<\min A_i$. Perform the common increment in descending order,
+one coordinate at a time. Internal slacks can drop by at most
+$H$ from the initial value and exterior slacks are unchanged
+from the ideal path at the same time. The order and all switches
+are legal, with a tie at every restart.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=.73cm,font=\small]
+\draw[ink!20,fill=ink!4] (0,3.8) rectangle (7.5,4);
+\draw[ink!50,dashed] (3.3,.65)--(3.3,6.65);
+\draw[ink!45] (0,1.0)--(3.3,1) (4.9,1.8)--(7.5,1.8)
+ (0,2.4)--(5.5,2.4) (6.7,3)--(7.5,3)
+ (0,5)--(1,5) (2.8,5.9)--(7.5,5.9) (3.3,6.4)--(7.5,6.4);
+\draw[ink,very thick] (0,4)--(1,5) (2.8,5.9)--(3.3,6.4)
+ (4.9,1.8)--(5.5,2.4) (6.7,3)--(7.5,3.8);
+\draw[sea,very thick,double=white,double distance=1.1pt]
+ (1,5)--(2.8,5.9) (3.3,1)--(4.9,1.8) (5.5,2.4)--(6.7,3);
+\foreach \x/\y in {0/4,1/5,2.8/5.9,3.3/6.4,3.3/1,4.9/1.8,5.5/2.4,6.7/3,7.5/3.8}
+ \fill[ink] (\x,\y) circle[radius=1.3pt];
+\foreach \y/\t in {1/{1,1},2.4/{2.4},4/{4},5/{5}}
+ \node[left,ink] at (0,\y) {$\t$};
+\foreach \y in {1.8,3,3.8,5.9,6.4}
+ \node[right,ink] at (7.5,\y) {$\y$};
+\node[above,sea] at (1.7,5.55) {$[4,5]$};
+\node[below,sea] at (4.25,1.27) {$[1,2]$};
+\node[below,sea] at (6.3,2.6) {$[2,3]$};
+\node[anchor=west,ink] at (3.45,4.55) {$y_3<x_4$};
+\draw[->,ink!75] (0,.5)--(7.8,.5) node[right] {$q$};
+\node[below] at (0,.5) {$|x|$};
+\node[below] at (3.3,.5) {$|Z_3|$};
+\node[below] at (7.5,.5) {$|y|$};
+\end{tikzpicture}
+\caption{A path between the two lists printed at the sides.
+The shaded gap forces the last two entries to finish first.
+Double strokes mark rises of tied pairs before resolution.
+The seven rises replace any feasible path between these lists,
+subject to the slack tests.}
+\label{pathfigure}
+\end{figure}
+
+Here is the complete test for two endpoints $x,y\in K$, $x\le y$
+coordinatewise. Mark the gaps
+\[
+    0,\ d,\quad k\text{ such that }y_k<x_{k+1}
+                   \quad(1\le k<d)
+\]
+and put $Z_k=(x_1,\ldots,x_k,y_{k+1},\ldots,y_d)$.
+Figure~\ref{pathfigure} shows one such decomposition. Test the following.
+\begin{enumerate}
+\item Every marked $Z_k$ belongs to $K$.
+\item For consecutive marks $l-1,r$ with $x_l<y_r$ require,
+for $l\le i<r$,
+\begin{equation}\label{local}
+ \begin{split}
+ x_l=x_{i+1}&\ \Longrightarrow\ A_i(Z_r)>0,\\
+ y_i=y_r&\ \Longrightarrow\ A_i(Z_{l-1})>0 .
+ \end{split}
+\end{equation}
+\end{enumerate}
+
+\begin{proposition}[Exact reachability]\label{reachable}
+These tests are necessary and sufficient for an ordinary path
+from $x$ to $y$ in $K$. When they pass, at most $2d-1$ resolvable
+rises suffice before subdivision. If there is a path with $n$
+pieces, the sum of the quantities in parentheses in
+\eqref{integral} over these rises is at most $C(1+n)$.
+\end{proposition}
+
+\begin{proof}
+Across a strict gap $k$, all motion above $k$ precedes all motion
+at or below $k$. A switch in the other direction would require
+equality across the gap. This forces passage through every marked
+$Z_k$ in descending order of $k$. On the interval from $Z_r$ to
+$Z_{l-1}$ only positions $l,\ldots,r$ move. When $x_l<y_r$ there
+is positive motion since otherwise every consecutive pair in
+this interval would have equal coordinates. The first moving
+index is at least the last occurrence of $x_l$ in this block.
+The last moving index is at most the first occurrence of $y_r$.
+The derivative rule for $A_i$ gives \eqref{local}.
+
+For sufficiency, in this interval put
+\[
+      R_j(t)=\min(y_j,\max(x_j,t))\qquad(l\le j\le r),
+                \quad x_l\le t\le y_r ,
+\]
+leaving the exterior fixed. Omit a constant interval if
+$x_l=y_r$. The closed intervals $[x_j,y_j]$ cover $[x_l,y_r]$
+by absence of strict gaps. Between consecutive distinct endpoint
+levels the moving indices form a nonempty interval $[a,b]$.
+With $q=|R(t)|$ this gives a block rise. Both $a$ and $b$ are
+nondecreasing as the level grows. At a join all positions between
+the old left end and new right end agree, by order. Joins between
+components go downwards. There are at most $2(r-l+1)-1$ rises
+in a moving component.
+
+For each cut $i$ the slope of $S_i(R)$ in $q$ is the fraction
+of $[a,b]$ at most $i$. This is nonincreasing, so $A_i$ is
+concave over the entire component. Both endpoint values are
+nonnegative. If the initial value is zero, the rightmost index
+of the first rise is at most $i$, by \eqref{local} and the fact
+that a cut below $l$ would decrease throughout. The initial slope
+is then $V_i-1>0$. Thus every interior slack is strictly positive.
+At the first and last endpoints, internal cuts have strict slack
+by \eqref{local}. Lemma~\ref{resolve} now supplies the path.
+
+For the cost comparison take any ordinary path $P$ between the
+same states. Its times of passage through the marked states are
+forced by their sums. Over one component we have, at equal $q$,
+\[
+                 S_i(P)\le S_i(R)\quad(1\le i\le d).
+\]
+Indeed the entries of $P-R$ are nonpositive on the initial part
+where $R_j=y_j$, nondecreasing on the common level, and nonnegative
+on the final part where $R_j=x_j$. Outside the component the
+entries are zero, and the total is zero.
+
+Fix a rise and an internal cut $i$. At any of its times, including
+the ends, put $\delta=S_i(R)-S_i(P)$. Then
+\begin{equation}\label{estimate}
+  0\le\delta\le A_i(R)/V_i,\quad
+  P_i\ge t-\delta,\qquad P_{i+1}\le t+\delta
+\end{equation}
+by the neighboring prefix inequalities. Intersect an ordinary
+piece with the rise, obtaining an interval of length $H$. We claim
+$H\le C A_i(R)$ at \emph{both} ends of this interval.
+For motion at an index above $i$ the initial bound follows from
+the decrease of $A_i(P)$ at unit speed. For motion at or below
+$i$, $P_{i+1}$ stays fixed. At the end each position $j$ from
+$l$ through $i$ is at most $\min(y_j,t+\delta)$ with $t,\delta$
+taken at the start. At the start $R_j=\min(y_j,t)$ there.
+Consequently $H\le(1+d)\delta$.
+
+In reverse, motion at or below $i$ decreases $A_i(P)$ at rate
+$V_i-1$. Otherwise $P_i$ stays fixed, and each position $j$ from
+$i+1$ through $r$ remains at least $\max(x_j,t-\delta)$ using
+the forward end values. There $R_j=\max(x_j,t)$ and the excess
+of the actual suffix sum above the ideal one is $\delta$. This
+again bounds $H$ by $(1+d)\delta$. The claim follows. Since the
+ideal slack is affine on the rise, each intersection contributes
+at most a constant to the integral. The total number of nonempty
+piece intersections is at most $n+2d$ up to endpoints of zero
+length. This proves the estimate.
+\end{proof}
+
+\section{Linear tests for dilations}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+At a diagonal point the first index to move is $d$, giving
+$iV_i>d$. At a maximum for $q/S_{i+1}$ we have
+$S_i\le iS_{i+1}/(i+1)$, giving the first weak inequality in
+\eqref{strict}. Equality would force a tie of the first $i+1$
+coordinates and $A_i=0$. No outgoing index is possible. At a
+maximum for $q/S_i$ the bound
+$P_{i+1}\le(q-S_i)/(d-i)$ gives the second weak inequality.
+Equality forces a tie of the last $d-i$ coordinates and
+$A_{i+1}=0$. No incoming index can exceed $i+1$ at such a tie.
+This proves strictness.
+
+Conversely, for each $i$ take a path from the unit diagonal to
+the state with $i$ ones followed by $d-i$ copies of $D_i$, then
+to the diagonal at $D_i$. At the middle state only $A_i$ vanishes.
+For cuts $j<i$ this follows by iterating the first inequalities.
+For cuts $j>i$, iteration of the second, whose right side is
+nondecreasing in $1/V_i$, gives
+\[
+  \frac1{V_j}<\frac1{V_i}+\frac{j-i}{d-i}\left(1-\frac1{V_i}\right)
+              =\frac{i+(j-i)D_i}{iV_i}.
+\]
+The two rises, first the suffix then the prefix, are resolvable.
+Concatenate these paths in any order, scaling each to start where
+the preceding one finished. This proves the product upper bound.
+Equation~\eqref{individual} follows by bounding the numerator of
+$(q-S_i)/S_i$ by $(d-i)L$ and the denominator by $i$ after
+normalizing the initial diagonal to one.
+
+For a prescribed $L$, use the unit diagonal, $d-1$ intermediate
+states in $K$, and the diagonal at $L$, in nondecreasing
+coordinatewise order. Require that every intermediate state have
+at least one vanishing slack and that every cut have zero slack
+at some intermediate state. Repetition of states is allowed.
+Use Proposition~\ref{reachable} on consecutive states. These
+conditions suffice since at each nontrivial join a zero slack
+forces the switch to be downwards. Identical states may be
+collapsed. Necessity follows by choosing one contact per cut and
+ordering the contact times. All alternatives, including the gap
+and tie tests, are finite Boolean combinations of linear comparisons
+for fixed $V$. Elimination preserves this form. In particular
+a finite endpoint for rational input is rational. With variable
+$V$ the comparisons are polynomial, so the projection is
+semialgebraic by real quantifier elimination.
+
+A diagonal return of factor $\rho$ with $1<\rho<\min_i D_i$,
+moving coordinates $d,\ldots,1$ in that order, has no contacts.
+Appending such returns, using equal roots if necessary, proves
+the ray assertion for dilations.
+
+Finally suppose a realization has a dilation $L$ which is not
+least. In log time its normalized graph is continuous, nonconstant
+and periodic after restriction to a tail and extension by periodicity.
+Its periods form a proper closed subgroup of $\R$ and hence
+$\log L$ is an integral multiple of its least positive period.
+Use just one least period between diagonal points and supply
+the remaining factor by contact-free returns. All contacts now
+lie strictly inside an arc of length at most $(\log L)/2$ on the
+circle of circumference $\log L$. A smaller period would put a
+full orbit of at least two equally spaced contacts in this open
+arc, which is impossible. This proves the assertion for least
+dilations.
+\end{proof}
+
+\paragraph{Finite words.}
+For use below, the same test can be expressed by listing words
+of at most $d(2d-1)$ resolvable rises and designating a vertex
+of the word for each contact. Impose exactly the endpoint,
+block and join requirements in Section~\ref{join}, including
+positive lengths. Existence of a word implies realizability by
+Lemma~\ref{resolve}. From every ordinary realization we get such
+a word by Proposition~\ref{reachable}, cutting at the chosen
+contacts. Each contact cuts at a switch. Thus the sum of the
+integrals \eqref{integral} over some such word is at most
+$C(1+N)$ for an ordinary path with $N$ pieces.
+
+\section{How many pieces does a period need?}
+
+\begin{proof}[Proof of Theorem~\ref{rates}]
+In the interval $\lambda<L<\lambda^2$ every feasible period
+is least, since a smaller one would have dilation at most
+$\sqrt L<\lambda$. For an attained endpoint append one short
+diagonal return to a minimizing period. We therefore assume that
+$\lambda$ is excluded.
+
+Fix a word and its designated contacts as above. Intersect its
+linear constraints with $\lambda\le L\le\lambda+\eta$, where
+$0<\eta<\lambda^2-\lambda$. Discard empty systems. Relax strict
+inequalities to weak ones to obtain a compact polytope $B$.
+It is the closure of the given system by mixing with any point
+satisfying the strict inequalities. Only words whose polytopes
+meet $L=\lambda$ can contribute arbitrarily close to $\lambda$.
+There are finitely many of them. We give the order for each such
+word and take the smallest order at the end.
+
+For every rise and every internal cut use the two pairs $(H,A)$
+of nonnegative affine functions on $B$ where $H$ is its length
+in $q$ and $A$ the corresponding initial or final slack. The slope
+\[
+             \gamma=V_i\frac{i-a+1}{b-a+1}-1
+\]
+is fixed. Call the pair neutral if $\gamma=0$. Define its cost by
+\[
+  f(H,A)=
+    \begin{cases}
+       H/A&\text{for neutral pairs},\\
+       \log(1+H/A)&\text{otherwise}.
+    \end{cases}
+\]
+On a strict solution, one plus the largest cost (zero for an
+empty list) is comparable to one plus the sum of all the
+integrals in \eqref{integral}. In fact when $\gamma\ne0$ the
+integral is $|\gamma|^{-1}\log(1+|\gamma|H/A_{\min})$ with
+$A_{\min}$ the smaller endpoint slack. Thus resolving the word
+costs at most a constant times one plus the largest cost. Conversely
+from any ordinary path the preceding section supplies a word
+whose largest cost is bounded by a constant times the number of
+pieces plus one. It suffices to estimate the infimum of this
+maximum, denoted below by minimizing $M=1+\max f$.
+
+Let $F$ be the set of vertices of $B$ at $L=\lambda$ and $G$
+the remaining vertices. Write a feasible point as a convex
+combination of vertices, with weights $w_v$. Then
+\begin{equation}\label{weights}
+       E=\sum_{v\in G} w_v(L(v)-\lambda),
+       \qquad \sum_{v\in G}w_v\asymp E .
+\end{equation}
+For a chosen list of pairs perform the following deletion
+procedure. Start at $F$ and in each round simultaneously remove
+every remaining vertex $v$ for which some listed pair has $H(v)>0$
+and $A$ vanishes at every remaining vertex. Stop when no vertex
+can be removed.
+
+With the full list this procedure must delete all of $F$.
+Otherwise take the average of the surviving vertices. Whenever
+a rise has positive length there, every internal endpoint slack
+for it is positive. Delete all zero-length rises. Joins are
+still legal. Indeed a deleted rise gives a tie throughout its
+index block. Along a chain of joins at a single state, any net
+increase of the index must cross each intervening cut in the
+increasing direction at least once, hence across a tie.
+Designated contacts persist since deleted edges have identical
+endpoints. The remaining rises resolve at $\lambda$, a contradiction.
+
+For a vertex deleted in round $j$, the witnessing $H$ satisfies
+$H\ge w_v H(v)$ at the given solution, while $A$ is bounded
+by a constant times the total weight of $G$ and of vertices
+deleted in earlier rounds. For the full list $H/A\le \exp(M)$.
+Induction starting from \eqref{weights} bounds the weight of
+each vertex removed by round $j$ by $C_j E\exp(jM)$. Since
+the total weight is one, we have $M\gg\log(1/E)$.
+
+Now repeat deletion with only the neutral pairs. If all vertices
+of $F$ are removed in $h$ rounds, then $H/A\le M$ for each
+witnessing pair. The very same induction gives a weight bound
+$C_j E M^j$ and hence $M\gg E^{-1/h}$. We show this is sufficient.
+Assign every vertex in $G$ a positive weight of order $E$ so
+\eqref{weights} holds exactly, for instance distribute the
+contributions to $E$ equally. Give each vertex removed in round
+$j$ a weight proportional to $E^{1-j/h}$, normalizing the face
+weights together to supply the remaining mass. The common
+normalization is bounded above and below. All vertices now
+have positive weight, so all required strict conditions hold.
+For any neutral pair and any vertex in round $j$ where $H>0$,
+some vertex with $A>0$ was available immediately before round
+$j-1$ if $j\ge2$ (otherwise the vertex would have been removed
+earlier). It has weight at least of order $E^{1-(j-1)/h}$.
+For $j=1$ or a vertex in $G$ we can use any positive contribution
+to $A$, which exists by strict feasibility and has weight
+at least of order $E$. Summing over the finite vertex set gives
+$H/A\ll E^{-1/h}$. Every nonneutral pair costs $O(\log(1/E))$.
+
+If a nonempty set survives neutral deletion, give it equal shares
+of the mass left after assigning weights of order $E$ to all other
+vertices, still enforcing \eqref{weights}. A neutral numerator
+positive on that set has a denominator positive there as well.
+All other neutral numerators are $O(E)$ with denominators at
+least of order $E$. This achieves the logarithmic bound. Taking
+the best order over the finite list of words proves the result,
+including the stated restriction on possible powers.
+\end{proof}
+
+\section{Two cases with a closed endpoint}
+
+\begin{proposition}\label{large}
+Suppose Theorem~\ref{test} gives a nonempty ray and
+$V_i>d-i+1$ for every $2\le i<d$. Then
+$\lambda=\max_i D_i$ and this endpoint is attained.
+\end{proposition}
+\begin{proof}
+Put $q_d=d$ and $q_i=iV_i$ otherwise. From the unit diagonal,
+on the successive intervals $[q_{j+1},q_j]$, $j=d-1,\ldots,1$,
+keep the first $j$ ones fixed and raise the smallest tied group
+of the remaining positions, including new positions as soon
+as they are met. After $q_1$ do the same with no frozen prefix
+until the diagonal is reached. All rises join at ties or by
+downward switches.
+
+For $i\le j$ the slack is $q_i-q$, with the only zero at
+$i=j$, $q=q_j$. For $i>j$, on a rise through position $b$
+the prefix speed is $1$ if $i\ge b$ and $(i-j)/(b-j)$ otherwise.
+It is at least $1/(d-i+1)$, so these slacks increase strictly.
+The same reasoning applies to $j=0$, using $V_1>d$. At the
+start of the stage after a contact $q_i$, the next move is at
+$i$ alone since $P_{i+1}>1$ there. Thus zero slacks are never
+internal to a rise at either end. Every rise resolves.
+
+The last coordinate can increase before $q_1$ only when the
+entire unfrozen suffix is tied. During such motion its value
+is $(q-j)/(d-j)\le D_j$. It does not increase in the last
+return. The individual lower bounds now force the final
+diagonal value to equal $\max_i D_i$.
+\end{proof}
+
+\begin{proposition}[Exact count in dimension three]\label{three}
+Let $d=3$, $U=V_1$, $W=V_2$ with the strict conditions of
+Theorem~\ref{test}. Put $H=2(W-1)$ and $K_0=(U-1)/2$.
+The minimum dilation is $D=\max(H,K_0)$ and is attained.
+Define
+\[
+  f(t)=
+    \begin{cases}
+       (U-1)t-H,&H\ge K_0,\\
+       (W-1)(1+t),&H<K_0.
+    \end{cases}
+\]
+Then $N(D)=1+2\min\{j\ge1:f^{\circ j}(1)\ge D\}$.
+\end{proposition}
+\begin{proof}
+When $D=H$, contact at cut two forces $(1,1,H)$, so only
+index three can have moved up to that point. The remaining
+moves come in pairs, first two then one. At every restart
+these coordinates must tie by the switch rule, and they also
+end tied. From a tie at $t$ the next common value is at most
+$f(t)$ by the first cut at the end of the move of index two.
+Take the maximum possible value $\min(D,f(t))$ throughout.
+The first such pair realizes $U$ since $f(1)\le H$. The second
+cut is preserved as the lower sum increases. We have $f(t)>t$
+on $[1,H]$ since $U>2W$.
+
+When $D=K_0>H$, cut one forces $(1,D,D)$ and a single final
+move. Before it the pairs are three then two. Cut two bounds
+the next common value by $f(t)$. Again take $\min(D,f(t))$,
+realizing $W$ at the first pair and preserving cut one.
+Now $f(1)=H>1$ and $f(D)>D$ by $W>2U/(U+1)$. In both cases
+the positive minimum increment before truncation gives finite
+termination. Monotonicity of $f$ proves optimality of the count.
+\end{proof}
+
+\begin{theorem}[First dimension of the obstruction]\label{first}
+For every admissible tuple in $2\le d\le5$ the ray includes
+$\max_i D_i$. Consequently six is the smallest ambient dimension
+on this fibre in which either a strict improvement over the
+separate bounds or failure of attainment is possible.
+\end{theorem}
+\begin{proof}
+Write $L=\max_i D_i$. The case $d=2$ is a single excursion,
+and Proposition~\ref{three} deals with $d=3$. For $d=4,5$
+we record one contact for each cut in descending order.
+Start with
+\[
+ X_{d-1}=(1^{[d-1]},D_{d-1}),\qquad
+ X_{d-2}=(1^{[d-2]},C,B),
+\]
+where
+\[
+ B=\max(D_{d-1},D_{d-2}),\quad C=2D_{d-2}-B .
+\]
+Here and below superscripts in brackets indicate repetitions.
+We have $1<C\le B\le L$. Indeed when $B=D_{d-1}$ the
+strict inequality $(d-2)V_{d-2}>(d-1)V_{d-1}$ gives $C>1$.
+At each state precisely the indicated cut has zero slack.
+This follows from the separate excursions in the proof of
+Theorem~\ref{test} when the suffix is constant. Otherwise the
+earlier cuts at $X_{d-2}$ are strict by \eqref{strict} and cut
+$d-1$ is strict since its last coordinate is still $D_{d-1}$
+while the preceding sum has increased. The first state is
+reached from the unit diagonal by moving only the last position.
+To reach the second, raise position $d-1$ to $D_{d-1}$ or $C$,
+whichever is smaller. If $B>D_{d-1}$ then raise the tied pair
+to $B=C$. This last rise has positive internal slack at both ends
+since at the first tie position $d-1$ has increased strictly.
+
+At the other end put $A=L/D_1$ and
+$Y_1=(A,L^{[d-1]})$, followed by the diagonal at $L$.
+Only the first cut is tight at $Y_1$. For $d=4$ the two
+states $X_2,Y_1$ join directly by Proposition~\ref{reachable}.
+There are no strict gaps between the lists, the initial tie
+of ones stops at two and the final tie of $L$ begins at two.
+
+In dimension five insert the state
+\[
+ Y_2=(a,b,L,L,L),\qquad
+ a=\min(A,L/D_2),\qquad b=2L/D_2-a .
+\]
+We have $1\le a\le b<L$. For $a=L/D_2$ this is immediate,
+and for $a=A$ the inequality $b<L$ is precisely
+$1/V_2<1/V_1+(1-1/V_1)/4$. Indeed at $(A,L,L,L,L)$
+the second quotient is smaller than $V_2$, and the suffix
+of three copies of $L$ is unchanged. For $Y_2$ all cuts above
+two are strict by iterating the second inequality of
+\eqref{strict}, as the suffix is constant. The first cut is
+strict either by $V_1>2V_2$ when $a=b$, or by $a=A$ and $b<L$.
+
+The states $X_3,Y_2$ have no strict gaps between the lists.
+At $X_3$ the only zero is at three and the initial tie ends
+at three. At $Y_2$ the only zero is at two and the last tie
+starts at three. They join by Proposition~\ref{reachable}.
+From $Y_2$ to $Y_1$, if $a=A$ only the second coordinate moves.
+Otherwise raise the equal pair to $A$, then the second to $L$.
+The internal first slack at the intermediate tie is positive
+because $A<L$. These are resolvable rises and all designated
+contacts join by downward switches. This completes the period.
+Theorem~\ref{main} gives both phenomena in dimension six.
+\end{proof}
+
+\section{The effect of contact order in dimension six}\label{ordered}
+
+In dimension six put
+\[
+ R=D_1,\quad D=D_3=V_3-1,\quad S=D_5,
+\]
+\[
+ u=3-3V_3/V_2,\quad v=3V_3/V_4-3,\quad
+ a=3-2u,\quad b=3D-2v .
+\]
+Under \eqref{strict} we have $1<u<D$, $u<3$ and $1<v<D$.
+These follow on inserting $V_2=3(1+D)/(3-u)$ and
+$V_4=3(1+D)/(3+v)$ in the inequalities at cuts two and three.
+In particular $a<1$, $b>D$. Put $M=\max D_i$.
+
+\begin{theorem}\label{chron}
+For admissible data there is a period of dilation $L$ containing
+contacts $t_5\le t_3\le t_1$, between scaled copies of a diagonal
+point, if and only if
+\begin{equation}\label{six}
+                 L\ge M,\qquad L>RSa/b .
+\end{equation}
+One can then arrange all five contacts in strictly decreasing
+index order and have least dilation $L$.
+\end{theorem}
+\begin{proof}
+Use initial value one. At cut three write $S_3=3t$, so the
+suffix sum is $3Dt$. At this time the second and fourth slacks
+and coordinate order imply
+\[
+         x_3\le ut,\quad x_1\ge at,\qquad
+         x_4\ge vt,\quad x_6\le bt .
+\]
+Thus $S\le x_6\le bt$ and $at\le x_1\le L/R$ by the two other
+contacts. At equality $L=RSa/b$ we must have $a>0$, $x_6=S$,
+$x_4=x_5=vt$ and $A_4=0$. Since at $t_5$ the last position
+already equals $S$, the first five positions there are ones.
+But $x_4\ge vt>1$, so $t_5<t_3$. The last position is frozen
+between these times. No incoming move at $t_3$ is possible,
+since it must be above four and five cannot move into a tie
+with four. This proves necessity.
+
+For sufficiency start with the two upper contacts of
+Theorem~\ref{first}, now in dimension six. Write the second as
+$X_4=(1,1,1,1,C,B)$ with
+\[
+      B=\max(S,D_4),\qquad C=2D_4-B.
+\]
+Use the two lower contacts of the same proof at the end,
+beginning with $Y_2=(F,G,L,L,L,L)$ where
+\[
+     F=\min(L/R,L/D_2),\qquad G=2L/D_2-F .
+\]
+Exactly the previous arguments give $1<C\le B\le L$,
+$1\le F\le G<L$ and the specified single contacts. In
+particular when $F=L/R$, strictness of the second cut
+at $(L/R,L,L,L,L,L)$ gives $G<L$.
+
+Insert between these states a third contact
+\[
+ X=(\min(F,p),\min(G,p),p,\ z,\max(C,z),\max(B,z)),
+\]
+where the sums of the two triples are $3t$ and $3Dt$.
+Solving for the levels gives
+\begin{align*}
+ p&=\max\{t,(3t-F)/2,3t-2L/D_2\},\\
+ z&=\min\{Dt,(3Dt-B)/2,3Dt-2D_4\}.
+\end{align*}
+We choose $1\le t\le L/D$ so that
+\begin{equation}\label{levels}
+                p<ut,\qquad z>vt,\qquad p<z.
+\end{equation}
+If $B<b$ take $t=1$. Then $p=1$ and $z>v$ by
+$2D_4=4(3D-v)/(3+v)<3D-v$.
+
+If $B\ge b$ then $B=S$ since $D_4=2(v+b)/(3+v)<b$.
+Start at $t_0=S/b\ge1$ and take $t$ slightly larger.
+There is room since $L/D\ge S/D>t_0$. To see that $p<ut$
+it suffices that $F>at$ and $2L/D_2>(3-u)t$. These hold
+at $t_0$ by \eqref{six}, $aD_2<D$ and
+$(3-u)D_2=(3D+u)/2<2D$. For $0<a<1$ the first numerical
+inequality follows from
+$(6+2a)(D-aD_2)=(6-4a)D-3a+a^2>(1-a)(6-a)$,
+and for $a\le0$ it is immediate. At $t_0$ we have $z=vt_0$,
+and $z>vt$ just above it. Finally $p\le3t-2$ since both
+earlier entries are at least one. From $5V_5<4V_4$,
+\[
+          S< b+\frac{(v-1)(3-b)}{3+v}.
+\]
+Thus $b<3$ and $(3-v)S/b<2$, using
+$(3-v)(3-b)<b(3+v)$. This gives $3t_0-2<vt_0$,
+as required by continuity for the last inequality of \eqref{levels}.
+
+The lists are ordered and $X_4\le X\le Y_2$. Cuts two and four
+are strict at $X$ by \eqref{levels}. For the first cut, either
+the first three positions agree and $V_1>3V_3$, or the first
+entry equals $F$ and comparison with $Y_2$ suffices. For cut
+five either the last triple agrees, giving strictness by
+iterating \eqref{strict} from cut three, or the last entry
+equals $B$ and comparison with $X_4$ suffices.
+
+From $X_4$ to $X$, any gap lies at four or five with all entries
+above it unchanged. From $X$ to $Y_2$ any gap lies at one or two
+with all entries below or at it unchanged. Thus in each case
+there is one moving component. The initial tie of ones at $X_4$
+ends at four, the final tie of $L$ at $Y_2$ starts at three,
+and $p<z$ separates the triples at $X$. These are exactly the
+needed endpoint tests in Proposition~\ref{reachable}.
+The construction can keep all internal slacks strictly positive
+during subdivision, as in Lemma~\ref{resolve}. There is only
+one first-cut contact, so the dilation is least.
+\end{proof}
+
+\begin{corollary}[Testing the other orders]\label{orders}
+Put $J=RSa/b$, $m=1-V_5/V_4$ and
+\[
+  K_1=\frac{5RD}{3+2D},\qquad
+  K_5=\max\left(\frac{SD}{5m},
+      \min\left(\frac{RS}{5m},\frac{R(1-4m)D}{m}\right)\right).
+\]
+If $J<M$ the endpoint is $M$ and is included. If
+$M\le J<\min(K_1,K_5)$ the endpoint is $J$ and is excluded.
+\end{corollary}
+\begin{proof}
+The first case is immediate from Theorem~\ref{chron}. For the
+second, if $t_i<t_j$ and $i<j$, the path moves first at or
+below $i$ and finishes above $j$. For every $i\le k\le j$ it
+must therefore cross upwards from at or below $k$ to above
+$k$. At that switch positions $k$ and $k+1$ agree. Hence
+$P_k(t_j)\ge P_{k+1}(t_i)$.
+
+If $t_1<t_3$, this gives $3L/D\ge S_3(t_3)\ge
+P_2(t_1)+P_3(t_1)+P_4(t_1)\ge5R-2L$, so $L\ge K_1$.
+If $t_3<t_5$, write $H=S_5(t_5)$. Then
+\[
+    mH\ge P_5(t_5)\ge P_6(t_3)\ge D,\qquad
+    L\ge P_6(t_5)=SH/5.
+\]
+If $t_1<t_5$ we also have $mH\ge P_6(t_1)\ge R$.
+Otherwise $L/R\ge P_1(t_5)\ge(1-4m)H$. These alternatives
+give $L\ge K_5$, with the last bound trivial if $1-4m\le0$.
+This exhausts the orders outside Theorem~\ref{chron}.
+\end{proof}
+
+\begin{example}[A forced reversal]\label{reverse}
+Take
+\[
+       V=(12,500/133,5/2,750/449,131/100).
+\]
+Here $M=R=11/5$, $a=99/100$, $b=38/25$, $S=31/20$.
+Since $Sa>b$, no period at $M$ can have $t_5\le t_3\le t_1$.
+Yet $M$ is attained. Put $w=10943/5000$, $z=1044027/665000$.
+Between diagonal points use the following successive states,
+with terminating decimals denoting exact rationals.
+\[
+\begin{array}{c|c}
+ \text{state}&\text{zero slacks}\\\hline
+ (1,1,1,1.49,1.49,1.52)&3,4\\
+ (1,1.50,1.52,1.52,1.52,w)&5\\
+ (1,1.50,z,z,z,w)&2\\
+ (1,M,M,M,M,M)&1
+\end{array}
+\]
+Direct substitution gives the listed zeros and strictly positive
+remaining slacks. The only strict gaps between successive rows
+are at one, two and five on the second transition and at one
+on the third. The moving components are $[3,5]$ and $[2,6]$
+respectively on these two transitions. The endpoint
+ties pass \eqref{local}, so Proposition~\ref{reachable} applies.
+Thus minimizing over just the decreasing order can change even
+the infimum.
+\end{example}
+
+\section{Three times in a six-dimensional period}
+
+We now prove Theorem~\ref{main}. Use the common initial coordinate $200$. For each $i$ choose a
+time $t_i$ where $q/S_i=V_i$, and write $Q=t_3$. Times are chosen
+in the same closed period. All the quantities
+$A_i(q)=V_i S_i(q)-q$ are nonnegative. At $t_5$ and $t_1$ we have,
+respectively,
+\begin{align}
+  P_6(t_5)&=\tfrac8{25} S_5(t_5)\ge320,
+    &P_5(t_5)&\le625 L-800,\label{outer5}\\
+  P_1(t_1)&\le125L,
+    &P_2(t_1)&\ge1600-800L.\label{outer1}
+\end{align}
+For example at $t_1$ the last five entries sum to $8P_1$,
+and the largest four are at most $200L$ each.
+
+At $Q$, let $x_j=P_j(Q)$. Then $S_3=636Q/1590$.
+The inequalities at cuts two and four and the order of the
+coordinates give
+\begin{align}
+  x_3&\le213Q/1590,&x_1&\ge210Q/1590,\label{low}\\
+  x_4&\ge317Q/1590,&x_6&\le320Q/1590.\label{high}
+\end{align}
+Indeed $S_2\ge423Q/1590$ gives the bound on $x_3$ and
+$x_1\ge S_2-x_3$. Similarly $S_4\ge953Q/1590$ gives the bound on
+$x_4$, and $x_6\le Q-S_3-2x_4$.
+
+\begin{lemma}\label{order}
+If $L\le17/10$, then $t_5<Q<t_1$ and
+\begin{equation}\label{chain}
+           320\le x_6\le320 Q/1590,\qquad
+           210Q/1590\le x_1\le125 L.
+\end{equation}
+In particular $L\ge42/25$.
+\end{lemma}
+\begin{proof}
+We have $1500\le Q\le1000 L$, using $S_3\ge600$ and
+$Q-S_3=3Q/5\le600L$. If $Q\le t_5$, then
+\[
+   317\cdot1500/1590\le x_4\le P_5(t_5)
+                          \le625(17/10)-800,
+\]
+which is false. If $t_1\le Q$, then
+\[
+    1600-800(17/10)\le P_2(t_1)\le x_3\le213\cdot1700/1590,
+\]
+also false. Monotonicity now gives \eqref{chain}.
+\end{proof}
+
+If $L=42/25$, the inequalities force $Q=1590$ and every equality
+giving \eqref{pin}. In particular $P_6$ is constant between $t_5$
+and $Q$. On the piece immediately before $Q$, the moving index
+must exceed four because $A_4(Q)=0$ and $A_4$ increases strictly
+during motion in the first four positions. Index six is frozen,
+and index five cannot enter a tie with index four from below
+while index four is fixed. This proves nonattainment.
+
+\section{The lower cost of approaching the endpoint}
+
+Write $E=L-L_*>0$ and restrict to $L\le17/10$. The same bounds yield
+\begin{equation}\label{close}
+ Q=1590+O(E),\qquad (x_1,\ldots,x_6)=X_*+O(E).
+\end{equation}
+Indeed $Q$ is trapped by \eqref{chain}; $x_2,x_3$ have sum
+$S_3-x_1=426+O(E)$ with both at most $213+O(E)$. The other two
+middle entries have sum $Q-S_3-x_6=634+O(E)$ and both are at least
+$317-O(E)$. Also
+\[
+ P_1(t_1)-x_1=O(E),\qquad x_6-P_6(t_5)=O(E).
+\]
+Together these estimates constrain both sides of $Q$.
+
+\subsection{The forward interval}
+
+Follow $[Q,t_1]$ in increasing time, and put
+\[
+             T=A_2+P_3-P_2\ge0,\qquad r=V_2-1>1.
+\]
+At $Q$ we have $T=O(E)$. On a piece moving index two, the length
+is at most the initial gap $P_3-P_2\le T$. The increase in $T$
+is $(r-1)$ times that length, so its value is multiplied by at
+most $r$. Motion at index three leaves it constant. Larger indices
+decrease it. The entire increase due to index one is at most
+$r(P_1(t_1)-x_1)=O(E)$. Thus before the $j$th piece moving index two
+we have $T\ll E r^{j-1}$, by placing all additive increases first.
+But the total length of these pieces is $P_2(t_1)-x_2$, bounded
+below by a positive constant by \eqref{outer1} and \eqref{close}.
+Their number is at least
+\[
+                \frac{\log(1/E)}{\log r}-O(1).
+\]
+
+\subsection{The backward interval}
+
+Follow $[t_5,Q]$ in reverse, put $s=V_4-1\in(0,1)$, and use
+\[
+                 T'=A_4+s(P_5-P_4)\ge0 .
+\]
+This starts at $O(E)$. A reverse move of index five has length
+at most $T'/s$ and increases $T'$ at rate $1-s$, so multiplies
+it by at most $1/s$. A reverse move at four leaves $T'$ constant,
+and smaller indices decrease it. Reverse motion at six contributes
+$O(E)$ in total. The required change $x_5-P_5(t_5)$ is bounded
+away from zero by \eqref{outer5} and \eqref{close}. Thus the
+number of pieces moving index five here is at least
+$\log(1/E)/\log(1/s)-O(1)$.
+
+In either interval consecutive pieces with the same specified index
+are separated by at least one other piece. The intervals have
+disjoint interiors. Counting the separating pieces and allowing a
+bounded loss at their ends gives the lower bound in \eqref{cost}.
+
+\section{Realizing the open ray}
+
+For $0<e\le1/10$ set
+\begin{align*}
+ a&=210+e,& u&=213-3e/10,& v&=317+3e/10,\\
+ B&=320,& C&=8a/5,& Q&=1590+e .
+\end{align*}
+Our period starts at $(200,\ldots,200)$ and ends at $(C,\ldots,C)$,
+so $L=C/200=L_*+e/125$. The central state is
+\[
+                  X=(a,u,u,v,v,B).
+\]
+Its sum is $Q$ and $S_3=2Q/5$. At this state the slacks at two
+and four are
+\begin{equation}\label{slacks}
+   g=A_2(X)=(7V_2/10-1)e>0,\qquad
+   s h=A_4(X)=(7V_4/10-1)e>0,\qquad s=V_4-1.
+\end{equation}
+In particular $0<g,h<1$.
+
+\subsection{Steps outside the middle two pairs}
+
+The following table describes the course in increasing time. A
+superscript in brackets indicates repetitions. A common rise of a
+tied group uses equal growth in the table, resolved into legal
+single-coordinate pieces below.
+\[
+\begin{array}{ccl}
+ &\text{state reached}&\text{positions increased}\\ \hline
+ 0&(200^{[6]})&\\
+ 1&(200^{[5]},B)&6\\
+ 2&(a^{[5]},B)&1,\ldots,5\\
+ 3&(a,u^{[4]},B)&2,\ldots,5\\
+ 4&(a,u,u,v,v,B)&4,5\\
+ 5&(a,v^{[4]},B)&2,3\\
+ 6&(a,B^{[5]})&2,\ldots,5\\
+ 7&(a,C^{[5]})&2,\ldots,6\\
+ 8&(C^{[6]})&1
+\end{array}
+\]
+Step 1 attains $V_5$, step 4 attains $V_3$ and step 7 attains $V_1$.
+Steps 4 and 5 must also attain $V_4$ and $V_2$, respectively.
+
+Here are details on the bounded-cost parts of the construction.
+For rows $0,1,2,3,5,6,7,8$, the only possible zeros of $A_i$
+for $0\le e\le1/10$ are $(1,5)$ and $(7,1)$, writing the row
+first. This can be checked at $e=0,1/10$ since every entry is
+affine. For an explicit check, the smallest strictly positive
+slack among these rows and cuts at either endpoint is greater
+than one. During ideal common rises the slacks are affine as well.
+Subdivide a rise into equal increments and perform each increment
+in descending index order. This stays arbitrarily close to the ideal
+segment with a bounded number of pieces independent of $e$:
+the coordinate error is at most the increment, so the error in
+any slack is at most $6\max_i V_i$ times the increment.
+At the two exceptional contacts there is no need for this estimate.
+During step 2 the slack at five increases strictly from zero, and
+in step 7 the slack at one decreases strictly to zero. The adjacent
+single-coordinate steps 1 and 8 satisfy the bounds by linearity.
+All upward switches in or between the indicated groups occur
+at a tie.
+
+\subsection{Approach to the central state}
+
+In step 4 let $P_4=P_5=t$ at the start of each increment, beginning
+with $t=u$. At such a time
+\[
+        A_4=s h+(1-s)(v-t).
+\]
+Raise position five first and position four second by a common
+increment. Up to $t=v-h$ take the increment
+\[
+             \min\{(1-s)(v-t),\,v-h-t\}.
+\]
+The available slack exceeds the increment. Each unshortened step
+multiplies $v-t$ by $s$. At $t=v-h$ the slack is exactly $h$.
+The last increment of size $h$ therefore attains $V_4$ when
+position five has moved, and then position four catches up to it,
+giving $X$. Throughout, the first three slacks decrease to their
+nonnegative final values and the fifth increases. This stage uses
+\[
+                 2\,\frac{\log(1/e)}{\log(1/s)}+O(1)
+\]
+linear pieces, since $h$ is a fixed positive multiple of $e$ and
+$v-u$ stays bounded above and below by positive constants.
+
+\subsection{Departure from the central state}
+
+For step 5 use the same order within the new pair: position three
+followed by position two. When they agree at $t$ the second slack
+is $g+(r-1)(t-u)$, with $r=V_2-1>1$. Start with an increment
+of size $g$, attaining $V_2$ halfway through it. Then take increments
+\[
+                 \min\{(r-1)(t-u),\,v-t\}.
+\]
+Each fits within the available slack. Every unshortened step
+multiplies $t-u$ by $r$. The slacks from three onwards increase
+and the first remains positive. The number of linear pieces here is
+$2\log(1/e)/\log r+O(1)$.
+
+This proves the upper estimate of \eqref{cost}. In the entire period
+the first quotient attains its maximum at row 7 alone. The maximum
+is isolated and occurs exactly once per repeated period. Any
+smaller dilation would give another maximum strictly between two
+successive copies, so $L$ is the least dilation.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For an arbitrary $L>L_*$ choose a construction above with dilation
+$L'\le L$. If $L'<L$, append finitely many diagonal returns with
+factors $1<\rho<11/10$ whose product is $L/L'$, for instance
+equal roots of sufficiently high order. A return from $c$ to
+$\rho c$ raises coordinates $6,5,\ldots,1$ in that order. The
+quotients are at most $1+(6-i)\rho/i$, strictly below every $V_i$
+in \eqref{data}. Thus the maximum at cut one remains unique.
+Periodic repetition gives properness, and the diagonal contacts
+give all the specified uniform values. This proves the claimed ray.
+\end{proof}
+
+\section{An open family of missing endpoints}\label{openfamily}
+
+The particular rational data above illustrate a stable obstruction.
+For variable $V$ near \eqref{data} define
+\begin{align*}
+ D&=(V_1-1)/5, & B&=1000(V_5-1),\\
+ \alpha&=2/V_2-1/V_3, &
+ \beta&=1+1/V_3-2/V_4,\\
+ Q_0&=B/\beta, & a_0&=\alpha Q_0,\\
+ u_0&=(1/V_3-1/V_2)Q_0, & v_0&=(1/V_4-1/V_3)Q_0 .
+\end{align*}
+
+\begin{theorem}\label{stable}
+There is an open neighborhood of \eqref{data} in $\R^5$ on which
+the dilation ray is open with endpoint
+\[
+           \lambda=\frac{D a_0}{200}
+                  =(V_1-1)(V_5-1)\frac{\alpha}{\beta}
+                  >\max_i D_i.
+\]
+Formula \eqref{cost} holds there with $L_*$ replaced by $\lambda$
+and the varying values of $V_2,V_4$. The error can be taken
+uniformly on a sufficiently small neighborhood.
+\end{theorem}
+
+\begin{proof}
+Normalize again at $200$. At $Q=t_3$ we have
+\[
+ x_1\ge\alpha Q,\quad x_3\le u_0 Q/Q_0,\quad
+ x_4\ge v_0 Q/Q_0,\quad x_6\le\beta Q .
+\]
+These follow by exactly the prefix inequalities used in
+\eqref{low} and \eqref{high}. The other estimates become
+\begin{align*}
+ 600V_3\le Q&\le 600 L/(1-1/V_3),\\
+ P_6(t_5)&\ge B,\qquad P_5(t_5)\le200 L/(V_5-1)-800,\\
+ P_1(t_1)&\le200 L/D,\qquad P_2(t_1)\ge1000D-800L .
+\end{align*}
+The two contradictions in Lemma~\ref{order} at $L\le17/10$
+use strict numerical inequalities at the upper end of this
+range. They persist by continuity. Thus $Q\ge Q_0$ and
+$\alpha Q\le200 L/D$. At equality the prescribed state is
+$(a_0,u_0,u_0,v_0,v_0,B)$ and the same incoming piece is
+impossible. The argument giving \eqref{close} bounds all
+deviations from this state by $O(L-\lambda)$. Both lower bounds
+on the total amounts moved remain strictly positive, so the two
+multipliers in the lower cost proof are $V_2-1$ and $1/(V_4-1)$
+as before.
+
+For the matching construction keep the table with the replacements
+\[
+ \begin{split}
+  Q&=Q_0+e,\qquad a=a_0+e,\qquad C=Da,\\
+  u&=u_0-(1-1/V_3)e/2,\qquad
+  v=v_0+(1-1/V_3)e/2.
+ \end{split}
+\]
+The central sum and third cut are exact. Direct substitution yields
+\[
+        g=\tfrac12 V_2(1-\alpha)e,\qquad
+        s h=\tfrac12 V_4\beta e .
+\]
+The strict inequalities in the table outside row 4, including
+the order $200<a<u<v<B<C$, persist for all $0\le e\le1/10$
+by compactness after shrinking the neighborhood. The two
+identical zero slacks persist by the definitions of $B,C$.
+The recursions therefore work with the same uniform bounds,
+and $L-\lambda=De/200$. The strict gap over all $D_i$ and
+the separation of the two multipliers from one persist as well.
+Larger dilations follow from Theorem~\ref{test}.
+\end{proof}
+
+\section{Open endpoints in every higher dimension}\label{highdim}
+
+\begin{theorem}\label{allhigh}
+In every $d\ge6$ a nonempty open subset of $\R^{d-1}$ of
+ordinary data has a missing endpoint above all the individual
+bounds. Write $d=h+4+k$, where $h=k$ or $h=k+1$. On this
+subset the endpoint and the leading cost are
+\begin{align*}
+ \lambda&=D_h\,\frac{kD_{h+4}}{h}\,
+        \frac{2/V_{h+1}-1/V_{h+2}}{1+1/V_{h+2}-2/V_{h+3}},\\
+ N(L)&=2\left(\frac1{\log(V_{h+1}-1)}
+       +\frac1{\log(1/(V_{h+3}-1))}\right)
+              \log\frac1{L-\lambda}+O(1).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Normalize the initial diagonal to one. In place of a single
+coordinate on either side of the two pairs in \eqref{pin},
+take the list
+\[
+     Z=(a^{[h]},u,u,v,v,B^{[k]}),\qquad Q_0=ha+2u+2v+kB.
+\]
+Use the five central parameters
+\[
+ D_h=D,\quad D_{h+4}=B,\qquad
+ V_{h+j}=Q_0/S_{h+j}(Z)\quad(1\le j\le3),
+              \qquad C=Da.
+\]
+They vary independently. In fact, if $\alpha,\beta$ denote
+the numerator and denominator of the last fraction in the
+formula for $\lambda$, then
+\[
+  \alpha=ha/Q_0,\qquad \beta=kB/Q_0.
+\]
+These recover $Q_0,a$ from $B$, and successive differences
+of the three reciprocal values recover $u,v$ after multiplication
+by $Q_0$. This gives a continuous inverse in a neighborhood.
+
+Fix $B_0=1+1/(2k)$. Work near the reference configuration
+\[
+       a=u=1,\qquad v=B=D=B_0
+\]
+on the open side $1<a<u<v<B<C$. For any additional parameters
+take $D_j$ close to $B_0$, strictly increasing up to $D_h$ on
+the left and strictly decreasing from $D_{h+4}$ on the right.
+These are independent strict conditions. We use repeatedly
+\[
+              kB_0<h+2,\qquad (k+2)B_0>h .
+\]
+They give $V_{h+1}>2$ and $1<V_{h+3}<2$ at the reference
+point, hence nearby.
+
+\paragraph{The necessary order.}
+In a period with dilation $L$ choose contacts at $h+4,h+2,h$
+and denote their times by $t_+,Q,t_-$ respectively. At $Q$
+put $x=P(Q)$ and $T=Q/Q_0$. The three central cuts give
+\begin{align*}
+ S_h(x)&\ge haT,& x_{h+2}&\le uT,\\
+ \sum_{j>h+4}x_j&\le kBT,& x_{h+3}&\ge vT .
+\end{align*}
+Moreover
+\[
+ \frac{h+2}{ha+2u}\le T\le\frac{(k+2)L}{2v+kB}.
+\]
+At $t_+$ we have $P_{h+4}\le1+(h+4)(L/B-1)$ by bounding
+the last $k$ entries by $L$ and the first $h+3$ below by one.
+At $t_-$ we have $P_{h+1}\ge(k+4)D-(k+3)L$.
+At the reference point and $L=B_0$ these last two bounds are
+$1$ and $B_0$ while $T=1$. Thus for all nearby data and
+$L\le C+\epsilon$ with a sufficiently small fixed $\epsilon>0$,
+we obtain $t_+<Q<t_-$ by strict separation, exactly as in
+Lemma~\ref{order}. In using this continuity argument one takes
+the lower bound for $T$ in the first comparison and its upper
+bound in the second.
+
+The last $k$ entries at $t_+$ sum to at least $kB$, and the
+first $h$ at $t_-$ to at most $hL/D$. Hence $1\le T\le L/C$.
+At equality $L=C$, the last $k$ entries are frozen from $t_+$
+to $Q$, the two coordinates at $h+3,h+4$ agree and the slack
+at $h+3$ is zero. This precludes the incoming piece. When
+$L=C+E$, the changes in those last $k$ entries before $Q$ and
+in the first $h$ entries after $Q$, on the indicated intervals,
+are each $O(E)$ in total. The pair sums and the two inner bounds
+then put the four middle coordinates within $O(E)$ of
+$(u,u,v,v)$. The proof of the lower cost applies with indices
+shifted by $h-1$. The additive contributions to the two
+potentials are bounded by constants times the preceding total
+changes. Each required amount of motion stays positive by the
+strict separations used to order the times.
+
+\paragraph{Sufficiency.}
+For a small $e>0$ use
+\[
+ \begin{split}
+ Q'&=Q_0+e,\quad a'=a+e/h,\quad C'=Da',\\
+ u'&=u-(1-1/V_{h+2})e/2,\qquad
+ v'=v+(1-1/V_{h+2})e/2 .
+ \end{split}
+\]
+The shifted table from the six-dimensional proof has rows
+\[
+\begin{array}{cl}
+ 1&(1^{[h+4]},B^{[k]})\\
+ 2&((a')^{[h+4]},B^{[k]})\\
+ 3&((a')^{[h]},(u')^{[4]},B^{[k]})\\
+ 4&((a')^{[h]},u',u',v',v',B^{[k]})\\
+ 5&((a')^{[h]},(v')^{[4]},B^{[k]})\\
+ 6&((a')^{[h]},B^{[4+k]})\\
+ 7&((a')^{[h]},(C')^{[4+k]}) .
+\end{array}
+\]
+At row 4 the middle contact is exact, with neighboring slacks
+$V_{h+1}(1-\alpha)e/2$ and $V_{h+3}\beta e/2$. Only the same
+two recursions as before are needed. We verify the remaining
+strictness assertions to justify passing to an open set.
+
+At the reference parameters rows 1--3 coincide, as do rows
+5--7. Each is a separate excursion state with suffix height
+$B_0$, for cut $h+4$ or $h$. For any cut outside the central
+three, the separate bound with $D_i=B_0$ is strict at either
+state except at its own cut. At the first state cuts $h+1,h+2$
+have the same prefix as the reference central list and a smaller
+total. At the second state cuts $h+2,h+3$ have the same suffix
+and a larger total. The remaining comparisons at $h+3$ in the
+first state and $h+1$ in the second reduce respectively to
+\[
+      (B_0-1)(h+2-kB_0)>0,\qquad
+      (B_0-1)((k+2)B_0-h)>0 .
+\]
+All these strict comparisons persist. The exceptional slack
+at $h+4$ in rows 2 and 3 becomes positive because the prefix
+increases with fixed suffix. The slack at $h$ in rows 5 and 6
+is positive because the suffix lies below $C'$ with fixed prefix.
+The comparisons at row 4 outside the central three are strict
+already at the reference list, an excursion state for $h+2$.
+Thus rows 1 to 7 admit the same bounded subdivisions away from
+the two central pairs and the same logarithmic cost at them.
+
+To reach row 1, visit in descending order the states
+\[
+             (1^{[j]},D_j^{[d-j]}),\qquad d-1\ge j\ge h+4 .
+\]
+From row 7 continue through
+\[
+        ((C'/D_j)^{[j]},(C')^{[d-j]}),\qquad h\ge j\ge1 ,
+\]
+then finish on the diagonal at $C'$. At each listed state
+only its designated slack vanishes. For the exterior cuts
+this again follows at the reference point from the separate
+bounds, and for the three inner cuts it follows because the
+initial states have the same prefix and at most the total of
+row 1, and the final states have the same suffix and at least
+the total of row 7 at that point. All these strict inequalities
+persist. To reach the next initial state, raise the new position
+to meet the old suffix, then lift that tied suffix. On the final
+side raise the old prefix together to the new height and then
+its last position alone to $C'$. At an intermediate tie on
+the initial side the previous contact has become strict, and the
+next one has not yet been reached. The other slacks are strict
+by continuity at the reference point, where this tie is the
+next state. On the final side the intermediate tie tends to the
+previous state at the reference point and the same reasoning
+applies. These rises resolve with bounded cost as $e$ decreases
+for fixed data. The joins going up are at ties.
+
+The first maximum is unique, $C'-C=De/h$, and $C$ exceeds all
+$D_j$. For the three central indices the last assertion follows
+by evaluating the separate bound at $Z$, whose entries lie
+strictly between $1$ and $C$. For the others it follows from
+$C>D,B$ and the choices of the exterior parameters.
+This proves the upper estimate and the claimed ray, using
+Theorem~\ref{test} to extend it to all larger dilations.
+\end{proof}
+
+\paragraph{Reproducibility and scope.}
+The accompanying program \texttt{dilation.py} implements the
+two-state tests with exact linear real arithmetic and reconstructs
+an ordinary path. The file \texttt{check\_dilation.py} checks the
+explicit rational construction independently. In
+\texttt{Endpoint.lean} the proof of $42<25L$ starts from the
+scalar contact inequalities and the alternatives for the incoming
+piece. The file \texttt{Deletion.lean} proves the mass bound
+for a finite vertex set from the scaled pair inequalities.
+The geometric reduction, classification and complexity
+bounds remain written proofs. Whether a power law is necessary for
+some tuple remains open. This draft was prepared with OpenAI
+Codex for mathematical review. Authorship, priority and the proof
+require independent assessment.
+
+\begin{thebibliography}{9}
+\bibitem{Roy} D. Roy.
+\href{https://arxiv.org/abs/1410.1007}{Spectrum of the exponents
+of best rational approximation}. \emph{Math. Z.} (2016).
+\bibitem{Topology} D. Roy.
+\href{https://arxiv.org/abs/1610.06005}{On the topology of
+Diophantine approximation spectra}.
+\bibitem{RR} M. Rivard-Cooke and D. Roy.
+\href{https://arxiv.org/abs/1912.06483}{Counter-examples in
+parametric geometry of numbers}. \emph{Acta Arith.} 196 (2020),
+303--323.
+\bibitem{two} R. Gounder and S. Schmidt.
+\emph{The spectrum of approximation by two-planes in dimension five}.
+Preprint, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+Minimum fixed-row positive slack 14040/953
+Logarithmic coefficient 6.935479506363382
+j 1 pieces 80 reverse 21 forward 7 residual 30.5438
+j 2 pieces 96 reverse 27 forward 9 residual 30.5743
+j 3 pieces 112 reverse 33 forward 11 residual 30.6047
+j 4 pieces 128 reverse 38 forward 14 residual 30.6352
+j 5 pieces 144 reverse 44 forward 16 residual 30.6657
+j 10 pieces 224 reverse 73 forward 27 residual 30.818
+j 20 pieces 384 reverse 130 forward 50 residual 31.1227
+j 30 pieces 544 reverse 187 forward 73 residual 31.4274
+j 40 pieces 702 reverse 244 forward 95 residual 29.7321
+j 50 pieces 862 reverse 301 forward 118 residual 30.0367
+j 60 pieces 1022 reverse 358 forward 141 residual 30.3414
+j 70 pieces 1182 reverse 416 forward 163 residual 30.6461
+j 80 pieces 1342 reverse 473 forward 186 residual 30.9508
+j 90 pieces 1502 reverse 530 forward 209 residual 31.2555
+j 100 pieces 1660 reverse 587 forward 231 residual 29.5602
+j 110 pieces 1820 reverse 644 forward 254 residual 29.8648
+j 120 pieces 1980 reverse 701 forward 277 residual 30.1695
+j 130 pieces 2142 reverse 759 forward 300 residual 32.4742
+j 140 pieces 2300 reverse 816 forward 322 residual 30.7789
+j 150 pieces 2460 reverse 873 forward 345 residual 31.0836
+j 160 pieces 2620 reverse 930 forward 368 residual 31.3883
+j 170 pieces 2778 reverse 987 forward 390 residual 29.6929
+j 180 pieces 2938 reverse 1044 forward 413 residual 29.9976
+j 190 pieces 3098 reverse 1101 forward 436 residual 30.3023
+j 200 pieces 3258 reverse 1159 forward 458 residual 30.607
+Passed 200 periods, 333810 pieces. Residual range 28.7266069558209 32.474204889303564

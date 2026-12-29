@@ -1,0 +1,1526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Limits of rational approximation counts}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Limits of rational approximation counts}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Om}{\mathcal X}
+\newcommand{\Lab}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\vct}{\mathbf v}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\prim}{\operatorname{prim}}
+
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} All limits of rational approximation counts\\[3pt] with congruence conditions\par}
+\end{center}
+
+\begin{abstract}
+Fix $t>1$. We count reduced fractions on denominator scale
+$Q=2^n$ and error scale $\|qx\|\asymp Q^{-1/t}$ about a fixed
+irrational $x$. We classify the simultaneous subsequential
+limits of the normalized counting measures in every residue
+class of numerator and denominator. Besides zero and a constant
+multiple of area, the limits are measures on parallel lines.
+The weights encode a compatible family of primitive residue
+pairs. We give necessary and sufficient conditions on a closed
+set to be the entire set of limits. They consist of invariance
+under a diagonal map, a compulsory area limit, and a matching
+rule on the two axes. Every nontrivial prescription has Hausdorff
+dimension $2/(1+t)$, packing dimension one and the same Hausdorff
+gauge zero--infinity law as the underlying approximation problem.
+The construction can also fix all mixed exponents with weights
+tending to zero. A second construction gives a probability of
+full mass on the prescribed family with simultaneous Fourier
+and interval estimates at the dimensional exponents, including
+a logarithmic improvement. When area is the only limit,
+we prove a different gauge law at exact order and allow any
+prescribed subpower improvement in both estimates.
+\end{abstract}
+
+\section{A limit set problem}
+
+Let $x\in\R\setminus\Q$, $t>1$ and put
+\[
+  a=1/t,\qquad Q=2^n,\qquad V=Q^{1-a}.
+\]
+An integer pair is primitive if its entries have greatest
+common divisor one. For each integer $m\ge1$ let
+$\Lab_m$ be the set of residue pairs $b=(b_1,b_2)$ modulo $m$
+with $\gcd(b_1,b_2,m)=1$. Consider the locally finite measures
+\begin{equation}\label{measure}
+  \mu_{n,m,b}^{x}
+    =\frac1V\sum_{\substack{(q,j)\in\Z^2\ {\rm primitive}\\
+                    (q,j)\equiv b\bmod m}}
+            \delta_{(q/Q,\ Q^a(qx-j))}\qquad(b\in\Lab_m).
+\end{equation}
+Both signs of $q$ are kept. For positive denominators comparable
+with $Q$, a bounded range of the second coordinate corresponds
+to intervals about rationals of radius comparable with
+$Q^{-1-a}$. The case $m=1$ forgets all congruences. We take
+vague convergence in every coordinate, testing against continuous
+compactly supported functions and using a common subsequence.
+
+The fine statistics of Farey fractions have a well-developed
+description in terms of lattice points, for example in
+\cite{Marklof}. Here the number of points expected in a fixed
+rectangle grows as $V$, we fix the observation point, and
+we ask for every possible closed set of limiting measures
+along a geometric sequence. The elementary counting argument
+for unrestricted primitive pairs also appears in \cite{Grids}.
+The new issue is which collections of limits one irrational
+can have, even with congruence information.
+
+\subsection{The parameters}
+
+Let $\Lab$ consist of compatible families $\alpha=(\alpha_m)$
+with $\alpha_m\in\Lab_m$. Compatibility means reduction from
+$m'$ to $m$ whenever $m\mid m'$. This is a compact metric
+space in the product topology. Each primitive integer pair
+gives such a label. For $u\in\R^2\setminus\{0\}$ identify
+\[
+                (u,\alpha)\ \sim\ (-u,-\alpha).
+\]
+Use the space
+\[
+  \Om=\{0,\infty\}\ \cup\
+      ((\R^2\setminus\{0\})\times\Lab)/{\sim}.
+\]
+At zero and infinity only the length of $u$ matters. More
+precisely take the one-point compactification of the plane,
+multiply by $\Lab$, collapse each of the two fibers at zero
+and infinity to a point, and apply the sign identification.
+This gives a compact metrizable space. Define a homeomorphism
+\[
+      A[u,\alpha]=[(2^{-a}u_1,2u_2),\alpha]
+\]
+fixing zero and infinity. Denote by $[\alpha]$ the unoriented
+label $\{\alpha,-\alpha\}$.
+
+For $w\in\Om$ we define a family of measures $\nu_w$ indexed
+by $m,b$. At zero all are zero. At infinity they are
+\begin{equation}\label{area}
+    \nu_{\infty,m,b}=\kappa_m\,\mathcal L^2,\qquad
+    \kappa_m=\frac1{m^2\zeta(2)}
+                         \prod_{p\mid m}(1-p^{-2})^{-1}.
+\end{equation}
+For $w=[u,\alpha]$ put
+\begin{align}
+  c_m(l)&=\frac1m\prod_{\substack{p\mid l\\p\nmid m}}(1-1/p)
+                         \quad (l\in\Z\setminus\{0\}),\label{coef}\\
+  \nu_{w,m,b}&=\frac1{|u|}
+       \sum_{\substack{l\in\Z\setminus\{0\}\\
+                      l\equiv\det(\alpha_m,b)\bmod m}}
+        c_m(l)\,\HH^1\!\restriction
+                   \{z\in\R^2:\det(u,z)=-l\} .\label{line}
+\end{align}
+Here $|u|$ is Euclidean length, $\mathcal L^2$ is area,
+$\HH^1$ is length and $p$ always denotes a prime in products.
+Simultaneous sign reversal leaves \eqref{line} unchanged.
+For $m=1$ the coefficient is $\varphi(|l|)/|l|$.
+The central line is absent. Only two primitive points can
+lie on it before taking a limit.
+
+\subsection{Which closed sets occur?}
+
+For a closed $C\subset\Om$ let
+\[
+  L_{\rm h}(C)=\{[\alpha]:[(s,0),\alpha]\in C,\ s\ne0\},
+ \qquad
+  L_{\rm v}(C)=\{[\alpha]:[(0,s),\alpha]\in C,\ s\ne0\},
+\]
+where $s$ is existential in each definition. Call $C$ admissible
+when
+\begin{equation}\label{admit}
+ \begin{gathered}
+   \infty\in C,\qquad A C=C,\qquad
+   L_{\rm h}(C)=L_{\rm v}(C),\\
+   0\in C\quad\Longrightarrow\quad L_{\rm h}(C)\ne\varnothing .
+ \end{gathered}
+\end{equation}
+The reverse implication on the second line follows by
+invariance and closedness.
+
+\begin{theorem}[All limit sets]\label{main}
+The map $w\mapsto\nu_w$ is a homeomorphism onto its image.
+For every irrational $x$ the full set of simultaneous
+subsequential limits of \eqref{measure} is
+$\{\nu_w:w\in C_x\}$ for an admissible set $C_x$. Conversely
+every admissible $C$ occurs as $C_x$.
+\end{theorem}
+
+For example, one can prescribe just the area family, or that
+family and the full two-sided orbit of a single state off the
+axes. One can also require the area and zero families, a
+single orbit on each open coordinate axis modulo signs, and
+nothing else. In this last example the unoriented labels must
+agree, but the two magnitudes can be chosen independently.
+This independence comes from visits passing arbitrarily close
+to zero.
+
+\begin{theorem}[Size of an exact prescription]\label{dimension}
+Take an admissible set $C$ and a nonempty open interval $I$.
+Let $E_C=\{x\in I\setminus\Q:C_x=C\}$. If $C=\{\infty\}$
+then $E_C$ has full Lebesgue measure. Otherwise
+\begin{equation}\label{dim}
+       \dimH E_C=\frac2{1+t},\qquad \dimP E_C=1 .
+\end{equation}
+More precisely, let $g$ be a nondecreasing gauge positive
+away from zero with $g(r)\to0$ as $r\downarrow0$, and suppose
+$g(r)/r$ is nonincreasing near zero. For $C\ne\{\infty\}$,
+\begin{equation}\label{gauge}
+ \HH^g(E_C)=
+ \begin{cases}
+ 0,&\displaystyle\sum_{k\ge1} 2^{2k}g(2^{-(1+t)k})<\infty,\\[3pt]
+ \infty,&\displaystyle\sum_{k\ge1} 2^{2k}g(2^{-(1+t)k})=\infty .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+For $g(r)=r^{2/(1+t)}(\log(1/r))^{-\theta}$ near zero
+the dividing value is $\theta=1$, with infinite measure
+there. The sum in \eqref{gauge} is the usual rational
+approximation sum in geometric blocks, compare \cite{BDV}.
+The exact limiting pattern requirement leaves its divergence
+conclusion intact.
+
+We state an additional restriction available in the lower
+bound. For $q\ge2$ write
+\[
+     h_q=-\log\|qx\|/\log q,\qquad
+     b_p(q)=\nu_p(q)\log p/\log q
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer and
+$\nu_p(q)$ is the $p$-adic valuation. Take limits of
+$(h_q,b(q))$ with coordinatewise convergence along denominators
+whose nearest numerator is coprime to $q$. Call a limit
+$(h,b)$ exceptional if $h+\sum_p b_p>1$.
+
+\begin{theorem}[Fixing all exceptional limits]\label{exception}
+For every admissible $C$, including $\{\infty\}$, one can
+require $C_x=C$, finite ordinary exponent, and exactly the
+one exceptional limit $(t,0)$. Under these extra restrictions
+\eqref{dim} holds for every $C$. The divergence conclusion
+in \eqref{gauge} holds for every $C$ as well.
+In particular, simultaneously for every $0\le w_p\le1$
+tending to zero along the primes, the resulting points have
+\[
+           \limsup_{q\to\infty}
+                \left(h_q+\sum_p w_p b_p(q)\right)=t.
+\]
+\end{theorem}
+
+The area family behaves differently under these extra
+restrictions. An exponent equal to $t$ need not be witnessed
+at a bounded multiple of $q^{-t}$ in the nearest-integer error.
+
+\begin{theorem}[Area alone at exact order]\label{onlyarea}
+For $C=\{\infty\}$ impose all the requirements of
+Theorem~\ref{exception}. For a gauge as in Theorem~\ref{dimension}
+the resulting set has infinite $\HH^g$ measure in each open
+interval if
+\[
+           \liminf_{r\downarrow0}\frac{\log g(r)}{\log r}
+                                      \le \frac2{1+t},
+\]
+and zero measure otherwise. The infinite measure conclusion
+persists with the synchronization conditions of
+Corollary~\ref{sync}.
+\end{theorem}
+
+For example, for $s=2/(1+t)$ and $g(r)=r^s/(\log(1/r))^2$
+the exact-order area family has infinite measure while every
+nontrivial prescription has measure zero.
+
+\section{Primitive points and labels}
+
+Consider any invertible real linear map $B$ of determinant
+$-1/V$. Write $\Lambda=B\Z^2$ and let $V\to\infty$.
+Assign mass $1/V$ to the points $B(q,j)$ of each primitive
+residue class as in \eqref{measure}. Choose a shortest
+Euclidean vector $v=Bf$, necessarily primitive, and put
+\[
+             u=Vv,\qquad T=|u|,\qquad \alpha=f
+                    \quad\text{in every residue ring}.
+\]
+We use the same notation for an integer pair and its
+compatible family of residues.
+
+\begin{lemma}\label{points}
+Whenever $[u,\alpha]\to w$ in $\Om$, the counting measures
+converge simultaneously to $\nu_w$. For each fixed bounded
+box their masses are uniformly bounded when $V\ge1$.
+\end{lemma}
+\begin{proof}
+Complete $f$ to an integral basis $(f,g)$ of determinant
+one. Points $z=B(k f+l g)$ have $\det(u,z)=-l$.
+Successive points as $k$ varies are spaced by $T/V$ on a
+line at distance $|l|/T$ from the origin. In this basis
+$b$ has coordinates $(\xi,\eta)$ with
+$\eta=\det(\alpha_m,b)$ modulo $m$. For a nonzero line index
+$l\equiv\eta\bmod m$, the allowed $k$ satisfy
+$k\equiv\xi\bmod m$ and $\gcd(k,l)=1$. No prime common to
+$l$ and $m$ divides $\xi$. Inclusion--exclusion on the other
+divisors gives the density $c_m(l)$, and an error bounded by
+the divisor count $\tau_{\rm div}(|l|)$ on any interval
+of integers up to an absolute factor.
+
+If $T$ tends to a finite positive value, choose signs for
+convergence of vectors and labels. For each fixed $m$
+the residue of $f$ stabilizes. Riemann sums over the finitely
+many lines meeting a compact set give \eqref{line}, since
+each line has total point density $V/T$ before arithmetic
+restrictions. The offset along the line is immaterial.
+The index zero contributes at most $2/V$. If $T\to0$, only
+this index can contribute on a given compact set.
+
+For $T\to\infty$ take a fixed bounded rectangle and let
+$L(s)$ be its section length at signed perpendicular coordinate
+$s$ in the direction of the normal to $v$. The variation
+and support are uniformly bounded, since the section length
+is concave on the interior of its support. The normalized
+count up to error $O((1+T\log(2T))/V)$ is
+\begin{equation}\label{sumlines}
+     \frac1T\sum_{\substack{l\ne0\\l\equiv\eta\bmod m}}
+                   c_m(l)L(-l/T).
+\end{equation}
+This uses $\sum_{l\le N}\tau_{\rm div}(l)=O(N\log(2N))$.
+The error tends to zero since $T\ll\sqrt V$ by the planar
+convex body theorem. The sum in \eqref{sumlines} equals
+\[
+       \kappa_m\int_{\R} L(s)\,ds+O_{m,L}(\log(2T)/T).
+\]
+Indeed expand the product in \eqref{coef} as
+$m^{-1}\sum_{d\mid l,\,(d,m)=1}\mu(d)/d$ with the
+M\"obius function $\mu$. For each $d\ll T$ the sum of section
+lengths on the progression of step $md$ is
+$(T/(md))\int L+O(1)$ by bounded variation, including the
+cost of removing zero. Extend the main series to infinity
+using absolute convergence. The resulting coefficient is
+$m^{-2}\sum_{(d,m)=1}\mu(d)/d^2=\kappa_m$.
+
+For $T$ bounded and at least one nonzero line meeting the
+rectangle, $T$ is bounded below in terms of its size, giving
+the asserted mass bound by counting points on each line.
+The other ranges are covered by the preceding estimates.
+Approximation by step functions now gives convergence on
+continuous compactly supported tests in the case $T\to\infty$.
+\end{proof}
+
+The map $w\mapsto\nu_w$ is continuous by the same arguments.
+For finite nonzero $u$ use the locally finite line formula,
+and at infinity use \eqref{sumlines} directly with no point
+counting error. The case $m=1$ determines the type of the
+limit. In the line case the support determines $u$ up to sign
+by the orientation and the distance $1/|u|$ of the nearest
+line. Choose its sign. The classes $b$ with mass on
+$\det(u,z)=-1$ are exactly those with $\det(\alpha_m,b)=1$.
+This set determines $\alpha_m$. For if $\beta_m$ gives the
+same set, take one solution $b$ by primitivity. Both $b$
+and $b+\alpha_m$ belong to the set and form a basis modulo
+$m$. Thus $\alpha_m-\beta_m$ has zero determinant with both,
+so vanishes. This proves injectivity and hence the claimed
+homeomorphism by compactness.
+
+\subsection{The dynamics of bounded vectors}
+
+For \eqref{measure} a scaled vector has the form
+\begin{equation}\label{vector}
+        Z_n(q,j)=(2^{-an}q,\ 2^n(qx-j)).
+\end{equation}
+The determinant of two independent scaled vectors has
+magnitude at least $V$. Thus any bounded primitive scaled
+vector is eventually the only shortest one up to sign along
+a subsequence on which it is bounded. Conversely all finite
+parameter limits arise this way. In a bounded sequence of
+nonzero scaled vectors the denominators tend to infinity
+in absolute value. Otherwise a constant pair occurs along
+a subsequence, contradicting irrationality.
+We use representatives with $q>0$ whenever possible.
+
+\begin{proposition}\label{necessary}
+The cluster set of the shortest scaled vectors with their
+labels is admissible and gives precisely the simultaneous
+measure limits in Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+The limit description follows by Lemma~\ref{points} and
+compactness. Any finite limit can be translated by any fixed
+integer number of steps using the same primitive pair, by
+\eqref{vector} and determinant separation. If infinity were
+absent the shortest scaled vectors would be uniformly bounded
+on a tail. Two successive ones, moved to the same time,
+would be bounded, hence agree up to sign. This would give
+the same primitive pair up to sign throughout a tail, which
+is impossible. Thus infinity occurs and the cluster set
+is invariant in both directions.
+
+Suppose a subsequence tends to zero. Pass to a limit of
+the labels with positive denominators. Move the time of each
+pair backwards until the first coordinate lies in
+$[1,2^a)$, up to a choice of endpoint. These times tend to
+infinity since $q\to\infty$. The second coordinate vanishes
+in the limit. Moving forward instead until the absolute
+second coordinate is in $[1,2)$ gives a vertical limit,
+with the same label up to sign. Starting at a horizontal
+limit one can likewise move forward to reach a vertical
+limit, and from a vertical limit move backwards to reach
+a horizontal one. Each time the bounded vectors eventually
+remain shortest at the new indices. This proves
+\eqref{admit}.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorems~\ref{dimension}
+and \ref{exception}]
+A finite parameter limit implies $q\ll Q^a$ and
+$|qx-j|\ll Q^{-1}$ infinitely often, so $\|qx\|\ll q^{-t}$.
+On a bounded interval the corresponding rationals with
+$2^k\le q<2^{k+1}$ give $O(2^{2k})$ intervals of length
+$O(2^{-k(1+t)})$. The constant in the inequality can be
+covered by a countable union. The gauge ratio condition
+allows bounded factors in the arguments of $g$. This proves
+the convergence half of \eqref{gauge}, the upper dimension
+bound and the full measure assertion by Borel--Cantelli.
+With the exceptional limit $(t,0)$ the power upper bound
+follows by the same cover with $t$ replaced by every
+slightly smaller exponent.
+\end{proof}
+
+\section{Encoding a closed set by selected approximations}
+
+A normalized choice for a stage will consist of
+\[
+        1\le A_i\le 2^a,\qquad B_i\in\R\setminus\{0\},
+                       \qquad \alpha_i\in\Lab .
+\]
+Here $A_i$ is a scalar, distinct from the map $A$.
+The integer translates of this choice give states
+\begin{equation}\label{visits}
+     \left[(2^{-ak} A_i,\,2^k B_i),\alpha_i\right],
+                                     \qquad k\in\Z .
+\end{equation}
+We will use only limits along $i\to\infty$, with $k$ allowed
+to vary with $i$.
+
+\begin{lemma}\label{schedule}
+For each admissible $C$ the choices can be made so that
+the finite limits of \eqref{visits} are exactly
+$C\setminus\{\infty\}$.
+\end{lemma}
+\begin{proof}
+For points off the axes in $C$ take a countable dense sequence,
+repeating each entry infinitely often. Normalize the sign to
+positive first coordinate and change by an integer iterate
+to put that coordinate in $[1,2^a)$. Include the resulting
+choices. Every translate is in $C$, and the limits include
+all the original off-axis points by closedness of the set of
+limits along the stages.
+
+If $C$ contains zero, both axis sets are nonempty. Normalize
+horizontal representatives to $(A_i,0)$ and vertical ones
+to $(0,B'_i)$ with $1\le |B'_i|\le2$, allowing simultaneous
+sign reversal of vector and label. Pair them with the same
+oriented label, using equality of the unoriented label sets
+in \eqref{admit}. In detail, list dense sequences of the two
+axis sets, and for each entry of either list choose a partner
+on the other axis. Repeat these pairs infinitely often,
+normalizing as above. For the $j$th pair use
+$B_i=2^{-j}B'_i$. The translates at $k=0$ and $k=j$ approach
+the prescribed representatives, and those at $k=\lfloor j/2\rfloor$
+approach zero. Any bounded limit of these stages must be on
+an axis or zero. Indeed $k$ is bounded below and $k-j$ bounded
+above for bounded vectors. On passing to a subsequence one
+of these offsets is constant, or both go to their respective
+infinite ends. In the first case closedness and invariance
+give membership in $C$, and in the second the limit is zero.
+
+Interlace the nonempty lists. If neither exists then
+$C=\{\infty\}$. In this case take $A_i=1$, $B_i=i$ with
+any labels. No bounded subsequence of translates exists since
+the product of the $t$th power of the first component and
+the absolute second component is $i$.
+\end{proof}
+
+\subsection{Data needed from the construction}
+
+Take $0<\epsilon_i<1/10$ tending to zero. At stage $i$
+choose a large integer $n_i$ and put $M_i=2^{n_i/t}$.
+These indices can depend on the path through the construction.
+We seek primitive pairs $(q_i,j_i)$ satisfying
+\begin{align}
+  &\left|\frac{q_i}{A_i M_i}-1\right|\le\epsilon_i,\qquad
+   \left|\frac{q_i x-j_i}{B_i M_i^{-t}}-1\right|\le\epsilon_i,
+                                                \label{window}\\
+  &(q_i,j_i)\equiv\alpha_i\bmod i!,\qquad
+       b_p(q_i)\longrightarrow0\quad\text{for each fixed }p,
+                                                \label{label}\\
+  & n_i\to\infty,\qquad
+           \log(2+|B_i|+|B_i|^{-1})=o(\log M_i).
+                                                 \label{slow}
+\end{align}
+We also impose the following exclusion, for every finite
+set of primes $S$ and every $\epsilon>0$.
+\begin{equation}\label{exclude}
+ \begin{gathered}
+  h_q+\sum_{p\in S} b_p(q)\ge1+\epsilon
+        \quad\text{and the nearest fraction is reduced}\\
+     \Longrightarrow\quad q=q_i\text{ for some }i
+                      \qquad(q\text{ sufficiently large}).
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{enough}
+For the choices of Lemma~\ref{schedule},
+\eqref{window}--\eqref{exclude} imply $C_x=C$ and the
+exceptional limit and exponent assertions of
+Theorem~\ref{exception}.
+\end{lemma}
+\begin{proof}
+The errors in \eqref{window} are nonzero and tend to zero.
+Thus $x$ is irrational and the numerators are eventually
+nearest. We have $h_{q_i}\to t$ and $b_p(q_i)\to0$.
+Any other exceptional limit requires the hypothesis in
+\eqref{exclude} along a subsequence by a finite subsum,
+so the exceptional limit set is exactly $\{(t,0)\}$.
+
+Every bounded sequence \eqref{vector} of primitive pairs
+with $q>0$ at times tending to infinity has
+$|qx-j|\ll q^{-t}$ and $q\to\infty$. Hence it eventually
+uses only the selected pairs by \eqref{exclude} for $S$
+empty. At time $n_i+k$ the scaled vector of a selected pair
+is given by the two coordinates in \eqref{visits}, each
+multiplied by $1+O(\epsilon_i)$, and its label agrees modulo
+$i!$. Bounded translates have $k$ bounded below, so they
+come from positive times tending to infinity. Conversely
+whenever the actual vector is bounded, so is its model and
+their difference tends to zero. This proves equality of finite
+limits in both directions. Infinity always belongs by
+Proposition~\ref{necessary}.
+
+For weighted exponents it suffices to take reduced fractions.
+A common factor $k$ contributes $\log k$ to the logarithm
+of the error and at most $\log k$ to the valuation sum, and
+reduced denominators must tend to infinity by irrationality.
+The reduced ordinary orders are bounded by \eqref{exclude}
+and \eqref{window}. Since $\sum_p b_p(q)=1$ and $w_p\to0$,
+the weighted sums are continuous under coordinatewise
+convergence of marks of mass at most one. Nonexceptional
+limits give at most one, and $(t,0)$ gives $t$.
+\end{proof}
+
+\section{Many scales in one generation}\label{construct}
+
+Fix a gauge satisfying the divergence hypothesis in
+\eqref{gauge}. We construct a measure in any specified interval,
+first restricting to a closed subinterval of positive length
+less than one. This length restriction also allows a
+determinant count independent of the location of the interval.
+The estimates below can use smaller initial lengths if needed
+for the monotonicity of $g(r)/r$.
+
+A single denominator scale per generation suffices for many
+dimension lower bounds. For the divergence statement we
+instead require a finite group of scales with arbitrarily
+large total gauge weight. We keep all estimates for an
+individual scale uniform over that group. The choice of scale
+at each step has the same probabilities in every parent.
+This permits conditioning on the scales when excluding
+unwanted approximations.
+
+\subsection{Supply at a fixed scale}
+
+Fix stage $i$, abbreviating $A_i,B_i,\epsilon_i$ by $A,B,\epsilon$.
+All constants indexed by $i$ may depend on the prescribed
+data at this stage, independently of any chosen scale or
+parent. For each candidate index $n$ put $M=2^{n/t}$. Use
+\begin{equation}\label{denrange}
+       (1-\epsilon/2)A M<q<(1+\epsilon/2)A M .
+\end{equation}
+Decrease the prescribed $\epsilon_i$ beforehand if necessary
+so these ranges are disjoint for distinct indices $n$ in
+one generation. Fix a single primitive residue pair modulo
+a fixed integer $m_i$ extending $\alpha_i\bmod i!$ so that
+the valuations of $q$ at each $p\le i$ are bounded in terms
+of $i$. Indeed when the first residue is zero modulo
+$p^e\Vert i!$, choose it equal to $p^e$ modulo $p^{e+1}$
+and extend the second component arbitrarily subject to its
+given residue. The second component is a unit at that prime.
+Use the Chinese remainder theorem. The indices will be
+large enough that the resulting $b_p(q)$ are at most $1/i$
+for $p\le i$, and that the ratio in \eqref{slow} is at most
+$1/i$.
+
+In the middle half of a fixed parent $J$ of length $s$
+the number of reduced centers $j/q$ with \eqref{denrange}
+and this residue pair is at least $c_i s M^2$ for large
+enough $M$. Indeed the region for $(q,j)$ is a trapezoid
+of area comparable to $s M^2$ with stage-dependent constants
+and perimeter $O_i(M)$ in the fixed ambient interval.
+For divisibility of both entries by $d$, the residue
+condition permits only $(d,m_i)=1$, giving one translated
+grid of step $dm_i$. Counting by its fundamental squares
+has error $O_i(1+M/d)$ for that grid. Summing with
+M\"obius weights up to $d\ll_i M$ gives the area times
+$\kappa_{m_i}$ with error $O_i(M\log(2M))$, including the
+tail of the main series. The centers are distinct and
+separated by at least $c'_i M^{-2}$ by the rational
+determinant. The corresponding upper count is $O_i(s M^2)$
+once $M$ is sufficiently large relative to the parent.
+
+Place a closed interval centered at
+\begin{equation}\label{placement}
+     \frac{j}{q}+\frac{B M^{-t}}q,\qquad
+          \text{of length } L_M=\gamma_i M^{-1-t}
+\end{equation}
+with fixed $0<\gamma_i<\epsilon |B|/(4A)$.
+This ensures \eqref{window}, including the prescribed sign.
+The entire child lies within $D_i M^{-1-t}$ of its rational
+center for a fixed $D_i$. For large $M$ the children are
+inside the parent and the distance between two from this
+scale is at least four times their length, since $t>1$.
+
+\subsection{Separating different scales}
+
+We can retain at least $c_i s M^2/2$ children at each of
+arbitrarily many candidate scales, with gaps at least four
+times the larger child length within a parent. Process the
+scales in increasing order and discard a child if it violates
+this rule with an earlier one. At an earlier scale $K<M$,
+a conflict requires that two distinct rational centers are
+within $O_i(K^{-1-t})$. Their distance is at least
+$c''_i/(KM)$, so only $K\ll_i M^{1/t}$ contribute.
+For each such earlier center at most
+$O_i(1+M^2 K^{-1-t})$ new centers conflict. Summing over
+the geometric sequence beginning at $M_{\min}$ gives at most
+\[
+  O_i\left(s\sum_{M_{\min}\le K\ll_i M^{1/t}}
+              K^2(1+M^2 K^{-1-t})\right)
+     \ll_i s M^2\big(M^{-2(1-1/t)}+M_{\min}^{1-t}\big).
+\]
+Choose $M_{\min}$ sufficiently large. This estimate is
+independent of the size of the finite group.
+
+For the conditional probability giving equal mass to the
+retained children within a fixed scale, the probability of
+hitting an interval of length $u$ is at most
+\begin{equation}\label{conditional}
+   \min(1,C_i(u+M^{-2})/s),\qquad
+    \text{and a single child has probability at most }
+                            C_i M^{-2}/s .
+\end{equation}
+Indeed this follows by counting separated centers after
+enlarging the interval by $D_iM^{-1-t}$ on each side.
+The constants $C_i\ge1$ are all known before any scales
+are chosen.
+
+\subsection{Selecting the group and assigning mass}
+
+The series
+\begin{equation}\label{weights}
+          \sum_{M=2^{n/t}} M^2 g(\gamma_i M^{-1-t})
+\end{equation}
+diverges for every fixed $i$. To see this compare with
+$2^k\le M<2^{k+1}$, using bounded multiplicative changes in
+the argument of the gauge. There is at least one such index
+per large $k$ since $t>1$. Thin this series to ensure
+\begin{equation}\label{tailg}
+               \sum_{M:L_M\le u} g(L_M)\le 4g(u)
+                       \qquad(u>0).
+\end{equation}
+Group the terms into dyadic bins of $g(L_M)$ and keep only
+the last index in each nonempty bin. The bins are finite
+and the geometric growth of $M^2$ bounds the full weight
+in a bin by a fixed multiple of its last term. Thus the
+thinned series still diverges. Summing descending bins gives
+\eqref{tailg}.
+
+Choose a finite group $\mathcal M_i$ from this series,
+starting as late as necessary and then taking total weight
+\[
+        W_i=\sum_{M\in\mathcal M_i} M^2g(L_M)
+\]
+as large as needed. At stage $i$ all previous generations
+are finite. Let $s_*$ be the smallest parent length there.
+In addition to the earlier requirements take all new lengths
+below $s_*/10$, the new denominator ranges above all earlier
+ones, and the scales strictly increasing between stages.
+We impose
+\begin{equation}\label{conditions}
+ \frac{4C_i C_{i+1}}{s_*}\le M_{\min}^{1/i},\qquad
+ W_i\ge \frac{4 i C_i C_{i+1}}{s_*},\qquad
+ M_{\min}^{-2}<s_*/10 ,
+\end{equation}
+where $M_{\min}=\min\mathcal M_i$ in that generation.
+We may also impose $M_{\min}\ge2^i$.
+
+Independently at each step choose $M\in\mathcal M_i$ with
+probability $M^2g(L_M)/W_i$, and then choose a retained
+child at that scale uniformly in the current parent.
+The law $\mu$ of the unique point on the resulting nested
+path is a probability measure. The unconditional mass of
+any child of scale $M$ is at most
+\begin{equation}\label{childmass}
+     \frac{C_i\,g(L_M)}{s_* W_i}
+                       \le \frac{g(L_M)}{i C_{i+1}} .
+\end{equation}
+
+\subsection{The mass bounds}
+
+Consider an interval $U$ of length $u$ meeting the support.
+While $U$ meets a child of length at least $u$, descend into
+it. This child is unique and no other child there meets $U$,
+by the gap condition. For small $u$ we stop at a parent $J$
+of length $s\ge u$ where all meeting children have lengths
+less than $u$. The corresponding stage $i$ tends uniformly
+to infinity as $u\downarrow0$, since each generation is finite.
+By \eqref{conditional} and \eqref{tailg},
+\[
+  \mu(U)\le
+  \frac{C_i\mu(J)}s\left(u+
+           \frac{1}{W_i}\sum_{M:L_M\le u} g(L_M)\right)
+       \le \frac{g(u)}{i-1}+\frac{g(u)}{i}.
+\]
+For the first term use \eqref{childmass} at the preceding
+stage and $g(s)/s\le g(u)/u$. The second uses
+\eqref{conditions} and $\mu(J)\le1$. Thus every full
+measure subset has infinite $\HH^g$ measure by applying
+this estimate to arbitrarily fine covers.
+
+For packing dimension take the common length
+$u_i=(\min\mathcal M_i)^{-2}$ for each generation.
+An interval of this length can meet at most one parent by
+the gap conditions. Within that parent $M^{-2}\le u_i$
+for every scale. The bound \eqref{conditional} and
+\eqref{conditions} give
+\[
+           \mu(U)\le 2 C_i u_i/s_*\le u_i^{1-1/i}.
+\]
+Hence every set of positive outer $\mu$-measure has upper
+box dimension one. In any countable cover of a full measure
+subset at least one member has positive outer measure.
+The countable cover characterization of packing dimension
+\cite{Falconer} gives packing dimension one.
+
+\section{Excluding other approximations}\label{sieve}
+
+It remains to show that \eqref{exclude} holds almost surely.
+All the preceding choices are made before drawing a random
+path. Condition on the sequence of scales, one per generation.
+Because the scale probabilities are independent of the parent,
+the conditional distribution is obtained by choosing uniformly
+among the retained children at each of those scales. Equivalently
+one can draw the entire independent sequence of scales first.
+This conditioning is important. It permits a bound uniform in
+the choices of scales with no factor for the number of scales.
+
+Fix a finite prime set $S$, a rational $0<\epsilon<1$ and
+an integer denominator $q$. Write $q_S=\prod_{p\in S}
+p^{\nu_p(q)}$. An approximation as in \eqref{exclude} is
+within distance $\rho=q^{-2-\epsilon}q_S$ of a reduced
+fraction $z/q$. For the chosen scales select $i$ so that
+\[
+                   M_i\le q^4<M_{i+1}
+\]
+and abbreviate $M=M_i$, $L=L_M$. The index $i$ tends to
+infinity uniformly as $q\to\infty$ since the groups are
+finite. If the step $i$ center $j/m$ is different from $z/q$,
+then
+\begin{equation}\label{offdiag}
+       0<|qj-mz|\le qm(D_i M^{-1-t}+\rho).
+\end{equation}
+For fixed $m$ the numerators $j$ lie in a range of length
+less than $m$. The number of pairs $(j,z)$ with
+$0<|qj-mz|\le H$ in this range is at most $2H$.
+Indeed a nonzero determinant is a multiple of $\gcd(q,m)$
+and any fixed value allows at most $\gcd(q,m)$ numerators,
+by reduction modulo $m$. Summing over the $O(M)$ possible
+denominators in \eqref{denrange}, all $O(M)$, gives at most
+\[
+                  C'_i q M^2 (L+\rho)
+\]
+pairs over the entire generation, with $C'_i$ depending only
+on the prescribed data. We take $C_i$ in \eqref{conditional}
+and \eqref{conditions} large enough in advance that the
+product of the single-child constant in \eqref{conditional}
+and this $C'_i$ is at most $C_i$.
+
+Each center occurs at most once in this generation. The
+conditional mass of its child is bounded by the single-child
+estimate in \eqref{conditional}, using the smallest parent
+length $s_*$. Within that child the relative mass of a
+$\rho$-interval on either side of $z/q$ is bounded by
+$\min(1,3 C_{i+1}\rho/L)$, since $M_{i+1}^{-2}<q^{-8}<\rho$.
+Using $(L+\rho)\min(1,\rho/L)\le2\rho$ gives a conditional
+probability of an approximation with distinct center at most
+\[
+       \frac{6 C_i C_{i+1}}{s_*}q\rho
+               \ll M_i^{1/i} q\rho
+                \le q^{-1-\epsilon+4/i}q_S .
+\]
+The right side is at most a constant times
+$q^{-1-\epsilon/2}q_S$ eventually, uniformly. The sum of
+these bounds converges by factoring off the part of $q$
+supported on $S$. Integrate the conditional estimate and
+apply Borel--Cantelli. Equality of reduced fractions forces
+the same denominator and numerator. Intersecting over the
+countable choices of $S,\epsilon$ proves \eqref{exclude}.
+
+\begin{proof}[Conclusion of Theorems~\ref{main}--\ref{exception}]
+The scales, centers and exclusion just proved give
+\eqref{window}--\eqref{exclude} almost surely. By
+Lemma~\ref{enough} the prescribed limit set and exceptional
+data hold on a full $\mu$-measure set. The mass bounds give
+infinite measure for the chosen divergent gauge and packing
+dimension one. In particular take $g(r)=r^{2/(1+t)}$.
+Together with the upper bounds this finishes the proofs.
+\end{proof}
+
+\section{The same limit patterns under prime divisibility}
+
+Erase labels, keeping the identification of $u$ with $-u$.
+Write $\overline\Om$ for this compact parameter space and
+$\bar C$ for a closed subset. The unlabeled version of
+\eqref{admit} says that $\bar C$ is invariant in both
+directions, contains infinity, and if it contains zero then
+it contains a nonzero point on each axis. These conditions
+are necessary and sufficient for the limits with $m=1$.
+Indeed necessity follows by projection, and a lift can be made
+by using the same label $\alpha=(1,0)$ for all representatives
+with positive first coordinate, allowing both signs of this
+label on the vertical axis. This defines a closed admissible
+set. In implementing Lemma~\ref{schedule} for the projected
+problem we can always choose the label $(1,0)$ on the
+positive-first-coordinate representatives, choosing either
+sign for the vertical second coordinate when pairing axis
+visits. We only require the projected vertical limits in
+this statement. In particular we may ensure that the selected
+pairs satisfy
+\begin{equation}\label{simple}
+                  (q_i,j_i)\equiv(1,0)\pmod {i!}.
+\end{equation}
+For a vertical label with either sign, choose that sign of
+the second coordinate in the paired visit which represents
+the required labeled state with label $(1,0)$.
+
+Fix nonnegative prime weights $b_p$ of finite support $S$,
+$B=\sum b_p<1-a$. Put
+\[
+ P=\prod_p p^{\lfloor b_p\log Q/\log p\rfloor},\qquad
+ V_P=Q^{1-a}/P .
+\]
+Write $\mu_n^{(P)}$ for the measure with mass $1/V_P$
+on each
+\begin{equation}\label{forced}
+       (Pr/Q,Q^a(Prx-j)),\qquad \gcd(Pr,j)=1.
+\end{equation}
+
+\begin{corollary}[Synchronization]\label{sync}
+For every allowed $\bar C$ one can require that the limits
+for \eqref{measure} with $m=1$ have precisely the parameters
+$\bar C$ and that on each subsequence giving a limit with
+parameter $\bar w$ the measures \eqref{forced} converge for
+every such choice of $b$. Their limits have the following form.
+\begin{itemize}
+ \item At zero the limit is zero. At infinity it is
+ $\zeta(2)^{-1}\prod_{p\in S}p/(p+1)$ times area.
+ \item At $\bar w=[u]$ with $0<|u|<\infty$ it is
+ \[
+    \frac1{|u|}\sum_{\substack{l\ne0\\p\nmid l\ (p\in S)}}
+            \frac{\varphi(|l|)}{|l|}
+              \HH^1\!\restriction\{z:\det(u,z)=-l\}.
+ \]
+\end{itemize}
+The dimension, packing and divergent gauge conclusions of
+Theorem~\ref{exception} still hold on requiring all these
+conditions together with its exceptional data.
+\end{corollary}
+\begin{proof}
+Use \eqref{simple} in the construction. First consider the
+larger grid with $\gcd(r,j)=1$ in \eqref{forced}. Its
+scaled vectors after multiplying by $V_P$ are
+\[
+                (Q^{-a}r,\ Q(Prx-j)/P).
+\]
+Each selected pair gives $(r,j)=(q_i,Pj_i)$ primitive for
+all large $i$ by \eqref{simple}, with scaled vector exactly
+\eqref{vector} for the original selected pair.
+
+Conversely, take bounded nonzero scaled vectors from primitive
+pairs on this grid at arbitrarily late times, choosing $r>0$
+as we can eventually. Write $j/(Pr)=z/q$ in lowest terms,
+$g=\gcd(P,q)$. Then $r=q/g$, $j=Pz/g$ by primitivity of
+$(r,j)$. Thus
+\[
+    q\ll Q^a g\le Q^{a+B}O(1),\qquad
+                     |qx-z|\ll g/Q .
+\]
+The right error tends to zero, so $z$ is nearest and
+$q\to\infty$. Since $g$ divides $q_S$,
+\[
+   h_q+\sum_{p\in S}b_p(q)\ge
+        \frac{\log Q-O(1)}{\log q}\ge \frac1{a+B}-o(1)>1
+\]
+with a fixed strict margin. By \eqref{exclude} the pair is
+selected. Now $g=1$ by \eqref{simple}. This proves that
+bounded scaled vectors correspond in both directions. Their
+labels on the larger grid tend to $(1,0)$ modulo each fixed
+integer when the first coordinate is positive.
+
+To require $\gcd(Pr,j)=1$ it remains to retain classes with
+$j$ prime to every $p\in S$, using modulus $\prod_{p\in S}p$.
+Lemma~\ref{points} applies to the larger grid with $V_P\to\infty$.
+At a finite nonzero limit, $\det(\alpha_m,b)$ equals the
+second residue up to sign. Thus precisely the line indices
+prime to the support remain, with the entire unrestricted
+weight there. At infinity sum \eqref{area} over the allowed
+classes. The assertion holds for every $b$ on the same full
+measure set since \eqref{exclude} involved only countably
+many tests. The proof uses subsequences pointwise in $b$
+and makes no uniformity assertion over varying supports.
+\end{proof}
+
+\subsection{The exceptional case of the area family}
+
+\begin{proof}[Proof of Theorem~\ref{onlyarea}]
+If the lower order exceeds $s=2/(1+t)$ choose $\sigma>s$
+below it. Then $g(r)\le r^\sigma$ eventually and the
+dimension upper bound suffices.
+
+Conversely fix $1<t_i<t$ increasing to $t$. Use the construction
+of Sections~\ref{construct} and \ref{sieve}, now taking just
+one scale $M_i=2^{n_i/t}$ per stage. Keep $A_i=1$ and the
+residue choice \eqref{simple}, and replace the displacement
+$B_i M_i^{-t}$ by $M_i^{-t_i}$ throughout. Thus the length is
+$L_i=\gamma_i M_i^{-1-t_i}$ with $0<\gamma_i<\epsilon_i/4$.
+Require $M_i^{t-t_i}\ge i$.
+
+For each fixed $i$ there are arbitrarily late scales with
+$M^2g(\gamma_i M^{-1-t_i})$ arbitrarily large. Indeed choose
+$s<\sigma<2/(1+t_i)$ and a sequence $r\downarrow0$ with
+$g(r)\ge r^\sigma$. Take the last scale with
+$\gamma_i M^{-1-t_i}\ge r$. Then $M\asymp_i r^{-1/(1+t_i)}$
+and use monotonicity of $g$. This lets the single term meet
+the full lower bound on $W_i$ in \eqref{conditions}.
+The thinning estimate is automatic. Since $t_i>1$, separation
+within each scale still holds. In the conditional sieve the
+displacement of a child from its rational is still $O_i(L_i)$
+with constants fixed before the choice of scale. This is the
+only size comparison needed there, so \eqref{exclude} and the
+mass estimates hold unchanged.
+
+The selected pairs have $h_{q_i}\to t$ and $b_p(q_i)\to0$
+but $q_i^t |q_ix-j_i|\to\infty$. No bounded scaled vectors
+are possible, since any such sequence must use the selected
+pairs and have $q^t|qx-j|$ bounded. The exceptional-limit
+argument in Lemma~\ref{enough} and the proof of
+Corollary~\ref{sync} therefore apply with only the area
+parameter. This proves the claimed infinite measure.
+\end{proof}
+
+\section{Fourier decay at the dimensional exponent}\label{fourier}
+
+The prescriptions allow a simultaneous Fourier and interval
+estimate. Write $\widehat\mu(\xi)=\int e^{-2\pi\ii\xi x}\,d\mu(x)$.
+Full mass below means the conclusion holds for almost every
+point, with no assertion at every point of the closed support.
+
+Let $\omega:[1,\infty)\to[1,\infty)$ be nondecreasing with
+$\omega(2v)\le C\omega(v)$ and
+\begin{equation}\label{divw}
+                  \sum_{n\ge1}\frac{1}{n\omega(n)}=\infty .
+\end{equation}
+For instance one can use $\omega(v)=\log(2+v)$ or
+$\omega(v)=\log(2+v)\log\log(10+v)$.
+Set $s=2/(1+t)$.
+
+\begin{theorem}\label{fourierthm}
+For every admissible $C$ and every nonempty open interval $I$,
+there is a probability $\sigma$ supported in a compact
+subinterval of $I$, assigning full mass to the prescription
+of Theorem~\ref{exception}, such that
+\begin{align}
+  |\widehat\sigma(\xi)|
+     &=o\left(\frac{|\xi|^{-s/2}}{\omega(1+\log|\xi|)}\right)
+                                && (|\xi|\to\infty),\label{decay}\\
+  \sup_{|U|=r}\sigma(U)
+     &=o\left(\frac{r^s}{\omega(1+\log(1/r))}\right)
+                                && (r\downarrow0).\label{frost}
+\end{align}
+The supremum is over intervals. The same holds for the
+simultaneous prime restrictions in Corollary~\ref{sync}.
+\end{theorem}
+
+Fraser and Nguyen \cite[Theorem 2.1]{FN} obtain logarithmic
+improvements in the Fourier decay for well-approximable numbers
+by distributing weight over prime denominators. We use this
+principle with a finite multiplier of the prime, an arithmetic
+progression for the numerators, a signed window and a
+prescribed dyadic phase. Here both estimates must survive
+all the congruence restrictions as well as the almost sure
+exclusion of unintended visits. No optimality in $\omega$
+is claimed.
+
+\subsection{A periodic density at a single scale}
+
+Use the choices of Lemma~\ref{schedule}. Fix stage $i$, and
+write $m=i!$, $(a_0,b_0)=\alpha_i\bmod m$. Choose a positive
+integer $d\equiv a_0\bmod m$ and set $D=md$. Use
+\[
+  q=dp,\quad p\text{ prime},\quad p\equiv1\bmod m,\qquad
+       (1-\epsilon_i/2)A_i M<q<(1+\epsilon_i/2)A_i M,
+            \quad M=2^{n/t}.
+\]
+Take $p>D$. For fixed stage and sufficiently large $M$ the
+number $N$ of such primes is $\asymp_i M/\log M$ by the
+prime number theorem in arithmetic progressions. A numerator
+must be in a class of
+\[
+     \mathcal B=\{b\bmod D:b\equiv b_0\bmod m,\ (b,d)=1\}
+\]
+and must avoid divisibility by $p$. This set of classes is
+nonempty by primitivity and the Chinese remainder theorem.
+
+Take a smooth nonnegative function $\psi$ of integral one
+supported in $(-1/2,1/2)$ and let
+$\psi_L(x)=L^{-1}\psi(x/L)$ with $L=L_M$ as in
+\eqref{placement}. On the real line form
+\[
+ G_{M,p,b}(x)=\frac{D}{q(1-1/p)}
+       \sum_{\substack{j\in\Z,\ j\equiv b\bmod D\\p\nmid j}}
+         \psi_L(x-j/q-B_i M^{-t}/q),
+\]
+and take $G_M$ to be the equal average over $p,b$. These
+are locally finite sums. The factor gives mean one, as the
+excluded subprogression has relative density $1/p$.
+Every selected center is reduced. Thus distinct centers are
+separated by $\gg_i M^{-2}$, so for large $M$,
+\begin{equation}\label{densitybound}
+  \|G_M\|_\infty\ll_i \frac{\log M}{M^2 L},\qquad
+  \sup_U\left|\int_U (G_M-1)\,dx\right|\ll_i M^{-1}.
+\end{equation}
+The first bound uses $1/(Nq)\ll_i(\log M)/M^2$.
+For the second, count the full and excluded progressions
+in a translated interval, each with bounded endpoint error,
+then average over the bump. It holds for all bounded intervals.
+In particular for a fixed smooth compactly supported $f$,
+\begin{equation}\label{fd}
+   \sup_U\left|\int_U f(G_M-1)\,dx\right|\ll_{i,f} M^{-1}
+\end{equation}
+by integration by parts.
+
+\begin{lemma}\label{freq}
+For a fixed smooth compactly supported $f$ and every $K\ge1$,
+\begin{equation}\label{onefreq}
+ |\widehat{f(G_M-1)}(\xi)|
+    \ll_{i,f,K}
+       \frac{\log(2+M+|\xi|)}M
+                 (1+|\xi|/M^{1+t})^{-K}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each $G_{M,p,b}$ has period $m=D/d$, since the removed
+progression has step $Dp/q=m$ on the real line.
+At frequency $k/m$, $k\ne0$, its coefficient has modulus
+bounded by
+\[
+    \frac{|\widehat\psi(Lk/m)|}{1-1/p}
+                       \left(\1_{\{p\mid k\}}+\frac1p\right).
+\]
+Indeed the full progression has step $m/p$, the removed
+one step $m$, and the shifts contribute phases. At most
+$O_i(\log(2+|k|)/\log M)$ primes from the range divide $k$,
+by bounding their product. Averaging over the $N$ primes
+therefore bounds the nonzero coefficients by
+\[
+    O_{i,K}\left(\frac{\log(2+|k|)}{M}
+                         (1+|k|/M^{1+t})^{-K}\right).
+\]
+The coefficient at zero cancels in $G_M-1$.
+Convolve with $\widehat f(\xi-k/m)$ and sum over $k$.
+The ratio of the two polynomial weights at $\xi$ and $k/m$
+is at most a constant times $(1+|\xi-k/m|)^K$ in either
+direction, and the extra logarithm is absorbed by the rapid
+decay of $\widehat f$. This proves \eqref{onefreq}.
+\end{proof}
+
+\subsection{Two estimates for one average}
+
+At stage $i$ average over a finite group of indices $n$
+with $M=2^{n/t}$, starting arbitrarily late. Use
+\[
+  w_n=\frac1{n\omega(n)},\quad W=\sum_n w_n,\quad
+          G=\frac1W\sum_n w_n G_M .
+\]
+The total $W$ can be taken arbitrarily large by \eqref{divw}.
+Set
+\[
+  B(\xi)=(1+|\xi|)^{s/2}\omega(1+\log(1+|\xi|)),\qquad
+  H(r)=r^s/\omega(1+\log(1/r))\quad(0<r\le1).
+\]
+We have
+\begin{align}
+  \sup_{\xi\in\R} B(\xi)|\widehat{f(G-1)}(\xi)|
+                                 &\ll_{i,f,\omega} W^{-1},\label{avgF}\\
+  \int_U G\,dx &\ll_{i,\omega} r+ H(r)/W\qquad(|U|=r\le1).
+                                                     \label{avgH}
+\end{align}
+
+For \eqref{avgF} put $z=(\log_2(1+|\xi|))/(1+a)$, so
+$1+|\xi|=2^{(1+a)z}$ and $M^{1+t}=2^{(1+a)n}$.
+Multiplying \eqref{onefreq} by $w_n B(\xi)$ bounds the
+$n$th term before division by $W$ by
+\[
+   C (1+|z-n|)^{C'}\,2^{(z-n)/t}
+                       (1+2^{(1+a)(z-n)})^{-K}.
+\]
+Indeed the logarithmic factor divided by $n$ and the ratio
+of the two $\omega$ factors are bounded by a polynomial in
+$1+|z-n|$ by doubling. This is uniformly summable with
+$K=2$. For fixed $n$ the product tends to zero as
+$|\xi|\to\infty$.
+
+For \eqref{avgH}, scales with $M^{-1}\le r$ contribute
+$O_i(r)$ by \eqref{densitybound}. For the rest, the
+separation and mass of individual bumps give
+\[
+    \int_U G_M\,dx
+       \ll_i (\log M)(r+M^{-2})\min(1,r/L_M).
+\]
+Upon multiplication by $w_n$ and summation, the terms with
+$r$ contribute $O_i(r(1+\log(1/r)))=O_{i,\omega}(H(r))$,
+since $\omega$ grows at most polynomially in its argument
+and $s<1$. For the other terms put
+$z=\log_2(1/r)/(1+a)$. Dividing by $H(r)$ gives a sum
+bounded by a constant times
+\[
+     \sum_{n\ge1} (1+|z-n|)^{C'}
+       2^{2(z-n)/t}\min(1,2^{(1+a)(n-z)}).
+\]
+This is uniformly bounded because $1+a>2/t$. This proves
+\eqref{avgH}.
+
+\subsection{The limiting measure}
+
+Take a smooth probability density $f_0$ compactly supported
+in the desired open interval, in a subinterval of length
+less than one. Define $f_i=f_{i-1}G^{(i)}$ with the above
+average at step $i$. Use $r_0=1$ and choose $r_i<r_{i-1}/2$
+before the group at stage $i$, so small that the term
+$O_{i,\omega}(\|f_{i-1}\|_\infty r)$ of \eqref{avgH} is
+at most $2^{-i}H(r)$ for $r\le r_i$.
+Take $W$ large enough to have simultaneously
+\begin{equation}\label{both}
+ \sup_\xi B(\xi)|\widehat{f_i-f_{i-1}}(\xi)|\le 2^{-i-3},
+ \qquad
+ \int_U f_i\le 2^{1-i} H(|U|)\quad(0<|U|\le r_i).
+\end{equation}
+Choose the lower endpoint of the group first, arbitrarily
+large, to impose
+\[
+  \sup_U\left|\int_U(f_i-f_{i-1})\,dx\right|
+                           \le 2^{-i}H(r_i)
+\]
+by \eqref{fd}. All these conditions are consistent since
+the bounds hold uniformly in the chosen group.
+Below we impose additional lower bounds on its first index.
+
+The measures $f_i\,dx$ converge weakly to a finite positive
+measure, by uniform convergence of their distribution functions
+on a common compact interval. Its mass is bounded away from
+zero by \eqref{both} at frequency zero. Call its normalization
+$\sigma$. For $r_{i+1}<r\le r_i$ the discrepancies after
+step $i$ sum to at most $2^{-i}H(r)$, since $H$ is
+nondecreasing. Thus \eqref{both} gives \eqref{frost}.
+For \eqref{decay}, telescope the Fourier estimates
+in \eqref{both}. Every finite partial sum has rapid decay
+and the tail in the weighted supremum norm tends to zero.
+
+\subsection{Checking the exact prescription}
+
+The average is an integral over independent choices of one
+index from each group with probabilities $w_n/W$.
+For a fixed choice at every step consider the unaveraged
+products $f_i^*=f_0\prod_{j\le i}G_{M_j}$.
+At the start of stage $i$ there are only finitely many
+possible previous products. We take every candidate $M_i$
+so large that \eqref{window}, \eqref{label} and \eqref{slow}
+hold at the selected centers, the denominator ranges increase
+between stages and
+\begin{align}
+ \sup_U\left|\int_U(f_i^*-f_{i-1}^*)\,dx\right|
+       &\le M_i^{-7/8}\le 2^{-i-3},\label{star}\\
+ C_i\max(1,\|f_{i-1}^*\|_\infty)&\le M_i^{1/i}.\nonumber
+\end{align}
+In \eqref{label} the valuation condition follows by taking
+$M_i$ large compared with the fixed multiplier $d$ and
+requiring $p>i$. The constant $C_i$ can absorb all
+stage-dependent constants below. Impose also
+$M_i^{-7/8}\le\min(L_{M_{i-1}},M_{i-1}^{-7/8}/2)$ after
+the first step. These requirements follow from \eqref{fd}
+and arbitrarily late starts. Each product sequence has a
+weak limit of uniformly bounded mass and the unnormalized
+limit of $f_i$ is the integral of these limits by bounded
+convergence on continuous tests. The support at a fixed
+choice lies in the support of every earlier product, hence
+provides a selected pair satisfying the two window conditions
+at every stage.
+
+To check \eqref{exclude} repeat the argument of
+Section~\ref{sieve}, choosing $M_i\le q^4<M_{i+1}$ for
+each fixed sequence. The number of pairs of distinct
+fractions to consider is now
+\[
+       O_i\left(q\,\frac{M_i^2}{\log M_i}
+                         (L_{M_i}+\rho)\right)
+\]
+since there are $O_i(M_i/\log M_i)$ selected denominators.
+For one such pair the intersection has length at most
+$2\min(L_{M_i},\rho)$. Its unaveraged limiting mass is at most
+\[
+  O_i\left(\max(1,\|f_{i-1}^*\|_\infty)
+          \frac{\log M_i}{M_i^2}
+                   \min(1,\rho/L_{M_i})\right)
+\]
+by \eqref{densitybound} and \eqref{star}. Indeed the
+discrepancy tail is at most $2M_{i+1}^{-7/8}$, and
+$M_{i+1}^{-7/8}\le L_{M_i}$ and
+$M_{i+1}^{-7/8}<q^{-7/2}<\rho$. Also $L_{M_i}\le M_i^{-2}$
+by taking the scales large. These bounds absorb the tail
+into the displayed expression. Multiplying the two bounds
+cancels the logarithms. We again obtain the summable estimate
+$O(q^{-1-\epsilon/2}q_S)$ for large $q$. Thus almost surely
+the prescribed data hold for each unaveraged limit, and
+hence for $\sigma$. All conditions may be expressed by
+countably many Borel tests on the points and selected scales,
+or by the countable tests for the limit set in the compact
+metric parameter space. This completes the proof of
+Theorem~\ref{fourierthm}.
+
+\subsection{Arbitrary subpower improvements for area alone}
+
+\begin{corollary}\label{areaFourier}
+In Theorem~\ref{onlyarea}, including synchronization, let
+$D:[1,\infty)\to[1,\infty)$ be nondecreasing with
+$\log D(X)=o(\log X)$. There is a compactly supported
+probability in the chosen interval of full mass on the
+prescribed set with
+\[
+  |\widehat\sigma(\xi)|=o\big(|\xi|^{-s/2}/D(|\xi|)\big),
+ \qquad
+  \sup_{|U|=r}\sigma(U)=o\big(r^s/D(1/r)\big).
+\]
+\end{corollary}
+
+\begin{proof}
+Use one prime-denominator density per stage with the replacement
+$t\mapsto t_i$ in the bump length and displacement, as in the
+proof of Theorem~\ref{onlyarea}. Here a denominator is still
+$d$ times a prime as in Section~\ref{fourier}. Keep the original
+sampling scales $M=2^{n/t}$. The congruence and mean calculations
+are unchanged. Put $B_*(\xi)=(1+|\xi|)^{s/2}D(1+|\xi|)$ and
+$H_*(r)=r^s/D(1/r)$. For fixed $i$ and old density $f$,
+\[
+ \sup_{\xi} B_*(\xi)|\widehat{f(G_M-1)}(\xi)|\to0 .
+\]
+Indeed take $\eta>0$ with $(s/2+\eta)(1+t_i)<1$ and bound
+$D(X)\ll_\eta X^\eta$. Formula \eqref{onefreq} with
+$t_i$ in the cutoff and $K$ large gives an upper bound
+$O_{i,f,\eta}(M^{(s/2+\eta)(1+t_i)-1}\log M)$.
+This also gives decay of each fixed increment after weighting.
+
+For the interval bound fix $\sigma_i$ strictly between $s$
+and $2/(1+t_i)$. Then $H_*(r)\gg_i r^{\sigma_i}$. For $r\ge
+M^{-1}$ the integral of $G_M$ is $O_i(r)$ by
+\eqref{densitybound}. For $r<M^{-1}$ the earlier separated
+bump estimate gives
+\[
+ \frac{\int_U G_M}{H_*(r)}
+     \ll_i (\log M)\left(M^{-(1-\sigma_i)}
+                       +M^{-2}L_M^{-\sigma_i}\right)=o(1).
+\]
+For the second term we used
+$r^{-\sigma_i}\min(1,r/L_M)\le L_M^{-\sigma_i}$.
+Choose the small-radius cutoff first for the $O_i(r)$ term
+multiplied by $\|f\|_\infty$, then $M$ large for the rest.
+Thus \eqref{both} holds with the new weights. Impose
+\eqref{star} and the interval discrepancies as before.
+The limit and sieve arguments use only those estimates,
+$L_M\le M^{-2}$ and a stage-dependent displacement bound
+$O_i(L_M)$. The extra requirement $M_i^{t-t_i}\ge i$
+excludes every finite parameter as in Theorem~\ref{onlyarea}.
+\end{proof}
+
+For a nontrivial prescription even the interval estimate alone
+is impossible for $D(X)=(1+\log X)^2$, by \eqref{gauge}.
+The contrast thus concerns simultaneous estimates, independently
+of the question of optimal Fourier decay alone.
+
+\section{A finite check of the line weights}
+
+Take $t=2$, $M=2^k$, $Q=M^2$ and
+\[
+           x_M=\frac{1+1/(\sqrt2 Q)}{M+1}.
+\]
+This is a sequence of different inputs for checking
+Lemma~\ref{points}. It does not simulate the Cantor construction
+of one point with infinitely many prescribed visits.
+The primitive pair $(M+1,1)$ has scaled vector
+$(1+1/M,1/\sqrt2)$. In the square $[-2,2]^2$ only line
+indices $|l|\le3$ occur for $k\ge4$. For each of the positive
+indices $1,2,3$ the limiting section lengths divided by the
+length of $u=(1,1/\sqrt2)$ are
+$2+\sqrt2$, $2$ and $2-\sqrt2$, respectively, by parametrizing
+the line by its first coordinate. Both signs give equal
+contributions. The coefficients in \eqref{line} are
+$1,1/2,2/3$ without congruences and $1/2,0,1/3$ for the
+class $(0,1)$ modulo two.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.46cm,y=1.46cm,font=\small]
+\begin{scope}[xshift=0mm]
+  \fill[ink!2] (-2,-2) rectangle (2,2);
+  \draw[ink!25] (-2,0)--(2,0) (0,-2)--(0,2);
+  \foreach \x in {-2,-1,0,1,2}{
+    \draw[ink!60] (\x,-2)--(\x,-2.05) node[below,ink] {$\x$};
+    \draw[ink!60] (-2,\x)--(-2.05,\x) node[left,ink] {$\x$};}
+  \begin{scope}
+  \clip (-2,-2) rectangle (2,2);
+  \foreach \l in {-3,-2,-1,1,2,3} {
+   \draw[sea!40,line width=.5pt] (-2,{(-1.414214-\l)*32/33})--
+          (2,{(1.414214-\l)*32/33});}
+  \draw[orange!75!black,densely dashed] (-2,-1.37135)--(2,1.37135);
+  \fill[ink] plot[only marks,mark=*,mark size=.62pt] coordinates {
+(-1.9970703,-0.3996528) (-1.9951172,1.5410803) (-1.9648438,-0.3775557) (-1.9638672,0.5928109)
+(-1.9628906,1.5631774) (-1.9326172,-0.3554586) (-1.9003906,-0.3333615) (-1.8994141,0.6370050)
+(-1.8984375,1.6073716) (-1.8681641,-0.3112645) (-1.8662109,1.6294687) (-1.8359375,-0.2891674)
+(-1.8349609,0.6811992) (-1.8037109,-0.2670703) (-1.8017578,1.6736629) (-1.7714844,-0.2449732)
+(-1.7705078,0.7253934) (-1.7695312,1.6957600) (-1.7392578,-0.2228761) (-1.7070312,-0.2007790)
+(-1.7060547,0.7695876) (-1.7050781,1.7399541) (-1.6748047,-0.1786819) (-1.6728516,1.7620512)
+(-1.6425781,-0.1565849) (-1.6416016,0.8137817) (-1.6103516,-0.1344878) (-1.6083984,1.8062454)
+(-1.5781250,-0.1123907) (-1.5771484,0.8579759) (-1.5761719,1.8283425) (-1.5458984,-0.0902936)
+(-1.5136719,-0.0681965) (-1.5126953,0.9021701) (-1.5117188,1.8725367) (-1.4833984,-1.9868326)
+(-1.4814453,-0.0460994) (-1.4794922,1.8946337) (-1.4511719,-1.9647355) (-1.4492188,-0.0240023)
+(-1.4482422,0.9463642) (-1.4189453,-1.9426384) (-1.4169922,-0.0019052) (-1.4150391,1.9388279)
+(-1.3867188,-1.9205413) (-1.3847656,0.0201918) (-1.3837891,0.9905584) (-1.3828125,1.9609250)
+(-1.3544922,-1.8984442) (-1.3525391,0.0422889) (-1.3222656,-1.8763471) (-1.3203125,0.0643860)
+(-1.3193359,1.0347526) (-1.2900391,-1.8542501) (-1.2880859,0.0864831) (-1.2578125,-1.8321530)
+(-1.2558594,0.1085802) (-1.2548828,1.0789468) (-1.2255859,-1.8100559) (-1.2236328,0.1306773)
+(-1.1933594,-1.7879588) (-1.1914062,0.1527744) (-1.1904297,1.1231409) (-1.1611328,-1.7658617)
+(-1.1591797,0.1748714) (-1.1289062,-1.7437646) (-1.1269531,0.1969685) (-1.1259766,1.1673351)
+(-1.0966797,-1.7216675) (-1.0947266,0.2190656) (-1.0644531,-1.6995704) (-1.0625000,0.2411627)
+(-1.0615234,1.2115293) (-1.0322266,-1.6774734) (-1.0302734,0.2632598) (-1.0000000,-1.6553763)
+(-0.9980469,0.2853569) (-0.9970703,1.2557235) (-0.9677734,-1.6332792) (-0.9658203,0.3074540)
+(-0.9355469,-1.6111821) (-0.9335938,0.3295511) (-0.9326172,1.2999176) (-0.9033203,-1.5890850)
+(-0.9013672,0.3516481) (-0.8710938,-1.5669879) (-0.8691406,0.3737452) (-0.8681641,1.3441118)
+(-0.8388672,-1.5448908) (-0.8369141,0.3958423) (-0.8066406,-1.5227938) (-0.8046875,0.4179394)
+(-0.8037109,1.3883060) (-0.7744141,-1.5006967) (-0.7724609,0.4400365) (-0.7421875,-1.4785996)
+(-0.7402344,0.4621336) (-0.7392578,1.4325002) (-0.7099609,-1.4565025) (-0.7080078,0.4842307)
+(-0.6777344,-1.4344054) (-0.6757812,0.5063278) (-0.6748047,1.4766943) (-0.6455078,-1.4123083)
+(-0.6435547,0.5284248) (-0.6132812,-1.3902112) (-0.6113281,0.5505219) (-0.6103516,1.5208885)
+(-0.5810547,-1.3681141) (-0.5791016,0.5726190) (-0.5488281,-1.3460171) (-0.5468750,0.5947161)
+(-0.5458984,1.5650827) (-0.5166016,-1.3239200) (-0.5146484,0.6168132) (-0.4843750,-1.3018229)
+(-0.4824219,0.6389103) (-0.4814453,1.6092769) (-0.4521484,-1.2797258) (-0.4501953,0.6610074)
+(-0.4199219,-1.2576287) (-0.4179688,0.6831044) (-0.4169922,1.6534710) (-0.3876953,-1.2355316)
+(-0.3857422,0.7052015) (-0.3554688,-1.2134345) (-0.3535156,0.7272986) (-0.3525391,1.6976652)
+(-0.3232422,-1.1913374) (-0.3212891,0.7493957) (-0.2910156,-1.1692404) (-0.2890625,0.7714928)
+(-0.2880859,1.7418594) (-0.2587891,-1.1471433) (-0.2568359,0.7935899) (-0.2265625,-1.1250462)
+(-0.2246094,0.8156870) (-0.2236328,1.7860535) (-0.1943359,-1.1029491) (-0.1923828,0.8377841)
+(-0.1621094,-1.0808520) (-0.1601562,0.8598811) (-0.1591797,1.8302477) (-0.1298828,-1.0587549)
+(-0.1279297,0.8819782) (-0.0976562,-1.0366578) (-0.0957031,0.9040753) (-0.0947266,1.8744419)
+(-0.0654297,-1.0145608) (-0.0634766,0.9261724) (-0.0341797,-1.9628302) (-0.0332031,-0.9924637)
+(-0.0322266,-0.0220971) (-0.0312500,0.9482695) (-0.0302734,1.9186361) (-0.0009766,-0.9703666)
+(0.0009766,0.9703666) (0.0302734,-1.9186361) (0.0312500,-0.9482695) (0.0322266,0.0220971)
+(0.0332031,0.9924637) (0.0341797,1.9628302) (0.0634766,-0.9261724) (0.0654297,1.0145608)
+(0.0947266,-1.8744419) (0.0957031,-0.9040753) (0.0976562,1.0366578) (0.1279297,-0.8819782)
+(0.1298828,1.0587549) (0.1591797,-1.8302477) (0.1601562,-0.8598811) (0.1621094,1.0808520)
+(0.1923828,-0.8377841) (0.1943359,1.1029491) (0.2236328,-1.7860535) (0.2246094,-0.8156870)
+(0.2265625,1.1250462) (0.2568359,-0.7935899) (0.2587891,1.1471433) (0.2880859,-1.7418594)
+(0.2890625,-0.7714928) (0.2910156,1.1692404) (0.3212891,-0.7493957) (0.3232422,1.1913374)
+(0.3525391,-1.6976652) (0.3535156,-0.7272986) (0.3554688,1.2134345) (0.3857422,-0.7052015)
+(0.3876953,1.2355316) (0.4169922,-1.6534710) (0.4179688,-0.6831044) (0.4199219,1.2576287)
+(0.4501953,-0.6610074) (0.4521484,1.2797258) (0.4814453,-1.6092769) (0.4824219,-0.6389103)
+(0.4843750,1.3018229) (0.5146484,-0.6168132) (0.5166016,1.3239200) (0.5458984,-1.5650827)
+(0.5468750,-0.5947161) (0.5488281,1.3460171) (0.5791016,-0.5726190) (0.5810547,1.3681141)
+(0.6103516,-1.5208885) (0.6113281,-0.5505219) (0.6132812,1.3902112) (0.6435547,-0.5284248)
+(0.6455078,1.4123083) (0.6748047,-1.4766943) (0.6757812,-0.5063278) (0.6777344,1.4344054)
+(0.7080078,-0.4842307) (0.7099609,1.4565025) (0.7392578,-1.4325002) (0.7402344,-0.4621336)
+(0.7421875,1.4785996) (0.7724609,-0.4400365) (0.7744141,1.5006967) (0.8037109,-1.3883060)
+(0.8046875,-0.4179394) (0.8066406,1.5227938) (0.8369141,-0.3958423) (0.8388672,1.5448908)
+(0.8681641,-1.3441118) (0.8691406,-0.3737452) (0.8710938,1.5669879) (0.9013672,-0.3516481)
+(0.9033203,1.5890850) (0.9326172,-1.2999176) (0.9335938,-0.3295511) (0.9355469,1.6111821)
+(0.9658203,-0.3074540) (0.9677734,1.6332792) (0.9970703,-1.2557235) (0.9980469,-0.2853569)
+(1.0000000,1.6553763) (1.0302734,-0.2632598) (1.0322266,1.6774734) (1.0615234,-1.2115293)
+(1.0625000,-0.2411627) (1.0644531,1.6995704) (1.0947266,-0.2190656) (1.0966797,1.7216675)
+(1.1259766,-1.1673351) (1.1269531,-0.1969685) (1.1289062,1.7437646) (1.1591797,-0.1748714)
+(1.1611328,1.7658617) (1.1904297,-1.1231409) (1.1914062,-0.1527744) (1.1933594,1.7879588)
+(1.2236328,-0.1306773) (1.2255859,1.8100559) (1.2548828,-1.0789468) (1.2558594,-0.1085802)
+(1.2578125,1.8321530) (1.2880859,-0.0864831) (1.2900391,1.8542501) (1.3193359,-1.0347526)
+(1.3203125,-0.0643860) (1.3222656,1.8763471) (1.3525391,-0.0422889) (1.3544922,1.8984442)
+(1.3828125,-1.9609250) (1.3837891,-0.9905584) (1.3847656,-0.0201918) (1.3867188,1.9205413)
+(1.4150391,-1.9388279) (1.4169922,0.0019052) (1.4189453,1.9426384) (1.4482422,-0.9463642)
+(1.4492188,0.0240023) (1.4511719,1.9647355) (1.4794922,-1.8946337) (1.4814453,0.0460994)
+(1.4833984,1.9868326) (1.5117188,-1.8725367) (1.5126953,-0.9021701) (1.5136719,0.0681965)
+(1.5458984,0.0902936) (1.5761719,-1.8283425) (1.5771484,-0.8579759) (1.5781250,0.1123907)
+(1.6083984,-1.8062454) (1.6103516,0.1344878) (1.6416016,-0.8137817) (1.6425781,0.1565849)
+(1.6728516,-1.7620512) (1.6748047,0.1786819) (1.7050781,-1.7399541) (1.7060547,-0.7695876)
+(1.7070312,0.2007790) (1.7392578,0.2228761) (1.7695312,-1.6957600) (1.7705078,-0.7253934)
+(1.7714844,0.2449732) (1.8017578,-1.6736629) (1.8037109,0.2670703) (1.8349609,-0.6811992)
+(1.8359375,0.2891674) (1.8662109,-1.6294687) (1.8681641,0.3112645) (1.8984375,-1.6073716)
+(1.8994141,-0.6370050) (1.9003906,0.3333615) (1.9326172,0.3554586) (1.9628906,-1.5631774)
+(1.9638672,-0.5928109) (1.9648438,0.3775557) (1.9951172,-1.5410803) (1.9970703,0.3996528)
+  };
+  \end{scope}
+  \draw[ink!60] (-2,-2) rectangle (2,2);
+  \node[anchor=south,ink] at (0,2.025) {All primitive pairs};
+\end{scope}
+\begin{scope}[xshift=73mm]
+  \fill[ink!2] (-2,-2) rectangle (2,2);
+  \draw[ink!25] (-2,0)--(2,0) (0,-2)--(0,2);
+  \foreach \x in {-2,-1,0,1,2}{
+    \draw[ink!60] (\x,-2)--(\x,-2.05) node[below,ink] {$\x$};
+    \draw[ink!60] (-2,\x)--(-2.05,\x) node[left,ink] {$\x$};}
+  \begin{scope}
+  \clip (-2,-2) rectangle (2,2);
+  \foreach \l in {-3,-1,1,3} {
+   \draw[sea!40,line width=.5pt] (-2,{(-1.414214-\l)*32/33})--
+          (2,{(1.414214-\l)*32/33});}
+  \draw[orange!75!black,densely dashed] (-2,-1.37135)--(2,1.37135);
+  \fill[ink] plot[only marks,mark=*,mark size=.62pt] coordinates {
+(-1.9648438,-0.3775557) (-1.9628906,1.5631774) (-1.9003906,-0.3333615) (-1.8984375,1.6073716)
+(-1.8359375,-0.2891674) (-1.7714844,-0.2449732) (-1.7695312,1.6957600) (-1.7070312,-0.2007790)
+(-1.7050781,1.7399541) (-1.6425781,-0.1565849) (-1.5781250,-0.1123907) (-1.5761719,1.8283425)
+(-1.5136719,-0.0681965) (-1.5117188,1.8725367) (-1.4511719,-1.9647355) (-1.4492188,-0.0240023)
+(-1.3867188,-1.9205413) (-1.3847656,0.0201918) (-1.3828125,1.9609250) (-1.3222656,-1.8763471)
+(-1.3203125,0.0643860) (-1.2578125,-1.8321530) (-1.2558594,0.1085802) (-1.1933594,-1.7879588)
+(-1.1914062,0.1527744) (-1.1289062,-1.7437646) (-1.1269531,0.1969685) (-1.0644531,-1.6995704)
+(-1.0625000,0.2411627) (-1.0000000,-1.6553763) (-0.9980469,0.2853569) (-0.9355469,-1.6111821)
+(-0.9335938,0.3295511) (-0.8710938,-1.5669879) (-0.8691406,0.3737452) (-0.8066406,-1.5227938)
+(-0.8046875,0.4179394) (-0.7421875,-1.4785996) (-0.7402344,0.4621336) (-0.6777344,-1.4344054)
+(-0.6757812,0.5063278) (-0.6132812,-1.3902112) (-0.6113281,0.5505219) (-0.5488281,-1.3460171)
+(-0.5468750,0.5947161) (-0.4843750,-1.3018229) (-0.4824219,0.6389103) (-0.4199219,-1.2576287)
+(-0.4179688,0.6831044) (-0.3554688,-1.2134345) (-0.3535156,0.7272986) (-0.2910156,-1.1692404)
+(-0.2890625,0.7714928) (-0.2265625,-1.1250462) (-0.2246094,0.8156870) (-0.1621094,-1.0808520)
+(-0.1601562,0.8598811) (-0.0976562,-1.0366578) (-0.0957031,0.9040753) (-0.0332031,-0.9924637)
+(-0.0312500,0.9482695) (0.0312500,-0.9482695) (0.0332031,0.9924637) (0.0957031,-0.9040753)
+(0.0976562,1.0366578) (0.1601562,-0.8598811) (0.1621094,1.0808520) (0.2246094,-0.8156870)
+(0.2265625,1.1250462) (0.2890625,-0.7714928) (0.2910156,1.1692404) (0.3535156,-0.7272986)
+(0.3554688,1.2134345) (0.4179688,-0.6831044) (0.4199219,1.2576287) (0.4824219,-0.6389103)
+(0.4843750,1.3018229) (0.5468750,-0.5947161) (0.5488281,1.3460171) (0.6113281,-0.5505219)
+(0.6132812,1.3902112) (0.6757812,-0.5063278) (0.6777344,1.4344054) (0.7402344,-0.4621336)
+(0.7421875,1.4785996) (0.8046875,-0.4179394) (0.8066406,1.5227938) (0.8691406,-0.3737452)
+(0.8710938,1.5669879) (0.9335938,-0.3295511) (0.9355469,1.6111821) (0.9980469,-0.2853569)
+(1.0000000,1.6553763) (1.0625000,-0.2411627) (1.0644531,1.6995704) (1.1269531,-0.1969685)
+(1.1289062,1.7437646) (1.1914062,-0.1527744) (1.1933594,1.7879588) (1.2558594,-0.1085802)
+(1.2578125,1.8321530) (1.3203125,-0.0643860) (1.3222656,1.8763471) (1.3828125,-1.9609250)
+(1.3847656,-0.0201918) (1.3867188,1.9205413) (1.4492188,0.0240023) (1.4511719,1.9647355)
+(1.5117188,-1.8725367) (1.5136719,0.0681965) (1.5761719,-1.8283425) (1.5781250,0.1123907)
+(1.6425781,0.1565849) (1.7050781,-1.7399541) (1.7070312,0.2007790) (1.7695312,-1.6957600)
+(1.7714844,0.2449732) (1.8359375,0.2891674) (1.8984375,-1.6073716) (1.9003906,0.3333615)
+(1.9628906,-1.5631774) (1.9648438,0.3775557) 
+  };
+  \end{scope}
+  \draw[ink!60] (-2,-2) rectangle (2,2);
+  \node[anchor=south,ink] at (0,2.025) {$q$ even and $j$ odd};
+\end{scope}
+\end{tikzpicture}
+\caption{At $M=32$, $Q=1024$, the square contains 312
+primitive points, of which 122 have even denominator and odd
+numerator. The dashed line has determinant zero. At most two
+primitive points lie on it. The residue condition on the
+right removes every even-index line.}
+\label{fig:lines}
+\end{figure}
+
+The script \texttt{check\_patterns.py} tests membership
+exactly by integer comparisons in $\Q(\sqrt2)$. The table gives counts divided by $M$.
+\[
+ \begin{array}{rrr}
+ \toprule
+ M&\text{all primitive}&q\text{ even},\ j\text{ odd}\\\midrule
+ 32&9.750000&3.812500\\
+ 128&9.656250&3.812500\\
+ 512&9.621094&3.808594\\
+ 2048&9.612305&3.805664\\\midrule
+ \text{limit}&9.609476&3.804738\\
+ \bottomrule
+ \end{array}
+\]
+
+\paragraph{Scope.}
+The classification is for fixed $t>1$, dyadic scales and
+simultaneous vague limits. The construction permits arbitrary
+finite increases in the scale gaps. It gives no effective
+waiting time for a prescribed pattern. The Lean file
+\texttt{Labels.lean} checks the residue coordinate calculation
+and injectivity from the classes on line one over a commutative
+ring. The limiting measures and dimension results rely on the written arguments.
+This research draft
+was prepared with OpenAI Codex. The results, authorship and priority require independent review.
+
+\begin{thebibliography}{9}
+\bibitem{BDV} V. Beresnevich, D. Dickinson and S. Velani.
+\href{https://arxiv.org/abs/math/0401118}{Measure theoretic
+laws for lim sup sets}. \emph{Mem. Amer. Math. Soc.} 179 (2006).
+\bibitem{Falconer} K. Falconer.
+\emph{Fractal Geometry. Mathematical Foundations and Applications},
+2nd ed., Wiley, 2003. Chapter 3.
+\bibitem{FN} R. Fraser and T. Nguyen.
+\href{https://arxiv.org/abs/2409.02854}{Sharp Fourier decay
+estimates for measures supported on the well-approximable
+numbers}. Preprint, 2024.
+\bibitem{Marklof} J. Marklof.
+\href{https://arxiv.org/abs/1207.0954}{Fine-scale statistics
+for the multidimensional Farey sequence}. Preprint, 2012.
+\bibitem{Grids} \emph{Counting rational approximations on
+prime-divisible grids}. Companion research draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

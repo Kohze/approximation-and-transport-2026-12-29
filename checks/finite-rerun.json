@@ -1,0 +1,198 @@
+[
+  {
+    "job": "01-Mixed/check_profiles.py --cases 10000",
+    "exit": 0,
+    "elapsed": 152.09,
+    "size": 983,
+    "sha256": "a5511b1204a59af984d929e9b8d550e9df120e668eb44a066fb04d10503447e3"
+  },
+  {
+    "job": "01-Mixed/check_subsets.py --trials 3000",
+    "exit": 0,
+    "elapsed": 526.17,
+    "size": 620,
+    "sha256": "0b5d4555834778de29919cb4c0ad2153cc1f120a9b1fc323324c778d890561be"
+  },
+  {
+    "job": "02-Fourier/check_blocks.py",
+    "exit": 0,
+    "elapsed": 2.0,
+    "size": 150,
+    "sha256": "46405aee0af88149ecd4bed719922c741d832a7cadb203d9001cae05fab2c023"
+  },
+  {
+    "job": "03-Uniform/check_systems.py --seed 731947 --cases 4000 --rounds 2 4 15 32",
+    "exit": 0,
+    "elapsed": 301.7,
+    "size": 3840,
+    "sha256": "f9208966704c2cefbc91f0141f96a722fa374c78701aa68b5a602cc0a506eb82"
+  },
+  {
+    "job": "03-Uniform/check_systems.py --cases 10000",
+    "exit": 0,
+    "elapsed": 440.88,
+    "size": 8965,
+    "sha256": "f9208966704c2cefbc91f0141f96a722fa374c78701aa68b5a602cc0a506eb82"
+  },
+  {
+    "job": "05-Dilations/check_dilation.py --depth 200",
+    "exit": 0,
+    "elapsed": 169.25,
+    "size": 1627,
+    "sha256": "b96c6c597103939c7f1bc67296ce3386ba7612b72a10ece726ab182613af3b7d"
+  },
+  {
+    "job": "05-Dilations/verify_period.py",
+    "exit": 0,
+    "elapsed": 0.08,
+    "size": 90,
+    "sha256": "eee75a5369649bc6d11f57bbdafc05ce202a783c690693cc41f1e7f8c2b45f88"
+  },
+  {
+    "job": "04-Normality/check_blocks.py",
+    "exit": 0,
+    "elapsed": 1.64,
+    "size": 374,
+    "sha256": "c846f17299825991345bc999ac46eeeeecf090d2bf2716303d436e3f3489b8fe"
+  },
+  {
+    "job": "06-Noise/check_signs.py",
+    "exit": 0,
+    "elapsed": 1.3,
+    "size": 630,
+    "sha256": "8a372e216e563518bc575018135aae20853ee2cd5f9b43fa2080158b9f04c785"
+  },
+  {
+    "job": "06-Noise/check_probe.py",
+    "exit": 0,
+    "elapsed": 2.03,
+    "size": 763,
+    "sha256": "344996e39a7e68d247b62e81b72ef65aa73262472e613d9c9e0373bdf29131cb"
+  },
+  {
+    "job": "06-Noise/check_ideals.py --limit 100000",
+    "exit": 0,
+    "elapsed": 1.74,
+    "size": 247,
+    "sha256": "f7c2e44dcd47c18764e62fdf244e1baef3c902d2bdf16b599681d08986a778f4"
+  },
+  {
+    "job": "07-Orbits/check_orbits.py",
+    "exit": 0,
+    "elapsed": 9.05,
+    "size": 3168,
+    "sha256": "3cadbdac78cd02ade33369fcba291ee5d04987dee492d4bd586e5feba756e101"
+  },
+  {
+    "job": "07-Orbits/check_geometry.py",
+    "exit": 0,
+    "elapsed": 5.56,
+    "size": 1231,
+    "sha256": "3f832ddcda526b70c9f6989b5f644a530ec77a2799788fa5587c1ee8930131fb"
+  },
+  {
+    "job": "08-Rare/check_pairs.py",
+    "exit": 0,
+    "elapsed": 1.03,
+    "size": 103,
+    "sha256": "20954af5d3140544d3edbdb83643b97b775341f257350628be01d6052f6271b7"
+  },
+  {
+    "job": "08-Rare/check_rare.py",
+    "exit": 0,
+    "elapsed": 1.42,
+    "size": 1395,
+    "sha256": "a1d2823f550d0ddcc9c8740f805931f371fa0daa6fcf58bd9d14835fe4e640e6"
+  },
+  {
+    "job": "09-Counts/check_grids.py --cases 40000",
+    "exit": 0,
+    "elapsed": 73.12,
+    "size": 171,
+    "sha256": "4dd8f69f3a80eda082b795c53bf9e580cfd9843a755c489895abff616bccb347"
+  },
+  {
+    "job": "09-Counts/profile_data.py",
+    "exit": 0,
+    "elapsed": 0.11,
+    "size": 564,
+    "sha256": "8582ee26572159eb3872a0b597f9c9626437bd6b704a36b100d913756e1c1c72"
+  },
+  {
+    "job": "09-Counts/check_data.py --cases 4000",
+    "exit": 0,
+    "elapsed": 18.09,
+    "size": 119,
+    "sha256": "f8eaa5597c1a0b683c771b5e3b421de9bc2a029038f599ad08de891d9571fa67"
+  },
+  {
+    "job": "10-Limits/check_patterns.py",
+    "exit": 0,
+    "elapsed": 7.05,
+    "size": 1368,
+    "sha256": "8cb5601c3e3367f7e7cd2e36059a99f42d8f1fbe74a9ea4bdbcc1dce332777ba"
+  },
+  {
+    "job": "10-Limits/check_labels.py",
+    "exit": 0,
+    "elapsed": 5.38,
+    "size": 206,
+    "sha256": "df21ffe7a32c8bbd3f264b653cf42b4518f809e61f74178c9b208818e435f8c0"
+  },
+  {
+    "job": "11-Graph/check_clock.py --trials 10000",
+    "exit": 0,
+    "elapsed": 10.08,
+    "size": 225,
+    "sha256": "5ed2f6341620350554abeb5154202b2fd78d0c91fde2841f872836c389db09b7"
+  },
+  {
+    "job": "11-Graph/gap.py 24,132,100,80,100 24,132,100,50,50 24,132,100,150,150",
+    "exit": 0,
+    "elapsed": 34.27,
+    "size": 314,
+    "sha256": "070bdd1ca52944a4dc3f14266ea6449397c35fed50adfa1f978648ffc78ef1b1"
+  },
+  {
+    "job": "11-Graph/verify_gap.py",
+    "exit": 0,
+    "elapsed": 4.03,
+    "size": 150,
+    "sha256": "b20dcf58578223a1167c8b76a555797148e2dcca3c0770f7b215a4f430a61cd3"
+  },
+  {
+    "job": "12-Dimension/check_sweeps.py --side 13",
+    "exit": 0,
+    "elapsed": 85.16,
+    "size": 697,
+    "sha256": "42db22b0b047bf7d8594b56b3f5490b635a0cfb5cb1410853d9bc8f9c598fbf3"
+  },
+  {
+    "job": "12-Dimension/finite_dimension.py",
+    "exit": 0,
+    "elapsed": 14.09,
+    "size": 1092,
+    "sha256": "2d6b614c72d9256cf42956458db46ca24a639bba4fc6eb26bc55131faa47da99"
+  },
+  {
+    "job": "13-Frequencies/check_excursions.py --cases 20000",
+    "exit": 0,
+    "elapsed": 8.0,
+    "size": 328,
+    "sha256": "3b7442f10dc75f8d74949977276203af17139599b5454099f78b5fed9e4229db"
+  },
+  {
+    "job": "13-Frequencies/law_bounds.py",
+    "exit": 0,
+    "elapsed": 0.11,
+    "size": 913,
+    "sha256": "495804f0b7054acf6550a6048c52846e231031ff42cb41837553209bbf5771e5"
+  },
+  {
+    "job": "02-Fourier/check_progressions.py",
+    "exit": 0,
+    "elapsed": 4.99,
+    "size": 251,
+    "sha256": "d1ea312c155d66e677a2398d59ba63d10ec4da628149b036e0b559e1a9692ea8"
+  }
+]

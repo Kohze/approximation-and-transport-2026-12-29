@@ -1,0 +1,1417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Detecting arithmetic errors with one perturbation}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Detecting arithmetic errors with one perturbation}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} One perturbation detects arithmetic errors\\[3pt] in the central limit theorem\par}
+\end{center}
+ 
+\begin{abstract}
+Let $S_n$ be a standardized sum on the line and suppose
+$W_2(S_n,\gamma)=O(n^{-a/2})$ for $a>1$. We give a fixed
+centered noise law of finite variance, independent of both $a$
+and the summand. The reduction of squared transport cost caused
+by this noise at scale $n^{-a/2}$, multiplied by $n^a$, converges
+if and only if the characteristic function satisfies the strict
+arithmetic bound. Its limit is then zero. Even when the original
+cost has a limit, the perturbation detects a critical arithmetic
+contribution. More precisely, every limiting curve under
+multiplicative changes in sample size determines all the limiting
+frequency locations and heights. They are read from the atoms of
+its seventh distributional derivative. This recovers the response
+to every centered finite-variance noise. With a moment margin we obtain a finite-sample error bound.
+For two signs with golden-ratio weights, the jump sizes give
+the ideal norm multiplicities of $\mathbb Q(\sqrt5)$.
+A separate spectral representation applies to arbitrary sequences
+approaching the normal law in quadratic transport. The proof uses quantiles and
+localized Fourier estimates and requires no expansion of the
+large-observation cost.
+\end{abstract}
+
+\section{The single perturbation test}
+
+Let $X_1,X_2,\ldots$ be independent copies of a real variable
+$X$ of mean zero and variance one. Write
+\[
+ S_n=n^{-1/2}\sum_{j=1}^n X_j,\qquad
+ \ph(w)=\E e^{\ii wX},\qquad D(w)=1-|\ph(w)|^2.
+\]
+We write $\gamma$ for the standard normal law, $\Phi$ for its
+distribution function and $g$ for its density. The quadratic
+Wasserstein distance $W_2$ is the infimum of the root mean square
+distance over all couplings. We use a random variable in place
+of its law when no ambiguity results.
+
+Fix $a>1$ and put $\beta=(a-1)/2$, $s_n=n^{-a/2}$.
+Our only rate hypothesis is
+\begin{equation}\label{base}
+                    W_2(S_n,\gamma)\le C s_n .
+\end{equation}
+For any centered probability law $K$ on the line with finite
+second moment take $Y\sim K$ independent of the sum and observe
+\begin{equation}\label{response}
+ R_n(K)=\frac{W_2^2(S_n,\gamma)-W_2^2(S_n+s_nY,\gamma)}{s_n^2}.
+\end{equation}
+We use the same reference on both sides. The statistic may have
+either sign for finite $n$. We will show that every limiting
+response is nonnegative.
+
+The distinction of interest is between the two bounds
+\begin{align}
+  \liminf_{|w|\to\infty}|w|^{1/\beta}D(w)&>0,\label{weak}\\
+  \lim_{|w|\to\infty}|w|^{1/\beta}D(w)&=\infty.\label{strong}
+\end{align}
+The first follows from \eqref{base}. Call the second the strict
+frequency bound. To test it let $b(u)=u(1-u)\1_{[0,1]}(u)$ and
+let $Y_*$ have probability density
+\begin{equation}\label{jitter}
+ \frac{30}{2\pi}\left|\int_0^1 b(u)e^{\ii t u}\,du\right|^2
+                      \qquad(t\in\R).
+\end{equation}
+This symmetric variable has variance ten. Its characteristic
+function is
+\begin{equation}\label{spline}
+        B(z)=(1-|z|)_+^3(1+3|z|+z^2)
+\end{equation}
+by Plancherel and the autocorrelation of $b$. Indeed
+$\int b^2=1/30$, $\int |b'|^2=1/3$, and for $0\le z\le1$ the
+integral $30\int_0^{1-z} b(u)b(u+z)\,du$ is
+$1-5z^2+5z^3-z^5$.
+Let $K_c$ be the law of $cY_*$ for $c>0$.
+
+\begin{theorem}[One perturbation]\label{single}
+Under \eqref{base}, for any fixed $c>0$ the following are
+equivalent.
+\begin{enumerate}
+\item The strict frequency bound \eqref{strong} holds.
+\item $R_n(K)\to0$ for every centered finite-variance law $K$.
+\item $R_n(K_c)$ has a limit.
+\end{enumerate}
+If the strict bound fails, $R_n(K_c)$ has distinct subsequential
+limits for every $c>0$. The same conclusion holds for centered
+Gaussian noise of every positive variance outside a discrete
+subset of $(0,\infty)$.
+\end{theorem}
+
+In particular suppose the unperturbed normalized squared cost
+has a limit although \eqref{strong} fails. Then for each $c>0$,
+the normalized squared cost after adding $c s_nY_*$ fails to
+converge. This conclusion requires no separate assumption on
+the size of rare observations. It tests the frequency bound
+alone. It does not characterize a strict transport rate, which
+also involves moments and tails.
+
+\paragraph{Context.}
+The relation between frequencies and scalar central limit rates
+has been studied for Kolmogorov approximation by Bobkov
+\cite{Bobkov}. The transport rate and cost problem motivating
+\eqref{base} is treated in \cite{CLT}. Its scalar formula gives
+a series for the arithmetic part of the unperturbed quadratic
+cost. That contribution can cancel a varying tail cost
+\cite{CLT,Cancel}. Here a difference of two costs removes the
+need to calculate the tail term, and a single fixed perturbation
+allows inversion even with such cancellation.
+Gaussian smoothing of fixed discrete laws is studied in
+\cite{Ding}. In \eqref{response} the input law varies and the
+noise is at the scale of its transport error. All assertions
+below are proved directly under the stated distance bound.
+
+\section{Recovering the frequencies and heights}
+
+Fix a sufficiently small $\eta>0$. In each component of
+$\{w:D(w)<\eta\}$ take the minimum point of $D$. It exists and
+is unique by Lemma~\ref{pack} below. Let $\mathcal C$ be the set
+of the positive minimum points. Form the locally finite
+configuration
+\[
+        \mathcal A_n=\{(n^{-\beta}w,nD(w)):w\in\mathcal C\}
+                 \subset (0,\infty)\times[0,\infty).
+\]
+Convergence of configurations means vague convergence of their
+counting measures, that is, convergence against continuous
+compactly supported functions. All subsequential limits below
+are taken as $n\to\infty$. Write $\widehat K(t)=\E e^{\ii tY}$.
+
+\begin{theorem}[Observation and inversion]\label{inverse}
+Under \eqref{base} every subsequence has a further subsequence
+with $\mathcal A_n\to\mathcal A$. Each limit is a simple
+configuration, independent of the small cutoff $\eta$ along
+that extraction. Distinct points have distinct first coordinates.
+Along any such convergence, for $v>0$,
+\begin{align}
+ R_{\lfloor nv\rfloor}(K)&\longrightarrow
+                   \mathcal R_{\mathcal A}(v;K),\label{profile}\\
+ \mathcal R_{\mathcal A}(v;K)
+   &=2 v^{2\beta}\!\sum_{(\xi,h)\in\mathcal A}
+       \frac{e^{-vh}}{\xi^2}
+       \big(1-|\widehat K(v^{-\beta}\xi)|^2\big).\label{energy}
+\end{align}
+Convergence is locally uniform in $v$ and uniform on compact
+families of centered laws in the $W_2$ metric.
+
+For every fixed $c>0$, the seventh distributional derivative
+in $v$ of $\mathcal R_{\mathcal A}(v;K_c)$ is a locally finite
+signed measure. Its atomic part is
+\begin{equation}\label{jump}
+ -36000\,c^2\beta^6\sum_{(\xi,h)\in\mathcal A}
+      v_\xi^{-6} e^{-v_\xi h}\delta_{v_\xi},\qquad
+                   v_\xi=(c\xi)^{1/\beta}.
+\end{equation}
+The remainder has a locally bounded density. Consequently
+local uniform convergence of the single curve in
+\eqref{profile} for $K=K_c$ is equivalent to convergence of
+$\mathcal A_n$ along the same subsequence. That limiting curve
+determines \eqref{energy} for every $K$.
+\end{theorem}
+
+Each atom directly gives $\xi=v_\xi^\beta/c$. If its signed
+mass is $-J$ then
+\[
+      h=-v_\xi^{-1}
+            \log\!\left(\frac{Jv_\xi^6}{36000\,c^2\beta^6}\right).
+\]
+The atom locations may be dense. The measure interpretation in
+\eqref{jump} avoids any need to isolate one location by an open
+interval. The result is an identifiability statement for limiting
+curves. A seventh derivative is sensitive to error, so these
+formulas alone give no finite-sample error bound.
+
+\section{A spectral representation without a sum hypothesis}\label{general}
+
+Let $U_n$ be any sequence with $W_2(U_n,\gamma)\le C s_n$,
+where now $s_n>0$ is any sequence tending to zero. Write $R_n$
+as in \eqref{response}, replacing $S_n$ by $U_n$. We first
+explain why the response is spectral even with unbounded
+summands, atoms, or losses of second moment in the scaled
+displacements.
+
+\begin{theorem}[Noise response on the line]\label{generalresult}
+From every subsequence we can extract a further one and a finite
+positive measure $\nu$ on $(0,\infty)$ such that
+\begin{equation}\label{generalformula}
+ R_n(K)\longrightarrow \int_{(0,\infty)}
+               (1-|\widehat K(\xi)|^2)\,d\nu(\xi).
+\end{equation}
+The convergence is uniform on $W_2$-compact sets of centered
+finite-variance noise laws. Along this extraction,
+$\nu((0,\infty))\le\liminf W_2^2(U_n,\gamma)/s_n^2$.
+The limiting responses to centered Gaussians of positive
+variance determine $\nu$ uniquely, even if the variances are
+restricted to any set with an accumulation point in $(0,\infty)$.
+\end{theorem}
+
+\subsection{Localizing the quadratic cost}
+
+Write $F_n$ for the distribution function of $U_n$, let $Q_n$
+be its left quantile, and put $z(u)=\Phi^{-1}(u)$,
+$D_n(x)=(F_n(x)-\Phi(x))/s_n$. The letter $D$ without subscript
+will continue to denote the frequency gap. We use monotone
+coupling on the line. In particular quantile pairing minimizes
+the integral of any convex function of the difference. This
+follows by the two-point uncrossing inequality for convex
+functions, first for equal finite masses and then by quantile
+approximation. For the quadratic and truncated quadratic
+functions below the approximation follows in $L^2$.
+
+\begin{lemma}\label{quant}
+We have $\|D_n\|_2^2\le g(0) C^2$. For
+$0\le\chi\le1$ smooth and compactly supported,
+\begin{equation}\label{localized}
+ \int_\R\frac{\chi^2}{g}D_n^2\,dx
+   =\int_0^1\chi(z(u))^2
+              \left|\frac{Q_n(u)-z(u)}{s_n}\right|^2\,du+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $x$, the square $(F_n(x)-\Phi(x))^2$ is the integral
+of $2|u-\Phi(x)|$ between these two distribution values.
+For almost every $(x,u)$ this condition says precisely that
+$x$ is between $Q_n(u)$ and $z(u)$. Tonelli and the bound
+$|u-\Phi(x)|\le g(0)|z(u)-x|$ give the global estimate.
+On the support of $\chi$ the possible $u$ stay in a compact
+subinterval of $(0,1)$ for large $n$, since $F_n\to\Phi$
+uniformly. On such intervals the quantiles converge uniformly
+to $z$. Consequently throughout the contributing segments,
+\[
+    \chi(x)^2\frac{|u-\Phi(x)|}{g(x)}
+        =\big(\chi(z(u))^2+o(1)\big)|x-z(u)|.
+\]
+This estimate also covers segments starting in the support
+and leaving it, by uniform continuity of the cutoff. Segments
+missing the support have zero contribution. Integrating gives
+\eqref{localized}, since the total squared displacement is
+$O(s_n^2)$.
+\end{proof}
+
+Let $F_n^K,Q_n^K$ refer to $U_n+s_nY$ and let $K^{(s)}$ denote
+the law of $sY$ in this section only. The new variables still
+satisfy a transport bound with constant $C+\|Y\|_2$. The
+quantity
+\[
+        Z_n(u)=(Q_n^K(u)-Q_n(u))/s_n
+\]
+has uniformly integrable squares. Indeed for any $T>0$,
+\[
+  \int_0^1(|Z_n|-T)_+^2\,du\le\E(|Y|-T)_+^2
+\]
+by monotone coupling compared with the given noise coupling.
+This also gives uniform integrability over $W_2$-compact
+families by uniform integrability of their second moments.
+
+Choose $0\le\chi_R\le1$ smooth, equal to one on $[-R,R]$
+and zero outside $[-R-1,R+1]$, and put $w_R=\chi_R/\sqrt g$.
+The preceding estimate and Cauchy--Schwarz give
+\begin{equation}\label{truncate}
+ R_n(K)=\|w_R D_n\|_2^2-
+    \|w_R(F_n^K-\Phi)/s_n\|_2^2 + o_{n\to\infty;R}(1)
+                                      + O(\epsilon_R),
+\end{equation}
+with $\epsilon_R\to0$. In fact the tail of the difference
+of the two squared displacements is bounded by the $L^2$
+norm of $Z_n$ on $|z|>R$ times $2C+\|Y\|_2$.
+The individual normalized costs need not have small tails.
+
+\subsection{Passing to the Fourier side}
+
+For fixed $R$ we have in $L^2(dx)$
+\[
+     w_R(F_n^K-\Phi)/s_n=(w_R D_n)*K^{(s_n)}+o(1).
+\]
+To see this, $\|\Phi*K^{(s)}-\Phi\|_\infty\le
+\frac12 s^2\|g'\|_\infty\E Y^2$ since the noise is centered.
+The commutator of convolution with multiplication by $w_R$
+has norm on $D_n$ at most
+$s_n\|w_R'\|_\infty\E|Y|\,\|D_n\|_2$.
+With $\widehat f(t)=\int e^{\ii tx} f(x)\,dx$, let
+$\nu_{n,R}$ be the image under $t\mapsto s_n|t|$ of
+\[
+           |\widehat{w_R D_n}(t)|^2\,\frac{dt}{2\pi}.
+\]
+It follows from \eqref{truncate} and Plancherel that
+\begin{equation}\label{cutoffformula}
+ R_n(K)=\int (1-|\widehat K|^2)\,d\nu_{n,R}
+                     +o_{n\to\infty;R}(1)+O(\epsilon_R).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{generalresult}]
+Select a further subsequence on which the original normalized
+cost converges to $A$. For each positive integer $R$ extract
+diagonally so $\nu_{n,R}$ converges weakly on the compactification
+$[0,\infty]$ to $\nu_R$, of mass at most $A$ by
+\eqref{localized}. Along $R\to\infty$ extract another weak
+limit $\bar\nu$ on this compactification. There is no mass
+at infinity. Indeed a Gaussian of variance $t>0$ has multiplier
+$1-e^{-t\xi^2}$ in \eqref{cutoffformula}, continuous up to
+infinity with value one there. The triangle inequality bounds
+the absolute response by $2C\sqrt t+t$. Passing to the two
+limits and then letting $t\downarrow0$ proves the assertion.
+
+For general $K$ the multiplier is bounded, continuous at each
+finite argument and zero at zero. Its possible discontinuity
+at infinity causes no difficulty. Insert a continuous cutoff
+vanishing above $2B$ and equal to one below $B$. The upper
+limit of the removed mass in the two successive limits is
+at most $\bar\nu([B,\infty])$ by the closed-set inequality.
+Letting $B\to\infty$ proves \eqref{generalformula} with the
+restriction of $\bar\nu$ to $(0,\infty)$. Uniformity follows
+from finite nets since
+\[
+ |R_n(K)-R_n(K')|
+       \le(2C+\|Y\|_2+\|Y'\|_2) W_2(K,K')
+\]
+by coupling the perturbations. For Gaussian noise the limiting
+response is analytic in the variance on the right half-plane.
+Its limit at positive infinity gives the total mass.
+Uniqueness of the Laplace transform for the image under
+$\xi\mapsto \xi^2$ proves uniqueness of $\nu$.
+\end{proof}
+
+\section{The marked minima of the characteristic gap}
+
+Return to the normalized sums and \eqref{base}. Only a second
+moment is used in the frequency analysis. The rate hypothesis
+itself can of course imply more integrability.
+
+\begin{lemma}\label{pack}
+The bound \eqref{weak} holds and $D(w)>0$ for $w\ne0$.
+There is $\eta>0$ such that each component of $\{D<\eta\}$
+is a bounded interval with a unique minimum $w$, and on that
+component
+\[
+  D(w)+\tfrac12 z^2\le D(w+z)\le D(w)+z^2.
+\]
+There is $c_0>0$ such that for every $H\ge1$ the first
+coordinates of points of $\mathcal A_n$ at heights at most
+$H$, together with zero, are $c_0H^{-\beta}$-separated.
+\end{lemma}
+\begin{proof}
+For every integer $m\ge1$,
+\begin{equation}\label{char}
+ |\ph(w)|^m\le e^{-mw^2/2}+C m^{-\beta}|w|
+\end{equation}
+by testing a coupling at frequency $\sqrt m\,w$. Sending $m$
+to infinity excludes nonzero zeros of $D$. At large $|w|$
+with $D(w)<1/2$ take $m=\lfloor1/D(w)\rfloor$. The left side
+of \eqref{char} stays bounded below by a positive constant.
+This gives \eqref{weak}.
+
+For an independent copy $X'$ put $Y=X-X'$. Then
+$D(w)=\E(1-\cos(wY))$ and
+\[
+ 0\le 2-D''(w)\le T^2D(w)+2\E[Y^2\1_{\{|Y|>T\}}].
+\]
+First take $T$ large and then $\eta$ small so $1\le D''\le2$
+on the indicated open set. Strong convexity and boundedness
+there give the component assertions. For distinct minimum
+points $w,z$ in this set, possibly including zero, $|w-z|$
+is bounded below by a fixed constant. Indeed
+$\sqrt{D(w-z)}\le\sqrt{D(w)}+\sqrt{D(z)}$ by the triangle
+inequality for $e^{\ii wY}-1$ in $L^2$. If $|w-z|$ is small
+enough, the same inequality gives $D<\eta_0$ throughout the
+interval between them, where $D''\ge1$ on $\{D<\eta_0\}$ and
+$\eta<\eta_0/4$. Strict convexity precludes two minima there.
+By \eqref{weak} and positivity away from zero,
+$D(w-z)\gg |w-z|^{-1/\beta}$ on this range. If both heights
+are at most $H$, then $D(w-z)\le4H/n$, proving separation.
+\end{proof}
+
+All estimates persist for configuration limits. In particular
+there is subsequential compactness by a diagonal extraction on
+bounded boxes, with no multiplicities or coincident first
+coordinates at finite heights. Equivalently one can use local
+weak compactness of counting measures and the separation
+on each larger box. Lowering $\eta$ makes no change on bounded
+height ranges for large $n$. For $H,B\ge1$ separation implies
+\begin{equation}\label{weightedpack}
+  \sum_{h\le H}\xi^{-2}\ll H^{2\beta},\qquad
+  \sum_{\substack{h\le H\\\xi>B}}\xi^{-2}\ll H^\beta/B .
+\end{equation}
+Here and below the sums refer to the indicated configuration.
+The first follows by comparison with the positive multiples
+of the spacing. For the second, count points on successive
+dyadic intervals starting at $B$. Hence, uniformly for $v$ in
+a compact subset of $(0,\infty)$, the measures
+\[
+       2v^{2\beta}\sum_{(\xi,h)}\xi^{-2} e^{-vh}
+                                \delta_{v^{-\beta}\xi}
+\]
+have bounded mass and uniformly vanishing tails both near zero
+and at infinity. For the first tail, a small $\xi$ forces
+$1+h\gg \xi^{-1/\beta}$. All these claims follow by summing
+\eqref{weightedpack} over unit height ranges with the exponential
+weight. They hold with any fixed polynomial factor in $h$ as well.
+
+\begin{lemma}\label{criterion}
+The strict bound \eqref{strong} holds if and only if all
+subsequential configurations are empty.
+\end{lemma}
+\begin{proof}
+A point with limiting first coordinate $\xi>0$ and finite
+height gives a sequence of positive frequencies tending to
+infinity with bounded $w^{1/\beta}D(w)$. Conversely suppose
+$w_j\to\infty$ and $w_j^{1/\beta}D(w_j)$ stays bounded.
+With $n_j=\lfloor w_j^{1/\beta}\rfloor$, the minimum point of
+the component containing $w_j$ differs from $w_j$ by
+$O(n_j^{-1/2})$. Its scaled location tends to one and its
+height stays bounded. Extract a limit containing such a point.
+\end{proof}
+
+\section{Identifying the response measure of a sum}\label{packets}
+
+For $D_n=(F_n-\Phi)/s_n$ with $F_n$ the distribution function
+of $S_n$, the global Fourier transform is particularly simple.
+The difference of the distribution functions is integrable by
+the first moments. Integration by parts gives
+\begin{equation}\label{Fourier}
+  \widehat{D_n}(t)=
+       \frac{e^{-t^2/2}-\ph(t/\sqrt n)^n}{\ii s_n t}
+                         \qquad(t\ne0).
+\end{equation}
+
+\begin{lemma}[Shape at a minimum]\label{shape}
+Uniformly over $w\in\mathcal C$ with $nD(w)$ bounded and
+$z$ in a fixed bounded interval,
+\[
+       \ph(w+z/\sqrt n)^n=\ph(w)^n e^{-z^2/2}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Set $\theta=e^{\ii wX}\overline{\ph(w)}/|\ph(w)|$.
+Then $\E\theta=|\ph(w)|$ and
+$\E|\theta-1|^2=2(1-|\ph(w)|)=O(1/n)$. Stationarity of
+$|\ph|^2$ gives $\Im\E X\theta=0$. Since $\E X=0$,
+\[
+ |\Re\E X\theta|\le\frac{T}{2}\E|\theta-1|^2+
+       \big(\E[X^2\1_{\{|X|>T\}}]\big)^{1/2}
+                        \big(\E|\theta-1|^2\big)^{1/2}.
+\]
+Thus $\E X\theta=o(n^{-1/2})$, and truncation also gives
+$\E X^2\theta=1+o(1)$. Taylor expansion with the remainder
+controlled by truncating the second moment yields
+\[
+  \frac{\ph(w+z/\sqrt n)}{\ph(w)}
+                  =1-z^2/(2n)+o(1/n)
+\]
+uniformly as asserted. Take the $n$th power.
+\end{proof}
+
+Define the finite measures
+\[
+         \mu_n=2\sum_{(\xi,h)\in\mathcal A_n}
+                        \xi^{-2} e^{-h}\delta_\xi .
+\]
+
+\begin{proposition}[A local energy formula]\label{localenergy}
+For any smooth compactly supported weight $w_0$ on $\R$ and
+any smooth function $f$ compactly supported in $(0,\infty)$,
+\[
+ \int_\R f(s_n|t|)|\widehat{w_0D_n}(t)|^2\,\frac{dt}{2\pi}
+          =\left(\int_\R |w_0|^2 g^2\,dx\right)
+                                      \int f\,d\mu_n+o(1).
+\]
+\end{proposition}
+\begin{proof}
+By polarization it suffices to treat $f=|b_0|^2$ for smooth
+$b_0$ supported in an interval $[\delta,M]\subset(0,\infty)$.
+Let $P_n$ have Fourier multiplier $b_0(s_n|t|)$.
+Its convolution kernel is $s_n^{-1}k(\cdot/s_n)$ with
+$k$ rapidly decreasing. Therefore
+\[
+   \|P_n(w_0D_n)-w_0 P_nD_n\|_2
+   \le s_n\|w_0'\|_\infty\|D_n\|_2\int |x k(x)|\,dx=o(1).
+\]
+We can use \eqref{Fourier} before localization. On the given
+band $|s_n t|\ge\delta$, so the denominator is harmless. The
+normal term is negligible in $L^2$, as is the contribution
+from $D(t/\sqrt n)\ge\eta$ since the band length is polynomial
+and the decay exponential.
+
+Consider one of the remaining components, allowing negative
+minimum points by reflection. Write $t=\sqrt n\,w+z$, and
+put $h=nD(w)$ and $\zeta_w=w n^{-\beta}$. We have
+\[
+             |\ph(t/\sqrt n)|^{2n}\le e^{-h-z^2/2}.
+\]
+All contributing centers have $\delta/2\le|\zeta_w|\le2M$ for
+large $n$ by the bounded component widths. The $L^2$ contribution
+squared from heights above $H$ tends uniformly to zero as
+$H\to\infty$ by this Gaussian estimate and the polynomial count
+in Lemma~\ref{pack}. At bounded heights there are boundedly many
+centers. Each component then contains every fixed bounded range
+of $z$ for large $n$, by the upper quadratic estimate or the global
+bound $D''\le2$. By Lemma~\ref{shape} and the preceding tail
+bound, $P_nD_n$ can be replaced in $L^2$ by
+\begin{equation}\label{wave}
+ g(x)\sum_w
+   \frac{-b_0(|\zeta_w|)\ph(w)^n}{\ii\zeta_w}
+                              e^{-\ii\sqrt n\,wx}
+\end{equation}
+with an error whose upper limit goes to zero as $H\to\infty$.
+The sum uses both signs of the centers in the enlarged band
+of height at most $H$. This follows by inverse transforming
+the translates of $e^{-z^2/2}$, extending them to the whole
+line with arbitrarily small Gaussian tail error.
+
+Multiply \eqref{wave} by $w_0$ and square its $L^2$ norm.
+The cross terms tend to zero by the Riemann--Lebesgue lemma,
+since distinct carrier frequencies at bounded height separate
+by a constant times $s_n^{-1}$. On the diagonal
+$|\ph(w)|^{2n}=(1-h/n)^n=e^{-h}+o(1)$ uniformly there.
+The two signs give the factor two. Sending $H\to\infty$
+proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{profile} and \eqref{energy}]
+Suppose $\mathcal A_n\to\mathcal A$ along the given subsequence.
+The bounds \eqref{weightedpack} give weak convergence of
+$\mu_n$ to
+\[
+       \mu=2\sum_{(\xi,h)\in\mathcal A}\xi^{-2}e^{-h}\delta_\xi .
+\]
+Apply the compactification argument of Theorem~\ref{generalresult}
+on any further subsequence. By Proposition~\ref{localenergy},
+for every fixed $R$ the restriction of the intermediate limit
+$\nu_R$ to $(0,\infty)$ is
+$(\int\chi_R^2 g)\mu$. Letting $R\to\infty$ identifies
+$\nu=\mu$. Every further subsequence thus has the same limit
+in \eqref{generalformula}, proving the assertion at $v=1$.
+
+For integers $m,n$ the change of configuration is exactly
+\[
+    (\xi,h)\longmapsto ((m/n)^{-\beta}\xi,(m/n)h)
+\]
+since the components defining the centers do not depend on $n$.
+For any $m/n\to v>0$ this gives convergence to the transformed
+limit and hence \eqref{energy}. Continuity of the limiting
+formula follows from \eqref{weightedpack} by truncation. Applying
+this argument to all convergent sequences of parameters in
+compact sets, and using the Lipschitz estimate in the proof of
+Theorem~\ref{generalresult}, proves the uniform assertions.
+\end{proof}
+
+In particular we have the full-sequence approximation
+\begin{equation}\label{noseq}
+       R_n(K)=\int(1-|\widehat K|^2)\,d\mu_n+o(1).
+\end{equation}
+Indeed failure would persist along a subsequence admitting a
+limiting configuration. The argument also permits $K$ to vary
+in a fixed $W_2$-compact family.
+
+\section{Reading the arithmetic data from one curve}
+
+\begin{proof}[Proof of the inversion in Theorem~\ref{inverse}]
+For $K_c$ the factor in parentheses in \eqref{energy} is
+\[
+  1-(1-z)_+^6(1+3z+z^2)^2,\qquad z=c\xi v^{-\beta}.
+\]
+It is smooth apart from $v_\xi$. Its first five derivatives
+are continuous there. The sixth derivative has right minus left
+jump $-25\cdot 6!(\beta/v_\xi)^6$, because
+$1-z=(\beta/v_\xi)(v-v_\xi)+O((v-v_\xi)^2)$.
+Multiplying by the prefactor in \eqref{energy} gives precisely
+the coefficient in \eqref{jump}.
+
+To justify summing in distributions, restrict $v$ to
+$[l,r]\subset(0,\infty)$. On either smooth side the derivatives
+of the factor of orders up to seven are uniformly bounded there.
+Indeed it is constant for $z>1$ and the derivatives of $z$
+are bounded by constants times $z$ for $z\le1$ on this interval.
+The absolute values of the differentiated summands are thus
+bounded by
+\[
+           C_{l,r}\xi^{-2}(1+h^7)e^{-lh}.
+\]
+The same bound with a changed constant controls the single
+jump mass of each summand in the interval. These bounds are
+summable by \eqref{weightedpack}. Hence termwise differentiation
+gives a locally bounded density plus the asserted atomic part.
+There is one point of the configuration for each atom, by
+separation. Recovery by the formula following the theorem gives
+injectivity. Subsequence compactness now proves the converse
+convergence statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+If \eqref{strong} holds, Lemma~\ref{criterion} and
+\eqref{profile} give the second assertion, which implies the
+third. If \eqref{strong} fails, take a nonempty limiting
+configuration. Its response curve at $K_c$ is nonconstant by
+\eqref{jump}. Evaluating at two fixed $v$ with different values
+gives two subsequential limits of the original sequence.
+
+For Gaussians let $\mu_v$ be the measure with points
+$v^{-\beta}\xi$ and masses $2v^{2\beta}e^{-vh}/\xi^2$ from
+this same configuration. These measures cannot all coincide.
+A single positive atom transported over the continuum of $v$
+would otherwise force a finite measure to have uncountably many
+positive atoms. Fix $v_1,v_2$ with different measures. The
+difference of their integrals against $1-e^{-t\xi^2}$ is analytic
+for $\Re t>0$ and not identically zero by uniqueness of the
+Laplace transform. Its positive real zeros are discrete, proving
+the last assertion.
+\end{proof}
+
+\begin{corollary}[Compact observation windows]\label{windows}
+Under \eqref{base}, fix $c>0$, a compact family $\mathcal K$
+of centered laws in $W_2$, a compact interval $I\subset(0,\infty)$
+and $\epsilon>0$. There are finitely many $v_1,\ldots,v_J>0$,
+a tolerance $\delta>0$ and $N$ such that, for $n,m\ge N$,
+\begin{align*}
+ \max_{j\le J}|R_{\lfloor n v_j\rfloor}(K_c)
+             -R_{\lfloor m v_j\rfloor}(K_c)|&<\delta\\
+ \Longrightarrow\quad
+ \sup_{v\in I,\,K\in\mathcal K}
+ |R_{\lfloor nv\rfloor}(K)-R_{\lfloor mv\rfloor}(K)|&<\epsilon.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Otherwise take successively the first $j$ positive rationals
+in a fixed enumeration and tolerance $1/j$ with $m,n\ge j$.
+We may increase the lower size threshold so all floors are
+positive. Extract limiting configurations for both sequences.
+Their limiting curves at $K_c$ agree on the rationals, hence
+everywhere. Theorem~\ref{inverse} makes the configurations equal
+and forces the displayed supremum to tend to zero.
+\end{proof}
+
+This compactness result does not specify how densely to sample
+the observation curve. It allows comparison of responses at a
+common prescribed accuracy without differentiating finite data.
+
+\section{Quantitative comparison from finitely many observations}
+\label{finitewindow}
+
+The derivative formula also gives a quantitative result with
+no numerical differentiation of the input. We state it for
+limiting curves. The constants are uniform on the family of
+configurations with the separation in Lemma~\ref{pack} for
+fixed $c_0,\beta$. This includes comparisons between different
+summand laws having this same separation bound.
+
+\begin{theorem}[Finite observations]\label{finite}
+Fix $c>0$, $0<l<r<\infty$ and a second moment bound $B_0$.
+Choose an integer $N>3\beta+|\beta-1|+6$. For a large integer
+$T$ take
+\[
+  \Delta=T^{-N},\qquad \mathcal V_T=\Delta\Z\cap[1/T,4T].
+\]
+Let $\mathcal A,\mathcal B$ be two such configurations. Suppose
+\begin{equation}\label{sampling}
+ \max_{v\in\mathcal V_T}
+ |\mathcal R_{\mathcal A}(v;K_c)
+          -\mathcal R_{\mathcal B}(v;K_c)|\le e^{-100T}.
+\end{equation}
+Every point of either configuration with
+\begin{equation}\label{visible}
+       2/T\le v_\xi\le2T,\qquad v_\xi h\le T
+\end{equation}
+has a partner in the other configuration within $e^{-3T}$
+in both $\xi$ and $h$. The partners are unique and the matching
+is consistent in both directions. Moreover,
+\begin{equation}\label{stability}
+ \sup_{l\le v\le r,\,K}
+ |\mathcal R_{\mathcal A}(v;K)
+          -\mathcal R_{\mathcal B}(v;K)|\ll T^{-\beta},
+\end{equation}
+where $K$ ranges over centered noise laws of second moment
+at most $B_0$. The constants and the threshold for $T$ depend
+only on the fixed parameters.
+\end{theorem}
+
+Thus polynomially many values at exponentially small tolerance
+give a logarithmic modulus in the tolerance. The exponents in
+the sampling rule are chosen for a short proof. No optimality
+is asserted. The result concerns the limiting curves and does
+not supply a rate of convergence to those curves.
+
+\begin{proof}
+Constants in polynomial bounds below depend only on the fixed
+parameters. For $1/T\le v\le4T$ remove points of height $>T^3$.
+The error is at most $e^{-T^2/2}$ for large $T$ by
+\eqref{weightedpack}. Among retained points of either configuration
+in this window the knot locations $v_\xi$ are separated by at least
+\[
+             c_1 T^{-3\beta-|\beta-1|}
+\]
+within that configuration, by differentiating $\xi=v_\xi^\beta/c$.
+No separation between the two configurations is assumed.
+
+Fix a knot $x=v_\xi$ satisfying \eqref{visible} for $\mathcal A$
+and write $b_T=T\Delta$. In $[x-8b_T,x+8b_T]$ there is no other
+retained knot from $\mathcal A$, and at most one from $\mathcal B$.
+If there is a knot $y$ of $\mathcal B$ with $|y-x|\le3b_T$,
+use two sampling intervals at distances $[4b_T,5b_T]$ to the
+left and right of $x$. Otherwise use distances $[b_T,2b_T]$.
+Each interval contains $T$ consecutive grid points. The only
+knots between them are $x$ and, in the first case, $y$.
+
+On each of these intervals the difference of the truncated curves
+is given by an analytic function. Continue the formula on that
+side to $|z-x|\le T^{-4}$ by keeping each choice of branch in
+\eqref{spline} fixed, with the positive real branch for powers
+of $z$. Each continuation is bounded by a polynomial in $T$.
+Indeed $\Re z>0$, and whenever the polynomial correction is
+used we have $\xi\ll T^\beta$ and $|z^{-\beta}|\ll T^\beta$.
+For the remaining terms there is just the constant multiplier
+one. The inverse square weights at retained heights have polynomial
+sum by \eqref{weightedpack}. This argument also gives locally
+uniform convergence of the continued series.
+
+Both continuations have modulus at most $e^{-60T}$ on
+$|z-x|\le b_T$ for all large $T$. To verify this, use the Taylor
+polynomial at $x$ of degree $T-1$. Its error within $6b_T$
+is bounded by a polynomial times $(6b_T T^4)^T$ by the Cauchy
+estimate. This is at most $e^{-110T}$ eventually. On the chosen
+$T$ nodes the values of the polynomial are therefore bounded by
+$3e^{-100T}$ by \eqref{sampling}. Lagrange interpolation has sum
+of absolute basis values on $|z-x|\le b_T$ at most
+\[
+       \sum_{j=0}^{T-1}
+       \frac{(7T)^{T-1}}{j!\,(T-1-j)!}
+                    =\frac{(14T)^{T-1}}{(T-1)!}<e^{6T}
+\]
+for large $T$. These estimates give the assertion.
+
+On subtracting the two continuations, the term at a knot $y$
+of height $k$ changes, up to sign, by
+\[
+ J_{y,k}(z)=2c^2(z/y)^{2\beta}e^{-zk}
+          (1-(y/z)^\beta)^6(1+3(y/z)^\beta+(y/z)^{2\beta})^2 .
+\]
+Thus $|J_{x,h}-J_{y,k}|\le2e^{-60T}$ on the smaller disk,
+taking the second function to be zero if the second knot is
+absent from between the sampling intervals. For real
+$|z-x|\le b_T$ and $|y-x|\le3b_T$ this expression for $J_{y,k}$
+has size comparable to
+$e^{-xk}|z-y|^6/x^6$, since $k\le T^3$. At $z=x+b_T/2$ the
+first function has size at least $e^{-2T}$ by \eqref{visible}.
+Hence the partner must exist and $e^{-xk}\ge e^{-3T}$.
+At $z=x$ the first function vanishes. We conclude that
+$|x-y|\le e^{-8T}$ after absorbing polynomial factors.
+At $z=x+b_T/2$ replacing $y$ by $x$ in $J_{y,k}$ costs at most
+a polynomial times $e^{-8T}$ by differentiation. Dividing by
+the common factor, which is bounded below by an inverse polynomial,
+now gives $|e^{-zh}-e^{-zk}|\le e^{-7T}$. Taking logarithms
+and using $e^{-xk}\ge e^{-3T}$ and $xh\le T$ gives
+$|h-k|\le e^{-3T}$. The change from knot to frequency also
+gives the claimed accuracy. Uniqueness and consistency follow
+from the polynomial separation at retained heights, since all
+visible points and possible close partners have height at most
+$T^3$.
+
+There are polynomially many matched points, by spacing.
+On $[l,r]$ their total error in \eqref{energy} is exponentially
+small since the characteristic functions are uniformly Lipschitz
+with constant at most $\sqrt{B_0}$ and the matched frequencies
+are bounded above and below by powers of $T$ times constants.
+For unmatched points with $v_\xi<2/T$ the height is at least
+a positive constant times $T$ by separation from zero.
+For $v_\xi>2T$ the large-frequency tail in \eqref{weightedpack}
+gives $O(T^{-\beta})$. Finally, if $v_\xi h>T$ and
+$j\le h<j+1$, then $\xi>c^{-1}(T/(j+1))^\beta$.
+The sum of inverse squares over this range is
+$O((j+1)^{2\beta}T^{-\beta})$ by spacing, also when the
+frequency threshold is small by the same dyadic count.
+Summing against $e^{-lj}$ proves \eqref{stability}.
+\end{proof}
+
+\section{A finite-sample error bound}\label{quantitative}
+
+We give a quantitative version of \eqref{noseq} which does
+not assume a transport estimate as input. The moment condition
+has slack. This permits a proof by truncation, including the
+perturbation in \eqref{jitter}. For fixed parameters write
+$A_n\lesssim_{\log} b_n$ if $|A_n|\le C b_n(1+\log n)^C$
+for some constant $C$.
+
+\begin{theorem}\label{polyrate}
+Let $a>1$. Suppose $X$ has the Gaussian moments of all integer
+orders less than $a+2$, has a finite moment of order $p>2a+2$,
+and satisfies \eqref{weak}. Put $r_0=\lceil a+2\rceil$,
+$b_n=n^{(a+2-r_0)/2}$ and write $\kappa_{r_0}$ for the
+cumulant of that order. Then
+\begin{equation}\label{unperturbed}
+ \frac{W_2^2(S_n,\gamma)}{s_n^2}
+ = b_n^2\frac{\kappa_{r_0}^2(r_0-1)!}{(r_0!)^2}
+        +\mu_n((0,\infty))+O_{\log}(n^{-\delta_0}),\qquad
+ \delta_0=\min\{1/4,(p-2a-2)/4\}.
+\end{equation}
+Here $O_{\log}$ has the same convention as $\lesssim_{\log}$.
+For any $q>2$, uniformly over centered $K$ with a bounded
+$q$th absolute moment,
+\begin{equation}\label{perturbed}
+ R_n(K)=\int(1-|\widehat K|^2)\,d\mu_n
+       +O_{\log}(n^{-\delta}),\qquad
+ \delta=\min\{\delta_0,a(q-2)/4\}.
+\end{equation}
+For $K_c$ one may take $\delta=\delta_0$.
+\end{theorem}
+
+Indeed the density in \eqref{jitter} is $O((1+|t|)^{-4})$
+by two integrations by parts. Take $q=2+1/a<3$.
+The unperturbed formula is included to make the treatment of
+the two costs simultaneous. The power saving and the noise
+observable are the objectives here. We make no assertion that
+this moment condition gives the exact threshold for
+\eqref{base}.
+
+\subsection{Truncation and the tilted primitive}
+
+Write $s=s_n$ and $L=\log n$ in this proof, with $n$ sufficiently
+large. Replace $X$ by $X^{(n)}=X\1_{\{|X|\le\sqrt n/L\}}$
+and $Y$ by its truncation at $1/(sL)$ recentered to mean
+zero, denoted by $Y^{(n)}$. Write $\widetilde U$ for the sum
+of $n$ independent truncated summands divided by $\sqrt n$,
+plus $sY^{(n)}$. We include the case $Y=0$.
+The cost in $W_2$ of the replacements divided by $s$ is at
+most $O_{\log}(n^{-\delta})$. For $X$ the centered part is
+bounded before division by $s$ by
+$\|X-X^{(n)}\|_2\lesssim_{\log}n^{-(p-2)/4}$. The change
+of mean is at most
+$\sqrt n\,\E|X-X^{(n)}|\lesssim_{\log} n^{-(p-2)/2}$.
+For $Y$ the corresponding scaled bound is
+$O_{\log}(s^{(q-2)/2})$.
+
+Use $\widetilde D=(F_{\widetilde U}-\Phi)/s$ and abbreviate
+the characteristic functions of $X^{(n)},Y^{(n)}$ by
+$\ph_n,\psi_n$. For $z=t-\ii\lambda$, $t,\lambda$ real,
+integration by parts gives
+\[
+  \widehat{e^{\lambda\,\cdot}\widetilde D}(t)
+      =\frac{e^{-z^2/2}-\ph_n(z/\sqrt n)^n\psi_n(sz)}
+                      {\ii s z},
+\]
+with the removable value at zero. Define
+\begin{align}
+  H_n(x)&=-\frac{b_n\kappa_{r_0}}{r_0!}\,
+                \operatorname{He}_{r_0-1}(x),\notag\\
+  P_n(x)&=H_n(x)+
+     \sum_w \frac{-\ph(w)^n\psi_n(\xi_w)}{\ii\xi_w}
+                    e^{-\ii\sqrt n\,w x},\quad
+                      \xi_w=w n^{-\beta}.\label{pn}
+\end{align}
+Here $\operatorname{He}_j g=(-1)^j g^{(j)}$.
+The sum uses both signs of the nonzero centers with
+$nD(w)\le A_1 L$ and $|\xi_w|\le n^2$.
+The fixed constant $A_1$ will be large enough. This is a
+real function by conjugacy.
+
+\begin{lemma}\label{tilt}
+For every fixed $A>0$, uniformly for $|\lambda|\le A\sqrt L$,
+\begin{equation}\label{weighted}
+   \|e^{\lambda\,\cdot}(\widetilde D-gP_n)\|_2
+            \lesssim_{\log} e^{\lambda^2/2} n^{-1/4}.
+\end{equation}
+The same estimate without the factor $n^{-1/4}$ holds for
+$e^{\lambda\,\cdot}\widetilde D$.
+\end{lemma}
+
+\begin{proof}
+We detail the estimates so that tilted tails need no
+smooth density hypothesis. If $|z|\le A_2\sqrt L$ for a fixed
+$A_2$, then
+\begin{equation}\label{lowtilt}
+ n\log\ph_n(z/\sqrt n)
+  =-\frac{z^2}{2}+s b_n\frac{\kappa_{r_0}(\ii z)^{r_0}}{r_0!}
+       + O_{\log}(s |z| n^{-1/2}).
+\end{equation}
+In fact $p>r_0$ and truncation changes each cumulant of order
+$j\le r_0$ by $O_{\log}(n^{-(p-j)/2})$, by the moment
+polynomials. After multiplication by $n$ the resulting error
+is $O_{\log}(|z| n^{1-p/2})$. The Taylor remainder through
+order $r_0$ is bounded by a constant times
+$n|z/\sqrt n|^{\min(p,r_0+1)}$ since
+$|zX^{(n)}/\sqrt n|\le A_2/\sqrt L$. These estimates give
+\eqref{lowtilt}, including the factor $|z|$. Also
+$\psi_n(sz)=1+O(s^2|z|^2)$ in this range. On exponentiating
+and dividing by $\ii s z$, the low-frequency contribution is
+the transform of $e^{\lambda\,\cdot}gH_n$ up to
+$O_{\log}(e^{\lambda^2/2} n^{-1/2})$ in $L^2$ on the window.
+
+We record a global majorant for the other frequencies:
+\begin{equation}\label{tiltmajor}
+ |\ph_n((t-\ii\lambda)/\sqrt n)|^n
+       \le C e^{\lambda^2/2}\exp(-c_2 nD(t/\sqrt n))
+\end{equation}
+with a positive constant $c_2$. The normalizing factor of the
+exponential tilt, to power $n$, is bounded by $C e^{\lambda^2/2}$
+by \eqref{lowtilt}. In the tilted probability the weight relative
+to the truncated probability is bounded below by a fixed positive
+constant. Expressing the squared-modulus deficit with two
+independent copies and restricting both to the event of no
+truncation bounds it below by a fixed multiple of
+$D(t/\sqrt n)-4\Pr(|X|>\sqrt n/L)$. The discarded probability
+times $n$ tends to zero. This proves \eqref{tiltmajor}.
+The noise factor is bounded uniformly because
+$s|\lambda Y^{(n)}|\le 2A/\sqrt L$.
+
+Around a retained nonzero center write $t=\sqrt n\,w+u$,
+$z'=u-\ii\lambda$, with $|u|\le A_3\sqrt L$. We claim
+\begin{equation}\label{hightilt}
+ \ph_n(w+z'/\sqrt n)^n
+ =\ph(w)^n e^{-(z')^2/2}
+                \big(1+O_{\log}(n^{-1/4})\big).
+\end{equation}
+With $\theta$ as in Lemma~\ref{shape},
+$\E X\theta$ is real and by H\"older
+\[
+ |\E X\theta|\le\|X\|_p\|1-\Re\theta\|_{p/(p-1)}
+             \lesssim_{\log}n^{-1+1/p}.
+\]
+The bound uses $1-\Re\theta\le2$ and its first moment
+$O(L/n)$. Cauchy--Schwarz gives
+$\E X^2\theta=1+O_{\log}(n^{-1/2})$ since $p>4$.
+Replacing $X$ by $X^{(n)}$ in the oscillatory moments of
+orders $j=0,1,2$ changes them by at most
+$O_{\log}(n^{-(p-j)/2})$, uniformly in $w$.
+In the Taylor expansion of $\ph_n(w+z'/\sqrt n)/\ph(w)$
+the remainder after the quadratic term is
+$O_{\log}(n^{-3/2})$. Thus its logarithm times $n$ is
+$-(z')^2/2+O_{\log}(n^{-1/2+1/p})$.
+This proves \eqref{hightilt}.
+
+On this window the noise factor differs from $\psi_n(\xi_w)$
+by $O_{\log}(s)$, by the first moment and the truncated support.
+Replacing $1/(s z)$ by $1/\xi_w$ incurs relative error
+$O_{\log}(s)$ by separation from zero. The resulting tilted
+Gaussian is exactly the transform of the term of $gP_n$
+at $w$, multiplied in space by $e^{\lambda x}$.
+
+Here are the summation details. The zero window and the
+retained windows are disjoint for large $n$ by Lemma~\ref{pack}.
+For a component other than the zero component,
+$|t|\gg\sqrt n\,|w|$ throughout, after reducing $\eta$
+if necessary. This follows from the uniform width bound
+$O(\sqrt\eta)$ in the original frequency and separation from
+zero. By \eqref{tiltmajor} its squared integral after division
+by $s z$ is at most
+\[
+       C e^{\lambda^2}\xi_w^{-2} e^{-2c_2 nD(w)} .
+\]
+The portion with $|u|>A_3\sqrt L$ gains a factor
+$O(e^{-c_3 A_3^2L})$ for some $c_3>0$. By
+\eqref{weightedpack} the discarded heights contribute at most
+$O(e^{\lambda^2} n^{-2})$ for sufficiently large $A_1$,
+and the discarded positions $|\xi_w|>n^2$ contribute the
+same order. The zero component outside a sufficiently large
+window is negligible by the quadratic gap there, allowing for
+$s^{-2}$. Outside all components one integrates an exponential
+in $-n$ times $e^{\lambda^2}/(s^2t^2)$ away from the zero
+window. The Gaussian term itself outside the zero window is
+bounded in the same way using its Gaussian decay.
+These arguments allow $A_3$ and the low window width to be
+chosen sufficiently large, and $A_2$ to include the low window
+and the permitted tilts.
+
+Inside retained windows the squared errors from
+\eqref{hightilt} are summable with bound
+$O_{\log}(e^{\lambda^2}n^{-1/2})$ by
+\eqref{weightedpack}. In extending the approximating Gaussians
+from their windows to the full line, the sum of absolute
+coefficients is $O_{\log}(1)$ by spacing and a harmonic sum up
+to $n^2$. Thus the extensions cost arbitrarily small inverse
+powers of $n$ times $e^{\lambda^2/2}$ by increasing the fixed
+window widths. Plancherel proves \eqref{weighted}. The same
+coefficient bound and the fixed degree of $H_n$ give the last
+assertion by completing the square in $e^{2\lambda x}g(x)^2$.
+\end{proof}
+
+\subsection{Returning to the transport distance}
+
+\begin{proof}[Proof of Theorem~\ref{polyrate}]
+Take $R=A\sqrt L$ with $A$ sufficiently large. On $[j,j+1]$
+choose the tilt $\lambda=j$ in Lemma~\ref{tilt}. Multiplying
+the squared estimate by
+$\sup_{j\le x\le j+1}e^{-2jx}/g(x)$ gives
+\[
+ \int_j^{j+1}\frac{|\widetilde D-gP_n|^2}{g}\,dx
+      \lesssim_{\log} n^{-1/2}\exp(-j^2/2+|j|+1).
+\]
+We use the lemma with a slightly larger constant to cover all
+intervals meeting $[-R,R]$. Summing gives a weighted norm error
+$O_{\log}(n^{-1/4})$.
+
+We justify the approximation of the quadratic cost by this
+weighted norm at the required precision. For $|x|\le R$ and
+$|u-x|\le L^{-1}$ the tilt $\lambda=x$ gives
+\[
+  \int_{x-L^{-1}}^{x+L^{-1}}|\widetilde D(u)|^2\,du
+                          \lesssim_{\log}g(x)^2 .
+\]
+Here $g(u)\asymp g(x)$ on the integrating interval.
+Put $b=|F_{\widetilde U}(x)-\Phi(x)|/g(x)$. By monotonicity
+the discrepancy has magnitude at least $b g(x)/2$ on an
+interval to the right in the positive case and to the left
+in the negative case, of length $\min(c_4 b,L^{-1})$
+for an absolute $c_4>0$. Hence
+$b^2\min(c_4 b,L^{-1})\lesssim_{\log}s^2$ and
+$b\lesssim_{\log}s^{2/3}$ uniformly. The inverse normal
+quantiles between these distribution values are therefore
+within $O_{\log}(s^{2/3})$ of $x$ and their densities differ
+from $g(x)$ by a relative $O_{\log}(s^{2/3})$. To see this,
+first use the comparability of $g$ on the interval of radius
+$L^{-1}$, then the explicit logarithmic derivative of $g$.
+
+For any distribution function $F$ of finite second moment
+the exact squared transport cost to $\gamma$ is
+\begin{equation}\label{triangle}
+  2\int_\R\int_{\min(F(x),\Phi(x))}^{\max(F(x),\Phi(x))}
+                             |x-z(u)|\,du\,dx .
+\end{equation}
+This follows by integrating first along the segment from
+$z(u)$ to the other quantile. The preceding density estimate
+shows that on $|x|\le R$ the inner integral times two for
+$\widetilde U$ equals
+\[
+       \frac{s^2\widetilde D(x)^2}{g(x)}
+                     (1+O_{\log}(s^{2/3})).
+\]
+
+Outside this interval, only segments with an endpoint of
+magnitude at least $R$ can contribute. By \eqref{lowtilt}
+at $\lambda=\pm R$, and the noise bound, the probability of
+this event under quantile coupling is $O(e^{-R^2/2})$.
+The truncated variables $\widetilde U$ have uniformly bounded
+fourth moments. This follows for the sum by the fourth moment
+expansion and the small truncated mean, and for the noise by
+its bounded scaled support. Thus Cauchy--Schwarz bounds the
+exterior contribution to \eqref{triangle} by $O(e^{-R^2/4})$.
+Taking $A$ large makes this $O(s^2 n^{-1})$.
+
+Combining these estimates and extending $g|P_n|^2$ to the
+whole line by the coefficient bound gives
+\[
+       s^{-2}W_2^2(\widetilde U,\gamma)
+         =\int_\R g |P_n|^2\,dx+O_{\log}(n^{-1/4}),
+\]
+since $s^{2/3}=n^{-a/3}$. Off-diagonal products in this last
+integral are smaller than every inverse polynomial in total,
+as are products of a nonzero frequency with the polynomial
+$H_n$. Indeed distinct frequencies are separated by at least
+a constant times $s^{-1}L^{-\beta}$, and the Fourier transforms
+of $g$ times fixed polynomials have Gaussian decay with a
+polynomial factor. The polynomial norm is given by Hermite
+orthogonality. For the other diagonal terms
+\[
+ |\ph(w)|^{2n}= e^{-nD(w)}(1+O(L^2/n)).
+\]
+Replacing $\psi_n$ by $\widehat K$ costs
+$O_{\log}(n^{-\delta})$ in the sum. One way to see this is
+to bound their difference by
+$|\xi_w|\E|Y-Y^{(n)}|$ and use the harmonic coefficient
+bound on the retained range. The omitted frequencies and
+heights have negligible total mass by \eqref{weightedpack}.
+We have proved the expansion with arithmetic term
+$\int|\widehat K|^2\,d\mu_n$. Its boundedness and the initial
+truncation estimate allow us to return to the original variables
+with the same $O_{\log}(n^{-\delta})$ control on the scaled
+square. First take $Y=0$ and then subtract the two expansions.
+\end{proof}
+
+\subsection{Comparing actual samples}
+
+We can now apply Theorem~\ref{finite} before taking a limit.
+For uniformity consider standardized summand laws satisfying
+the moment equalities of Theorem~\ref{polyrate} and, for fixed
+$M_0,c_5>0$,
+\begin{equation}\label{class}
+  \E|X|^p\le M_0,\qquad
+  D(w)\ge c_5\min\{|w|^2,|w|^{-1/\beta}\}\qquad(w\ne0).
+\end{equation}
+Every fixed law in that theorem admits such constants by
+positivity off zero and the expansion at zero. All bounds in
+Lemmas~\ref{pack} and \ref{tilt} and Theorem~\ref{polyrate}
+are uniform in this class. In particular the choice of $\eta$
+uses only the uniform second moment tail bound for $X-X'$.
+
+\begin{corollary}[A finite-sample inverse bound]\label{empirical}
+Take $p>2a+2$ and $\delta_0$ as in
+Theorem~\ref{polyrate}. In Theorem~\ref{finite} set
+$T=\lfloor\delta_0\log(n)/300\rfloor$. For two laws in
+\eqref{class}, distinguish their statistics by primes. Suppose
+\[
+  \max_{v\in\mathcal V_T}
+      |R_{\lfloor nv\rfloor}(K_c)
+          -R'_{\lfloor nv\rfloor}(K_c)|\le n^{-\delta_0/2}.
+\]
+For sufficiently large $n$, each point in either of the
+actual configurations $\mathcal A_n,\mathcal A'_n$ satisfying
+\eqref{visible} has a unique partner in the other within
+$e^3 n^{-\delta_0/100}$ in both coordinates. For every $q>2$
+and fixed $B_1$ we also have
+\[
+ \sup_{\substack{l\le v\le r\\ \E|Y|^q\le B_1,\ \E Y=0}}
+    |R_{\lfloor nv\rfloor}(\law(Y))
+      -R'_{\lfloor nv\rfloor}(\law(Y))|
+                \ll (\log n)^{-\beta} .
+\]
+Thus a number of scalar comparisons polynomial in $\log n$
+controls both the scaled frequency data on the indicated region
+and the other perturbations. The observation here is a population
+transport cost, with no assumption that it can be estimated to
+this accuracy from a single draw.
+\end{corollary}
+\begin{proof}
+With $m=\lfloor nv\rfloor$ the prediction in
+\eqref{perturbed} at $m$ equals
+$\mathcal R_{\mathcal A_n}(m/n;K)$ exactly. For $K_c$ the
+approximation error on $1/T\le v\le4T$ is
+$O_{\log}(n^{-\delta_0})$. The derivative of the predicting
+function on the slightly larger interval $[1/(2T),5T]$ is
+bounded by a polynomial in $T$, by \eqref{weightedpack} and
+boundedness of $z(B^2)'(z)$ on the real axis. Replacing $m/n$
+by $v$ costs $O_{\log}(1/n)$. Thus \eqref{sampling} holds
+since $e^{-100T}\ge n^{-\delta_0/3}$. Apply
+Theorem~\ref{finite} to the two actual configurations. The proof
+there gives a unique match even at the enlarged tolerance
+$e^3 n^{-\delta_0/100}$ by polynomial separation. For the other
+laws apply \eqref{stability} on $[l/2,2r]$ directly at $m/n$,
+then use \eqref{perturbed} with their common moment bound.
+\end{proof}
+
+\section{Two signs and a dense set of derivative jumps}\label{gold}
+
+Let $\rho=(1+\sqrt5)/2$, $\sigma=\sqrt{1+\rho^2}$ and
+$X=(\epsilon+\rho\epsilon')/\sigma$ with independent fair signs.
+Take $a=2$. This example has a known unperturbed profile
+\cite{CLT}. We give the perturbed profile and show how the
+regularity of the curve changes. Write
+\[
+  \Lambda=\left\{\frac{\pi}{\sigma}(j+\rho k,k-\rho j):
+                                    (j,k)\in\Z^2\right\},
+  \qquad
+  \mathcal A_*=\{(x,y^2):(x,y)\in\Lambda,\ x>0\}.
+\]
+Define
+\[
+   P_K(v)=\frac{\kappa_4^2}{96}+
+     2v\sum_{\substack{(x,y)\in\Lambda\\ x>0}}
+                \frac{e^{-v y^2}}{x^2}
+                      |\widehat K(x/\sqrt v)|^2,
+        \qquad \kappa_4=-2(1+\rho^4)/\sigma^4 .
+\]
+
+\begin{proposition}\label{goldthm}
+For centered noise $K$ with a finite absolute moment of order
+$5/2$, and $Y\sim K$ independent,
+\[
+     n^2 W_2^2(S_n+n^{-1}Y,\gamma)
+                    =P_K(n)+O_{\log}(n^{-1/4}).
+\]
+Every profile $P_K$ has multiplicative period $\rho^2$. The
+difference $P_{\delta_0}-P_{K_c}$ has least multiplicative
+period $\rho^2$ for every $c>0$, as does $P_{K_c}$. Both
+are $C^5$ but are not $C^6$ on any nonempty open interval.
+\end{proposition}
+\begin{proof}
+For $\ph(w)=\cos(w/\sigma)\cos(\rho w/\sigma)$ the gap $D(w)$
+is comparable to the squared distance from $w(1,\rho)/\sigma$
+to $\pi\Z^2$. For the point corresponding to $(x,y)$ this
+squared distance is $(w-x)^2+y^2$, and
+\[
+          xy=\pi^2(k^2-jk-j^2)/\sqrt5
+\]
+is bounded away from zero off the origin. This proves
+\eqref{weak}, and the moments through three agree by symmetry
+and normalization. For $|y|$ sufficiently small the local
+minimum point is $x+O(|y|^3)$, with gap $y^2+O(y^4)$.
+Indeed in these coordinates the gap is the squared distance
+plus a fourth-order remainder with first derivatives of order
+three, and the second derivative in $w$ tends to two. The
+nearest lattice point is unique in this small neighborhood.
+Conversely all sufficiently low minima arise this way.
+
+The map $(j,k)\mapsto(k,j+k)$ sends $(x,y)$ to
+$(\rho x,-y/\rho)$, proving periodicity. The configurations
+$\{(x/\sqrt n,ny^2):x>0\}$ have the same uniform separation
+at bounded heights as in Lemma~\ref{pack}, by the product
+bound applied to differences. For heights $\le A_1\log n$,
+the actual scaled locations and heights differ from these by
+$O_{\log}(n^{-2})$ and $O_{\log}(n^{-1})$, respectively.
+Using a cutoff twice as large for matching the two lists
+avoids any ambiguity at the upper boundary. The remaining
+tails are $O(n^{-2})$ by taking $A_1$ sufficiently large.
+The weighted sum changes by $O_{\log}(n^{-1})$ by
+\eqref{weightedpack}, the Lipschitz bound on $\widehat K$
+and separation from zero. Theorem~\ref{polyrate} proves the
+displayed approximation.
+
+The unperturbed profile is analytic for $v>0$ by local uniform
+convergence in $\Re v>0$. The difference of profiles is
+$\mathcal R_{\mathcal A_*}(v;K_c)$. Its fifth and lower
+derivatives converge locally uniformly by the estimates in
+the proof of \eqref{jump}. Its sixth derivative has nonzero
+jumps at the dense set
+$\{c^2x^2:(x,y)\in\Lambda,\ x>0\}$. In fact the distributional
+seventh derivative has atoms there and thus cannot be the
+derivative of a continuous sixth derivative on any interval.
+
+If $r>1$ is a multiplicative period of either perturbed curve,
+its knot set is preserved by multiplication by $r$. Consequently
+multiplication by $\sqrt r$ preserves $\Z+\rho\Z$ bijectively.
+Such a positive multiplier is an algebraic integer unit, since
+it and its reciprocal belong to this ring. There is no such
+unit $z$ with $1<z<\rho$. Its conjugate $z'$ satisfies
+$|z'|=1/z$, so for $z=j+k\rho$,
+$|k|\sqrt5=|z-z'|\le z+1/z<\rho+1/\rho=\sqrt5$.
+This forces $k=0$, a contradiction. This proves least
+periodicity.
+\end{proof}
+
+\begin{corollary}[Reading ideal norms]\label{zeta}
+In each half-open interval of length $2\log\rho$ in $\tau=\log v$
+the atoms of the seventh derivative of $P_{K_c}(e^\tau)$
+correspond bijectively to the nonzero integral ideals of
+$\mathcal O=\Z[\rho]$. The atom indexed by $I$ has mass
+\begin{equation}\label{idealmass}
+       \frac{36000}{64} c^2
+       \exp\left(-\frac{\pi^4 c^2}{5}\,[\mathcal O:I]^2\right).
+\end{equation}
+Thus one limiting curve at any fixed $c>0$ specifies all
+Dirichlet coefficients of the Dedekind zeta function of
+$\mathbb Q(\sqrt5)$ by multiplicities of jump sizes.
+\end{corollary}
+\begin{proof}
+The unperturbed profile is analytic, so the atoms have the
+opposite sign from \eqref{jump}. Changing to log time
+multiplies the jump of the sixth derivative by $v_\xi^6$
+since lower derivatives are continuous. Use $\beta=1/2$,
+$v_\xi=c^2x^2$ and $h=y^2$ to obtain \eqref{idealmass}
+with $[\mathcal O:I]$ replaced by $|j^2+jk-k^2|$.
+
+For completeness $\mathcal O$ is the ring of integers.
+An irrational integer in the field has the form
+$(a+b\sqrt5)/2$ with integral trace $a$, rational $b$ and
+$5b^2\in\Z$, so $b$ is integral. Integrality of the norm
+gives equal parity. Conversely $\rho$ is integral.
+The absolute norm is Euclidean, since rounding both coefficients
+of a quotient in the basis $1,\rho$ gives remainder coordinates
+$r,s$ of magnitude at most $1/2$ with $|r^2+rs-s^2|\le3/4$.
+Every ideal is therefore principal. The index of $(j+k\rho)$
+is the absolute norm by the determinant of multiplication.
+All its positive generators differ by powers of $\rho$ by
+the unit calculation above. The corresponding knots differ
+by powers of $\rho^2$, which proves the asserted bijection.
+\end{proof}
+
+The multiplicities concern the exact limiting function. Formula
+\eqref{idealmass} decays exponentially in the squared norm, so
+recovering high norms would require very high resolution.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=10cm,y=18cm,font=\small]
+\foreach \y in {1.65,1.70,1.75,1.80}
+  \draw[ink!17] (0,\y) node[left,ink] {$\y$} --(1,\y);
+\draw[ink] (0,1.845)--(0,1.625)--(1,1.625);
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+ \draw[ink] (\x,1.625)--(\x,1.621) node[below] {$\lab$};
+\draw[orange!80!black,dashed] (.698158,1.625)--(.698158,1.832);
+\node[anchor=east,orange!70!black] at (.69,1.822) {norm one};
+\draw[sea,very thick] plot coordinates {
+ (0.0000000,1.7899783) (0.0083333,1.7928470) (0.0166667,1.7955374) (0.0250000,1.7980425) (0.0333333,1.8003554) 
+ (0.0416667,1.8024700) (0.0500000,1.8043808) (0.0583333,1.8060828) (0.0666667,1.8075714) (0.0750000,1.8088429) 
+ (0.0833333,1.8098941) (0.0916667,1.8107222) (0.1000000,1.8113253) (0.1083333,1.8117019) (0.1166667,1.8118513) 
+ (0.1250000,1.8117733) (0.1333333,1.8114683) (0.1416667,1.8109374) (0.1500000,1.8101822) (0.1583333,1.8092050) 
+ (0.1666667,1.8080086) (0.1750000,1.8065965) (0.1833333,1.8049726) (0.1916667,1.8031415) (0.2000000,1.8011084) 
+ (0.2083333,1.7988788) (0.2166667,1.7964590) (0.2250000,1.7938556) (0.2333333,1.7910758) (0.2416667,1.7881271) 
+ (0.2500000,1.7850176) (0.2583333,1.7817557) (0.2666667,1.7783504) (0.2750000,1.7748109) (0.2833333,1.7711467) 
+ (0.2916667,1.7673677) (0.3000000,1.7634842) (0.3083333,1.7595067) (0.3166667,1.7554458) (0.3250000,1.7513125) 
+ (0.3333333,1.7471180) (0.3416667,1.7428734) (0.3500000,1.7385903) (0.3583333,1.7342801) (0.3666667,1.7299545) 
+ (0.3750000,1.7256250) (0.3833333,1.7213032) (0.3916667,1.7170009) (0.4000000,1.7127295) (0.4083333,1.7085007) 
+ (0.4166667,1.7043256) (0.4250000,1.7002157) (0.4333333,1.6961820) (0.4416667,1.6922353) (0.4500000,1.6883864) 
+ (0.4583333,1.6846456) (0.4666667,1.6810231) (0.4750000,1.6775287) (0.4833333,1.6741720) (0.4916667,1.6709621) 
+ (0.5000000,1.6679077) (0.5083333,1.6650173) (0.5166667,1.6622988) (0.5250000,1.6597596) (0.5333333,1.6574069) 
+ (0.5416667,1.6552472) (0.5500000,1.6532865) (0.5583333,1.6515304) (0.5666667,1.6499838) (0.5750000,1.6486513) 
+ (0.5833333,1.6475366) (0.5916667,1.6466431) (0.6000000,1.6459736) (0.6083333,1.6455301) (0.6166667,1.6453141) 
+ (0.6250000,1.6453265) (0.6333333,1.6455677) (0.6416667,1.6460372) (0.6500000,1.6467342) (0.6583333,1.6476569) 
+ (0.6666667,1.6488033) (0.6750000,1.6501704) (0.6833333,1.6517548) (0.6916667,1.6535525) (0.7000000,1.6555586) 
+ (0.7083333,1.6577679) (0.7166667,1.6601745) (0.7250000,1.6627719) (0.7333333,1.6655530) (0.7416667,1.6685102) 
+ (0.7500000,1.6716355) (0.7583333,1.6749200) (0.7666667,1.6783548) (0.7750000,1.6819301) (0.7833333,1.6856360) 
+ (0.7916667,1.6894621) (0.8000000,1.6933976) (0.8083333,1.6974314) (0.8166667,1.7015522) (0.8250000,1.7057483) 
+ (0.8333333,1.7100079) (0.8416667,1.7143190) (0.8500000,1.7186694) (0.8583333,1.7230469) (0.8666667,1.7274391) 
+ (0.8750000,1.7318337) (0.8833333,1.7362183) (0.8916667,1.7405808) (0.9000000,1.7449088) (0.9083333,1.7491902) 
+ (0.9166667,1.7534132) (0.9250000,1.7575660) (0.9333333,1.7616371) (0.9416667,1.7656151) (0.9500000,1.7694892) 
+ (0.9583333,1.7732486) (0.9666667,1.7768831) (0.9750000,1.7803826) (0.9833333,1.7837377) (0.9916667,1.7869391) 
+ (1.0000000,1.7899783)
+};
+\foreach \x/\y in {0.0422694/1.8231092,0.1241620/1.8306878,0.2081708/1.8162765,0.2914939/1.7833689,0.3755208/1.7399489,0.4580279/1.6981855,0.5418057/1.6675451,0.6247484/1.6567009,0.7078123/1.6681559,0.7916516/1.6991931,0.8745538/1.7406252,0.9582119/1.7815493}
+  \fill[ink] (\x,\y) circle [radius=1.6pt];
+\node[anchor=south west,ink] at (0,1.847) {scaled cost above the cumulant term, in thousandths};
+\node[below,ink] at (.5,1.593) {phase $\{\log n/(2\log\rho)\}$};
+\end{tikzpicture}
+\caption{Perturbation with $c=1/5$. The curve is
+$1000(P_{K_c}-0.015)$ over one period. The points use direct
+quadrature at twelve even sample sizes from 878 to 2120.
+The dashed line marks the location associated with the ideal
+of norm one in Corollary~\ref{zeta}. The jump is in a high
+derivative and does not give a visible corner in the curve.}
+\label{fig:gold}
+\end{figure}
+
+\paragraph{A numerical check.}
+For $c=1/5$ one can compute the perturbed cost without locating
+any frequency minima. If $F$ is the distribution function of
+the perturbed symmetric sum, the scaled cost is
+\[
+  n^2\left(2+\frac{10c^2}{n^2}
+                   -4\int_0^\infty g(\Phi^{-1}(F(x)))\,dx\right).
+\]
+Indeed the covariance with the normal quantile is
+$\int_\R g(\Phi^{-1}(F(x)))\,dx$ by integrating
+$\int_{F(x)}^1\Phi^{-1}(u)\,du$ over thresholds, using zero
+normal mean on the negative half-line. The characteristic
+function of the perturbed sum vanishes outside $[-n/c,n/c]$.
+The program \texttt{check\_probe.py} uses sine inversion with
+the normal contribution subtracted analytically, then quadrature
+in $x$. The two grids use frequency steps $\pi/96$ and $\pi/192$
+and truncate the displayed integral at $48$ and $96$.
+\[
+\begin{array}{rrrr}
+\toprule
+ n&\text{first grid}&\text{second grid}& P_{K_{1/5}}(n)\\\midrule
+ 32&0.01727087&0.01726714&0.01664591\\
+ 128&0.01695138&0.01695037&0.01680242\\
+ 512&0.01671003&0.01670976&0.01667474\\
+ 2048&0.01676492&0.01676487&0.01675623\\
+\bottomrule
+\end{array}
+\]
+The entries are floating point illustrations with truncation.
+The separate program \texttt{check\_signs.py} uses atomic
+quantiles for two-point noise. Neither computation is used in
+the proofs.
+
+\paragraph{Scope.}
+The marked data describe the locations and heights of the
+low minima. They need not recover the law of $X$. All rates
+here concern the real line and quadratic transport. This
+research draft was prepared with OpenAI Codex for mathematical
+review. Authorship, priority and the arguments require independent
+assessment.
+
+\begin{thebibliography}{9}
+\bibitem{Bobkov} S. G. Bobkov.
+\href{https://doi.org/10.1007/s10959-017-0770-4}{Central limit
+theorem and Diophantine approximations}.
+\emph{J. Theoret. Probab.} 31 (2018), 2390--2411.
+\bibitem{Ding} Y. Ding and J. Niles-Weed.
+\href{https://arxiv.org/abs/2206.06452}{Asymptotics of smoothed
+Wasserstein distances in the small noise regime} (2022).
+\bibitem{CLT} R. Gounder and S. Schmidt.
+\href{https://github.com/Kohze/polynomial-rates-exact-transport/releases/tag/v1.0.0}{Polynomial rates and exact costs in the multivariate central
+limit theorem}. Preprint, December 2026.
+\bibitem{Cancel} R. Gounder and S. Schmidt.
+\href{https://github.com/Kohze/wasserstein-cancellation/releases/tag/v1.0.0}{Cancellation across Wasserstein orders in the central limit
+theorem}. Preprint, December 2026.
+\end{thebibliography}
+\end{document}

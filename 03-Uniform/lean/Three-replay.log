@@ -1,0 +1,16 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+197298df8235cac54a71ce3fe1276250d7f54d8f4bef81f8040941ec65ed1014 Three.lean
+lean -j3 -DwarningAsError=true -o 03-Uniform\lean\build\Three.olean Three.lean
+'FiniteTail.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTail.example_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+8.0 seconds
+leanchecker -v --fresh Three
+replaying Three with --fresh
+
+147.0 seconds
+Kernel replay passed.

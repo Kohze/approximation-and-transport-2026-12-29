@@ -1,0 +1,26 @@
+﻿{'states': 33333, 'blocks': 162, 'deletions': 20318, 'joins': 33233, 'pieces': 32851, 'steps': 7829, 'balanced': 382, 'traces': 100, 'zero z': 40, 'positive z': 60}
+{'states': 58656, 'blocks': 320, 'deletions': 35152, 'joins': 58456, 'pieces': 57707, 'steps': 14279, 'balanced': 749, 'traces': 200, 'zero z': 81, 'positive z': 119}
+{'states': 90194, 'blocks': 490, 'deletions': 54508, 'joins': 89894, 'pieces': 88742, 'steps': 21555, 'balanced': 1152, 'traces': 300, 'zero z': 123, 'positive z': 177}
+{'states': 117666, 'blocks': 646, 'deletions': 71346, 'joins': 117266, 'pieces': 115749, 'steps': 28057, 'balanced': 1517, 'traces': 400, 'zero z': 167, 'positive z': 233}
+{'states': 144700, 'blocks': 807, 'deletions': 87486, 'joins': 144200, 'pieces': 142326, 'steps': 34567, 'balanced': 1874, 'traces': 500, 'zero z': 209, 'positive z': 291}
+{'states': 169147, 'blocks': 961, 'deletions': 101983, 'joins': 168547, 'pieces': 166326, 'steps': 40707, 'balanced': 2221, 'traces': 600, 'zero z': 242, 'positive z': 358}
+{'states': 189070, 'blocks': 1115, 'deletions': 113983, 'joins': 188370, 'pieces': 185829, 'steps': 45570, 'balanced': 2541, 'traces': 700, 'zero z': 276, 'positive z': 424}
+{'states': 209726, 'blocks': 1266, 'deletions': 126539, 'joins': 208926, 'pieces': 206052, 'steps': 50535, 'balanced': 2874, 'traces': 800, 'zero z': 313, 'positive z': 487}
+{'states': 232087, 'blocks': 1430, 'deletions': 139682, 'joins': 231187, 'pieces': 227973, 'steps': 56392, 'balanced': 3214, 'traces': 900, 'zero z': 346, 'positive z': 554}
+{'states': 258695, 'blocks': 1586, 'deletions': 155832, 'joins': 257695, 'pieces': 254111, 'steps': 62881, 'balanced': 3584, 'traces': 1000, 'zero z': 387, 'positive z': 613}
+{'states': 289059, 'blocks': 1744, 'deletions': 174375, 'joins': 287959, 'pieces': 283992, 'steps': 70013, 'balanced': 3967, 'traces': 1100, 'zero z': 429, 'positive z': 671}
+{'states': 316203, 'blocks': 1889, 'deletions': 190779, 'joins': 315003, 'pieces': 310675, 'steps': 76489, 'balanced': 4328, 'traces': 1200, 'zero z': 473, 'positive z': 727}
+{'states': 334806, 'blocks': 2051, 'deletions': 201527, 'joins': 333506, 'pieces': 328843, 'steps': 81451, 'balanced': 4663, 'traces': 1300, 'zero z': 502, 'positive z': 798}
+{'states': 363380, 'blocks': 2232, 'deletions': 218734, 'joins': 361980, 'pieces': 356939, 'steps': 88407, 'balanced': 5041, 'traces': 1400, 'zero z': 538, 'positive z': 862}
+{'states': 387839, 'blocks': 2386, 'deletions': 233246, 'joins': 386339, 'pieces': 380956, 'steps': 94465, 'balanced': 5383, 'traces': 1500, 'zero z': 578, 'positive z': 922}
+{'states': 418472, 'blocks': 2537, 'deletions': 252156, 'joins': 416872, 'pieces': 411110, 'steps': 101436, 'balanced': 5762, 'traces': 1600, 'zero z': 623, 'positive z': 977}
+{'states': 445827, 'blocks': 2710, 'deletions': 268583, 'joins': 444127, 'pieces': 437979, 'steps': 108162, 'balanced': 6148, 'traces': 1700, 'zero z': 663, 'positive z': 1037}
+{'states': 473981, 'blocks': 2868, 'deletions': 285684, 'joins': 472181, 'pieces': 465653, 'steps': 114717, 'balanced': 6528, 'traces': 1800, 'zero z': 703, 'positive z': 1097}
+{'states': 500180, 'blocks': 3034, 'deletions': 301556, 'joins': 498280, 'pieces': 491390, 'steps': 121000, 'balanced': 6890, 'traces': 1900, 'zero z': 738, 'positive z': 1162}
+{'states': 525281, 'blocks': 3208, 'deletions': 316492, 'joins': 523281, 'pieces': 516017, 'steps': 127166, 'balanced': 7264, 'traces': 2000, 'zero z': 778, 'positive z': 1222}
+{'states': 554308, 'blocks': 3358, 'deletions': 333874, 'joins': 552208, 'pieces': 544576, 'steps': 134265, 'balanced': 7632, 'traces': 2100, 'zero z': 813, 'positive z': 1287}
+{'states': 585432, 'blocks': 3518, 'deletions': 353056, 'joins': 583232, 'pieces': 575217, 'steps': 141330, 'balanced': 8015, 'traces': 2200, 'zero z': 856, 'positive z': 1344}
+{'states': 607507, 'blocks': 3677, 'deletions': 366017, 'joins': 605207, 'pieces': 596850, 'steps': 146862, 'balanced': 8357, 'traces': 2300, 'zero z': 895, 'positive z': 1405}
+{'states': 627925, 'blocks': 3829, 'deletions': 377836, 'joins': 625525, 'pieces': 616821, 'steps': 152267, 'balanced': 8704, 'traces': 2400, 'zero z': 932, 'positive z': 1468}
+{'states': 652685, 'blocks': 3985, 'deletions': 392899, 'joins': 650185, 'pieces': 641133, 'steps': 158117, 'balanced': 9052, 'traces': 2500, 'zero z': 970, 'positive z': 1530}
+All ideal traces passed. {'states': 652685, 'blocks': 3985, 'deletions': 392899, 'joins': 650185, 'pieces': 641133, 'steps': 158117, 'balanced': 9052, 'traces': 2500, 'zero z': 970, 'positive z': 1530}

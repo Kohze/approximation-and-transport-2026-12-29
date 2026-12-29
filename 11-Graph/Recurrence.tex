@@ -1,0 +1,911 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Recurrence and logarithmic frequencies}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Recurrence and logarithmic frequencies}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\clu}{\mathcal C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Recurrence and logarithmic frequencies\\[4pt] of successive minima\par}
+\end{center}
+
+\begin{abstract}
+For a rationally independent direction we keep every limiting trajectory
+of the normalized successive minima in logarithmic time, together
+with every subsequential limit of their empirical path laws. We
+characterize these pairs by finite directed graphs with explicit error
+bounds in both directions. The collection of pairs is compact. Any law
+in the closed convex hull of the empirical limits can be made the
+unique limit while retaining the entire set of recurrent trajectories.
+With maximal recurrence, every nonempty compact connected family of
+invariant laws on admissible trajectories occurs. We give a polynomial
+approximation algorithm in fixed dimension for ordinary and uniform
+exponents jointly with finitely many logarithmic means.
+\end{abstract}
+
+\section{What is lost by taking extrema?}
+
+Write $\Delta=\{0\le x_1\le\cdots\le x_d,\ \sum x_i=1\}$, $d\ge2$,
+and use $\tv(x,y)=\frac12\sum|x_i-y_i|$. For a unit vector $u$
+with rationally independent coordinates consider the logarithms
+$L_u(q)$ of the successive minima of
+\[
+ \{z\in\R^d: |z|\le1,\quad |z\cdot u|\le e^{-q}\}
+                     \quad\text{relative to }\Z^d .
+\]
+By Roy's correspondence \cite{royPGN,royTop} one may replace $L_u$
+up to bounded additive error by a proper $d$-system $P$. Conversely
+every such $P$ represents a direction. A system on a half-line has
+ordered nonnegative entries of sum $q$ and locally finitely many
+linear pieces. One entry rises at speed one at a time. At each change
+the new moving value is at most the old terminal value. This last
+rule allows a change to a higher index only at equality.
+Properness means $P_1(q)\to\infty$, equivalent here to independence
+by the first minimum.
+
+Use logarithmic time and the curve $f(t)=e^{-t}P(e^t)$.
+Since $f'=e_i-f$ on a moving piece, $f$ is $1$-Lipschitz in $\tv$.
+Extend it constantly to the left. Let $\X$ be the compact space of
+all $1$-Lipschitz curves $\R\to\Delta$, with shift
+$\theta_s f(t)=f(s+t)$ and metric
+\[
+ D(f,g)=\sup_{t\in\R}e^{-|t|}\tv(f(t),g(t)).
+\]
+Compactness follows by local uniform convergence and diagonal
+extraction. Use the Wasserstein distance $W_1$ with cost $D$ for
+probabilities on $\X$, and Hausdorff distance on compact sets in
+either space. Pair distances are maxima.
+
+\begin{equation}\label{data}
+ \Om(f)=\Acc_{s\to\infty}\theta_s f,\qquad
+ \clu(f)=\Acc_{T\to\infty}
+       \frac1T\int_0^T\delta_{\theta_s f}\,\dd s .
+\end{equation}
+The data are unchanged by altering the extension or replacing $P$
+by another representative, since translated paths then approach one
+another locally uniformly. Thus these are data of $u$. They also
+give the same limits obtained directly from $e^{-t}L_u(e^t)$
+in the ambient space of continuous curves with local uniform
+convergence. Each set in \eqref{data} is nonempty compact connected,
+as an intersection of nested compact connected tail closures.
+The first is shift invariant and every measure in the second is
+invariant and supported on the first, by translating the averaging
+interval and discarding a bounded initial part.
+
+For $1\le i<d$ let $S_i(x)=\sum_{j\le i}x_j$. In the usual
+subspace notation \cite[Proposition 3.1]{royBest} we recover both
+families of exponents,
+\begin{equation}\label{expo}
+ a_i=\min_{g\in\Om}S_i(g(0))=\frac1{1+\omega_{d-1-i}},\qquad
+ p_i=\max_{g\in\Om}S_i(g(0))=\frac1{1+\pp_{d-1-i}} .
+\end{equation}
+Here $\omega_{j-1}$ uses rational $j$-planes $V$ of covolume
+$H(V)\le X$ with $H(V)\operatorname{dist}(u,V)\le X^{-w}$,
+taking the supremum of $w$ for arbitrarily large $X$.
+The hatted exponent requires the inequalities for all large $X$.
+The convention for infinity is reciprocal zero.
+
+Retaining the paths also gives the limiting ranges of averages of
+$\Phi(f(t),f(t+s_1),\ldots,f(t+s_m))$ for continuous $\Phi$ and
+any fixed lags. Extrema need not predict even the average of $S_1$.
+For example, we shall obtain the same maximal recurrence with
+any interval of limiting averages in $[0,1/d]$.
+
+\paragraph{Relation to previous work.}
+Roy \cite[Theorem 7.1 and Section 8]{royTop} approximates normalized
+configuration sets by self-similar systems and proves compactness
+results for spectra. The finite graph in the December research
+note \cite{net} already approximates joint exponents in polynomial
+time at fixed dimension. We use its logarithmic levels and replace
+the rule for small entries by one simultaneous reset, implemented
+by successive legal moves. Two further ingredients are essential
+here. Every edge receives a duration whose cumulative error stays
+bounded for arbitrarily long paths. The subsequent gluing preserves
+arbitrarily long windows across changes of scale, even when some
+limiting coordinates vanish. Throughout, periodicity refers to the
+normalized curve in logarithmic time.
+
+\section{Main statements}
+
+For a compact invariant set $Y\subset\X$ write $\Inv(Y)$ for the
+invariant probabilities supported on it. Let $\A$ be the compact
+space of curves which, on every bounded interval, are uniform
+limits of normalized finite $d$-system segments. Translation
+preserves this condition by rescaling systems. It allows ties and
+zero coordinates. All $\Om(f)$ are contained in $\A$.
+
+\begin{theorem}[Unrestricted laws]\label{full}
+For each nonempty compact connected $C\subset\Inv(\A)$ there exists
+a rationally independent direction with
+\[
+                   \Om(f)=\A,\qquad \clu(f)=C .
+\]
+\end{theorem}
+
+\begin{theorem}[Preserving recurrence]\label{convex}
+The space $\J_d$ of pairs in \eqref{data} is compact. For
+$(Y,C)\in\J_d$ and any nonempty compact connected subset $C'$ of
+the closed convex hull of $C$, one has $(Y,C')\in\J_d$.
+In particular for every $\nu$ in that hull there are periodic
+systems whose entire trajectory orbits tend to $Y$ and whose
+period laws tend to $\nu$.
+\end{theorem}
+
+The graph theorem below characterizes $\J_d$ itself and gives a
+quantitative version. It is important that the graph used to exhibit
+recurrence is also used to test the laws. Taking separate
+approximations to two projections need not supply this compatibility.
+
+\section{The finite model}\label{model}
+
+Choose $b>1$, an integer $H\ge1$ and a time radius $R>0$.
+A vertex $(x,g)$ consists of a nonincreasing list of integer deficits
+$H\ge x_1\ge\cdots\ge x_d=0$ and a distinguished value $g<H$
+in that list. Put
+\[
+  w(x)=(b^{-x_i})_i,\qquad Z(x)=\sum w_i(x),\qquad v(x)=w(x)/Z(x).
+\]
+The guard $g$ records the level just reached by the moving entry.
+Choose any deficit $j$ in $x$ with $j\ge g$.
+\begin{itemize}
+\item For $j>0$, replace one such deficit by $j-1$ and sort.
+The new guard is $j-1$.
+\item For $j=0$, leave one zero, add one to all other deficits,
+capping them at $H$, and set the guard to zero. Call this an advance.
+\end{itemize}
+A departure $j=x_1$ will be called a bottom edge. There are at most
+$N=d\binom{H+d-1}{d-1}$ vertices with outdegree at most $d$.
+Write $\alpha_e=1$ for an advance, zero otherwise.
+
+Give the edge $e:x\to y$ the duration
+\begin{equation}\label{roof}
+ \tau_e=\alpha_e\log b+\log Z(y)-\log Z(x).
+\end{equation}
+After sorting, $w(x)\le b^{\alpha_e}w(y)\le b w(x)$ coordinatewise,
+with at least one strict increase. Thus $0<\tau_e\le\log b$.
+Interpolate linearly in time between $v(x)$ and $v(y)$.
+The distance between the endpoints is at most $1-e^{-\tau_e}$
+by coordinatewise domination before normalization. The resulting
+path belongs to $\X$ for any bi-infinite walk. Every $dH+1$ successive
+edges include an advance since every other step decreases the sum of
+deficits by one. In particular every closed walk has duration
+$A\log b$ with $A\ge1$ advances.
+
+\paragraph{Finite memory.}
+Choose an integer $r$ so that
+\begin{equation}\label{radius}
+ \lfloor r/(dH+1)\rfloor\log b-\log d\ge R .
+\end{equation}
+Then $r$ edges cover time at least $R$, by telescoping
+\eqref{roof}. Form the graph with vertices admissible words of
+$2r$ consecutive edges and transitions given by overlapping words
+of length $2r+1$. A transition plays the central edge of its word
+with its original time and interpolation. Keep any strongly connected
+subgraph $B$ containing a transition playing a bottom edge. Write
+$Y_B$ for all curves from bi-infinite walks in $B$, including
+arbitrary shifts of time. This is compact by the positive minimum
+duration and compactness of the walk space. Define
+\[
+ \B_{b,H,R}=\{(Y_B,C):\ \varnothing\ne C\subset\Inv(Y_B)
+                          \text{ compact and connected}\}.
+\]
+The dependence on the chosen $r$ is implicit. This is a finite
+list of allowed first components, each with a compact family of
+second components.
+
+\begin{theorem}[Graph characterization]\label{graph}
+With $\eta=\log b+(d-1)b^{-H}$, every element of $\J_d$ lies
+within $3\eta+e^{-R}$ of a graph pair. Every graph pair lies
+within $3\eta$ of an actual pair. In particular a pair belongs to
+$\J_d$ if and only if it can be approximated arbitrarily closely
+by graph pairs with $\eta+e^{-R}\to0$.
+\end{theorem}
+
+The graph is finite although $Y_B$ and $\Inv(Y_B)$ need not be.
+Section~\ref{compute} describes how to replace both by finite nets.
+The much smaller base graph suffices for joint queries involving
+only extrema and averages at a single time.
+
+\section{The clock and the small coordinates}\label{clock}
+
+\begin{lemma}\label{projection}
+Every proper system determines, after a transient, an infinite
+walk on the base graph with infinitely many bottom edges.
+Conversely each such walk lifts to a proper system. A closed
+walk with a bottom edge lifts periodically with dilation $b^A$.
+With a suitable time origin in each case, the two normalized
+curves have $\tv$ distance at most $3\eta$ for all sufficiently
+late times. For periodic lifts the estimate holds on the whole line.
+\end{lemma}
+
+\begin{proof}
+After all entries become positive, round their logarithms to base $b$
+down to integers. With $M$ the largest rounded level, keep only
+$x_i=\min(H,M-\lfloor\log_b P_i\rfloor)$. When a moving entry
+attains the next level, record the arriving leg once. Between two
+such events the moving value can drop at a switch, and can never
+jump up. Thus the starting rounded level of the next rise is at most
+the last arrival level. Indeed otherwise the moving value must
+have reached the next grid height in the meantime.
+
+Erase events starting at deficit strictly greater than $H$.
+They leave the capped row unchanged. Immediately after such an
+event the moving deficit is at least $H$, so the next retained
+event after a nonempty string of erasures must depart at $H$.
+Every other retained event respects the guard by the preceding
+argument. The first arrival supplies the initial guard.
+Advances continue forever. If eventually no bottom edge occurs,
+the smallest rounded entry can never increase while visible.
+Once any entry is capped it cannot return to a smaller deficit.
+Nor can erased steps alone carry it to infinity while advances
+continue, since an erasure forces the next recorded step to be
+a bottom edge. This contradicts properness.
+
+Conversely, start with actual integer levels $M-x_i$ and remember
+the true levels of all entries subsequently capped. At an ordinary
+departure $j<H$ raise the rightmost entry of that deficit one level.
+At a departure $H$ first raise all entries below $M-H$ to $M-H$
+in decreasing index order. Now raise the rightmost entry at $M-H$
+one further level. This is legal. The preceding guard is strictly
+less than $H$, the successive starts during the reset are no larger
+than the preceding endpoints, and the final upward switch is at
+a tie. Use the actual powers of $b$ as heights and the sum as
+parameter. Each edge takes at most $d$ pieces since at least one
+entry has deficit zero. At each bottom departure, just after the
+possible reset and before the unit rise, the actual row is exactly
+$b^M w(x)$ and the motion starts at the minimum value. These
+times go to infinity and $M-H\to\infty$ there, giving properness.
+Cutting a closed walk at such a position gives a periodic lift,
+as the next such cut one circuit later restores all levels up to
+a common increase of $A$. The reset at the closing cut belongs to
+the circuit just completed.
+
+For the time comparison, place each symbolic vertex at time
+$\sigma=M\log b+\log Z(x)$. The successive differences are exactly
+\eqref{roof}. At every physical time $t=\log q$ carrying this
+rounded row, first round down, then lift all entries below $b^{M-H}$
+to that value. Rounding changes the log sum by at most $\log b$
+and the normalized row by at most $1-1/b$ in $\tv$. The second
+operation adds at most $(d-1)b^{M-H}$ to a sum at least $b^M$.
+Thus
+\[
+                    |t-\sigma|\le\eta,\qquad
+                    \tv(f(t),v(x))\le\eta .
+\]
+This holds throughout erased steps as well. In the converse
+construction the interpolated physical motion also has exactly
+these rounded rows, including during resets. The symbolic path is
+$1$-Lipschitz, giving even $2\eta$ at matching times.
+We retain $3\eta$ as a convenient common bound.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=.62cm,font=\small]
+\draw[gray!45,dashed] (-.15,3)--(5.2,3) node[right,ink] {$M-H$};
+\draw[gray!45,dashed] (-.15,4)--(5.2,4) node[right,ink] {$M-H+1$};
+\draw[very thick,ink] (0,5)--(5,5) node[right] {$M$};
+\draw[thick,sea] (0,1.8)--(1.3,3)--(3.55,3)--(4.6,4)--(5,4);
+\draw[thick,ink] (0,.4)--(1.3,.4)--(3.55,3)--(5,3);
+\draw[dotted] (3.55,0)--(3.55,5.25);
+\fill[sea] (3.55,3) circle (2pt);
+\node[anchor=north] at (1.7,-.1) {erased rises};
+\node[anchor=north] at (4.45,-.1) {recorded rise};
+\begin{scope}[xshift=8.35cm]
+\node[align=left,text width=4.2cm,anchor=west] at (0,2.7)
+{The dotted cut has a fully known row. The next move starts at its smallest value. This gives a common attachment point for many different walks.};
+\end{scope}
+\end{tikzpicture}
+\caption{Reset for three entries, drawn schematically in levels.
+The physical pieces are linear in height.}
+\end{figure}
+
+\section{Recurrence on a graph}
+
+For a periodic curve $h$ let $[h]$ be its full shift orbit and
+$\lambda_h$ its period law, the normalized average of point masses
+on the orbit over a period. Distances of orbits and of sets of laws
+below are Hausdorff distances in their respective metrics.
+
+\begin{lemma}\label{tour}
+In a finite strongly connected graph with positive edge durations
+and continuous $1$-Lipschitz interpolation as above, let $Y$ be its
+two-sided path space viewed in $\X$. Fix any one edge $e$.
+For every $\nu\in\Inv(Y)$ and $\delta>0$ there is a periodic walk
+through $e$ with
+\[
+            \operatorname{dist}([h],Y)<\delta,\qquad
+                          W_1(\lambda_h,\nu)<\delta .
+\]
+For any nonempty compact connected $C\subset\Inv(Y)$ there is a
+one-sided walk traversing $e$ infinitely often whose data
+\eqref{data} are exactly $(Y,C)$.
+\end{lemma}
+
+\begin{proof}
+Choose a window $[-L,L]$ with $e^{-L}<\delta/10$. For $T$ large,
+invariance writes $\nu$ as the barycentre of the length $T$
+averages on curves in $Y$. Approximate this integral to within
+$\delta/10$ by an equally weighted finite list, allowing repeats,
+by compactness and rational approximation of weights. Take these
+segments with their two end edges completed. Join them cyclically
+using paths of bounded duration (the graph is fixed). On a central
+subinterval of length $T-2L$ the windows match exactly.
+The discarded and extra times are a fraction $O((L+1)/T)$ with
+constant depending only on the graph. The claim about the law
+follows by coupling corresponding times. Insert a tour through
+$e$ and windows of a finite $\delta/3$-net of $Y$, extending the
+windows if necessary to make the tail error below $\delta/3$.
+The cost of that tour can be diluted by repeating the original
+cycle many times within the new circuit. Every translate is in $Y$,
+and the net proves the orbit assertion.
+
+For the second assertion take a sequence $\nu_i\in C$ with successive
+distances tending to zero and cluster set $C$. Such a sequence is
+obtained by visiting successive finite $1/k$-nets by $1/k$-chains
+in $C$. The chain equivalence classes are open and closed in $C$.
+Take cycles as just proved with errors tending to zero, cut each
+at $e$, and concatenate long repetitions of them. Write $T_i$ for
+the period of cycle $i$ and $U_i$ for total elapsed time through
+stage $i$. Make
+\[
+ U_i\ge i^2(1+U_{i-1}+T_{i+1}),\qquad U_i-U_{i-1}\ge i^2(1+T_i).
+\]
+At each end of a stage the empirical law approaches $\nu_i$. More
+explicitly, cutting a periodic segment out of its two-sided
+extension changes the integral of the path distance by at most
+$2$ on the segment, by integrating the exponential of minus the
+distance to the nearer end. An incomplete period costs at most
+$T_i$ in unnormalized error. At an intermediate time in stage $i$
+the law is thus within $o(1)$ of a mixture of $\nu_{i-1}$ and
+$\nu_i$. This gives exactly $C$. Every late limiting window is in
+$Y$ by compactness of the graph path space. Every element of $Y$
+is approached in the interiors of the long repetitions.
+\end{proof}
+
+\begin{proof}[The two distance bounds in Theorem~\ref{graph}]
+Project a proper system and read its path in the word graph. After
+a finite prefix only recurrent transitions remain, forming a strongly
+connected subgraph $B$ with a bottom transition. The symbolic path
+$h$ has $\Om(h)\subset Y_B$, by compactness, and $\clu(h)\subset
+\Inv(Y_B)$. Conversely any central edge in $B$ with any allowed
+phase occurs infinitely often with its prescribed $r$ edges on
+either side. Thus each element of $Y_B$ agrees on $[-R,R]$ with
+a limit of translates of $h$. This costs at most $e^{-R}$ in $D$.
+The matching-time estimate in Lemma~\ref{projection} gives
+$\limsup_{s\to\infty} D(\theta_s h,\theta_s f)\le3\eta$ and
+the same bound on the distance of the two empirical laws by
+coupling equal times. Each bound passes in both directions to
+cluster sets by compactness. This proves the first assertion with
+the graph pair $(Y_B,\clu(h))$.
+
+In the other direction apply Lemma~\ref{tour} to $B$ with the
+chosen transition playing a bottom edge. Lift its central-edge
+walk by Lemma~\ref{projection}. The same coupling proves the second
+assertion. To pass to a limit of graph pairs we still need to
+realize the limiting data exactly.
+\end{proof}
+
+\section{Gluing at a common limiting trajectory}\label{glue}
+
+Close configurations alone could introduce spurious limiting windows
+at the joins. Our attachment points will agree asymptotically on
+both sides of every fixed time window. We give the short terminal
+modification argument for systems with ties. It is related to
+Roy's deformation for rigid systems \cite[Proposition 5.1]{royTop}.
+
+\begin{lemma}\label{surgery}
+Let $P$ be a segment on $[u,v]$ with $v>du$. If $z$ is ordered
+and $z\ge P(v)$ coordinatewise, there is a segment with the same
+start, ending at $z$ at time $w=\sum z_i$. It agrees with the old
+one up to the first attainment of $P_d(v)$ by the last coordinate.
+There is a continuous nondecreasing surjection $A:[u,w]\to[u,v]$
+such that
+\[
+           0\le \widetilde P_i(q)-P_i(A(q))\le z_i-P_i(v).
+\]
+In logarithmic time the change to normalized shapes at corresponding
+points and the time displacement are each at most $d(w-v)/v$.
+\end{lemma}
+
+\begin{proof}
+For each $i$ let $t_i$ be the first time from which all entries of
+indices at least $i$ have their terminal values. Then
+$u<t_d\le\cdots\le t_1=v$, since $P_d(v)\ge v/d>u$.
+Insert at $t_i$ a rise of coordinate $i$ to $z_i$, in descending
+index order for simultaneous insertions. Higher coordinates have
+already been corrected, and all later original motion has index
+strictly below $i$. Thus ordering is preserved. The arriving
+original index at $t_i$ is at least $i$ by the choice of $t_i$.
+Following the last inserted rise the original motion, if any,
+resumes below its index. All these switches are legal. Omit
+zero insertions. Collapsing the inserted intervals gives $A$.
+The estimates follow by summing the errors and using $A(q)\ge v/d$
+wherever there has been a change.
+\end{proof}
+
+\begin{proposition}[Attachment criterion]\label{attach}
+Suppose for each $i$ we have a nonempty finite collection of
+positive periodic systems with normalized curves $h_{i,j}$
+marked at time zero just before a move starting at the smallest
+value. Assume, uniformly over $j$, that
+\[
+ [h_{i,j}]\longrightarrow Y,\qquad
+ h_{i,j}\longrightarrow h_*,\qquad
+ \{\lambda_{h_{i,j}}:j\}\longrightarrow C
+\]
+where the first and last convergences are in Hausdorff distance,
+the middle one in $D$, and $C$ is compact connected.
+Then $(Y,C)\in\J_d$.
+\end{proposition}
+
+\begin{proof}
+Order the cycles at each level, allowing repeats, so their laws
+run through the finite list by jumps tending to zero, including
+the jumps across levels. Indeed a finite set at distance less than
+$\delta$ from $C$ is $3\delta$-chain connected by projection of
+chains in $C$. Start each list near the previous endpoint.
+Flatten the lists to a sequence $h_n$ with periods $T_n>0$.
+Its laws have cluster set $C$.
+
+At the marked cut write $x_n=h_n(0)$ and choose
+\[
+ \beta_n=\|x_{n+1}-x_n\|_\infty+1/n .
+\]
+Take $m_n$ repetitions of segment $n$ on the original sum interval
+$[1,V_n]$, $V_n=\exp(m_nT_n)$. Dilating a system scales its
+coordinates and its sum parameter together. Translate every
+coordinate of segment $n$ by $\beta_{n-1}$, with $\beta_0=0$,
+shifting the sum parameter accordingly. Require $V_n$ large
+enough that $\beta_{n-1}/V_n\le1/n$ and Lemma~\ref{surgery}
+applies. Its terminal row
+$V_n x_n+\beta_{n-1}{\bf1}$ is dominated by
+\[
+                       V_n(x_{n+1}+\beta_n{\bf1}).
+\]
+Use that target in the lemma. It is precisely the translated
+start of the next segment scaled by $V_n$. Thus the segments
+concatenate after successive dilations by the products of the
+previous $V_i$. The incoming value always permits the next move
+at the smallest value. The system is proper since at the joins
+the first coordinate is at least $\beta_n\prod_{i\le n}V_i$,
+and we may require $V_i\ge 2d$.
+
+Translation at the start changes the normalized curve and the
+local logarithmic time by $O_d(\beta_{n-1})$. The terminal
+modification costs $O_d(\beta_n+\beta_{n-1}/V_n)$ by
+Lemma~\ref{surgery}. Since the reference paths are $1$-Lipschitz
+and periodic, the complete modified block with time measured from
+its own start stays uniformly $o(1)$ from $h_n$ and has length
+$m_nT_n+o(1)$. Choose the $m_n$ successively to satisfy the two
+growth bounds of Lemma~\ref{tour}, increasing them freely. The
+window argument for averages there still applies, with additional
+mean error $o(1)$ in each late block. This proves the required
+empirical limit set.
+
+Any translates whose centres recede from the joins have all
+limits in $Y$. Those within bounded distance of a join have,
+after taking a subsequence, a limit which is a translate of
+$h_*$. Indeed the end phase differs from zero by $o(1)$ modulo
+$T_n$, and the incoming and outgoing marked paths both converge
+to $h_*$. This limit too belongs to $Y$. Conversely every point
+of $Y$ is approximated by translates deep in the repeated blocks,
+since their periods are negligible relative to the block lengths.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{graph} and \ref{convex}]
+Consider a sequence of graph pairs converging to $(Y,C)$ with
+$\eta+e^{-R}\to0$. At each level take a finite net in the second
+component with mesh tending to zero. Apply the first part of
+Lemma~\ref{tour} separately to the net points with errors tending
+uniformly to zero, always requiring the same bottom transition
+in the word graph of this level. Use the periodic lifts from
+Lemma~\ref{projection}. The orbits approach $Y$, and their finite
+sets of laws approach $C$. Mark each lift after the reset at this
+transition and before the bottom rise. The physical marked time
+equals the symbolic vertex time because the entire capped row is
+then exact. All the corresponding symbolic curves agree on
+$[-R,R]$. Thus the marked physical paths at each level have
+diameter tending to zero in $D$. Extract a subsequence so that they
+all tend to one curve. The limit $C$ is compact connected.
+Proposition~\ref{attach} now gives $(Y,C)\in\J_d$.
+
+By the first graph bound any convergent sequence of actual pairs
+can be replaced termwise by graph pairs with vanishing errors.
+This proves closedness, hence compactness in the ambient product
+of compact hyperspaces, and completes Theorem~\ref{graph}.
+
+For $(Y,C)\in\J_d$ choose approximating pairs $(Y_i,C_i)$ from
+the graphs. Each $\Inv(Y_i)$ contains the closed convex hull of
+$C_i$. Closed convex hulls converge here since mixtures with
+matching weights preserve any uniform $W_1$ bound on the components.
+For any prescribed $C'$ as in Theorem~\ref{convex}, approximate
+a finite $\delta_i$-net of $C'$ by points of these hulls with
+errors tending to zero. Join successive points of a chain tour
+by straight segments. Since $\delta_i\to0$ and $C'$ is connected,
+the jumps can be taken to tend to zero. The resulting connected
+sets in $\Inv(Y_i)$ converge to $C'$. Apply the graph theorem.
+For $C'=\{\nu\}$ the periodic approximants constructed in the
+first paragraph give the last assertion directly.
+\end{proof}
+
+\section{All invariant laws with maximal recurrence}
+
+\begin{proof}[Proof of Theorem~\ref{full}]
+We construct the finite families of Proposition~\ref{attach} using
+the diagonal for every join. Write $e=(1/d,\ldots,1/d)$.
+For a segment on $[1,e^T]$ add a common number $\gamma>0$ to its
+coordinates and adjust its parameter. As in the preceding proof,
+the normalized curve and elapsed logarithmic times change by
+$O_d(\gamma)$, uniformly in $T$.
+
+The translated start $y$ has $y_1\ge\gamma$. It is reachable
+from the constant row of height $y_1$. For $i=2,\ldots,d$ in order
+raise the entries $d,d-1,\ldots,i$ to $y_i$, omitting zero steps.
+Each new group begins at a tie, and the final moving value is the
+maximum, so the segment can begin. If the start is diagonal no
+preparation is needed. At the end repeatedly raise a least entry
+to the maximum, continuing through ties by taking the sorted list.
+The first departure is legal and each further departure follows
+an arrival at the maximum. These two connecting portions cost at
+most $\log((1+d\gamma)/(d\gamma))+\log d$ in total logarithmic
+time. Diagonal endpoints of different heights are identified by
+dilation when concatenating segments.
+
+Fix $\nu\in\Inv(\A)$ and tolerance $\delta>0$. Choose a large
+window radius $L$ and then $\gamma$ small relative to $\delta$.
+Average length $T$ segments of trajectories with respect to $\nu$,
+and use an equally weighted finite list as in Lemma~\ref{tour}.
+Take $T$ large compared with $(L+1+|\log\gamma|)/\delta$.
+Each segment on $[0,T]$ is uniformly approximated by a genuine
+finite system by the definition of $\A$. Translating, connecting
+and concatenating the approximations gives a diagonal-to-diagonal
+cycle. Its average is within arbitrarily small error of $\nu$ by
+the same interior window coupling, since the total time added per
+segment is bounded independently of $T$. To see explicitly that
+the log time change is harmless, compare at equal elapsed time
+from the two starts, using the $1$-Lipschitz bound and dropping
+the two ends of length $L+O_d(\gamma)$.
+
+Add a finite tour of $[-L,L]$ windows for a sufficiently fine net
+of $\A$, using the same connections. Insert also a common diagonal
+portion on both sides of the intended marked cut. It can be
+implemented to any desired accuracy by repeatedly raising all
+entries in descending order from height $c$ to $(1+\xi)c$,
+with $\xi$ arbitrarily small. Use at least $L$ units of
+logarithmic time on either side and mark a completed round.
+Repeat the averaging cycle enough times within the period to
+make the cost of all additions negligible. Every resulting orbit
+is contained in $\A$ by periodic extension, and the tour makes
+it dense up to the prescribed tolerance. Every marked curve
+approaches the constant curve $e$ as $L\to\infty$ and $\xi\to0$.
+Do this for finite nets of $C$ with errors tending to zero and
+apply Proposition~\ref{attach}.
+\end{proof}
+
+\begin{corollary}\label{examples}
+All directions furnished by Theorem~\ref{full} have $a_i=0$ and
+$p_i=i/d$ for every $i$. Among them the set of limiting means of
+$S_1$ can be any nonempty closed interval of $[0,1/d]$.
+More generally, put
+\[
+ e_j=(\underbrace{0,\ldots,0}_{d-j},
+                       \underbrace{1/j,\ldots,1/j}_{j}).
+\]
+For every compact connected nonempty $K\subset\Delta$ one can
+require that the limiting means of the entire normalized vector
+form exactly $K$, and that every empirical path limit is supported
+on constant curves.
+\end{corollary}
+
+\begin{proof}
+The constant curves $e_j$ are in $\A$, by holding the first
+$d-j$ entries at zero and using the descending rounds above on
+the rest. This gives both extremes. The unique barycentric
+coordinates of $x\in\Delta$ at these vertices are
+$j(x_{d-j+1}-x_{d-j})$ with $x_0=0$. Use these as weights of the
+point masses on the corresponding constant curves, for all $x\in K$.
+Their image is a compact connected family of invariant laws and
+integration at time zero recovers $x$. Segments between $e_1$
+and $e_d$ give the interval assertion.
+\end{proof}
+
+Thus a trajectory may approximate every admissible window infinitely
+often, even while the fraction of time outside any fixed
+neighbourhood of the constant curves tends to zero.
+
+\section{Effective approximation}\label{compute}
+
+\subsection{Finite nets for the complete data}
+
+Here we take $b$ rational. The graph description is effective
+for the whole pair space. For each transition of the word graph
+in $B$, choose a periodic continuation on both sides by closing
+that transition within $B$. Sample translates along its central
+edge on a time mesh of size $\zeta$. These samples form a
+$(\zeta+e^{-R})$-net of $Y_B$ because the surrounding word
+determines the window. All needed times are computable logarithms
+of rationals. A sampled curve is specified by its period and phase.
+
+For a transition $a$ let $\pi_a$ be the uniform average over the
+central edge of the chosen continuation. Use the same sampling,
+with weights given by subinterval lengths divided by the duration,
+to approximate this measure. Consider nonnegative flows $z_a$
+with inflow equal to outflow at every vertex and
+$\sum\tau_a z_a=1$. The convex polytope of measures
+\[
+                        \sum_a \tau_a z_a\pi_a
+\]
+is within $e^{-R}$ of $\Inv(Y_B)$ in Hausdorff distance.
+Indeed each periodic law gives such a flow by frequencies per
+unit time and has this approximation by matching phases on every
+edge. Use Lemma~\ref{tour} and compactness for general invariant
+laws. Conversely each flow is a mixture, with time weights, of
+normalized simple circuit flows. To see this, subtract the smallest
+flow on a directed cycle of positive entries, then iterate. The
+corresponding mixture of actual periodic laws has the same error.
+This argument avoids any need to recover edge labels from a curve
+with several possible codings.
+
+A finite net of this polytope is obtained by rational weights on
+the finite list of simple circuits. A finite list for all its
+compact connected subsets is obtained by taking connected
+subsets of a fine net with a small distance threshold for edges.
+For detail, if a finite set $F$ is an $\epsilon$-net with points
+in a convex set, every compact connected subset is approximated
+by the net points within $2\epsilon$ of it, connected by steps
+of size at most $5\epsilon$ using chains. Conversely a connected
+list of steps of size at most $6\epsilon$ can be joined by segments
+at that same cost. The margin permits computing pairwise distances
+only to $\epsilon/3$ and cutting at $11\epsilon/2$. Distances
+between finite measures are computable by finite transport, and
+$D$ by a finite time mesh with the tails discarded. A convex set
+within Hausdorff distance $\epsilon$ of another convex set gives
+the same approximation of connected families up to $O(\epsilon)$
+by the same chain argument. Together with Theorem~\ref{graph}
+this gives finite nets with arbitrarily small certified errors.
+The enumeration can be very large.
+
+\subsection{A smaller algorithm for single-time means}
+
+Let $\phi_1,\ldots,\phi_m:\Delta\to[0,1]$ be $1$-Lipschitz in
+$\tv$ and admit rational evaluations in polynomial time.
+Prescribe selected coordinates of \eqref{expo} together with
+the \emph{limits}, required to exist, of selected means
+\[
+                    \frac1T\int_0^T\phi_j(f(t))\,\dd t .
+\]
+Equivalently one averages in $q$ with weight $\dd q/q$.
+Write $J$ for this joint set in the maximum norm. It is compact
+by Theorem~\ref{convex}, since existence and the prescribed value
+mean that all members of $C$ have that integral. It is also
+unchanged if one asks only for a common subsequence of convergence,
+by the singleton assertion there.
+
+\begin{theorem}\label{poly}
+In fixed dimension the distance to $J$ of a rational point can
+be approximated within $\epsilon$ in polynomial time in
+$1/\epsilon$ and the input bit length, for fixed observables.
+A feasible finite test produces an approximating periodic
+system to any further positive tolerance on the finite model.
+\end{theorem}
+
+\begin{proof}
+Use only the original graph. On any strongly connected subgraph
+$B$ containing a bottom edge, take the indicated extrema at its
+vertices $v(x)$. For means take all vectors
+\begin{equation}\label{lp}
+ \left(\sum_{e:x\to y} z_e\,l_e\,\phi_j(v(x))\right)_j,\qquad
+ l_e=b^{\alpha_e}Z(y)/Z(x)-1,\qquad
+ \sum_e z_e l_e=1,
+\end{equation}
+where $z$ is a nonnegative circulation. The union of these data
+is within
+\[
+                        E=3\eta+\log b+(b-1)
+\]
+of $J$ in Hausdorff distance. Indeed, project a system and restrict
+to its recurrent edges. The continuous graph interpolation attains
+the same extrema as the vertices. Replacing an edge integral by
+its initial value times its duration costs at most $\log b$ in
+the means. Since $\tau_e\le l_e\le b\tau_e$, normalized time
+weights change in total variation by at most $b-1$. Take limits
+of normalized traversal counts along a subsequence. They are
+circulations since the imbalance at each vertex before normalization
+is at most one, and the final incomplete edge is negligible.
+Lemma~\ref{projection} handles the error from the system.
+
+Conversely decompose the circulation into cycles. Traverse them
+with large integer multiplicities proportional to their flow
+coefficients before normalization. Connect them and visit all
+vertices and a bottom edge at bounded additional cost. The
+resulting periodic walks approach \eqref{lp} in the rational
+weights. Their periodic lifts realize approximations with the
+stated errors. Compactness of $J$ removes the arbitrarily small
+further tolerance.
+
+To test a target at tolerance $t$, delete all vertices violating
+any lower side of a minimum constraint or upper side of a maximum
+constraint with that tolerance. In each remaining strongly connected
+component require an internal bottom edge and a contact for the
+other side of each extremum. Test the mean intervals by rational
+linear feasibility in \eqref{lp}. These conditions are sufficient
+by the tour construction. They are necessary since enlarging any
+feasible subgraph to such a component preserves the contacts and
+allows its circulation by extension by zero.
+
+Take $b=1+\epsilon/32$ for $0<\epsilon<1$ and increase $H$ until
+$(d-1)b^{-H}\le\epsilon/32$. Then $E<\epsilon/2$ and
+$H=O(\epsilon^{-1}\log(d/\epsilon))$. Every rational weight has
+polynomial bit length. The graph size bound, polynomial-time
+rational linear programming and bisection to within $\epsilon/2$
+prove the assertion. The time bound concerns the distance query.
+Writing out a long period need not have the same cost.
+\end{proof}
+
+\section{An exclusion of positive width in dimension four}\label{exclude}
+
+The finite graph is useful even with no average constraint.
+In the notation of \eqref{expo} consider the closed box
+\begin{equation}\label{box}
+ \frac1{170}\le a_1\le\frac1{136},\qquad
+ \frac{99}{1700}\le a_2\le\frac{101}{1700},\qquad
+ \frac{99}{500}\le p_2\le\frac{101}{500}.
+\end{equation}
+The central line $a_2=1/17,\ p_2=1/5$ corresponds to
+$(\pp_1,\omega_1)=(4,16)$. The exact calculation in the companion
+preprint \cite{three} places a gap on that line for the remaining
+coordinate $1/(17a_1)$ between $5$ and $(15+\sqrt{217})/2$.
+Here we allow both central coordinates to vary. We give a separate
+computer-assisted exclusion of \eqref{box} using integer arithmetic
+on a finite graph.
+
+\begin{proposition}[Finite computation]\label{exclusion}
+No rationally independent direction in dimension four satisfies
+\eqref{box}.
+\end{proposition}
+
+\begin{proof}
+Use $b=25/24$, $H=132$ and the base graph. While a row $x$
+persists, scale its true entries by $b^{-M}$. Each lies between
+\[
+    L_i={\bf1}_{x_i<H} b^{-x_i},\qquad U_i=b^{1-x_i}.
+\]
+At the instant of entry we may also set $U_i=L_i$ at the first
+index of deficit $g$. Indeed the arriving coordinate has just
+reached the bottom of its rounding interval and is therefore
+leftmost there, up to equality. Write $L_I=\sum_{i\in I}L_i$
+and similarly for $U$. For a cut $I$ the share lies in
+\[
+          \left[\frac{L_I}{L_I+U_{I^c}},
+                \frac{U_I}{U_I+L_{I^c}}\right].
+\]
+Retain a vertex only if these intervals at entry allow the two
+lower bounds on minima and the upper bound on the maximum.
+Concretely the tests are
+\[
+ 169U_1\ge L_2+L_3+L_4,\quad
+ 1601(U_1+U_2)\ge99(L_3+L_4),\quad
+ 399(L_1+L_2)\le101(U_3+U_4).
+\]
+For contacts use the full intervals without fixing the arrival.
+Assign bits $1,2,4$ respectively when
+\begin{align*}
+ 135L_1&\le U_2+U_3+U_4,\\
+ 1599(L_1+L_2)&\le101(U_3+U_4),\\
+ 401(U_1+U_2)&\ge99(L_3+L_4).
+\end{align*}
+All tests are necessary on the recurrent part, with each bit
+needed somewhere in that part. Indeed take convergent subsequences
+of the scaled rows at repeated entries and at approaching extrema.
+There are finitely many vertices and closed boxes, so no tolerance
+is needed.
+
+For reproducibility the enumeration is as follows. Loop over
+$132\ge x_1\ge x_2\ge x_3\ge0$, append $x_4=0$, and try each
+distinct $g<132$ in the row. Multiply all bounds by $24\cdot
+25^{132}$ before the integer tests. Join retained vertices by the
+rules of Section~\ref{model}. Compute the strongly connected
+components, discarding those without an internal bottom edge.
+The resulting counts from \texttt{verify\_gap.py} are
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Retained vertices & 550\,277\\
+Retained edges & 1\,353\,500\\
+Strongly connected components & 538\,388\\
+Components with an internal bottom edge & 1\\
+Vertices in that component & 11\,890\\
+Bitwise union of its contact masks & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the sole possible component has no contact for $a_1$.
+The general implementation \texttt{spectrum.py} uses a different
+component search and gives the same exclusion.
+\end{proof}
+
+\paragraph{Scope.}
+The decision on this box is one-sided. Passing the test for another
+box need not imply exact membership. The program also returns
+periods whose realized exponents can be inspected separately.
+The Lean module \texttt{Levels.lean} checks discrete clipping,
+guard and preparation identities used by the projection and lift.
+It does not certify the graph enumeration, trajectory or compactness
+arguments. This research draft was developed with OpenAI Codex.
+Authorship, novelty and the mathematical claims require review.
+
+\begin{thebibliography}{9}\small
+\bibitem{royPGN} D. Roy.
+\href{https://annals.math.princeton.edu/2015/182-2/p09}{On Schmidt
+and Summerer parametric geometry of numbers}.
+Ann. of Math. 182 (2015), 739--786.
+\bibitem{royBest} D. Roy.
+\href{https://arxiv.org/abs/1410.1007}{Spectrum of the exponents
+of best rational approximation}. Math. Z. (2016).
+\bibitem{royTop} D. Roy.
+\href{https://arxiv.org/abs/1610.06005}{On the topology of
+Diophantine approximation spectra}. Compos. Math. 153 (2017),
+1512--1546.
+\bibitem{net} \emph{Finite graphs for the full joint exponent
+spectrum}. Internal research note, 14 December 2026,
+\texttt{intermediate\_spectra\_graph/effective-net.md}.
+\bibitem{three} R. Gounder and S. Schmidt.
+\emph{Three Diophantine exponents and the integers}.
+Companion preprint, 2026, theorem on the four-dimensional fibre.
+\end{thebibliography}
+\end{document}

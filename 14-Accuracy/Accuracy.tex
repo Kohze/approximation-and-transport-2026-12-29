@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Accuracy and dimension of successive minima}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Accuracy and dimension of successive minima}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\lo}{\mathsf H}
+\newcommand{\up}{\mathsf P}
+\newcommand{\av}{\mathcal A}
+\newcommand{\Base}{B}
+\newcommand{\full}{D}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The dimension of directions with successive minima\\[3pt] prescribed to a given accuracy\par}
+\end{center}
+
+\begin{abstract}
+Fix the logarithms of the successive minima of one direction in
+dimension $d$. We compute the Hausdorff and packing dimensions of
+directions whose logarithms differ by $O(g(q))$ or $o(g(q))$ for
+sublinear doubling tolerances. The formula uses only endpoint rows
+of the given direction on dyadic grids. In particular we give a
+formula for the dimension of a single bounded-distance template class
+whenever one matrix dimension is one. For the powers $g(q)=q^\alpha$
+we characterize the four dimension functions simultaneously among
+directions with diagonal normalized limit. The only restrictions are
+the bounds $(d-1)/2$ and $d-1$, nesting, and the order of the two
+dimensions. In particular a jump may split at any prescribed
+intermediate value between the little and big order conditions.
+In dimension two a dimension curve in the error constant recovers
+a distribution of excursion heights, and we characterize its range.
+\end{abstract}
+
+\section{Four dimensions for one direction}
+
+Let $d\ge2$ and take $y\in\R^{d-1}$ such that $1,y_1,\ldots,y_{d-1}$
+are linearly independent over $\Q$. Call such $y$ independent.
+Let $L_y(q)$ be the increasingly ordered logarithms of the successive
+minima with respect to $\Z^d$ of
+\[
+  \{v\in\R^d:|v|\le1,\quad |\langle v,(1,y)\rangle|\le |(1,y)|e^{-q}\}.
+\]
+We prescribe the entire function up to a tolerance $g$ and consider
+the following two sets of independent directions $z$.
+\[
+ \cl_O(y,g)=\{z:\|L_z(q)-L_y(q)\|_\infty=O(g(q))\},
+ \quad
+ \cl_o(y,g)=\{z:\|L_z(q)-L_y(q)\|_\infty=o(g(q))\}.
+\]
+The constant in $O$ may depend on $z$. For $*=o,O$ let
+$\lo_*(\alpha),\up_*(\alpha)$ denote their Hausdorff and packing
+dimensions at $g(q)=q^\alpha$, respectively. Take $0<\alpha<1$
+and include $\alpha=0$ only for $* = O$.
+
+Call a direction diagonal in the limit if
+\begin{equation}\label{diag}
+       q^{-1}L_y(q)\longrightarrow (1/d,\ldots,1/d).
+\end{equation}
+All these directions have identical ordinary and uniform intermediate
+exponents, by the prefix formulas in \cite{best}.
+Put $\Base=(d-1)/2$, $\full=d-1$.
+
+\begin{theorem}[Simultaneous range]\label{range}
+For a single direction satisfying \eqref{diag} the four functions
+range over precisely the following data.
+\begin{enumerate}
+\item All values lie in $[\Base,\full]$ and $\lo_*\le\up_*$.
+\item Both pairs are nondecreasing in the order
+\[
+ (0,O)<(\alpha,o)<(\alpha,O)<(\beta,o)
+                 \qquad(0<\alpha<\beta<1).
+\]
+\end{enumerate}
+No continuity conditions are required.
+\end{theorem}
+
+For example, in dimension two we may have common value $1/2$
+below $1/2$ and common value one above $1/2$, with the following
+four dimensions at the dividing exponent:
+\[
+ \begin{array}{c|cc}
+     & o(\sqrt q) & O(\sqrt q)\\\hline
+   \dimH &5/8&3/4\\
+   \dimP &7/8&1
+ \end{array}
+\]
+Thus even when every normalized minimum converges, its rate of
+approach can be visible in all four dimensions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5cm,y=4.2cm,font=\small]
+\foreach \x/\lab/\a/\b in {0/Hausdorff/.625/.75,7.1/Packing/.875/1}{
+ \begin{scope}[xshift=\x cm]
+ \draw[->,ink] (0,.44)--(1.09,.44) node[right] {$\alpha$};
+ \draw[->,ink] (0,.44)--(0,1.1);
+ \foreach \y/\tick in {.5/{1/2},.625/{5/8},.75/{3/4},.875/{7/8},1/{1}}{
+   \draw[ink!17] (0,\y)--(1,\y);
+   \node[left,ink] at (0,\y) {$\tick$};}
+ \draw[ink!50,dashed] (.5,.44)--(.5,1.04);
+ \draw[ink,very thick] (0,.5)--(.5,.5) (.5,1)--(1,1);
+ \foreach \xv/\yv in {.5/.5,.5/1,1/1}
+    \draw[ink,fill=white] (\xv,\yv) circle (2.1pt);
+ \fill[sea] (.5,\a) circle(2.6pt);
+ \fill[ink] (.5,\b) ++(-2.2pt,-2.2pt) rectangle ++(4.4pt,4.4pt);
+ \node[below] at (.5,.44) {$1/2$};
+ \node[below] at (1,.44) {$1$};
+ \node[above,ink] at (.5,1.06) {\textbf{\lab}};
+ \end{scope}}
+\end{tikzpicture}
+\caption{One direction in dimension two. The green disk records the
+little order condition and the blue square the big order condition
+at the same exponent.}
+\end{figure}
+
+\section{Reading a fixed tolerance from endpoint data}
+
+Suppose $g\ge1$ is nondecreasing, $g(2q)\ll g(q)$ and $g(q)=o(q)$.
+For $\cl_o$ assume also $g(q)\to\infty$.
+For ordered rows $a\le b$ coordinatewise set
+\[
+          \gain(a,b)=\sum_{i=1}^d(d-i)(b_i-a_i)
+                          +\sum_{i<j}(b_i-a_j)_+.
+\]
+Use any proper ordinary $d$-system $P$ within bounded distance of
+$L_y$, available by Roy's correspondence \cite{roy}.
+Extend it towards zero by a generalized system. A generalized
+system has continuous ordered nonnegative coordinates of sum $q$.
+It is locally piecewise linear, with precisely one consecutive
+block of equal coordinates moving on each piece, sharing speed one
+equally. Its moving height cannot jump upwards. For an ordinary
+system the moving blocks are singletons. Properness means
+$P_1(q)\to\infty$. To reach an initial row from zero, raise
+successive suffixes as tied groups, beginning with all entries
+and ending at the maximum. Omit zero rises.
+
+For $k\in\Z$ subdivide $[2^n,2^{n+1}]$, $n\ge0$, into equal
+cells of length
+\[
+                  m_{n,k}=\min(2^n,2^{k+\lfloor\log_2 g(2^n)\rfloor}).
+\]
+Add $[0,1]$ as a cell. Cut the last cell at $Q$ and put
+\[
+   R_k(Q)=\frac1Q\sum_{[a,b]\subset[0,Q]\ {\rm cells}}
+                  \gain(P(a),P(b)),\qquad
+   l_k=\liminf_{Q\to\infty}R_k(Q),\quad u_k=\limsup_{Q\to\infty}R_k(Q).
+\]
+
+\begin{theorem}[Accuracy formula]\label{accuracy}
+For every independent $y$, without \eqref{diag}, we have
+\[
+ \begin{aligned}
+ (\dimH,\dimP)\,\cl_O(y,g)&=\lim_{k\to+\infty}(l_k,u_k),\\
+ (\dimH,\dimP)\,\cl_o(y,g)&=\lim_{k\to-\infty}(l_k,u_k).
+ \end{aligned}
+\]
+Both sequences are nondecreasing in $k$. For the little order
+condition one generalized system simultaneously attains the two
+optimal average contraction rates. For the big order condition this
+can fail even for $g=1$.
+\end{theorem}
+
+
+\subsection{The optimization on a cell}
+
+We give the local argument to make the accuracy formula independent
+of the other results of \cite{trajectory}. In the one-row version
+of the variational principle of Das, Fishman, Simmons and Urbański
+\cite[Section 4]{dfsu}, a piece moving on $[i,j]$ has contraction
+rate $\delta=d-i$. For a generalized system $T$ write
+\[
+              \av(T,Q)=Q^{-1}\int_0^Q\delta(T,q)\,\dd q .
+\]
+For either tolerance condition the dimensions are the suprema of
+the liminf and limsup of $\av(T,Q)$, respectively, over proper
+generalized systems satisfying that condition relative to $P$.
+
+Here are the details of this use of \cite[Theorems 4.2 and 4.3]{dfsu}.
+Take a row matrix $y$ with $m=1$, $n=d-1$, set $t=(d-1)q/d$
+and add $q/d$ to each logarithm. The transformed lattice norm on
+$(p,r)$ is $\max(e^q|p+yr|,\|r\|_\infty)$ up to bounded factors,
+equivalent to the gauge defining $L_y$. The template prefix slopes
+at strict gaps become zero or one and are nondecreasing in the
+prefix index. Along each persisting gap convexity forbids a
+switch from its left to its right. These rules are precisely
+the generalized systems just defined, with the positive index at
+the left end of the moving block. Constant offsets to balance
+the sum, a bounded common translation of values with matching
+time translation to ensure positivity, and an initial extension
+change the paths only by bounded amounts. Properness is equivalent
+to independence, since a bounded first minimum along an unbounded
+sequence yields a fixed nonzero integer relation by finiteness.
+The families are closed under bounded perturbations. They are
+Borel by countable bounds on integer samples, which suffice by the
+Lipschitz property and doubling, using divergence of $g$ for $o$.
+This checks the hypotheses in the template space. The linear time
+change preserves corresponding averages.
+
+\begin{lemma}\label{cells}
+For a generalized segment with endpoint rows $a,b$ the maximum
+integrated contraction is $\gain(a,b)$. Optimizers can replace
+arbitrarily many locally finite adjacent cells while preserving the
+joins. Refining a partition decreases the sum of the maxima weakly.
+\end{lemma}
+\begin{proof}
+Almost everywhere
+\[
+ \delta(T,q)=\sum_i(d-i)T_i'(q)+
+                  \sum_{i<j}\1_{\{T_i(q)=T_j(q)\}}T_j'(q).
+\]
+On a moving block starting at $i$ the coefficient of each moving
+derivative is $d-i$. A pair bonus is bounded by the common height
+length $(b_i-a_j)_+$. For equality take the nondegenerate
+intervals $[a_i,b_i]$ and process the connected components of their
+union in descending order. Within each component sweep the height
+$t$ upwards and set each participating coordinate to
+$\min(b_i,\max(a_i,t))$, using the sum as time. Coordinates outside
+stay fixed. This preserves order, moves a consecutive tied block,
+and traverses every positive overlap jointly. The original path
+cannot cross an uncovered open height gap upwards, so it too starts
+in the highest component and ends in the lowest. The replacement
+only lowers the first moving height and raises the last. Thus
+adjacent replacements are compatible. Refinement can only lose, by
+the formula, since the overlap lengths on two consecutive cells
+are disjoint up to endpoints and lie in the whole overlap.
+\end{proof}
+
+\subsection{Two orders of the limits}
+
+Apply Lemma~\ref{cells} on the $k$-grid, obtaining $P^{[k]}$.
+It is proper by endpoint agreement. At cell ends
+$\av(P^{[k]},Q)=R_k(Q)$, and elsewhere their difference is at
+most $\full m_{n,k}/Q=o(1)$ for fixed $k$. The grids are nested,
+so $R_k(Q)$ is nondecreasing in $k$. On shell $n$ each coordinate
+of $P^{[k]}$ differs from $P$ by at most $m_{n,k}$,
+by monotonicity. This gives both lower bounds for $\cl_O$.
+
+For an arbitrary comparison system $T$ with eventual error
+$\le Cg(q)$, the cell bound and the Lipschitz property of $\gain$
+in both rows give
+\begin{equation}\label{upper}
+           \av(T,Q)\le R_k(Q)+O_d(C2^{-k})+o(1)
+\end{equation}
+for fixed $k$, allowing dependence on the doubling constant.
+Indeed at most $2^n/m_{n,k}+1$ cells occur per shell, each with
+error $O_d(Cg(2^{n+1}))$. Eventually the minimum defining
+$m_{n,k}$ uses the second term, so the shell error is
+$O_d(C2^{-k}2^n)$. A fixed initial part costs $o(Q)$ before
+normalization. In the big order case first take the time limits,
+then $k\to+\infty$, for each fixed $T$. In the little order case
+one may take arbitrarily small $C$ for fixed $k$, and finally
+$k\to-\infty$. This proves all upper bounds.
+
+For the remaining lower bounds use grids $k=-j$, $j\ge1$,
+in successive epochs beginning at shell boundaries $2^{N_j}$.
+Choose $N_j$ so late that $R_{-j}(Q)\ge l_{-j}-1/j$ throughout
+$Q\ge2^{N_j}$, and before the next epoch include a cell end
+with $R_{-j}(Q)\ge u_{-j}-1/j$. Such ends are available
+arbitrarily far out because the relative cell size tends to zero
+and every cell score is between zero and $\full$ times its length.
+Use grid $-1$ before the first epoch.
+At each cell end of epoch $j$ the total optimized score dominates
+$Q R_{-j}(Q)$, since preceding epochs had coarser nested grids.
+Between ends the relative length tends uniformly to zero. The
+resulting proper system has error at most $2^{-j}g(q)$ there.
+It attains both limits by the upper bounds, proving the formulas
+and attainment in Theorem~\ref{accuracy}.
+
+\paragraph{Sampling the actual minima.}
+One may even replace $P$ by $L_y$ in the endpoint sums if one
+retains the order of the two limits. The bounded row error costs
+$O(2^{-k})$ in the big order case and $o(1)$ for fixed $k$ if
+$g\to\infty$, by the same count. The formulas thus require no
+choice of optimal representative as input.
+
+\subsection{The dimension of a single template class}
+
+The question immediately before Theorem 4.3 in \cite[p.~24]{dfsu}
+asks for the size of the set $D(f)$ attached to an individual
+template. As explained there after Corollary 4.4, the rate of that
+particular template can change under bounded perturbations.
+The cell formula eliminates the optimization over representatives
+in both cases where one matrix dimension is one.
+
+\begin{corollary}\label{class}
+Let $f$ be any $(m,n)$-template of \cite{dfsu} with
+$\min(m,n)=1$ and $d=m+n$. Put
+$D(f)=\{A:\|h_A(t)-f(t)\|_\infty=O(1)\}$, with no
+independence restriction. For $t=(d-1)q/d$, form the row
+\[
+ P_i(q)=
+ \begin{cases}
+  q/d+f_i(t),&m=1,\\
+  q/d-f_{d+1-i}(t),&n=1,\ m>1 .
+ \end{cases}
+\]
+Use these rows directly in $\gain$ and sum over fixed length
+$2^k$ cells starting at zero, truncating the last at $Q$.
+Denote the sum divided by $Q$ by $B_k(Q)$. Then
+\[
+ \dimH D(f)=\lim_{k\to\infty}\liminf_{Q\to\infty} B_k(Q),
+ \qquad
+ \dimP D(f)=\lim_{k\to\infty}\limsup_{Q\to\infty} B_k(Q).
+\]
+\end{corollary}
+\begin{proof}
+A constant balancing shift does not affect the cell formula.
+For a column, negation and reversal give a row template.
+Indeed the new prefix of length $i$ is the old prefix of length
+$d-i$ after balancing, so convexity holds at the corresponding
+strict gaps. The slope bounds and allowed prefix slopes transform
+by exchanging the positive and negative counts in the complementary
+suffix. In the column template the unique negative index is last
+in its moving block. After reversal it becomes the first positive
+index $i$ of the row block. Exactly $d-i$ positive indices preceded
+that negative index, so the contraction rate agrees in the two
+conventions.
+
+Apply the variational principle in the original matrix space to
+the class of all templates within bounded distance of $f$. Neither
+the proof of \eqref{upper} nor the fixed-grid lower construction
+uses properness when this condition is dropped on both sides.
+They use only the generalized segment rules, so we may start with
+the given transformed template itself. A common constant shift
+and bounded adjustment at the origin if needed give uniformly
+bounded row error, costing $O_d(2^{-k})$ in the limiting averages
+with a constant depending on $f$. At $g=1$ the shell grids
+coincide with the fixed grid after a finite initial segment
+for each $k$. The two time limits followed by $k\to\infty$
+give the result.
+\end{proof}
+
+
+\section{Encoding accuracy by the lengths of cycles}
+
+A cycle of height $h>0$ starts with all coordinates equal, then
+raises coordinates $d,d-1,\ldots,1$ in turn by $h$. Its length
+is $dh$ and its integrated contraction is $\Base dh$. Replacing
+it by the diagonal rise changes no endpoint, changes the path
+by at most $h$ and increases the integral to $\full dh$. Both
+choices join freely at the diagonal.
+
+\begin{lemma}\label{cycle}
+On a cycle of height $h$ of $P$, if
+$\|T-P\|_\infty\le e$ there, then
+\[
+             \int_{\rm cycle}\delta(T,q)\,\dd q
+                  \le \Base dh+C_d e .
+\]
+\end{lemma}
+\begin{proof}
+Cut at the $d-1$ internal vertices of the cycle of $P$. On each
+resulting interval $\gain$ for the original endpoints has zero
+pair bonuses since only one coordinate changes. Apply
+Lemma~\ref{cells} to $T$ on these intervals, and use the Lipschitz
+bound for the endpoint perturbations.
+\end{proof}
+
+\paragraph{Failure of attainment.}
+Here is the remaining assertion of Theorem~\ref{accuracy}. In
+each shell $[2^n,2^{n+1}]$ give proportions $2^{-j}$ of time to
+cycles of heights $2^j$, $1\le j\le\lfloor n/2\rfloor$.
+Within each part use whole cycles and finish with one smaller
+cycle if needed. Fill the unassigned part with cycles of height at
+most one. A finite initial interval may be filled diagonally.
+The resulting proper system represents some independent $y$
+by \cite{roy}. Throughout, bounded distance to $P$ is equivalent
+to bounded distance to $L_y$.
+
+Replacing every cycle of height at most $2^J$ by a diagonal rise
+gives a comparison system within bounded distance whose lower
+average is at least $\full-O_d(2^{-J})$. Indeed the unreplaced
+time in a shell is at most $2^{-J}2^n$, also bounding the loss
+within a partial shell up to the factor $\full$. Both dimensions
+are $\full$. Yet for any system with bounded error $e$ choose
+a fixed $j$ so large that Lemma~\ref{cycle} bounds its average
+on every such whole cycle by $(\Base+\full)/2$. The preceding
+complete shell alone supplies a positive fraction of those
+cycles at every large time. Hence even its upper average is
+strictly below $\full$.
+
+\subsection{Two distributions of time}
+
+Necessity in Theorem~\ref{range} follows from inclusion and the
+upper bound $\full$, except for the common lower bound. On a
+proper ordinary representative, the integrated contraction from
+a fixed starting time to $Q$ is
+$\sum_i(d-i)P_i(Q)+O(1)$. By \eqref{diag} its average tends to
+$\Base$, and the representative itself satisfies every tolerance.
+The variational principle gives the lower bound.
+
+For sufficiency subtract $\Base$ from each proposed dimension and
+divide by $\full-\Base$. Call the two resulting nondecreasing
+functions on the ordered set of conditions $F$ and $G$, so
+$0\le F\le G\le1$. We first explain the encoding of either
+function $J=F,G$. Attach to a power $\beta\in(0,1)$ three
+symbols $-,0,+$ in that order. At zero allow $0,+$ and at
+one only $-$. Order these marked powers lexicographically.
+The conditions $(\alpha,o)$ and $(\alpha,O)$ read the cumulative
+mass through $(\alpha,-)$ and $(\alpha,0)$ respectively.
+
+There is a probability on these marked powers with precisely the
+desired readings $J$. Indeed use on $[0,1]$ the distribution function
+\[
+       D(x)=\inf_{x<\alpha<1} J(\alpha,o)\quad(0\le x<1),
+                     \qquad D(1)=1.
+\]
+It is nondecreasing and right continuous. For $0<x<1$,
+$D(x-)=\sup_{0<\alpha<x}J(\alpha,O)$ by interlacing. Split
+each atom at $x$ into the three nonnegative masses
+\[
+ J(x,o)-D(x-),\qquad J(x,O)-J(x,o),\qquad D(x)-J(x,O).
+\]
+At zero allocate $J(0,O)$ to the middle symbol and the balance
+to $+$. Put all mass at one on $-$, and label the nonatomic
+part by $0$. This gives the asserted probability.
+For each $n$ we can take $n$ marks whose equal-weight empirical
+distribution differs on every initial interval by at most $2/n$.
+For example sample the ordinary quantile at the midpoints
+$(j-1/2)/n$, $1\le j\le n$, splitting the atom intervals of
+the quantile in the indicated order. The quantile is nondecreasing
+also in the marked order, choosing any consistent values at the
+splitting endpoints. The error follows by counting midpoints on
+intervals starting at zero.
+
+\subsection{Building one representative}
+
+Partition the shell indices into successive epochs
+$N_i\le n<N_{i+1}$ with $N_i\to\infty$ and
+$N_{i+1}-N_i\to\infty$. Use distribution $F$ in alternate epochs
+and $G$ in the others. In shell $n$ repeat $n$ identical batches,
+each consisting of $n$ equal time slots of length $2^n/n^2$,
+using the $n$ marks just constructed, one per slot. For a mark
+$(\beta,s)$ use the height
+\begin{equation}\label{height}
+       h=\max\{1,\min(2^n/n^4,\,2^{n\beta}c_s(n))\},
+         \qquad(c_-,c_0,c_+)=(1/n,1,n).
+\end{equation}
+Take $n$ sufficiently large. Fill each slot with whole cycles of
+this height followed by one shorter cycle when necessary.
+The remainder lengths in any shell sum to at most $d2^n/n^2$.
+The largest excursion is $o(2^n)$, so the resulting proper
+ordinary system has the diagonal limit. Use an arbitrary compatible
+initial path to the first diagonal, and take an independent $y$
+representing the system by Roy's correspondence. All choices of
+the path are now complete.
+
+Fix any one accuracy condition $a=(\alpha,*)$ and let $p_n$
+be the fraction of marks in shell $n$ read by that condition.
+This fraction differs from the active $J(a)$ by at most $2/n$.
+Let $p(Q)$ be the time fraction through $Q$ occupied by the
+corresponding slots. Within a partial shell any discrepancy from
+the proportion $p_n$ costs at most one batch, of length $2^n/n$.
+Consequently
+\begin{equation}\label{fraction}
+                \liminf p(Q)=F(a),\qquad \limsup p(Q)=G(a).
+\end{equation}
+Indeed whole and partial shells form a weighted average up to
+$o(1)$, and each epoch end has all but a vanishing fraction of
+its time in the final epoch.
+
+\paragraph{Estimates at a fixed power.}
+For clarity, we justify why taking the left and right limits in
+the distribution does not impose any extra continuity.
+Discard, for this estimate, the slots with
+$0<|\beta-\alpha|\le\eps$. In a shell their total fraction
+is at most the larger of the two distribution masses of that
+punctured neighbourhood plus $O(1/n)$. This upper bound tends to
+zero as first $n\to\infty$ and then $\eps\downarrow0$.
+The same is true in cumulative time, using the batch bound.
+
+For $\beta\le\alpha-\eps$ the height divided by $2^{n\alpha}$
+tends uniformly to zero. For $\beta\ge\alpha+\eps$ the ratio
+tends uniformly to infinity, including under the cap, since
+$\alpha<1$. At an atom $\beta=\alpha>0$ the three ratios are
+eventually $1/n,1,n$. At zero the two allowed ratios are $1,n$.
+Thus among the retained slots the included heights are uniformly
+$O(2^{n\alpha})$ for the big order condition and
+$o(2^{n\alpha})$ for the little one. For the excluded heights
+the permitted error of any one comparison system is uniformly
+$o(h)$ on the whole cycles, including the middle mark when
+the condition is little order.
+
+For a lower bound replace all cycles in the retained included
+slots by diagonal rises. The path has the required accuracy and
+its averages reach
+$\Base+(\full-\Base)p(Q)$ up to a loss bounded by the discarded
+time fraction times $\full$, and $o(1)$ for a last partial cycle.
+For an upper bound take any admissible system and apply
+Lemma~\ref{cycle} on the retained excluded whole cycles. The
+integrated errors are $o(Q)$ by the uniform ratio estimate.
+Use the trivial cap $\full$ elsewhere, including the negligible
+remainders and the last partial cycle. This gives the reverse
+bound with the same possible loss. Take the two time limits,
+apply \eqref{fraction} and then let $\eps\downarrow0$ in the
+variational principle. This proves Theorem~\ref{range}. The
+comparison systems may depend on the condition but the original
+direction $y$ is common to the entire uncountable family.
+
+
+\section{An explicit split}
+
+In the example of Section 1 take only marks at $\beta=1/2$.
+The time distributions, written as rows in the order $-,0,+$, are
+\[
+             F:\ (1/4,1/4,1/2),\qquad G:\ (3/4,1/4,0).
+\]
+Thus only four equal slots per batch are needed, using heights
+$2^{n/2}/n$, $2^{n/2}$ and $n2^{n/2}$. The first distribution
+gives the lower averages and the second the upper averages.
+For instance $O(\sqrt q)$ includes the first two groups, accounting
+for fractions $1/2$ and $1$. Their dimension values are
+$1/2+(1/2)(1/2)=3/4$ and $1/2+(1/2)1=1$. The upper bound for
+$o(\sqrt q)$ must still charge the middle group at the ordinary
+cycle rate. Dropping that group from the included fractions
+gives $5/8$ and $7/8$. The bounded error class has both dimensions
+$1/2$.
+
+The accuracy formula applies off the diagonal, but this range
+argument uses repeated exact returns to the diagonal. Prescribing a
+nonconstant limiting path set at the same time as these four
+functions is a separate problem. 
+
+\section{Recovering an excursion distribution from the constant}
+
+There is a sharper question for a growing tolerance. Take $d=2$,
+assume \eqref{diag} and fix $0<\alpha<1$. For $c\ge0$ put
+\[
+  E_c=\left\{z:\limsup_{q\to\infty}
+      \frac{\|L_z(q)-L_y(q)\|_\infty}{q^\alpha}\le c\right\},
+\]
+again with independence understood. Thus $E_0$ is the little
+order class. These conditions are stable under bounded perturbations.
+
+An ordinary representative $P$ consists, after a possible initial
+part, of cycles as above. Indeed a switch from position one to
+two requires equality, and both positions grow without bound.
+Write $s_j$ for their positive starting times and $h_j$ for
+their heights. Then $h_j=o(s_j)$ by \eqref{diag} at the peaks.
+On the compact interval $[0,\infty]$ let $\mu_Q$ be the
+probability giving the point $r_j=h_j/(2s_j^\alpha)$ weight
+proportional to $2h_j$ over cycles completed by $Q$. Denote its
+set of subsequential weak limits by $\mathcal M$.
+For $c>0$ put
+\[
+     K_c(r)=\min(1,c/r),\qquad K_c(0)=1,\quad K_c(\infty)=0 .
+\]
+
+\begin{theorem}[Dimension curve]\label{curve}
+For $c>0$ the two dimensions of $E_c$ are
+\[
+ \frac12+\frac12\min_{\mu\in\mathcal M}\int K_c\,\dd\mu,
+       \qquad
+ \frac12+\frac12\max_{\mu\in\mathcal M}\int K_c\,\dd\mu,
+\]
+in Hausdorff and packing order. They agree for every $c>0$
+if and only if $\mu_Q$ converges. In that case the common
+dimension curve determines the limit $\mu$. Writing the curve
+as $(1+J(c))/2$, the inversion is
+\begin{equation}\label{inversion}
+          \mu([0,c])=J(c)-cJ'_+(c).
+\end{equation}
+The possible common curves on $(0,\infty)$ are exactly the
+nondecreasing concave functions with values in $[1/2,1]$.
+\end{theorem}
+
+\begin{proof}
+For a generalized two-system $T$,
+\[
+ \av(T,Q)=T_1(Q)/Q+\frac1{2Q}|\{q\in[0,Q]:T_1(q)=T_2(q)\}|
+\]
+by the identity in Lemma~\ref{cells}. The first term tends to
+$1/2$ under the present conditions. In a cycle the gap $P_2-P_1$
+is a tent of slopes $1,-1$ and height $h_j$. Ties of any admissible
+comparison system are confined, eventually, to where that tent
+is at most $2(c+\eps)s_j^\alpha$, for each $\eps>0$, since
+$q/s_j\to1$ uniformly on the cycle. This occupies the fraction
+$K_{c+\eps}(r_j)$ of the cycle. The unfinished cycle costs $o(Q)$
+in length. The kernels converge uniformly to $K_c$ as
+$\eps\downarrow0$ for fixed $c>0$.
+
+Conversely replace the gap by
+$(P_2-P_1-2c s_j^\alpha)_+$ throughout each cycle, retaining
+sum $q$. The resulting coordinates form a generalized system.
+The two tied parts join the surviving tent legally, since the
+gap vanishes at those joins. The error is at most $c s_j^\alpha$
+in each coordinate and exactly the fraction $K_c(r_j)$ is tied.
+This one system attains the upper bounds for both averages.
+Weak compactness and continuity of $K_c$ give the formulas.
+
+For any probability the right derivative of $J(c)=\int K_c\,\dd\mu$
+is $\int_{(c,\infty)} r^{-1}\,\dd\mu$, by bounded convergence.
+This proves \eqref{inversion}, including atoms at the threshold.
+Taking limits at zero and infinity recovers both endpoint masses.
+If the two dimensions agree for every positive $c$, all cluster
+laws therefore agree, which implies convergence. Necessity of
+monotonicity and concavity is immediate.
+
+For the converse let $0\le J\le1$ be increasing in the weak sense
+and concave. The function $U(c)=J(c)-cJ'_+(c)$ is right continuous
+and nondecreasing by the supporting line inequalities. As $c$
+decreases to zero or increases to infinity, $cJ'_+(c)$ tends
+to zero by $0\le cJ'_+(c)\le2(J(c)-J(c/2))$.
+Thus $U$ is the distribution function on the finite half-line
+of a probability on $[0,\infty]$, with mass $J(0+)$ at zero and
+$1-J(\infty-)$ at infinity. Its transform has the same $U$ by
+\eqref{inversion}. The difference $D_0$ of the two transforms
+satisfies $D_0=c(D_0)'_+$, so $D_0/c$ is constant by local
+absolute continuity. Boundedness forces the constant to vanish.
+
+Finally realize any such law by the batch construction in Section 3.
+Take $n$ equal-weight quantiles $r$ of the law in each batch of
+shell $n$, truncating to $[1/n,n]$. In a slot starting at $s$
+use whole cycles of height $2rs^\alpha$ and one shorter remainder.
+Each height is $O(n2^{n\alpha})$, negligible against the slot
+length $2^n/n^2$. The ratio of any cycle start to $s$ tends to
+one uniformly. Therefore the recorded marks differ from the
+chosen quantiles by $o(1)$ in the compact metric
+$|r/(1+r)-r'/(1+r')|$, except on negligible remainder time.
+Empirical quantiles converge weakly to the prescribed law.
+The same partial batch estimate used for \eqref{fraction} gives
+convergence for all $Q$. The largest height is sublinear, as
+required for \eqref{diag}.
+\end{proof}
+
+\paragraph{At the ends of the curve.}
+If $\mu_Q\to\mu$, both dimensions at $c=0$ equal
+$(1+\mu(\{0\}))/2$. For the upper bound let $c\downarrow0$.
+For the lower bound in the tent construction take successively
+$c=1/j$ in epochs of complete cycles starting sufficiently late
+that the cumulative averages of $K_{1/j}$ are at least
+$\mu(\{0\})-1/j$ thereafter. Earlier, larger cutoffs can only
+improve these averages. The big order class is
+$\bigcup_{m\ge1}E_m$, giving both dimensions
+$1-\mu(\{\infty\})/2$ by countable stability.
+For example $J(c)=c/(1+c)$ corresponds to distribution function
+$c^2/(1+c)^2$ and has no endpoint atoms. This supplies a continuum
+of distinct dimensions between the two accuracy classes.
+
+\paragraph{Scope.}
+The accompanying calculations check finite cycles and the numerical
+example. The variational argument and the simultaneous prescription
+are written proofs. This draft was prepared with OpenAI Codex and
+requires independent mathematical and bibliographic review.
+\begin{thebibliography}{9}\small
+\bibitem{dfsu} T. Das, L. Fishman, D. Simmons and M. Urbański.
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}. Numbering follows the
+arXiv version, Section 4.
+\bibitem{roy} D. Roy.
+\href{https://annals.math.princeton.edu/2015/182-2/p09}{On Schmidt
+and Summerer parametric geometry of numbers}. Ann. of Math.
+182 (2015), 739--786.
+\bibitem{best} D. Roy.
+\href{https://arxiv.org/abs/1410.1007}{Spectrum of the exponents
+of best rational approximation}. Math. Z. (2016).
+\bibitem{trajectory} \emph{Hausdorff and packing dimension from
+limiting trajectories of successive minima}. Companion research
+draft, 29 December 2026. See the endpoint optimization in Section 3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+﻿d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+64367eb2cec47a6e4bae6d0cede6cc84aff7a111d8eda06c4e7af12445a88836 Covering.lean
+lean -j3 -DwarningAsError=true -o 01-Mixed\lean\build\Covering.olean Covering.lean
+'ExactMixed.Covering.dyadic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+13.0 seconds
+leanchecker -v --fresh Covering
+replaying Covering with --fresh
+
+426.2 seconds
+Kernel replay passed.

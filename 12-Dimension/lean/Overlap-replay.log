@@ -1,0 +1,18 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+f666806df3e5d18c32fa5e1b5bddf69697101c4753c9fea18b9ffcc421840f1e Overlap.lean
+lean -j3 -DwarningAsError=true -o 12-Dimension\lean\build\Overlap.olean Overlap.lean
+'JointRise.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRise.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRise.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRise.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.4 seconds
+leanchecker -v --fresh Overlap
+replaying Overlap with --fresh
+
+165.8 seconds
+Kernel replay passed.

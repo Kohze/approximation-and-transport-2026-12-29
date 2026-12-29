@@ -1,0 +1,16 @@
+﻿d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+b0b26e9438d2e507365e12ec4e405cafa33c7f04b5370b5776b4d8a3da2b0bad Critical.lean
+lean -j3 -DwarningAsError=true -o 01-Mixed\lean\build\Critical.olean Critical.lean
+'ExactMixed.Critical.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactMixed.Critical.critical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+12.4 seconds
+leanchecker -v --fresh Critical
+replaying Critical with --fresh
+
+427.7 seconds
+Kernel replay passed.

@@ -1,0 +1,9 @@
+m 24 H 132 scale error 1/100 window 8 10
+retained 550277 proper components 1 largest 11890
+excluded
+m 24 H 132 scale error 1/100 window 5 5
+retained 415622 witness component 8699
+not separated 700 175
+m 24 H 132 scale error 1/100 window 15 15
+retained 624113 witness component 23380
+not separated 540 135

@@ -1,0 +1,14 @@
+d 2 ratio cap 3 laws [{3: 1}]
+closed interval 423644304721/1694577218886 211822152361/847288609443 midpoint about 0.25
+d 2 ratio cap 3 laws [{1: '1/2', 3: '1/2'}]
+closed interval 370688766631/847288609443 1112066299894/2541865828329 midpoint about 0.43749999999982786
+d 2 ratio cap 3 laws [{1: 1}]
+closed interval 1/2 1/2 midpoint about 0.5
+d 2 ratio cap 5 laws [{1: '1/2', 3: '1/2'}]
+closed interval 1/3 1/3 midpoint about 0.3333333333333333
+d 2 ratio cap 3 laws [{1: '1/2', 3: '1/2'}, {3: 1}]
+closed interval 423644304721/1694577218886 211822152361/847288609443 midpoint about 0.25
+d 2 ratio cap 4 laws [{1: '1/4', 3: '3/8', 4: '3/8'}]
+closed interval 1322704019218/4236443047215 3968112057658/12709329141645 midpoint about 0.312220418043434
+d 4 ratio cap 5 laws [{1: '1/3', 2: '1/3', 5: '1/3'}]
+closed interval 405992458691/282429536481 811984917383/564859072962 midpoint about 1.437499999999336

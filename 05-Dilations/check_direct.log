@@ -1,0 +1,8 @@
+{'cases': 10000, 'periods': 100, 'seed': 5506}
+Reversed order at 11/5 prescribed order infimum 33759/15200 ordinary moves 167
+d 2 {'states tested': 30000, 'rises': 20000, 'ordinary moves': 200, 'periods': 100, 'tuples': 10000}
+d 3 {'states tested': 40000, 'rises': 40000, 'ordinary moves': 1950, 'periods': 100, 'extra rises': 49970, 'tuples': 10000}
+d 4 {'states tested': 50000, 'rises': 59999, 'ordinary moves': 7689, 'periods': 100, 'extra rises': 69971, 'tuples': 10000}
+d 5 {'states tested': 60000, 'rises': 80000, 'ordinary moves': 8937, 'periods': 100, 'extra rises': 89987, 'tuples': 10000}
+d 6 {'states tested': 70000, 'rises': 102382, 'ordinary moves': 15355, 'periods': 100, 'extra rises': 112031, 'tuples': 10000, 'ordered exclusion': 334}
+Passed {'states tested': 250000, 'rises': 302381, 'ordinary moves': 34131, 'periods': 500, 'tuples': 50000, 'extra rises': 321959, 'ordered exclusion': 334}

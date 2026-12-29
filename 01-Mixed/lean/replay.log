@@ -1,0 +1,22 @@
+﻿d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+afa775504e979276de285352b29ebce19d736dfada4699aa3863bd4be337a1a5 GridCount.lean
+lean -j3 -DwarningAsError=true -o 01-Mixed\lean\build\GridCount.olean GridCount.lean
+'ExactMixed.determinant_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactMixed.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+8.4 seconds
+e6e12a9a800ea4f9c2c5e1c5fd452036197560b7122a5101143859442d55a777 FiniteSieve.lean
+lean -j3 -DwarningAsError=true -o 01-Mixed\lean\build\FiniteSieve.olean FiniteSieve.lean
+'ExactMixed.finite_prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactMixed.eventual_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+8.3 seconds
+leanchecker -v --fresh FiniteSieve
+replaying FiniteSieve with --fresh
+
+343.5 seconds
+Kernel replay passed.

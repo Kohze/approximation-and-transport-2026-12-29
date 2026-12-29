@@ -1,0 +1,2 @@
+Maximum FFT absolute error 1.1490815009113732e-13
+Passed {'residue coefficients': 131327, 'absolute Ramanujan sums': 540672, 'dyadic moments': 825}

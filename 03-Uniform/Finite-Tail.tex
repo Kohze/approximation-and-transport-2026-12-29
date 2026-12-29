@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The large finite part of the mixed intermediate spectrum}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The mixed intermediate spectrum}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wh}{\widehat\omega}
+\newcommand{\sort}{\operatorname{sort}}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The large finite part of the mixed\\[4pt] intermediate spectrum\par}
+\end{center}
+\begin{abstract}
+We study which finite ordinary intermediate exponents occur over a
+fixed tuple of uniform exponents. We allow any prescribed initial
+segment of the ordinary exponents to be infinite, in prefix order.
+For all sufficiently large ordinary simultaneous exponents we obtain
+an exact polytope of reciprocal ratios. In every dimension $k\ge3$, $k-2$ coupled transference bounds
+can simultaneously define facets meeting along an edge.
+The threshold is effective
+and independent of those ratios, even arbitrarily close to a face.
+The proof constructs a proper system directly by truncating the
+entries of a target list at successive heights. For finite ordinary
+data we also determine exactly when a self-similar realization exists
+in this range. Every sufficiently large real number then occurs as
+a least dilation. The minimum number of pieces per period grows
+logarithmically as an adjacent inequality becomes tight.
+\end{abstract}
+
+\section{A polytope of ordinary exponents}\label{statement}
+
+Let $d=k+1$, $k\ge2$. For a point $y\in\R^k$ with
+$1,y_1,\ldots,y_k$ linearly independent over $\Q$, write
+$u=(1,y)/|(1,y)|$. For $1\le j\le k$ define $\omega_{j-1}$ by
+taking the supremum of $w$ such that at arbitrarily large heights $X$
+there exists a rational $j$-plane $V\subset\R^d$ with
+$H(V)\le X$ and $H(V)\operatorname{dist}(u,V)\le X^{-w}$.
+Here $H$ is the Euclidean covolume of the integer lattice on $V$.
+Requiring the condition at every sufficiently large $X$ defines
+$\wh_{j-1}$. In prefix order set
+\[
+ p_i=\frac1{1+\wh_{k-i}},\qquad V_i=1+\omega_{k-i}
+                    \quad(1\le i\le k),\qquad p_0=0 .
+\]
+Thus $V_k=1+\omega_0$ measures ordinary simultaneous approximation.
+
+Write $S_i$ for the sum of the $i$ smallest entries, with $S_0=0$,
+and $\Delta_k$ for the nonnegative increasingly ordered lists of
+length $k$ with sum one. Put
+\[
+ h_i(x)=\frac{S_i(x)}{1+x_i},\qquad
+ K(p)=\{x\in\Delta_k:h_i(x)\le p_i,\ 1\le i\le k\}.
+\]
+We call $x\in K(p)$ a witness at $i$ if $h_i(x)=p_i$.
+The earlier uniform problem \cite{uniform} asks only for such
+witnesses, with an additional positivity condition when prescribing
+which ordinary orders are infinite. Roy \cite{Roy} treats the
+ordinary tuple without uniform constraints. Here the two types of
+data are prescribed simultaneously. The proof below uses the
+published correspondence with systems and gives its own necessity
+and construction arguments.
+
+Fix $0\le m<k$. We require exactly $V_1,\ldots,V_m$ to be infinite.
+Let $0\le p_1\le\cdots\le p_k<1$ and put
+$z=\max\{0\le i\le k:p_i=0\}$. Our admissibility conditions are
+\begin{equation}\label{adm}
+ \begin{gathered}
+ z=m=0\ \text{or}\ z<m,\qquad
+ \text{each cut has a witness }w^{(j)}\text{ with }w^{(j)}_{m+1}>0.
+ \end{gathered}
+\end{equation}
+These conditions imply $z\le k-2$ and $p_k>1/2$. Indeed
+$h_k(x)=1/(1+x_k)\ge1/2$, and if $p_k=1/2$ then $K(p)$ consists
+of the last unit vector, contradicting $p_{k-1}>0$ and its witness.
+Every list in $K(p)$ has at least $z$ initial zeros.
+
+For one choice of witnesses set
+\begin{align}
+ \eta&=\min\left\{\frac1{16k^2},\frac{p_{z+1}}{4k},
+                          \frac{2p_k-1}{4k}\right\},
+       & R&=\frac2\eta,\label{parameters}\\
+ \delta&=\min\left(\{\eta/2\}\cup
+                \{S_{m+1}(w^{(j)}):1\le j\le k\}\right),
+       & V_*&=\frac{(k+1)R}{\eta}\max\{R,1/\delta\}.\label{threshold}
+\end{align}
+Maximizing $S_{m+1}$ on each witness face gives a choice depending
+only on $p,m$ by $k$ linear programs.
+
+\begin{theorem}[Finite ordinary orders]\label{tail}
+Condition \eqref{adm} is necessary. Suppose it holds, and let
+$V_{m+1},\ldots,V_k$ be finite positive numbers with $V_k\ge V_*$.
+Then the prescribed uniform and ordinary data are jointly realizable
+if and only if
+\begin{align}
+ (i-z)V_i&\ge(i+1-z)V_{i+1}
+                   &&(m<i<k),\label{adj}\\
+ \exists x\in K(p)\quad V_iS_i(x)&\ge V_k
+                   &&(m<i\le k).\label{cap}
+\end{align}
+The same list $x$ is required at every index in \eqref{cap}.
+Both conditions are necessary also for smaller $V_k$.
+\end{theorem}
+
+For $r_i=V_k/V_i$ the allowed shapes are the positive part of a
+polytope. Indeed $r_k=1$, the sequence $r_i/(i-z)$ is nondecreasing,
+and $r_i\le S_i(x)$ for a common $x\in K(p)$. These are linear
+constraints followed by projection. Taking the ratios successively
+small in reverse order gives relative interior in $r_k=1$.
+Thus at fixed uniform data there are $k-m$ independent finite
+parameters, including scale. The statement concerns the entire
+unbounded region $V_k\ge V_*$, including every finite scale in it.
+
+\begin{example}[A genuine loss at the top cut]\label{example}
+Let $k=3$, $m=0$ and
+$x=(1/5,3/10,1/2)$. Take $p=h(x)=(1/6,5/13,2/3)$.
+Then $r_1\le1/5$ and $r_2\le1/2$ for every admissible ratio list:
+the first bound follows from $h_1$, the second from $h_3$.
+The same $x$ attains both bounds. Thus besides
+$2r_1\le r_2$ these two bounds suffice throughout the range of
+Theorem~\ref{tail}. For instance $r_1=1/5,r_2=3/5$ satisfies
+the adjacent bounds but is impossible.
+\end{example}
+
+\subsection{Mixed facets involving two ordinary ratios}\label{facets}
+
+There is a distinction between the separate caps on the $r_i$
+and the restriction from using a common list. Put $r_0=0$,
+$r_k=1$ and suppose $m=0$. Every feasible point satisfies
+\begin{equation}\label{pair}
+          p_i r_{i-1}+(1-p_i)r_i\le p_i
+                              \qquad(1\le i\le k).
+\end{equation}
+Indeed $x_i=S_i(x)-S_{i-1}(x)$ makes this precisely the
+inequality for $h_i(x)$ with $r_j$ replaced by $S_j(x)$.
+All coefficients are nonnegative. Where the differences
+$r_j-r_{j-1}$ are positive and strictly increasing, these
+inequalities also suffice in the range of Theorem~\ref{tail}.
+One simply uses the differences as the list $x$.
+In terms of exponents the middle inequalities read
+\[
+  (1+\omega_0)
+  \left(\frac1{1+\omega_{k-i+1}}
+       +\frac{\wh_{k-i}}{1+\omega_{k-i}}\right)\le1
+                                     \qquad (2\le i<k).
+\]
+
+\begin{proposition}\label{edge}
+For every $k\ge3$ there is a nonempty open set of admissible
+uniform tuples $p\in\R^k$ for which all $k-2$ middle inequalities
+of \eqref{pair} define distinct facets of the closed ratio
+polytope. They meet along an edge with a relatively open segment
+on which the adjacent bounds and the two separate endpoint caps
+are strict. On this segment every sufficiently large scale also
+admits self-similar realizations.
+\end{proposition}
+\begin{proof}
+Start with any positive strictly increasing list $x\in\Delta_k$
+and set $s_i=S_i(x)$. The values $h_i(x)$ increase strictly,
+as follows by cross multiplication using $s_i\le1$.
+Set $p_i=h_i(x)$ at the middle indices. Increase the two outer
+values $h_1(x),h_k(x)$ slightly. To supply a first witness,
+increase $s_1$ a little and decrease $s_2$ by enough to preserve
+the inequality at index two. The next inequality can only improve.
+To supply a last witness, increase $s_{k-1}$ a little and decrease
+$s_{k-2}$ by enough to preserve the preceding inequality.
+All perturbations can be made within the open set of strictly
+increasing differences, and the increases are chosen to attain
+the two new caps. This works also for $k=3$, when these two
+adjustments use the same pair of indices in opposite ways.
+
+At $r=s$ the middle equalities have independent normals since
+the coefficients of $r_2,\ldots,r_{k-1}$ form a triangular
+matrix with positive diagonal. Hold $r_1=s_1$ fixed and solve
+these equalities successively for all nearby uniform data.
+The two outer caps remain strict and the positive strictly
+increasing differences persist. These new lists witness all
+middle cuts. The outer witnesses can again be obtained by the
+two small adjustments above, since the original outer increases
+can be chosen arbitrarily small. Thus admissibility holds on
+a neighborhood in $\R^k$. Locally \eqref{pair} is the entire
+description. Independence lets us relax any subset of the
+middle equalities while retaining the others. Each defines a
+facet, and their common face has dimension $(k-1)-(k-2)=1$.
+The periodic assertion follows from Theorem~\ref{periodthm}.
+\end{proof}
+
+For $k=3$ there is also a global elimination. In addition to
+positivity and $2r_1\le r_2\le2/3$, put
+$c=\max(r_1,2r_2-1)$ and test
+\[
+ c\le\frac{p_1}{1-p_1},\qquad
+ p_2c+(1-p_2)r_2\le p_2,\qquad
+ r_2\le 2-1/p_3 .
+\]
+Necessity follows because the prefix sums of any majorizing
+ordered list are at least $c,r_2$. Conversely
+$(c,r_2-c,1-r_2)$ is ordered and passes all tests.
+
+For instance, take $p=(1/5,2/5,20/29)$, witnessed by
+$(1/4,1/4,1/2)$ and $(3/20,2/5,9/20)$.
+In this example the conditions reduce to
+\[
+ r_1\le1/4,\qquad r_2\le11/20,\qquad
+ 2r_1\le r_2,\qquad 2r_1+3r_2\le2
+\]
+in the positive quadrant. The last condition removes the
+corner $(1/4,11/20)$ even though the two individual maxima
+are separately attained. Figure~\ref{fig:ratio} shows the
+entire feasible region up to its zero-coordinate boundary.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=19cm,y=5.1cm,font=\small]
+\draw[->,ink] (0,0)--(.29,0) node[right] {$r_1$};
+\draw[->,ink] (0,0)--(0,.655) node[above] {$r_2$};
+\fill[sea!13] (0,0)--(.25,.5)--(.175,.55)--(0,.55)--cycle;
+\draw[ink,thick] (0,0)--(.25,.5) (0,.55)--(.175,.55);
+\draw[ink!60,dashed] (.25,0)--(.25,.55)--(.175,.55);
+\fill[orange!24] (.175,.55)--(.25,.55)--(.25,.5)--cycle;
+\draw[sea,very thick] (.175,.55)--(.25,.5);
+\draw[sea] (.21,.527)--(.227,.635)--(.26,.635)
+  node[right,sea] {$2r_1+3r_2=2$};
+\draw[ink!55,dashed] (.175,0)--(.175,.55);
+\node[left] at (0,.55) {$11/20$};
+\node[below] at (.175,0) {$7/40$};
+\node[below] at (.25,0) {$1/4$};
+\node[below right] at (.093,.182) {$r_2=2r_1$};
+\node[sea] at (.075,.385) {feasible};
+\end{tikzpicture}
+\caption{A coupled inequality removes a triangle allowed by
+both separate caps and the adjacent bounds.}
+\label{fig:ratio}
+\end{figure}
+
+\section{The geometric model and necessity}
+
+We use Roy's correspondence \cite[Proposition 3.1, Definition 4.1
+and Theorem 4.2]{Roy}. A $d$-system has ordered nonnegative coordinates
+$P_1,\ldots,P_d$ of sum $q$ on a half-line. It is continuous, with
+locally finitely many linear pieces. On each, one coordinate moves
+at speed one, all others being fixed. A switch to a higher index
+requires equality of all intervening entries, including the endpoints.
+Properness means $P_1\to\infty$. The data are realizable exactly
+when such a proper system satisfies
+\begin{equation}\label{roy}
+ p_i=\limsup_{q\to\infty} S_i(P(q))/q,\qquad
+ V_i=\limsup_{q\to\infty} q/S_i(P(q)).
+\end{equation}
+Indeed a rational relation bounds the first minimum in Roy's model.
+Conversely bounded first minima on an unbounded sequence give a
+fixed nonzero integer vector orthogonal to the line by finiteness.
+This identifies properness with rational independence, allowing
+the indicated affine chart.
+
+\begin{lemma}[Deletion at a moving time]\label{deletion}
+At interior times $t$ delete the moving coordinate, leaving an
+ordered list $B=(b_1,\ldots,b_k)$ of sum $T$. For the cluster set
+$E$ of $B/T$ as $t\to\infty$ one has $p_i=\max_E h_i$.
+\end{lemma}
+\begin{proof}
+We include the relevant part of the comparison from \cite{uniform}.
+Write $a(q)$ for the value of the moving coordinate on piece
+interiors. The quantity $q-a(q)$ is nondecreasing: it is constant
+on each piece and the moving value can only drop at switches.
+For $q_*=T+b_i$ we have
+\[
+             S_i(P(q_*))=S_i(B).
+\]
+In fact if $t<q_*$ then for $t<q<q_*$ off the switches,
+$a(q)\le q-T<b_i=P_{i+1}(t)\le P_{i+1}(q)$. The prefix increases
+at speed one up to $q_*$. If $t>q_*$ then for $q_*<q<t$ we have
+$a(q)\ge q-T>b_i=P_i(t)\ge P_i(q)$ and the prefix is constant.
+Equality at $t=q_*$ is immediate. Since $T\ge kP_1(t)\to\infty$,
+the comparison time is in the domain eventually. Conversely for
+any insertion of $a\ge0$ the normalized prefix is
+$\min(S_i(B),S_{i-1}(B)+a)/(T+a)$, at most $S_i(B)/(T+b_i)$.
+Piece interiors suffice by continuity. Compactness proves the formula.
+\end{proof}
+
+If precisely the first $m$ orders are infinite then $P_{m+1}/q$
+is bounded below eventually, since $S_{m+1}/q$ is. Removing one
+entry and normalizing cannot decrease the $(m+1)$st coordinate
+relative to the full normalized list. Lemma~\ref{deletion} supplies
+the positive witnesses. For $m>0$ the moving index crosses from
+$\le m$ to $>m$ infinitely often, since otherwise the first or the
+last coordinate would eventually be constant. At a crossing
+$P_m=P_{m+1}$, so $p_m>0$. For $m=0$ finiteness gives $p_1>0$.
+This proves \eqref{adm}.
+
+Since $S_z(P)/q\to0$, monotonicity of the averages
+$(S_i-S_z)/(i-z)$ and passage to lower limits give \eqref{adj}.
+Choose a sequence approaching the upper limit of $q/S_k$ in the
+interiors of pieces moving index $d$. Such pieces recur because
+$P_d$ tends to infinity. Between them $P_d$ is constant and $q/S_k$
+decreases, so the restriction loses no upper limit.
+On these pieces the deleted entries are the first $k$ coordinates.
+Along a subsequence $B/T\to x\in K(p)$, and
+\[
+       q/S_i(P(q))=(q/T)/S_i(B/T)\qquad(1\le i\le k).
+\]
+Finiteness for $i>m$ gives $S_i(x)>0$ there and proves \eqref{cap}.
+
+\section{Replacing a fixed list}\label{reset}
+
+Write $U=\sum u$ for the sum of an ordered list $u$ of $z$ small
+positive entries, empty if $z=0$. A reset of height $c$ is the state
+\begin{equation}\label{resetstate}
+           (u,(\eta c)^{[k-z]},c),\qquad \max u\le\eta c ,
+\end{equation}
+where $v^{[j]}$ denotes $j$ copies of $v$. An entry $\eta c$ is about
+to move. The construction will have $\max u/c\to0$.
+We call a fixed list with largest entry $H$ safe if its other
+entries are at most $\eta H$ and its first $z$ entries are negligible
+relative to $H$ along the visits under consideration. Its normalized
+limits lie in $K(p)$: the prefixes below $k$ after the first $z$
+have normalized sum at most $k\eta$, while
+$h_k\le(1+k\eta)/(2+k\eta)<p_k$.
+
+\paragraph{One step.}
+The state is an extra moving entry and $k$ fixed entries $B$ of
+maximum $c$. A step keeps the first $f$ fixed entries and replaces
+the suffix by the corresponding entries of a new ordered list $D$.
+We require
+\[
+          D_k>c,\qquad D_j>b_{j+1}\quad(f<j<k).
+\]
+The extra entry starts at or below $c$. Sweep it through the sorted
+list to $D_k$. Then move $b_k,\ldots,b_{f+2}$ successively to
+$D_{k-1},\ldots,D_{f+1}$. The new extra entry is $b_{f+1}$ and
+the new fixed list is $D$. Crossings in a sweep occur at ties.
+All changes to old entries are downward, with the highest available
+index chosen in an old tie. When $f=k-1$ only the sweep is needed.
+During the descending moves the deleted lists are
+\begin{equation}\label{hybrid}
+          (b_1,\ldots,b_t,D_{t+1},\ldots,D_k),
+                     \qquad f+1\le t\le k-1 .
+\end{equation}
+In any sweep every $q/S_i$ attains its maximum at an endpoint,
+since it first decreases and then increases.
+
+\begin{lemma}[Preparation by truncation]\label{prep}
+Let $x\in K(p)$ have exactly $z$ zeros. From a reset at height $c_0$
+one can prepare a fixed list
+\begin{equation}\label{target}
+                    (u,Cx_{z+1},\ldots,Cx_k)
+\end{equation}
+for a scale $C\ge c_0$. During the preparation,
+\[
+           q/S_i\le \frac{(k+1)R}{\eta S_i(x)}
+                            \qquad(z<i\le k).
+\]
+All deleted lists have normalized limits in $K(p)$, also if $x$
+varies from round to round and $\max u/c_0\to0$.
+\end{lemma}
+\begin{proof}
+Put $b=\min(x_{k-1}/\eta,x_k)>0$ and take $C=R^N c_0/b$ with
+$N\ge1$ so large that $Cx_{z+1}>\eta c_0$. Write $y_j=Cx_j$.
+At successive heights $c=c_0,Rc_0,\ldots,Cb$ use fixed lists
+\begin{equation}\label{ladder}
+  (u,\min(y_{z+1},\eta c),\ldots,\min(y_{k-1},\eta c),c).
+\end{equation}
+There is one exception. If $b=x_k$, at the last height use
+\eqref{target} without truncation. If $b<x_k$, the list at $Cb$
+has already reached all desired entries through $k-1$. Raise only
+the last fixed entry by steps with $f=k-1$, multiplying the height
+by $R$ or by the smaller factor needed to reach $Cx_k$.
+
+For a transition $c\to Rc$ keep precisely the prefix through all
+$y_j\le\eta c$ with $j<k$, including $u$. Each new nonfinal entry
+exceeds $\eta c$, the bound on old entries other than the largest.
+In particular $D_{k-1}\ge\eta Rc=2c$ since $Rc\le Cb$.
+This verifies the stricter comparison needed against the old top.
+Thus the step rule applies. Even the final transition to the
+untruncated list keeps the indicated prefix unchanged.
+
+Consider the end of the sweep and the subsequent descending moves,
+including their final state. The retained $f$ entries are the
+smallest, and all others are at least $\eta c$. For $z<i\le f$,
+$S_i\ge C S_i(x)$ and the total is at most $(k+1)C$. For $i>f$,
+$S_i\ge\eta c$ and the total is at most $(k+1)Rc$. The same bounds
+needed at the first reset follow from $S_i\ge\eta c_0$ and
+$S_i(x)\le1$. The endpoint rule covers the sweeps.
+
+All deleted lists before the possible untruncated transition are
+safe, as are the top-only transitions. During a descent toward
+\eqref{target} the sum $T$ of \eqref{hybrid} is between $Cx_k$
+and $C+U$: each old entry outside $u$ is at most its replacement.
+For $z<i\le t$ its normalized prefix is at most $k\eta$ because
+each old entry in the hybrid is at most $\eta c$. The initial $z$
+entries are negligible. For $i>t$ use the complementary tail,
+which agrees exactly with that of $Cx$. For $j=i-1,i$ this gives
+\[
+        S_j(B_{\rm hybrid}/T)
+        =1-\frac{C(1-S_j(x))}{T}\le S_j(x)+U/C .
+\]
+The map $(a,b')\mapsto b'/(1+b'-a)$ is nondecreasing in both
+normalized prefix arguments $a=S_{i-1}$, $b'=S_i$.
+Hence every limit obeys the required inequalities. The final fixed
+list itself, after normalization, differs from $x$ by $O(U/C)$.
+\end{proof}
+
+\section{Returning to a reset}
+
+Suppose the largest entry is $H$ and all other entries outside $u$
+are at most $\eta H$. Keeping $H$ fixed, raise the smallest entries
+after $u$ together, adjoining the next entry whenever it is met,
+until all entries after $u$ except $H$ equal $\eta H$.
+We start this operation just after a sweep of the largest coordinate
+or a descending move to a prescribed suffix. In the latter case
+the index of the last descending move is above the group that will
+rise first. All deleted lists during the return are safe.
+
+\begin{lemma}[Resolving a tie]\label{fill}
+In the ideal motion every $q/S_i$, $i>z$, is nonincreasing.
+One can implement the return with finitely many ordinary pieces,
+keeping each ratio at most $1+1/n$ times its starting value in
+round $n$. When $z=0$, all $V_i$ are finite, \eqref{adj} is strict,
+and the starting ratios are at most $V_i$, an implementation exists
+with no excess over the $V_i$.
+\end{lemma}
+\begin{proof}
+Suppose $r$ entries move together at common value $a$.
+If the prefix includes all $r$ then it increases as fast as $q$.
+Otherwise write $l=i-z$ with $1\le l<r$. The quotient is
+$(U+ra+B)/(U+la)$ with $B\ge H$. The derivative has the sign of
+$(r-l)U-lB<0$ since $U\le k\eta H$.
+
+Subdivide the common rise into increments $h$. In each increment
+move the highest index of the tie first and then the others in
+decreasing order to $a+h$. The next upward switch is at a tie.
+All intermediate quotients are at most $1+kh/H$ times their value
+at the start of the increment, by monotonicity of the entries.
+Use $h\le H/(kn)$. At the end of each increment the state agrees
+exactly with the ideal motion.
+
+For the last assertion let
+$\sigma=\min_{1\le i<k}(iV_i-(i+1)V_{i+1})>0$. At an ideal
+state with $i<r$, $S_i=ia$ and $S_{i+1}=(i+1)a$. Consequently
+\[
+           V_i S_i-q\ge \sigma a .
+\]
+It suffices to have $kh\le\sigma a$ for these cuts. Larger prefixes
+only improve, proving the assertion in finitely many pieces since
+the initial common value is positive.
+\end{proof}
+
+After a return, the next extra entry can be taken from the tied
+group at height $\eta H$. The last rise either ends at its bottom
+index or was unnecessary. When the return is unnecessary directly
+after a last-coordinate sweep the change is downward.
+
+\section{Realizing the data}
+
+For $l=z,m$ set
+\[
+   e_l=\frac{(0^{[l]},\eta^{[k-l-1]},1)}
+                      {1+(k-l-1)\eta}.
+\]
+Both lists are safe with zero initial prefix and belong to $K(p)$.
+In round $n\ge2$ replace a target $y$ by
+$y^{(n)}=(1-1/n)y+e_z/n$. This is in $K(p)$ by convexity and
+has exactly $z$ zeros. For all witnesses and $e_m$,
+$S_{m+1}(y^{(n)})\ge\delta$.
+
+\paragraph{Visiting a witness.}
+Starting at a reset, prepare \eqref{target} with $x=(w^{(j)})^{(n)}$.
+Sweep its extra entry to $H=C/\eta$. The deleted list realizes the
+chosen witness in the limit. At the end, for every $i>m$,
+$q/S_i\le(k+1)/(\eta\delta)$ since $S_i\ge C\delta$.
+The preparation bound is at most $V_*$. Return by
+Lemma~\ref{fill}. The same procedure works for the special target
+$e_m$ below.
+
+\paragraph{The peak at the last cut.}
+Use $x$ from \eqref{cap} and prepare its perturbation $x^{(n)}$.
+For $i>m$ the preparation estimate is at most
+\[
+        \frac{(k+1)R}{\eta(1-1/n)S_i(x)}
+               \le \frac{V_i}{1-1/n}.
+\]
+Now sweep to $H=(V_k-1)C$. Every other entry is at most $\eta H$.
+At the endpoint
+\[
+       \frac{q}{S_i}=\frac{V_k C+U}{C S_i(x^{(n)})+U}
+                  \le\frac{V_k}{S_i(x^{(n)})}.
+\]
+For $i=k$ this tends to $V_k$, and for every $i>m$ the upper
+limit is at most $V_i$. Return by Lemma~\ref{fill}.
+
+\paragraph{The other finite peaks.}
+Fix $m<i<k$, begin at a reset at height $c$, and put
+\[
+       H=\frac{(V_i-1)(i-z)\eta c}{1+(k-i)\eta}.
+\]
+We have $H/c\ge R$ by \eqref{threshold} and $V_i\ge V_k$.
+Factor $H/c$ as a product of numbers in $[R,R^2)$, repeatedly
+taking a factor $R$ while the remainder is at least $R^2$.
+At each factor use a step to the new height $h$ with $D_k=h$,
+all other new entries equal to $\eta h$. Retain the first $i$
+fixed entries until the last step, which retains $i-1$.
+Indeed $\eta h$ exceeds the preceding height. All deletions are
+safe. Just before moving the old $b_i$ the state is
+\begin{equation}\label{innerstate}
+       (u,(\eta c)^{[i-z]},(\eta H)^{[k-i]},H)
+\end{equation}
+of sum $U+V_i(i-z)\eta c$. The $i$th quotient tends to $V_i$.
+For $m<l\le i$ monotonicity of all coordinates and this final
+total give throughout the approach
+\[
+   q/S_l \le
+   \frac{U+V_i(i-z)\eta c}{U+(l-z)\eta c}
+      \le\frac{i-z}{l-z}V_i\le V_l .
+\]
+For $l>i$ examine a step starting at height $h_0$. At the end of
+the sweep and during the descent at least one entry among the
+first $l$ is at least $\eta h_0$: the fixed entries above $i$
+were at least that large and the sweep has reached its new height.
+Thus $q/S_l\le(k+1)R^2/\eta$. The endpoint rule covers the sweep,
+including its start at the preceding state or reset. Return from
+\eqref{innerstate} by filling the first $i-z$ entries after $u$.
+
+\paragraph{Infinity and renewal.}
+When $m>0$ visit $e_m$ by the witness procedure at the end of each
+round. At the final sweep endpoint $H=C/\eta$, the first $m$
+entries after normalization have sum tending to zero. If $z>0$,
+instead of immediately filling the bottom, first raise the $z$
+entries of $u$ in decreasing index order to the next value
+\[
+              v=C(e_m^{(n)})_{z+1}
+                   =\frac{C\eta}{n(1+(k-z-1)\eta)} .
+\]
+We may and do take $N$ in Lemma~\ref{prep} large enough that
+$v$ exceeds both the previous height and $n$. All these moves
+improve every ratio with $i>m$. On deleting any one of the moving
+entries, at least $z$ entries are at most $v=o(H)$, so the deletion
+is safe. Fill the remaining entries after the renewed prefix to
+$\eta H$. The first upward switch is legal since $u$ is now tied
+with the first group in that fill. This leaves $\max u/H=O(1/n)$.
+All subsequent heights increase until the next renewal.
+
+\begin{proof}[Completion of Theorem~\ref{tail}]
+Begin with a reset at height one, using a sufficiently small positive
+$u$ if needed. In each round visit the $k$ witnesses, then the
+last peak and every other finite peak, followed when $m>0$ by the
+special visit. All steps increase heights, with only finitely many
+pieces in a round. The heights diverge. For $z=0$ the least coordinate
+tends to infinity by the resets. For $z>0$ use the renewals. Thus
+the system is proper and $\max u/c\to0$ at the starts of all visits.
+The deleted lists therefore have all their limits in $K(p)$, and
+each witness occurs. Lemma~\ref{deletion} gives the required $p$.
+The special visits give exactly the requested infinite prefix,
+because all $i>m$ have limiting upper bounds $V_i$ by the displayed
+estimates and Lemma~\ref{fill}. The individual peaks attain those
+bounds in the limit. Apply \eqref{roy}.
+\end{proof}
+
+\section{Periodic realizations and their complexity}\label{period}
+
+A dilation is a real number $L>1$ such that $P(Lq)=L P(q)$
+on a half-line. We allow persistent ties and count maximal intervals
+on which one coordinate moves, cyclically in a period. A system
+admitting a dilation is called self-similar.
+The least dilation refers to the given system, not to the underlying
+point in the correspondence.
+
+\begin{theorem}[Dilation and cost]\label{periodthm}
+Under Theorem~\ref{tail}, assume the two feasibility conditions and
+$V_k\ge V_*$. A self-similar realization exists if and only if $m=0$
+and all inequalities in \eqref{adj} are strict. In that case every
+sufficiently large real $L$ occurs as the least dilation.
+
+More precisely fix $p$, $m=0$ and $M<\infty$ and restrict to
+$V_1\le M$. There is $L_0(p,M)$ such that for every such strictly
+feasible adjacent list and $L\ge L_0$, the minimum number of pieces
+per period among realizations of least dilation $L$ has order
+\begin{equation}\label{complexity}
+     1+\log L+\log^+(1/\sigma),\qquad
+     \sigma=\min_{1\le i<k}(iV_i-(i+1)V_{i+1}).
+\end{equation}
+The comparison constants depend only on $p,M$ and the fixed
+witness choices. Here $\log^+ x=\max(0,\log x)$.
+\end{theorem}
+
+\begin{lemma}[A quantitative obstruction]\label{quantitative}
+In a proper self-similar system with dilation $L$, fix $1\le i<k$.
+Put $A=i(V_i-1)>1$, and let $N_i$ be the number of maximal runs in
+the first $i$ positions in a period. Then
+\begin{equation}\label{growth}
+       (L-1)(A-1)
+           \le (iV_i-(i+1)V_{i+1})(A^{N_i}-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The prefix average bound gives $V_i\ge d/i$, whence $A\ge d-i>1$.
+Start the period at a maximum of $q/S_{i+1}$. Immediately before
+that maximum a position above $i+1$ moves, since otherwise the
+quotient would strictly decrease. Thus no run counted by $N_i$ is
+split. Write $s=S_i$, $y=P_{i+1}$, $U'=V_i$ and introduce the
+nonnegative quantity
+\[
+           T=i(U's-q)+(iy-s).
+\]
+Its initial value is at most $(iV_i-(i+1)V_{i+1})s$ by
+$q=V_{i+1}(s+y)$ and $V_{i+1}\ge1$.
+On a run outside the prefix, $s$ is fixed and $y$ grows at speed
+at most one, so $T$ cannot increase. On a run inside, $y$ is fixed
+and the length $h$ is at most $iy-s\le T$ at the start. The increase
+in $T$ equals $(A-1)h$, so the new value is at most $A$ times
+the old one. Summing the run lengths therefore gives
+\[
+     (L-1)s\le T_{\rm initial}\frac{A^{N_i}-1}{A-1}.
+\]
+Divide by the initial $s>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{periodthm}]
+Properness and scaling bound every quotient by a finite constant,
+and Lemma~\ref{quantitative} gives strict adjacency. It also gives
+the lower estimate in \eqref{complexity} when $L\ge2$, since
+$2\le A\le k M$ and $0<\sigma\le kM$.
+
+Conversely all targets can now be used without perturbation:
+the witnesses have positive first entry and $x_1\ge V_k/V_1>0$
+in \eqref{cap}. Construct one round with no special visit and use
+the exact version of Lemma~\ref{fill}. Each witness is an exact
+deleted list, and every peak is attained. The final state is a
+scalar multiple of the first reset, with a legal join at the tie.
+Repeat by scaling. The multiplier $L'$ is bounded uniformly in
+the stated range if one takes the first admissible $N$ for each
+preparation. Indeed all first entries of the targets are bounded
+away from zero uniformly, $b\le1$ in Lemma~\ref{prep}, and the
+prescribed sweep factors and the $V_i$ are bounded above.
+This also bounds the number of steps other than the subdivisions
+of the fills.
+
+To arrange any $L\ge R L'$, factor $L/L'$ into factors in
+$[R,R^2)$. For each factor $\rho$ take a reset of height $c$,
+sweep its extra entry to $\rho c$, and fill to the next reset.
+The new deletions are safe with $z=0$. During the sweep
+$q/S_i\le(k+1)R^2/\eta$, and during the fill the same bound follows
+directly from the initial minimum $\eta c$ and the final total
+at most $(k+1)\rho c$. Thus these extra returns need only one
+increment per common rise. Their number is $O(1+\log L)$.
+The last quotient reaches $V_k$ at just one point per round.
+Indeed everywhere else the estimates for it in preparation,
+witness visits, other peaks and extra returns are strict, since
+the total is strictly below $(k+1)$ times the respective height
+bound when used at a possible equality. During the principal sweep
+it increases strictly once the last position moves, and drops
+strictly throughout the return. Hence the dilation is least.
+
+Finally consider a common rise in an original fill starting at $a_0$
+with $r$ active entries. For $i<r$ the slack $V_i S_i-q$ along
+the ideal motion is at least
+$\sigma a_0+(iV_i-r)(a-a_0)\ge\sigma a_0+(a-a_0)$,
+since $iV_i\ge d$. Take each increment to be
+$(\sigma a_0+a-a_0)/(2k)$ or the remaining distance if smaller.
+This choice preserves every bound as in Lemma~\ref{fill}. Until
+the last increment, $\sigma a_0+a-a_0$ grows by the factor
+$1+1/(2k)$. The final common value is at most $M a_0$, since
+$H\le q\le V_1a_0$ at the start. The number of increments is
+therefore $O_{k,M}(1+\log^+(1/\sigma))$. There are boundedly many
+such rises, proving the upper bound.
+\end{proof}
+
+\paragraph{Scope.}
+The threshold \eqref{threshold} is sufficient and generally large.
+No classification of the whole bounded region is claimed.
+The accompanying file \texttt{Three.lean} checks the elimination
+for $k=3,m=0$ and the region in Figure~\ref{fig:ratio} under
+the positivity and adjacent assumptions.
+The file \texttt{Peak.lean} checks the aggregate run
+inequality \eqref{growth} and strict adjacency from its stated scalar
+hypotheses. The geometric interpretation, construction and remaining
+claims use the written proofs. This draft was prepared with OpenAI
+Codex for mathematical review. Authorship, priority and the arguments
+require independent assessment.
+
+\begin{thebibliography}{9}
+\bibitem{uniform} R. Gounder and S. Schmidt.
+\emph{The joint spectrum of uniform intermediate exponents}.
+Preprint, December 2026.
+\href{https://github.com/Kohze/uniform-intermediate-exponents/releases/tag/v1.0.0}{Version 1.0.0}.
+\bibitem{Roy} D. Roy.
+\href{https://arxiv.org/abs/1410.1007}{Spectrum of the exponents
+of best rational approximation}. See Proposition 3.1 and Theorem 4.2.
+\href{https://doi.org/10.1007/s00209-015-1592-7}{Math. Z. (2016)}.
+\end{thebibliography}
+\end{document}

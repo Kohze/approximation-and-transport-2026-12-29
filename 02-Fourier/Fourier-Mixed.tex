@@ -1,0 +1,1319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Fourier spectra of exact mixed approximation}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fourier spectra of mixed approximation}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lims}{\mathcal L}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\wt}{\widehat}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Fourier spectra of exact mixed approximation\par}
+\end{center}
+\begin{abstract}
+Let the ordinary exponent be $t$ and prescribe a gap $\delta_p$ at
+every prime between the mixed and ordinary exponents. Put
+$\Delta=\sup_p\delta_p$. We construct one probability measure giving
+full mass to this exact level set whose Fourier spectrum is
+$(2-(2-\theta)\Delta)/(1+t)$ for $0\le\theta\le1$.
+No measure giving the set positive mass improves any of these values.
+The measure obeys stronger endpoint estimates, even when the Fourier
+dimension is zero. In contrast, two partially specified weighted
+orders can force different optimizing measures at the two endpoints.
+A compact subset of the exact set realizes the whole spectrum
+when $\Delta\ge\max\{1/t,(3-t)/2\}$, by estimating Fourier costs
+on arithmetic progressions. Our two-observation example has a change of slope at
+$\theta=4/5$. We also characterize
+the spectra obtained by prescribing exceptional limits and realize
+each of them using a single prime.
+\end{abstract}
+
+\section{A difference between two notions of size}
+
+For irrational $x$ and integers $q\ge2$ write
+\begin{align*}
+ A_q(x)&=-\frac{\log\norm{qx}}{\log q},&
+ b_p(q)&=\frac{\nu_p(q)\log p}{\log q},\\
+ \tau(x)&=\limsup_{q\to\infty}A_q(x),&
+ \tau_p(x)&=\limsup_{q\to\infty}(A_q(x)+b_p(q)).
+\end{align*}
+Here $\norm{\cdot}$ denotes distance to the integers and $p$ runs
+over the primes $\PP$. For $1\le t<\infty$ and a family of numbers
+$\delta_p\in[0,1]$ set
+\[
+ E(t,\delta)=\{x\in(0,1)\setminus\mathbb Q:
+   \tau(x)=t,\ \tau_p(x)=t+\delta_p\ \text{for all }p\},
+ \qquad \Delta=\sup_p\delta_p .
+\]
+The Hausdorff dimension established in \cite{mixed} is
+$(2-\Delta)/(1+t)$. We ask how the same arithmetic data constrain
+Fourier decay. When $t=1$ and $\Delta=1/2$, the Hausdorff dimension is
+$3/4$ but the best Fourier dimension in the full-mass sense is $1/2$.
+At $\Delta=1$ the Fourier dimension drops to zero, although the set
+still carries measures with decay faster than every logarithmic power.
+
+\subsection{Conventions}
+
+Fix any closed interval $J$ of positive length inside $(0,1)$.
+Measures below are Borel probabilities supported in $J$ unless
+stated otherwise. For $0\le\theta\le1$ put $r=2/\theta$ with
+$r=\infty$ at zero. Use $\wt\mu(k)=\int e^{-2\pi ikx}\,\dd\mu(x)$.
+For dyadic $X\ge1$ put
+\[
+ N_\theta(\mu,X)=
+ \left(X^{-1}\sum_{X\le |k|<2X}|\wt\mu(k)|^r\right)^{1/r}
+\]
+with the maximum convention at infinity. We use the Fourier spectrum
+of a measure \cite{Fraser}, capped at one, in the form
+\[
+ d_\theta(\mu)=\sup\{s\in[0,1]:\ \sup_X X^{s/2}N_\theta(\mu,X)<\infty\}.
+\]
+Indeed for $\theta>0$ the discrete energy criterion
+\cite[Theorem 3.1]{CFO} uses $\sum_X X^{sr/2} N_\theta(\mu,X)^r$.
+Passing between sum and supremum costs an arbitrarily small decrease
+of $s$. At $\theta=0$ a smooth cutoff equal to one on $J$ transfers
+decay to all real frequencies by Fourier series. At $\theta=1$ we
+obtain the energy dimension capped at one.
+
+For a set $E$ we distinguish $\mu(E)=1$ from $\spt\mu\subset E$
+as in the discussion of Fourier dimensions in \cite{EPS}. We state
+the precise quantifiers in each result. A set of full mass may omit
+points of the closed support.
+
+\begin{theorem}[One measure for every parameter]\label{main}
+There is a probability $\mu$ supported in $J$ with $\mu(E(t,\delta))=1$
+and, simultaneously for $0\le\theta\le1$,
+\begin{equation}\label{mainD}
+ d_\theta(\mu)=D_\theta:=\frac{2-(2-\theta)\Delta}{1+t},
+ \qquad N_\theta(\mu,X)\ll
+ X^{-D_\theta/2}\exp(-\sqrt{\log(2X)}).
+\end{equation}
+Every probability $\nu$ supported in $J$ giving positive mass to
+$E(t,\delta)$ satisfies $d_\theta(\nu)\le D_\theta$ for every $\theta$.
+\end{theorem}
+
+The estimate includes $\theta=1$. At an exponent below one the
+corresponding critical energy is finite. At $\theta=0$ with
+$\Delta=1$ the exponential in \eqref{mainD} is the entire decay
+estimate. No positive power is possible for any measure charging
+this exact set.
+
+\paragraph{Context.}
+Bugeaud, Haynes and Velani \cite{BHV} formulated the comparison
+between ordinary and mixed exact orders. For the Fourier analysis
+of well-approximable sets see Hambrook \cite{Hambrook}, Cai and
+Hambrook \cite{CH} and the reduced-fraction results of Tan and Zhou
+\cite{TZ}. Our construction also iterates smooth measures on rational
+grids. Here a prescribed family of exceptional subsequences must
+coexist with the almost sure exclusion of every other exceptional
+limit. We need uniform estimates for all moments of a Fourier block
+and a spatial estimate at the intermediate denominators. Throughout,
+exact order means an exponent defined by a limsup. Conditions on the
+best multiplicative constant at a fixed approximation rate are a
+different question.
+
+\section{Limits of reduced approximations}
+
+Call $q$ reduced for $x$ if the nearest integer to $qx$ is coprime
+to $q$. Use coordinatewise convergence in
+\[
+ \mathcal B=\{b\in[0,1]^\PP:B(b):=\textstyle\sum_p b_p\le1\},\qquad
+ \D=\{(a,b)\in[0,\infty)\times\mathcal B:a+B(b)>1\}.
+\]
+The compact space $\mathcal B$ allows mass to escape along distinct
+primes. Let $\E(x)$ denote all limits in $\D$ of $(A_q(x),b(q))$
+along reduced $q\to\infty$. Let $K$ be relatively closed in $\D$ with
+bounded first coordinate. Define
+\begin{align*}
+ L(K)&=\{x\in J\setminus\mathbb Q:K\subseteq\E(x)\},\\
+ E(K)&=\{x\in L(K):\tau(x)<\infty,\ \E(x)=K\},\\
+ d_\theta(a,b)&=\frac{2-(2-\theta)B(b)}{1+a},\qquad
+ D_\theta(K)=\inf_{(a,b)\in K}d_\theta(a,b).
+\end{align*}
+For $K=\varnothing$ set $D_\theta(K)=1$. These sets are Borel.
+For inclusion one may test convergence to a countable dense subset
+of $K$ using countably many neighborhoods. For exclusion, cover the
+relatively open complement $\D\setminus K$ by countably many open
+sets with compact closure there and rule out infinitely many visits
+to each. This uses local compactness of $\D$, which follows since
+$B$ is lower semicontinuous.
+
+\begin{theorem}[Exceptional data]\label{general}
+There is one $\mu$ with $\spt\mu\subset L(K)$ and $\mu(E(K))=1$
+satisfying \eqref{mainD} with $D_\theta(K)$ in place of $D_\theta$.
+Every $\nu$ giving positive mass to $L(K)$ has
+$d_\theta(\nu)\le D_\theta(K)$. Thus for $L(K)$ the result holds
+also under a closed-support requirement, and for $E(K)$ it holds
+under the full-mass requirement.
+\end{theorem}
+
+\section{An upper bound for measures charging exceptional sets}\label{upper}
+
+\begin{lemma}\label{null}
+Fix $\theta$ and a probability $\nu$ supported in $J$.
+For $\nu$-almost every irrational $x$, every $(a,b)\in\E(x)$
+satisfies $d_\theta(a,b)\ge d_\theta(\nu)$.
+\end{lemma}
+\begin{proof}
+Suppose $d_\theta(a,b)<s<d_\theta(\nu)$.
+Choose a rational $u$ with $0<u<a$, a finite set $S$ of primes
+and rational $0<v_p<b_p$ for $p\in S$, with $V=\sum_{p\in S}v_p$,
+such that
+\begin{equation}\label{threshold}
+ u+V>1,\qquad 1-(1-1/r)V-(1+u)s/2<0 .
+\end{equation}
+This is possible by approximation, allowing $S=\varnothing$ and
+$1/r=0$ at the endpoint. We may choose $s$ rational as well.
+It suffices to show that almost surely only finitely many $q$ have
+$A_q(x)>u$ and $b_p(q)\ge v_p$ for $p\in S$. The tests are countable.
+
+For $Q\le q<2Q$ all the candidate denominators are divisible by
+$P=\prod_{p\in S}p^{\lceil v_p\log Q/\log p\rceil}\ge Q^V$.
+Majorize the indicator of $\norm{qx}\le Q^{-u}$ by a periodized
+smooth nonnegative bump in $qx$ of width $Q^{-u}$, obtained by
+scaling a fixed function at least one on $[-1,1]$.
+Its coefficients at $k=hq$ are bounded by
+$C_N Q^{-u}(1+|k|/Q^{1+u})^{-N}$, and all others vanish.
+The total constant term is $O(Q^{1-V-u})$.
+A nonzero frequency can occur at most $\tau_{\rm div}(|k|)$ times,
+where $\tau_{\rm div}$ counts divisors. We use the elementary bound
+$\tau_{\rm div}(m)\ll_\eta m^\eta$ for every $\eta>0$. Indeed,
+$e+1\le p^{\eta e}$ for all sufficiently large primes and the
+finitely many smaller primes contribute bounded factors.
+
+In a dyadic block of frequencies $X\ge Q$ only multiples of $P$
+contribute, of which there are $O(X/P)$, with an empty sum if
+$2X\le P$. H\"older's inequality gives
+\[
+ \sum_{\substack{X\le |k|<2X\\P\mid k}}|\wt\nu(k)|
+ \ll (X/P)^{1-1/r}X^{1/r}N_\theta(\nu,X)
+ \ll X^{1-s/2}P^{-(1-1/r)} .
+\]
+After summing dyadic blocks with $N$ large, the nonconstant terms
+are bounded by
+\[
+ \ll_\eta Q^{-u}P^{-(1-1/r)}
+          (Q^{1+u})^{1-s/2+\eta}
+ \le C_\eta Q^{1-(1-1/r)V-(1+u)s/2+(1+u)\eta}.
+\]
+Both powers of $Q$ are negative for small enough $\eta$, by
+\eqref{threshold}. Summing over dyadic $Q$ proves the assertion.
+\end{proof}
+
+This proves the upper bound in Theorem~\ref{general}. The use of
+a null-set statement is essential since the attained exceptional
+point can vary with $x$.
+\section{A smooth grid of reduced fractions}\label{smooth}
+
+Fix a pair $(a,b)\in\D$ with finite prime support $T$,
+$B=B(b)<1$. For a large integer $Q$ put
+\[
+ P=\prod_{p\in T}p^{\lfloor b_p\log Q/\log p\rfloor},
+ \quad R=Q/P,\quad L=Q^{-1-a}/100,\quad d=P/(4Q^2).
+\]
+Here $P\asymp_T Q^B$, $R\to\infty$ and $L=o(d)$.
+Let $\mathcal M$ consist of $M=Pm$ with $R\le m<2R$ squarefree.
+Use all the reduced centers $j/M$ in $[0,1)$ for these denominators
+and let $Z=\sum_{M\in\mathcal M}\varphi(M)$ count them.
+Distinct centers are separated by at least $d$ on the circle, since
+the cross difference is a nonzero multiple of $P$, also after
+integer translation. Moreover
+\begin{equation}\label{Z}
+               Z\asymp_T QR\asymp_T 1/d .
+\end{equation}
+Indeed, at most $R\sum_{n\ge2}n^{-2}+O(\sqrt R)$ of the $m$ fail
+squarefreeness, and
+$\sum_{R\le m<2R}\sum_{p\mid m}1/p\le
+R\sum_{n\ge2}n^{-2}+O(\log(2R))$. Since $\sum_{n\ge2}n^{-2}<3/4$,
+a positive proportion are squarefree with $\sum_{p\mid m}1/p\le8$,
+giving $\varphi(Pm)/(Pm)\gg_T1$ by the product formula.
+
+Fix a smooth nonnegative function $\psi$ compactly supported in
+$(1,2)$ with integral one. All functions on the circle are extended
+periodically. Define
+\[
+ G(x)=\frac{1}{Z}\sum_{M\in\mathcal M}
+ \sum_{\substack{0\le j<M\\(j,M)=1}}\sum_{l\in\mathbb Z}
+ L^{-1}\psi\left(\frac{x-j/M-l}{L}\right).
+\]
+It has mean one, $\norm{G}_\infty\ll_T d/L$, and its support lies
+in the disjoint intervals $[j/M+L,j/M+2L]$ modulo one.
+
+\begin{lemma}[Interval discrepancy]\label{disc}
+For any fixed smooth $f$ on the circle and every $\eta>0$,
+\[
+ \sup_{U\subset[0,1]\ \mathrm{interval}}
+      \left|\int_U f(x)(G(x)-1)\,\dd x\right|
+       \ll_{f,T,\eta} Q^{-1+\eta}.
+\]
+\end{lemma}
+\begin{proof}
+For denominator $M$, inclusion--exclusion gives
+$|U|\varphi(M)+O(\tau_{\rm div}(M))$ centers in any interval,
+uniformly under translation. Average this count against the bump,
+sum over $M$ and use \eqref{Z}. This proves the estimate for $f=1$.
+Integration by parts gives the general statement with loss at most
+a constant times $\norm f_\infty+\norm{f'}_1$.
+\end{proof}
+
+\begin{lemma}[Fourier blocks]\label{block}
+Write $N_\theta$ also for the block norm of a density.
+Uniformly for $\theta\in[0,1]$, every $\eta>0$ and $N\ge1$,
+\begin{equation}\label{ram}
+ N_\theta(G-1,X)\ll_{T,N,\eta}
+       (QX)^\eta Q^{-1}P^{1-1/r}(1+XL)^{-N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k\ne0$ the coefficient is
+$Z^{-1}\wt\psi(Lk)\sum_{M\in\mathcal M}c_M(k)$,
+where $c_M(k)$ is the sum of $e^{-2\pi ikj/M}$ over reduced
+residues. Inclusion--exclusion and the geometric sum give
+\[
+ |c_M(k)|\le\sum_{h\mid (M,k)} h
+       \le \tau_{\rm div}(|k|)\gcd(M,k).
+\]
+Use $\gcd(Pm,k)\le\gcd(P,k)\gcd(m,k)$ and
+$\sum_{m<2R}\gcd(m,k)\le2R\tau_{\rm div}(|k|)$, by summing
+common divisors. Thus
+\[
+ |\wt G(k)|\ll_{T,N,\eta}
+       |k|^\eta Q^{-1}\gcd(P,k)(1+L|k|)^{-N}.
+\]
+For finite $r\ge2$,
+\[
+ \sum_{X\le|k|<2X}\gcd(P,k)^r
+ \le 4X\sum_{h\mid P} h^{r-1}
+ \le 4X\tau_{\rm div}(P)P^{r-1}.
+\]
+Indeed the number of nonzero multiples with $|k|<2X$ is at most
+$4X/h$. Taking the normalized $r$th root gives \eqref{ram}.
+For $r=\infty$ use $\gcd(P,k)\le P$.
+\end{proof}
+
+\begin{lemma}[Multiplication by the previous density]\label{iterate}
+Let $\theta\mapsto D_\theta$ take values in $[0,1]$. Assume
+$d_\theta(a,b)\ge D_\theta+\gamma$ on $[0,1]$ for a fixed $\gamma>0$.
+For any fixed smooth $f$,
+\[
+ \sup_{\theta,X}\ X^{D_\theta/2}\exp(\sqrt{\log(2X)})
+          N_\theta(f(G-1),X)\ \longrightarrow\ 0
+ \quad\text{as }Q\to\infty.
+\]
+\end{lemma}
+\begin{proof}
+First take $f=1$. The factor $Q^{-1}P^{1-1/r}$ is at most
+$Q^{-(1+a)d_\theta(a,b)/2}$. Absorb the exponential into
+$C_\eta X^\eta$ and use \eqref{ram}. Since $L^{-1}=100Q^{1+a}$,
+maximizing in $X$ bounds the expression by a constant times
+\[
+           Q^{\eta+2\eta(1+a)-(1+a)\gamma/2}
+\]
+for $N$ large enough. This tends to zero with $\eta$ chosen small.
+
+For a general $f$ convolve the coefficient sequence with $\wt f$.
+For shifts $|j|\le X/2$, the shifted block meets at most three
+adjacent dyadic blocks at comparable scales, with comparable weights
+uniformly in $\theta$. The triangle inequality and
+$\sum_j|\wt f(j)|<\infty$ handle these terms. For $|j|>X/2$ use
+$\sup_k|\wt{(G-1)}(k)|=o(1)$, already proved at $\theta=0$ including
+the zero mean. The tail $\sum_{|j|>X/2}|\wt f(j)|$ decreases faster
+than every power of $X$. This also controls the weighted norm at
+bounded $X$.
+\end{proof}
+
+\section{One limiting measure}\label{limit}
+
+Suppose first $K\ne\varnothing$. Choose a sequence in $K$ with
+precisely $K$ as its limits in $\D$, by repeating a countable dense
+set. At step $n$ adjust its pair by less than $1/n$ in the first
+coordinate and the $\ell^1$ norm of the second, obtaining $(a_n,b_n)$
+with finite support $T_n$, $B_n=B(b_n)<1$ and $a_n+B_n>1$.
+When the original slope is nonzero, truncate and slightly decrease
+its total mass. When it vanishes, slightly decrease the intercept.
+The two endpoint values $d_0,d_1$ both increase strictly, so by
+affinity there is $\gamma_n>0$ with
+\[
+             d_\theta(a_n,b_n)\ge D_\theta(K)+\gamma_n
+             \qquad(0\le\theta\le1).
+\]
+The perturbations preserve precisely the chosen limits in $\D$.
+All the pairs can be fixed before choosing the scales.
+
+Start with a smooth probability density $f_0$ compactly supported
+inside $J$. Recursively choose $Q_n$ and form
+$f_n=f_{n-1}G_n$ using Section~\ref{smooth}. Impose
+\begin{align}
+ \sup_{\theta,X} X^{D_\theta(K)/2}e^{\sqrt{\log(2X)}}
+           N_\theta(f_n-f_{n-1},X)&\le 2^{-n},\label{prod}\\
+ \sup_U\left|\int_U (f_n-f_{n-1})\,\dd x\right|
+      &\le Q_n^{-7/8}\le 2^{-n-2}.\label{dis}
+\end{align}
+Lemmas~\ref{disc} and \ref{iterate} permit these choices, as well as
+$Q_n>2Q_{n-1}$, $Q_n^{a_n}\ge n$, $d_n>10L_n$ and
+$Q_n^{-7/8}\le L_{n-1}$ for $n>1$. We can also require
+\begin{equation}\label{constants}
+ C_{T_n}\max(1,\norm{f_{n-1}}_\infty)\le Q_n^{1/n},
+\end{equation}
+where $C_{T_n}\ge1$ is the constant in
+$\norm{G_n}_\infty\le C_{T_n} d_n/L_n$.
+All constants on the left are known at that stage.
+
+By \eqref{dis} the distribution functions converge uniformly to a
+continuous function defining a measure of mass between $3/4$ and
+$5/4$. Normalize it to a probability $\mu$. The convergence is weak
+before normalization, so \eqref{prod}, the rapid decay of $\wt f_0$
+and the triangle inequality imply the estimate in \eqref{mainD}
+simultaneously for all $\theta$. The support lies in the support of
+every $f_n$. Thus at each step each point of the support lies at
+distance between $L_n$ and $2L_n$ to the right of a reduced center
+$j/M$ with $Q_n\le M<2Q_n$. For large $n$, $j$ is the nearest
+numerator, $0<\norm{Mx}\le Q_n^{-a_n}/25$, so all such $x$ are
+irrational. Along these denominators
+\[
+ A_M(x)=a_n+O_K(1/\log Q_n),\qquad
+ b_p(M)=(b_n)_p+O_p(1/\log Q_n).
+\]
+The second statement uses squarefreeness of the cofactor. This proves
+$\spt\mu\subset L(K)$.
+
+\subsection{Excluding other approximations}
+
+Here is where interval discrepancy enters. Fix finite $S\subset\PP$
+and rational $0<\eps<1$. Put $q_S=\prod_{p\in S}p^{\nu_p(q)}$,
+$\rho=q^{-2-\eps}q_S$ and choose $n$ by
+$Q_n\le q^4<Q_{n+1}$. A point with
+$A_q(x)+\sum_{p\in S}b_p(q)\ge1+\eps$ is within $\rho$ of some
+$z/q$. For a level $n$ center $j/M$ different from $z/q$ the
+determinant satisfies
+\[
+                     0<|qj-Mz|\le qM(2L_n+\rho).
+\]
+For fixed $M$ each nonzero determinant is a multiple of
+$g=\gcd(q,M)$ and prescribes $j$ modulo $M/g$, so each allows at
+most $g$ pairs with $0\le j<M$. Summing over the at most $2R_n$
+denominators gives $O(q(L_n+\rho)/d_n)$ pairs.
+
+For any pair, the intersection $U$ of its two intervals has length
+at most $\min(L_n,2\rho)$. By \eqref{dis} its limiting mass satisfies
+\begin{align*}
+ \mu(U)&\ll \norm{f_n}_\infty\min(L_n,2\rho)+Q_{n+1}^{-7/8}\\
+ &\ll Q_n^{1/n}d_n\min(1,\rho/L_n).
+\end{align*}
+Indeed the geometric growth of $Q_i$ bounds the tail of \eqref{dis}.
+We have $Q_{n+1}^{-7/8}\le L_n$ and
+$Q_{n+1}^{-7/8}<q^{-7/2}<\rho$. Now use $d_n>L_n$ and
+\eqref{constants}. Multiplying by the pair count bounds the total
+probability of a distinct center by
+\[
+                 \ll Q_n^{1/n}q\rho\le q^{-1-\eps+4/n}q_S .
+\]
+This is summable since for every $\beta>0$,
+$\sum_{q\ge2}q^{-1-\beta}q_S
+\le\zeta(1+\beta)\prod_{p\in S}(1-p^{-\beta})^{-1}$ by factoring
+off $q_S$. Borel--Cantelli applies simultaneously to all these
+countably many tests. Every reduced subsequence tending to a limit
+in $\D$ eventually passes one test, hence its fractions must be the
+level centers for all sufficiently large terms. This proves
+$\E(x)=K$ almost surely.
+
+With $S=\varnothing$ the same conclusion bounds the reduced ordinary
+exponent. For $z/q=j/M$ reduced by a factor $h=q/M$, with $z$ nearest
+to $qx$, we have $\norm{qx}=h\norm{Mx}$. Thus the ordinary exponent
+is finite also over all denominators, since $M\to\infty$ for irrational
+$x$ as $q\to\infty$. This proves $\mu(E(K))=1$.
+If $K$ is empty use $f_0$ alone. The tests have Lebesgue measure at
+most $2q^{-1-\eps}q_S$, so Borel--Cantelli gives the desired claim
+in this case too. This completes Theorem~\ref{general}.
+\section{Exact orders and partial prescriptions}\label{apps}
+
+For weights $0\le w_p\le1$ tending to zero along the primes let
+\[
+ F_x(w)=\limsup_q\left(A_q(x)+\sum_p w_p b_p(q)\right).
+\]
+For finite $\tau(x)$,
+\begin{equation}\label{support}
+ F_x(w)=\sup\big(\{1\}\cup\{a+w\cdot b:(a,b)\in\E(x)\}\big).
+\end{equation}
+Indeed, on passing from $q=hM$ to the reduced denominator $M$,
+the error is divided by $h$, whereas the weight product
+$\prod_p p^{w_p\nu_p(q)}$ decreases by a factor at most $h$.
+Thus every positive threshold attained infinitely often is attained
+along reduced denominators. Dirichlet supplies the baseline. Since
+$\mathcal B$ is compact and the first coordinates are bounded,
+values above one are attained at limits in $\D$. Here $b\mapsto w\cdot b$
+is continuous by uniform approximation with finite sums, since
+$B(b)\le1$ and the weights tend to zero.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $K$ to be the relative closure of the pairs
+$(t,\delta_p e_p)$ that belong to $\D$, adding $(t,0)$ when $t>1$.
+Here $e_p$ is the $p$th coordinate vector. The only possible extra
+limit as primes vary is $(t,0)$. Formula \eqref{support} gives the
+required data almost surely and $D_\theta(K)=D_\theta$ directly.
+For the upper bound, fix $\theta$ and a measure charging $E(t,\delta)$.
+Choose $x$ in this set satisfying Lemma~\ref{null}. For any prime
+with $T=t+\delta_p>1$ there is a pair with $a+b_p=T$ and $a\le t$.
+Then
+\[
+ d_\theta(a,b)\le
+ \frac{2-(2-\theta)(T-a)}{1+a}
+ \le\frac{2-(2-\theta)\delta_p}{1+t}.
+\]
+The middle expression increases with $a$ because
+$(2-\theta)(1+T)>2$. Take the infimum over primes.
+When all $T=1$ the bound is automatic.
+\end{proof}
+
+\subsection{Finite products, all at once}
+
+Let $\tau_S=F_x(\mathbf1_S)$ for every finite subset of a fixed
+set of primes, which may be infinite. Prescribe $\tau=t$ and
+$\tau_S=t+g(S)$, where $g$ is nondecreasing under inclusion,
+$g(\varnothing)=0$ and $0\le g\le1$. For each nonempty finite $S$ set
+\[
+ M(S)=\min\left\{\sum_{p\in S}c_p:\ c_p\ge0,\quad
+ \sum_{p\in S\setminus T}c_p\ge g(S)-g(T)\quad(T\subsetneq S)\right\}.
+\]
+Suppose $M(S)\le1$ for every $S$, the exact feasibility test of
+\cite{mixed}.
+
+\begin{corollary}\label{products}
+One probability giving the prescribed data full mass attains
+simultaneously for all $\theta$ the sharp spectrum
+\[
+ \inf\left(\left\{\frac2{1+t}\right\}\cup
+ \left\{\frac{2-(2-\theta)M(S)}{1+t+g(S)-M(S)}:g(S)>0\right\}\right).
+\]
+The block bound in \eqref{mainD} holds with these exponents, and
+the upper bound applies to any measure charging the prescribed set.
+\end{corollary}
+\begin{proof}
+For each positive $g(S)$ an exceptional witness obeys
+$a+b(S)=t+g(S)$, hence $b(S)\ge M(S)$ by subtraction of the other
+constraints. The function
+$(2-(2-\theta)u)/(1+t+g(S)-u)$ decreases with $u\in[0,1]$
+since $(2-\theta)(1+t+g(S))>2$. Lemma~\ref{null} gives the bound.
+Conversely use a minimizing $c$ extended by zero, and set
+$a=t+g(S)-M(S)$. The inequality for any other finite $T$ follows
+by using $S\cap T$ in the program and then monotonicity. Include
+$(t,0)$ when $t>1$. Take the relative closure of the resulting
+pairs in $\D$. The constraints persist by continuity and the
+lower bounds on $d_\theta$ persist by lower semicontinuity of $B$.
+Theorem~\ref{general} gives the result.
+\end{proof}
+
+For instance a gain of $1/l$ at a set of $l$ primes with no gain on
+any proper subset forces $M=1$ there. Its sharp spectrum is
+$\theta/(t+1/l)$. Thus the Fourier dimension can vanish even when
+every individual prime exponent equals the ordinary one, by taking
+$l\ge2$ and prescribing $g(T)=1/l$ exactly on supersets of the
+chosen set and zero elsewhere. The same witness works on every
+such superset.
+
+\subsection{The complete weighted profile}
+
+In contrast to an arbitrary finite list of observations, prescribing
+the entire function restores simultaneous optimization. Let $F$ be
+a possible profile on weights tending to zero. Equivalently, by
+\cite{mixed}, it is convex, coordinatewise nondecreasing and
+$1$-Lipschitz in the supremum norm, with $F(0)\ge1$. Write $F_S$
+for its restriction to a finite nonempty prime cube, extending weights
+by zero elsewhere.
+
+\begin{theorem}[One measure for a whole profile]\label{fullprofile}
+On each cube take all interior differentiability points $w$ with
+$F_S(w)>1$, and put $b=\nabla F_S(w)$ and $a=F_S(w)-w\cdot b$.
+The sharp spectrum for the prescription $F_x=F$ in the full-mass
+sense is
+\[
+  D_\theta(F)=\inf_{S,w}\frac{2-(2-\theta)\sum_{p\in S} b_p}{1+a}
+\]
+with empty infimum one. A single probability attains all these
+values and the upper bound holds for every probability charging the
+prescribed set. Equivalently $D_\theta(F)$ is the largest
+$s\in[0,1]$ for which, on every cube,
+\begin{equation}\label{secant}
+ F_S((1-\lambda s)w+\lambda(2-\theta)\mathbf1)
+       \le (1-\lambda s)F_S(w)+\lambda(2-s)
+\end{equation}
+whenever $w$ and the new argument are in the cube and $0\le\lambda\le1$.
+\end{theorem}
+\begin{proof}
+Interior supports exist by convexity. Their coordinates are
+nonnegative by monotonicity and sum to at most one by the Lipschitz
+bound. They are unique on a dense set. Indeed on every coordinate
+line the one-sided derivatives disagree at most countably often,
+so Fubini gives equality in every coordinate almost everywhere.
+This fixes every component of a support and yields differentiability
+there, since limits of nearby supports are supports at the point.
+
+At each indicated $w$, a witness to \eqref{support} must restrict
+to the unique support on $S$. Dropping any outside coordinates can
+only increase its $d_\theta$. Lemma~\ref{null} proves the upper
+bound. For the reverse direction, extend each gradient by zero.
+Its intercept obeys $0\le a\le F(0)$ and $a+B(b)>1$.
+Its affine function is bounded by $F$ even off its cube by
+monotonicity. Take the relative closure of the pairs in $\D$.
+The inequalities against $F$ persist by continuity for each weight,
+and $d_\theta\ge D_\theta(F)$ persists by lower semicontinuity of
+$B$. By density, their supremum together with the constant one
+recovers $F$ on every cube, hence everywhere by uniform truncation.
+Theorem~\ref{general} now gives one measure for every parameter.
+The exact set is Borel since checking a countable dense family of
+weights including zero suffices, by the Lipschitz bounds.
+
+If $s\le D_\theta(F)$, each chosen pair satisfies
+$(2-\theta) B(b)+sa\le2-s$. Substitute the new argument into its
+affine function, use $1-\lambda s\ge0$, and take the supremum.
+The constant one obeys the same inequality since $s\le1$.
+This proves \eqref{secant}. Conversely at an indicated interior
+point use its affine lower support on the left and any sufficiently
+small $\lambda>0$. Cancellation gives
+$(2-\theta) B(b)+sa\le2-s$ as required.
+\end{proof}
+
+For the one-prime profile $F(u)=1+u^2/2$ the formula gives
+$D_\theta(F)=2\theta/3$. Indeed the ratios
+$(2-(2-\theta)u)/(2-u^2/2)$ decrease on $(0,1)$, as follows by
+differentiation. In particular the full profile forces Fourier
+dimension zero despite the single prime gap being only $1/2$.
+
+\subsection{Finite observations}
+
+Fix finitely many weights $w_i$ on a common finite list of primes
+and prescribe $F_x(w_i)=y_i\ge1$. Write $E$ for their simultaneous
+level set in $J$ among irrationals of finite ordinary exponent.
+For each $y_i>1$ impose the following constraints on $a,b$ in the
+finite coordinate space.
+\[
+ H_i=\{a\ge0,\ b\ge0,\ \textstyle\sum_p b_p\le1,\
+       a+w_j\cdot b\le y_j\ \text{for all }j,\
+       a+w_i\cdot b=y_i\}.
+\]
+Every such pair lies in $\D$ on extending by zero.
+
+\begin{theorem}[Finite data]\label{finite}
+The set $E$ is nonempty exactly when all required $H_i$ are
+nonempty. In this case
+\[
+ \sup_{\mu(E)=1}d_\theta(\mu)
+   =\sup_{\nu(E)>0}d_\theta(\nu)
+   =\min_{i:y_i>1}\ \max_{(a,b)\in H_i}
+             \frac{2-(2-\theta)\sum b_p}{1+a},
+\]
+with empty minimum one. At each fixed $\theta$ the full-mass
+supremum is attained. The Hausdorff dimension equals the value at
+$\theta=1$.
+\end{theorem}
+\begin{proof}
+Each active row needs a witness by \eqref{support}. Dropping unused
+slope coordinates leaves a point of $H_i$ and can only increase
+$d_\theta$. Lemma~\ref{null} gives the upper bound for measures.
+Conversely take one maximizing point on each compact face at the
+chosen $\theta$. These finitely many points constitute $K$ in
+Theorem~\ref{general}, yielding the lower bound and feasibility.
+For the Hausdorff upper bound, any excess in Hausdorff dimension
+would give a probability with a larger energy exponent by the
+Frostman lemma for Borel sets and the Fourier energy identity
+\cite{Fraser}. The reverse inequality follows by the same energy
+criterion. Equivalently one can use the variable-limit covering
+argument and construction in \cite{mixed}.
+\end{proof}
+
+The maximum is attained at a vertex. Indeed a ratio of affine
+functions with positive denominator at a convex combination is an
+average of the vertex ratios with weights proportional to the
+denominators times the convex coefficients. Alternatively set
+$z=1/(1+a)$, $v=bz$. The constraints become
+\[
+ 0\le z\le1,\quad v\ge0,\quad\sum v_p\le z,\quad
+ w_j\cdot v-(1+y_j)z\le-1,
+\]
+with equality at $i$. They force $z>0$. The objective is
+$2z-(2-\theta)\sum v_p$.
+
+\subsection{A change of optimizing measure}
+
+At two distinct primes prescribe just
+\begin{equation}\label{turn}
+       F_x(0,2/3)=1,\qquad F_x(1/2,1)=4/3 .
+\end{equation}
+The one active face has $a=4/3-b_1/2-b_2$,
+$3b_1+2b_2\ge2$ and $b_1+b_2\le1$, with $b_i\ge0$.
+Its vertices and their contributions are
+\[
+\begin{array}{c|c}
+ (a,b_1,b_2) & d_\theta(a,b)\\ \hline
+ (1,2/3,0)&(1+\theta)/3\\
+ (1/3,0,1)&3\theta/4\\
+ (5/6,1,0)&6\theta/11 .
+\end{array}
+\]
+Hence the optimum equals $(1+\theta)/3$ up to $4/5$ and
+$3\theta/4$ thereafter. No one probability charging this set can
+attain both endpoint dimensions. Indeed H\"older interpolation in
+each block between $r=\infty$ and $r=2$ would give it dimension at
+least $(1-\theta)/3+3\theta/4$ at every interior parameter, strictly
+larger than the displayed optimum. With the full all-prime data
+of Theorem~\ref{main} a single measure does attain both.
+
+\section{Which spectra arise from one prime?}\label{inverse}
+
+The linear law of Theorem~\ref{main} results from specifying single
+exponents. Prescribing limits of reduced approximations instead
+allows curved spectra. All the arithmetic constraints below use
+just one chosen prime.
+
+\begin{theorem}[Inverse theorem for exceptional data]\label{inv}
+A function $H$ occurs as $D_\theta(K)$ for some nonempty relatively
+closed $K\subset\D$ of bounded first coordinate if and only if
+\begin{enumerate}
+\item $H$ is nonnegative, nondecreasing and concave on $[0,1]$,
+\item $0<H(1)<1$, and $H'_+(0)\le 1-H(0)$.
+\end{enumerate}
+For any fixed prime $p$ one may require all slopes $b$ in $K$ to be
+multiples of $e_p$. There is a compact set $C\subset J$ whose Fourier
+spectrum, taking the supremum over probabilities supported on $C$,
+is exactly $H$. A single probability on $C$ attains the whole
+spectrum and gives full mass to $E(K)$.
+\end{theorem}
+\begin{proof}
+A pair gives a line $c+m\theta$ with
+\[
+           c=\frac{2(1-B)}{1+a},\qquad m=\frac{B}{1+a}.
+\]
+Thus $c,m\ge0$ and $0<c+m<1$. A uniform bound on $a$ keeps $c+m$
+away from zero. The infimum of these lines is concave, nonnegative
+and nondecreasing. All their slopes are bounded by $1-H(0)$
+since $c\ge H(0)$. This proves necessity.
+
+Conversely, support $H$ from above at interior points by affine
+functions $c+m\theta$. Concavity and the derivative bound guarantee
+continuity at zero. Monotonicity and concavity give continuity at
+one. Hence the infimum of the supports at rational interior points
+recovers $H$ on the whole interval. Their slopes satisfy
+$0\le m\le H'_+(0)$ and $c\ge H(0)$. At a point of contact $v$,
+\[
+            c+m=H(v)+(1-v)m
+               \le H(0)+H'_+(0)\le1 .
+\]
+If $c+m=1$, replace that line by a sequence of convex combinations
+with the constant majorant $H(1)$ tending to the original line.
+The infimum is unchanged. For each resulting line put
+\[
+                a=\frac{2}{c+2m}-1,\qquad
+                b=\frac{2m}{c+2m}e_p .
+\]
+The inequalities $H(1)\le c+m<1$ ensure $a>0$, a uniform upper
+bound on $a$, and $a+B(b)>1$. Substitution recovers the line.
+Take the relative closure of the pairs in $\D$. Only one prime
+coordinate is used, so $B$ is continuous on this subspace and
+closure does not decrease the infimum. The closed support of the
+measure from Theorem~\ref{general} is a compact $C\subset L(K)$.
+Every measure on $C$ is subject to the same upper bound by that
+theorem, proving the last assertions.
+\end{proof}
+
+For instance $H(\theta)=1/4+\theta/2-\theta^2/8$ gives a smooth
+strictly concave example. Its supporting lines have intercepts
+$1/4+v^2/8$ and slopes $1/2-v/4$ at $0<v<1$.
+The theorem characterizes this particular family of arithmetic
+constructions. It imposes no general necessary slope bound on
+compact sets outside that family.
+
+\section{Compact subsets of the exact set}\label{compact}
+
+The full-mass and closed-support questions can be compared more
+closely. In this section put
+\[
+        \alpha=\frac{1-\Delta}{1+t},\qquad
+        D_\theta=2\alpha+\theta\frac{\Delta}{1+t}.
+\]
+The following result gives the entire compact-support spectrum at
+the maximal gap, and a range of sharp moments in general.
+
+\begin{theorem}[Compact realization]\label{compactThm}
+There exists a probability $\sigma$ with
+$\spt\sigma\subset E(t,\delta)\cap J$ such that
+\begin{enumerate}
+\item $d_\theta(\sigma)=D_\theta$ on $[1/m,1]$ for every positive
+integer $m$ with $2m(1-\Delta)+\Delta\le1+t$. If $\Delta=1$ the
+equality holds on all of $[0,1]$.
+\item For $t>1$ and $\Delta<1$,
+$d_0(\sigma)\ge 2\alpha(1-1/t)$.
+\item In every case there are $c,C>0$ with
+$|\wt\sigma(k)|\le C\exp(-c(\log(2+|k|))^{1/4})$.
+\end{enumerate}
+\end{theorem}
+
+We first prove the moment statement. It holds for every probability
+$\sigma\le C\mu$ for the measure of Theorem~\ref{main}. In particular
+one can already obtain this part by restriction to a compact subset
+of positive measure in the exact set. The remainder of the proof
+will arrange quantitative Fourier decay at the same time.
+
+\begin{proof}[Proof of the moment statement]
+Let $mD_{1/m}\le1$ and form the $m$-fold convolutions modulo one.
+Then $\sigma^{*m}\le C^m\mu^{*m}$. Integrate the nonnegative
+Fej\'er kernel of order $2X$ at $x-y$ against two copies of these
+measures. Its coefficients are $(1-|k|/(2X))_+$, so for dyadic $X$,
+\[
+ \sum_{|k|\le X}|\wt\sigma(k)|^{2m}
+ \le 2C^{2m}\sum_{|k|<2X}|\wt\mu(k)|^{2m}
+ \ll_m X^{1-mD_{1/m}} .
+\]
+At equality the stretched exponential in \eqref{mainD} makes the
+sum of dyadic bounds finite. The estimate gives
+$d_{1/m}(\sigma)\ge D_{1/m}$. It also applies at $m=1$.
+H\"older interpolation between the two block norms gives the lower
+bound at every intervening parameter since $D_\theta$ is affine.
+Theorem~\ref{main} supplies the matching upper bounds.
+When $\Delta=1$, every $m$ is allowed and the upper bound at
+$\theta=0$ is zero.
+\end{proof}
+
+\subsection{Excluding small neighborhoods of rational points}
+
+Enumerate the primes as $p_1,p_2,\ldots$ and put $q_p=p^{\nu_p(q)}$.
+Use precisely the measure constructed in the proof of
+Theorem~\ref{main}. Every point of its support already satisfies the
+required lower bounds, by the chosen subsequences and Dirichlet's
+theorem. The extra upper bounds must now hold on an entire compact
+support. For an integer $j\ge2$ write
+\[
+ h_{q,j}=q^{-t-1/j}
+    \max\left(1,\ \max_{1\le i\le j}q_{p_i}q^{-\delta_{p_i}}\right).
+\]
+For each fixed $j$, for all sufficiently large $q$ we have
+\begin{equation}\label{prune}
+ \mu\{\norm{qx}\le2h_{q,j}\}
+   \ll q^{-t-1/(2j)}\left(1+\sum_{i\le j}q_{p_i}\right)
+\end{equation}
+with an absolute implied constant after increasing the threshold
+depending on $j$ and the construction.
+
+To verify \eqref{prune}, if $K=\varnothing$ the density is smooth
+and bounded, and the extra $q^{1/(2j)}$ absorbs its bound.
+Otherwise repeat the distinct-center estimate of
+Section~\ref{limit} with $\rho=2h_{q,j}/q$ and
+$Q_n\le q^b<Q_{n+1}$, taking a fixed integer $b>2(t+3)$.
+Then $\rho\ge q^{-t-2}>Q_{n+1}^{-7/8}$ and the probability of a
+distinct center is $O(q^{b/n}h_{q,j})$, which suffices for large $n$.
+Coincidence with a chosen center is impossible for all sufficiently
+large $n$. Indeed the uniform estimates on the chosen denominators
+$M$ in Section~\ref{limit} give, throughout the support,
+\[
+ A_M(x)\le t+1/(2j),\qquad
+ A_M(x)+b_{p_i}(M)\le t+\delta_{p_i}+1/(2j)
+                       \quad(1\le i\le j)
+\]
+eventually. Every adjusted limit pair used in Theorem~\ref{main}
+obeys the corresponding upper bounds even before the rounding
+errors, since adjustment only decreases coordinates. If $z/q$
+equals that reduced center, the reduction inequality used for
+\eqref{support} transfers these upper bounds to $q$. They are
+incompatible with $\norm{qx}\le2h_{q,j}$ once $q^{1/(2j)}>2$.
+
+Choose strictly increasing integer thresholds $N_j\ge\exp(j^2)$
+beyond which \eqref{prune} holds. For $q\ge N_2$ put
+$j(q)=\max\{j:N_j\le q\}$ and $h_q=h_{q,j(q)}$. We have
+$j(q)\to\infty$ and $j(q)\le\sqrt{\log q}$. In particular
+$h_q\to0$, including at $t=1$. Put $B_q=\{x:\norm{qx}\le2h_q\}$.
+For Lebesgue measure $\lambda$ on the circle and for $\mu$,
+\begin{equation}\label{tailbad}
+    \sum_{q\ge Q}(\lambda+\mu)(B_q)
+       \ll Q^{1-t}\exp(-c_0\sqrt{\log Q})\qquad(Q\ge N_2)
+\end{equation}
+for some $c_0>0$. Indeed on a dyadic block $[Y,2Y)$ each prime
+contributes $\sum q_p\le 2Y(1+\log_2(2Y))$ by grouping the exact
+valuations, and only the first $\sqrt{\log(2Y)}$ primes are needed.
+The factor $q^{-1/(2j(q))}$ saves at least
+$\exp(-\sqrt{\log q}/2)$. The logarithmic factors and the dyadic
+tail, also at $t=1$, are absorbed by decreasing $c_0$. These bounds
+are uniform in the thresholds, so take $N_2$ large enough that
+the total $\mu$-mass removed is below $1/2$ and $2h_q<1/2$.
+
+\subsection{The cost of cutting off the bad intervals}
+
+Fix a smooth function $0\le\psi_0\le1$ equal to one on $[-1,1]$
+and zero off $(-2,2)$. With $\langle y\rangle$ denoting a centered
+representative modulo one, define
+\[
+ g_q(x)=1-\psi_0(\langle qx\rangle/h_q)^2,\quad
+ G_Y=\prod_{N_2\le q<Y}g_q,\quad G_\infty=\lim_{Y\to\infty}G_Y.
+\]
+Use the empty product one. The measure
+$\sigma=G_\infty\mu/\int G_\infty\,\dd\mu$ is a probability dominated
+by $2\mu$. Its support avoids every open set
+$\{\norm{qx}<h_q\}$ for $q\ge N_2$. Since $j(q)\to\infty$, this
+forces all the required upper bounds at every support point and
+therefore $\spt\sigma\subset E(t,\delta)\cap J$.
+
+For dyadic $Y\to\infty$ we claim
+\begin{equation}\label{cutbounds}
+ \norm{G_Y'}_2\le Y^{(t+3)/2+o(1)},\qquad
+ \sum_{l\in\mathbb Z}|\wt G_Y(l)|\le Y^{1+o(1)} .
+\end{equation}
+Use $|g'_q|\ll(q/h_q)\sqrt{1-g_q}\,\mathbf1_{B_q}$ in the
+product rule and apply Cauchy--Schwarz. The factor
+$\sum_q(1-g_q)\prod_{l\ne q}g_l^2$ is at most one, since replacing
+$g_l^2$ by $g_l$ gives a subsum of the expansion of
+$\prod_l(g_l+(1-g_l))$. Consequently
+\[
+ \norm{G_Y'}_2^2\ll\sum_{N_2\le q<Y} q^2/h_q
+                 \le Y^{t+3+o(1)}
+\]
+by $h_q\ge q^{-t-1/j(q)}$. For $U=G_{2Y}-G_Y$,
+\eqref{tailbad} gives $\norm U_2\ll Y^{(1-t)/2}$. The elementary
+estimate
+\[
+       \sum_l|\wt U(l)|\ll
+       \norm U_2+\norm U_2^{1/2}\norm{U'}_2^{1/2}
+\]
+follows by splitting the sum at
+$\max(1,\norm{U'}_2/\norm U_2)$ when $U\ne0$, and applying
+Cauchy--Schwarz and Parseval on both sides. Each increment thus
+costs at most $Y^{1+o(1)}$. Summing dyadically proves \eqref{cutbounds}.
+
+\begin{proof}[Completion of Theorem~\ref{compactThm}]
+Write $K_0=|k|$. By \eqref{tailbad}, for every dyadic $Y$ large enough,
+\[
+ \left|\int e^{-2\pi ikx}(G_\infty-G_Y)\,\dd\mu(x)\right|
+ \ll Y^{1-t}\exp(-c_0\sqrt{\log Y}).
+\]
+In the convolution for the coefficient of $G_Y\mu$, shifts
+$|l|\le K_0/2$ contribute at most
+\[
+       \ll Y^{1+o(1)}K_0^{-\alpha}\exp(-c_1\sqrt{\log K_0})
+\]
+by \eqref{mainD} and \eqref{cutbounds}. The remaining shifts
+contribute at most
+\[
+ \ll \norm{G_Y'}_2
+ \left(\sum_{|l|>K_0/2}
+       |l|^{-2}(1+|k-l|)^{-2\alpha}\right)^{1/2}
+ \ll Y^{(t+3)/2+o(1)} K_0^{-1/2-\alpha}
+                   \sqrt{\log(2K_0)}.
+\]
+Indeed split again at $2K_0$ and use $0\le\alpha\le1/2$,
+allowing the logarithm at equality.
+
+When $t>1$ and $\alpha>0$, take $Y$ dyadic comparable to
+$K_0^{\alpha/t}$. The last bound is at most
+$K_0^{-\alpha+\alpha/t+o(1)}$ because
+$(t+1)\alpha/t\le1$. The first two bounds satisfy the same estimate.
+This proves the claimed lower bound at zero.
+For all parameters take instead $Y$ dyadic comparable to
+$\exp(c_2\sqrt{\log K_0})$ with $0<c_2<c_1/2$.
+The replacement error now decays at least as fast as
+$\exp(-c(\log K_0)^{1/4})$, and both convolution terms decay faster.
+The Fej\'er kernel argument above applies to this same $\sigma$.
+\end{proof}
+
+
+\subsection{A larger sharp range by cutting before the grid}
+
+We can recover the entire compact spectrum in a region with positive
+Fourier dimension. The key is to estimate the cost of a cutoff on
+one arithmetic progression at a time. The order in which the cutoffs
+are expanded will depend on whether their denominators are small or
+large compared with the next grid.
+
+\begin{theorem}\label{sharpcompact}
+For $t>1$ one may, in Theorem~\ref{compactThm}, also require
+\[
+ d_0(\sigma)\ \ge\ \frac{2}{1+t}
+ \min\left\{1-\Delta,\ \frac{t-1}{t},\
+                     \frac{(t-1)(2-\Delta)}{1+t}\right\}.
+\]
+In particular a single probability with closed support in $E(t,\delta)\cap J$
+realizes $D_\theta$ simultaneously for $0\le\theta\le1$ if
+\begin{equation}\label{region}
+            \Delta\ge \max\{1/t,(3-t)/2\}.
+\end{equation}
+For example, at $t=2$, $\Delta=1/2$, the compact spectrum is
+$1/3+\theta/6$, including both endpoints.
+\end{theorem}
+
+Keep the cutoffs above, taking $N_2$ a power of two and increasing
+$N_j$ if needed so that $\log p_j\le(\log N_j)^{1/3}$.
+We use $F_H=\prod_{N_2\le q<H}g_q$ and $F_\infty$ for their limit,
+reserving $G$ for the smooth grid of Section~\ref{smooth}.
+Write $W_q=q/h_q$. We have $W_q\le q^{1+t+o(1)}$.
+Choose $\psi_0$ with the usual flat exponential transition so that
+for every $i\ge1$ and $0<\eta<1$,
+\[
+  |g_q^{(i)}|\ll_{i,\eta} W_q^i(1-g_q)^{1-\eta}.
+\]
+Indeed on $1<|x|<2$ one may use
+$\psi_0(x)=b(2-|x|)/(b(2-|x|)+b(|x|-1))$,
+$b(y)=\exp(-1/y)$ for $y>0$. At the outer endpoint a positive
+power of the exponential absorbs all powers of $(2-|x|)^{-1}$.
+
+Any product of at most $H$ such factors with $W_q\le W$ has derivative
+of fixed order $i$ bounded by $W^i H^{o(1)}$ as $H\to\infty$.
+To see this put $S=\sum(1-g_q)$ over its factors. In a Leibniz term
+with $m\le i$ differentiated factors the others contribute at most
+$e^{i-S}$. Summing over choices costs at most
+\[
+ C_{i,\eta} W^i e^{i-S}
+ \left(\sum(1-g_q)^{1-\eta}\right)^m
+ \le C_{i,\eta} W^i e^{i-S} H^{m\eta} S^{m(1-\eta)}.
+\]
+Let $\eta$ be arbitrarily small. All occurrences of $H^{o(1)}$
+below allow a constant for each fixed positive power loss.
+
+\begin{lemma}[Cost on a progression]\label{progression}
+For fixed smooth $f$, integer $d\ge1$ with $d\le H^C$ for fixed $C$,
+and any integer $k$,
+\[
+ d\sum_{\ell\equiv k\bmod d}|\wt{fF_H}(\ell)|
+ \ \le\ H^{o(1)}
+       \left(d+H+\sqrt d\,H^{(3-t)_+/2}\right),
+ \qquad y_+=\max(y,0).
+\]
+\end{lemma}
+\begin{proof}
+Order the factors with $q<H$ by dyadic blocks $W\le W_q<2W$.
+Telescope $fF_H$ in this order starting at $f$. An increment $U$ is
+bounded by a fixed constant and supported on the union of intervals
+of radius $2/W$ about the points $j/q$ of its block. Write $\mathcal Q$
+for these denominators and $A=\sum_{q\in\mathcal Q}q$. Then
+\[
+                        A\le H^{o(1)} W^{2/(1+t)} .
+\]
+In fact for $Y\le q<2Y$, membership in the block requires
+$\max(1,\max_{i\le j(q)}q_{p_i})\ge Y^{1+t}/(2W)$.
+The sum of this maximum on a dyadic denominator block is
+$O(Y(1+\log Y)^2)$, as in \eqref{tailbad}. Bound the contribution by
+$H^{o(1)}\min(Y^2,WY^{1-t})$ and split at $Y=W^{1/(1+t)}$.
+
+Parseval and the finite Fourier projection modulo $d$ give
+\[
+ \sum_{\ell\equiv k\bmod d}|\wt U(\ell)|^2
+ \le\frac1d\sum_{j=0}^{d-1}\int|U(x)U(x+j/d)|\,\dd x
+ \ll \frac{A^2}{W^2}+\frac{H^{2+o(1)}}{dW}.
+\]
+For the last inequality, fix $q,r\in\mathcal Q$. As $a,b,j$ range
+modulo $q,r,d$, the differences $a/q-b/r+j/d$ run over a uniform
+grid modulo one with multiplicity
+\[
+    \frac{qrd}{\operatorname{lcm}(q,r,d)}
+       =\gcd(q,d)\gcd(r,\operatorname{lcm}(q,d)).
+\]
+There are $O(qrd/W)$ triples giving nonzero differences of distance at
+most $4/W$ to the integers. For zero differences, the displayed
+multiplicity summed even over all $q,r\le H$ is $H^{2+o(1)}$, by
+$\sum_{m\le H}\gcd(m,n)\le H\tau_{\rm div}(n)$ twice.
+Each overlap costs $O(1/W)$. This proves the projection estimate.
+
+For fixed $\eta>0$ the terms with $|\ell|>WH^\eta$ cost $O(H^{-C-2})$
+in absolute sum, by the derivative bounds to sufficiently high fixed
+order and $W\le H^{1+t+o(1)}$. If $W<d$, at most $O(H^\eta)$
+terms remain on the progression, each bounded. Otherwise, by
+Cauchy--Schwarz, after multiplication by $d$ their cost is at most
+\[
+ H^{\eta/2+o(1)}\left(H+\sqrt d\, A/\sqrt W\right).
+\]
+Use the bound on $A$ and $1\le W\le H^{1+t+o(1)}$, sum the logarithmically
+many blocks and let $\eta$ be arbitrarily small. The starting term
+costs $O_f(d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharpcompact}]
+The case $\Delta=1$ follows already from Theorem~\ref{compactThm}.
+Take $\Delta<1$ and put
+\[
+ \kappa=\min\{1/t,(2-\Delta)/(1+t)\},\qquad
+ b_*=\min\{1-\Delta,\kappa(t-1)\}.
+\]
+Use the original grids for Theorem~\ref{main} with $a_n\le t$ and
+$(b_n)_p\le\delta_p$ for all $p$. At one step write $Q=Q_n$,
+$f=f_{n-1}$, $G=G_n$, with $P\le Q^\Delta$, and take $H$ dyadic
+comparable with $Q^\kappa$. Everything from preceding steps is fixed.
+For any $0<s<b_* /(1+t)$ we show
+\begin{equation}\label{weightedcut}
+ \sup_{k\in\mathbb Z}(1+|k|)^s
+      |\wt{f(G-1)F_\infty}(k)|=o(1)\qquad(Q\to\infty).
+\end{equation}
+
+First use $F_H$ in place of $F_\infty$. For
+$|k|\le Q^{1+t+\eta}$ convolve $\wt{fF_H}$ with $\wt{G-1}$.
+The term with $k-\ell=0$ vanishes. We can truncate to
+$|\ell|\le Q^{1+t+\eta}$ with error smaller than any prescribed
+negative power of $Q$, by the derivative bounds above and
+$|\wt{G-1}|\le1$. On this range the pointwise estimate in the proof
+of Lemma~\ref{block} gives
+\[
+ |\wt{G-1}(k-\ell)|
+ \le Q^{-1+o(1)}
+       \sum_{\substack{d\mid P\\d\mid k-\ell}}d
+           \qquad(k\ne\ell).
+\]
+Apply Lemma~\ref{progression} and the divisor bound. The resulting
+unweighted estimate is
+\[
+ Q^{-1+o(1)}\left(P+H+\sqrt P\, H^{(3-t)_+/2}\right)
+                 \le Q^{-b_*+o(1)}.
+\]
+Indeed $\kappa t\le1$ and for $t\le3$ we have
+$\Delta/2+\kappa(3-t)/2+\kappa(t-1)\le1$.
+For $t>3$ use $\sqrt P\le Q^\Delta$. The weight is absorbed
+by choosing $\eta>0$ small. Above this frequency range integrate
+by parts to high fixed order. The order $i$ derivative of the
+grid has $L^1$ norm $O_i(Q^{(1+t)i})$ by the scaled bumps.
+Together with the cutoff derivative bounds this proves
+\eqref{weightedcut} for the truncated product.
+
+For the tail we return to denominator order. Put $D_Y=F_{2Y}-F_Y$
+for dyadic $Y\ge H$. For either $V=fG$ or $V=f$ we have
+\begin{equation}\label{costY}
+ \norm{VD_Y}_1\ll_f Y^{1-t+o(1)}.
+\end{equation}
+For $f$ alone use \eqref{tailbad}. For the grid, consider one $q$
+in the block. The distinct-center determinant count of
+Section~\ref{limit}, now for the smooth density $fG$ itself, gives
+$O_{f,T_n}(h_q)$ mass on $B_q$ from such pairs. In detail the
+pair count is $O(q(L+h_q/q)/d_{\rm grid})$ where
+$d_{\rm grid}=P/(4Q^2)$, and each intersection has mass at most
+$O_{f,T_n}(d_{\rm grid}\min(1,h_q/(qL)))$.
+
+There are no coincident pairs on $B_q$ for large $Q$. For $q=hM$,
+$z=hj$ at a chosen center $j/M$, we have
+$q|x-z/q|\gg_t hM^{-t}$ throughout its bump. Also
+$M_p\le pM^{\delta_p}$ by the squarefree cofactor, so that
+$q_pq^{-\delta_p}\le hp$.
+Thus $2h_q\le 2q^{-t}h p_{j(q)}q^{-1/j(q)}=o(hM^{-t})$
+uniformly for $q\ge Q$, by our threshold choices.
+Summing the distinct-center estimate proves \eqref{costY}.
+
+Let $Z=\max(Q,Y)$. The same product derivative bounds as before give
+$\norm{(VD_Y)^{(i)}}_1\le Z^{(1+t)i+o(1)}$ for each fixed $i$.
+For frequencies up to $Z^{1+t+\eta}$ use \eqref{costY}, and above
+this threshold integrate by parts to an order depending on $\eta$.
+This bounds the weighted supremum for the block by
+\[
+ \ll_f Z^{(1+t+\eta)s}Y^{1-t+o(1)} + Z^{-2}.
+\]
+Summing first over $H\le Y\le Q$, then over $Y>Q$, gives $o(1)$
+since $(1+t+\eta)s<\kappa(t-1)$ for small enough $\eta$ and
+$\kappa<1$. This proves \eqref{weightedcut}.
+
+Choose $s_n\uparrow b_* /(1+t)$ from below. At each step impose
+\eqref{weightedcut} with $s=s_n$ and right side at most $2^{-n-3}$,
+in addition to the original conditions. Start with $N_2$ so large
+that $\int f_0 F_\infty\ge3/4$, possible by the Lebesgue tail bound.
+The positive measures $f_n F_\infty\,\dd x$ have masses bounded away
+from zero and converge weakly by convergence of all Fourier
+coefficients. The limit, normalized, has the desired Fourier
+dimension lower bound. Indeed the initial term has finite weighted
+norm for every such $s$ by the same tail estimate for fixed smooth
+$f_0$ (finitely many initial cutoff factors cost a smooth function),
+and the finitely many early increments satisfy this too.
+
+The limit is dominated by a constant times $\mu$ since
+$f_n F_\infty\le f_n$. Its support avoids every open set
+$\{\norm{qx}<h_q\}$ for $q\ge N_2$, hence lies in $E(t,\delta)\cap J$.
+The moment comparison in Theorem~\ref{compactThm} applies, and the
+positive power bound implies its stretched exponential conclusion.
+Finally $b_*=1-\Delta$ exactly under \eqref{region}. Interpolating
+between the sharp bounds at zero and one then proves the assertion
+on the entire interval.
+\end{proof}
+
+\section{Two consequences of the endpoint estimate}
+
+\begin{corollary}[Normality]\label{normal}
+The measure of Theorem~\ref{main} gives full mass to absolutely
+normal numbers, including at the maximal gap. More generally, for
+any prescribed countable collection of sequences of distinct integers,
+almost every $x$ for this measure makes each sequence multiplied by
+$x$ uniformly distributed modulo one.
+\end{corollary}
+\begin{proof}
+For one such sequence $(n_j)$ and an integer $h\ne0$, expand the
+mean square of $N^{-1}\sum_{j\le N}e^{2\pi ihn_jx}$.
+For each $i$ there are at most $2\sqrt N+1$ indices $j$ with
+$|n_i-n_j|\le\sqrt N$. All other terms are bounded using
+\eqref{mainD} at zero. The result is
+$O(N^{-1/2}+\exp(-c\sqrt{\log N}))$ for an absolute $c>0$.
+This is summable along $N=m^4$. Almost sure convergence to zero
+therefore holds on this subsequence and hence everywhere by the
+vanishing relative gaps. Use the Weyl criterion and countable
+intersection. Taking the sequences of powers of each integer base
+gives absolute normality.
+\end{proof}
+
+\begin{corollary}[Sums at the critical index]\label{sums}
+If an integer $m\ge2$ satisfies
+\[
+                    2m(1-\Delta)+\Delta\ge1+t,
+\]
+the $m$-fold convolution of the measure in Theorem~\ref{main}
+has an $L^2$ density. In particular the $m$-fold sum of
+$E(t,\delta)\cap J$ has positive Lebesgue measure.
+\end{corollary}
+\begin{proof}
+Take $\theta=1/m$ so that $mD_\theta\ge1$. On one dyadic block
+the sum of $|\wt\mu(k)|^{2m}$ is
+$O(X^{1-mD_\theta}\exp(-2m\sqrt{\log(2X)}))$. The dyadic sum
+converges even at equality. Parseval gives an $L^2$ density for the
+convolution modulo one. On the real line the convolution is supported
+in a bounded interval. On each unit interval its projection is
+dominated by the circle convolution, proving the same conclusion
+there. The sumset is analytic and carries the convolution.
+\end{proof}
+
+\section{Constants separate two sets with the same profile}
+
+The preceding Fourier construction has a consequence at the maximal
+gap. For an integer base $b\ge2$ write $q_b$ for the largest power
+of $b$ dividing $q$, and for $t>1$ put
+\[
+  C(x)=\liminf_q q^t\norm{qx},\qquad
+  C_b(x)=\liminf_q q^{t+1}\norm{qx}/q_b .
+\]
+An infinite constant does not rule out an exponent of $t+1$.
+
+\begin{corollary}\label{constantsCor}
+For every $c>0$ the profile $F(w)=t+\sup_p w_p$ has each of the
+following two subsets of Hausdorff dimension $1/(1+t)$ in $J$.
+\begin{enumerate}
+\item Absolutely normal numbers with $C(x)=c$ and $C_p(x)=\infty$
+for all primes $p$.
+\item Absolutely non-normal numbers with $C(x)=C_b(x)=c$ for all
+integer bases $b\ge2$.
+\end{enumerate}
+The first subset has full mass for one probability satisfying
+\eqref{mainD} with $D_\theta=\theta/(1+t)$.
+\end{corollary}
+\begin{proof}
+The profile is equivalent to the ordinary exponent $t$ and
+$\tau_p=t+1$ for every prime. Indeed each such prime forces the
+limit $(t,e_p)$ by \eqref{support}, and the converse follows by
+evaluation. Both upper bounds follow from the Hausdorff dimension
+formula. The second assertion now follows from the construction
+with prescribed constants on the support in \cite{normalpaper}.
+A positive finite normalized liminf fixes the corresponding exponent.
+
+For the first assertion cycle through all primes $p_n$, each
+infinitely often. In Section~\ref{limit} take $a_n=t$ and
+$b_n=(1-\eta_n)e_{p_n}$ with $\eta_n=1/(n+1)$.
+The limiting data include $(t,0)$ by escape of the prime coordinate.
+The endpoint inequalities have strict slack since $B_n<1$.
+For each denominator $M$ in the grid replace the translated bump
+at $j/M$ by
+\[
+       M^{1+t}\psi_n\big(M^{1+t}(x-j/M)\big)
+\]
+periodized, where $\psi_n$ is a smooth probability bump supported
+inside $(c,c+1/n)$. Every chosen error consequently has normalized
+value between $c$ and $c+1/n$.
+
+Here are the changes in the estimates. Each bump is at distance
+$O_c(Q^{-1-t})$ from its center, with density $O_{n,t}(Q^{1+t})$
+before dividing by $Z$. Discrepancy is uniform under translations
+for each denominator separately. In the Ramanujan sum estimate take
+absolute values before summing over $M$, using
+$|\wt\psi_n(k/M^{1+t})|\ll_{n,t,N}(1+|k|Q^{-1-t})^{-N}$.
+These constants are fixed before $Q_n$ is chosen. They are absorbed
+in \eqref{constants} and in the choice for \eqref{prod}. The bound
+for distinct centers is unchanged up to fixed factors, using
+$Q_n^{-1-t}$ for the reference length. We also impose $R_n\ge n$.
+
+Almost surely every sufficiently large reduced denominator outside
+the chosen centers satisfies $A_q<1+\eps$ for a fixed rational
+$0<\eps<\min(1,t-1)$. Its ordinary normalized error tends to
+infinity and its mixed normalized errors are at least as large.
+At any chosen center $M=P_nr$, for a fixed prime $p$ one has
+$M/M_p\ge R_n/p$ by squarefreeness of $r$ and the single prime
+in $P_n$. Thus the normalized mixed errors tend to infinity there
+as well. Passing to unreduced fractions multiplies the ordinary
+normalized error by $h^{t+1}$ and the mixed one by
+$h^{t+1}/h_p\ge1$ for a reduction factor $h$. This proves the
+claims on the constants. The argument of Corollary~\ref{normal}
+gives absolute normality, and the energy dimension of this
+probability gives the required Hausdorff lower bound.
+\end{proof}
+
+\paragraph{Scope and status.}
+Theorems~\ref{compactThm} and \ref{sharpcompact} leave the sharp compact-support spectrum
+outside their stated equality ranges unresolved. We make no claim of optimality
+for the sufficient sumset condition. This research draft was prepared
+with OpenAI Codex. Its harmonic analysis and its conclusions require
+independent review. The formal checks attached to the companion
+manuscript address different statements.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{BHV} Y. Bugeaud, A. Haynes and S. Velani.
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning
+the mixed Littlewood conjecture}. \emph{Int. J. Number Theory}
+\textbf{7} (2011), 593--609.
+\bibitem{CH} T. Cai and K. Hambrook.
+\href{https://arxiv.org/abs/2403.19410}{On the exact Fourier dimension
+of sets of well-approximable matrices}. arXiv:2403.19410.
+\bibitem{CFO} M. Carnovale, J. M. Fraser and A. E. de Orellana.
+\href{https://arxiv.org/abs/2403.12603}{Obtaining the Fourier spectrum
+via Fourier coefficients}. arXiv:2403.12603.
+\bibitem{EPS} F. Ekstr\"om, T. Persson and J. Schmeling.
+\href{https://arxiv.org/abs/1406.1480}{On the Fourier dimension and
+a modification}. arXiv:1406.1480.
+\bibitem{Fraser} J. M. Fraser.
+\href{https://arxiv.org/abs/2210.07019}{The Fourier spectrum and
+sumset type problems}. arXiv:2210.07019.
+\bibitem{Hambrook} K. Hambrook.
+\href{https://arxiv.org/abs/1604.00411}{Explicit Salem sets and
+applications to metrical Diophantine approximation}. arXiv:1604.00411.
+\bibitem{TZ} B. Tan and Q.-L. Zhou.
+\href{https://arxiv.org/pdf/2604.13868}{Fourier dimension in inhomogeneous
+Duffin--Schaeffer conjecture}. arXiv:2604.13868.
+\bibitem{mixed} \emph{Exact ordinary and mixed approximation at all primes}.
+Companion research draft, 29 December 2026.
+\bibitem{normalpaper} \emph{Sharp Fourier decay for absolutely non-normal
+numbers}. Companion research draft, 29 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

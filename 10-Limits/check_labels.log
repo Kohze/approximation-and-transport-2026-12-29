@@ -1,0 +1,4 @@
+{'limit': 80, 'trials': 12000, 'seed': 112914}
+144408 different primitive labels tested across the moduli
+Prime divides frequency in 6048 cases
+Largest absolute coefficient error 3.0309088572266774e-14

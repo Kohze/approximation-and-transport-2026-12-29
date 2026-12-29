@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Sharp Fourier decay for absolutely non-normal numbers}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fourier decay and absolute non-normality}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\wt}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\NN}{\mathcal N_*}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathbb T}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Sharp Fourier decay for absolutely\\[3pt]
+non-normal numbers\par}
+\vspace{7pt}
+{\large Exact approximation constants in every integer base}
+\end{center}
+\begin{abstract}
+Let $w$ be positive, decreasing to zero and bounded below by an
+exponential. We propose a sharp criterion for a probability on a compact
+set of absolutely non-normal numbers to have Fourier decay
+$O(w(\log\log|\xi|))$. Such a measure exists precisely when
+$\int_1^\infty w(u)\,\dd u$ diverges.
+In the divergent case one can impose, throughout the support, the
+same positive exact approximation constant along all denominators
+and along powers of every integer base. For any exponent $t>1$,
+the resulting measure has dimension $1/(1+t)$, the largest possible
+under these additional constraints. The construction averages a finite
+collection of widely separated denominator scales at each step.
+An estimate for nonzero determinants permits smooth exclusion of
+all competing rational approximations. A second construction yields
+the same integral test for compatible requirements of normality
+and non-normality, with normality asserted almost everywhere.
+\end{abstract}
+
+\section{The threshold}
+
+Write $\NN$ for the set of numbers which are normal in no integer
+base $b\ge2$. Here normality means uniform distribution modulo one of
+$(b^j x)_{j\ge0}$. We use $\wt\mu(\xi)=\int e^{-2\pi i\xi x}\,\dd\mu(x)$,
+natural logarithms, and
+\[
+        L(y)=\log\log(e^e+|y|),\qquad W(y)=w(L(y)).
+\]
+Throughout, $w:[1,\infty)\to(0,1]$ is nonincreasing, tends to zero
+and satisfies $w(u)\gg e^{-Au}$ for some $A>0$. Thus $W$ can have
+jumps and is bounded below by a negative power of $\log(e^e+|y|)$.
+
+\begin{theorem}[Integral test]\label{test}
+If $\int_1^\infty w(u)\,\dd u<\infty$, every probability with
+$|\wt\mu(k)|\ll W(k)$ at integer frequencies gives full measure to
+absolutely normal numbers. If the integral diverges, every open
+interval contains a compact subset of $\NN$ carrying a probability
+with
+\begin{equation}\label{four}
+                 |\wt\mu(\xi)|\ll W(\xi)\qquad(\xi\in\R).
+\end{equation}
+\end{theorem}
+
+For example, the rates $1/L(\xi)$ and
+$1/(L(\xi)\log(eL(\xi)))$ are possible. Raising the last logarithm
+in the denominator of the second rate to any power greater than one
+is impossible. There is no single fastest rate within this test.
+
+Pramanik and Zhang \cite[\S\S1.1, 11.1]{PZ} construct measures on sets
+with prescribed normality and non-normality in compatible bases. They
+give an inverse triple logarithm for absolute non-normality and ask
+about optimality. Theorem~\ref{test} addresses that case. Theorem~\ref{compat}
+below also treats compatible base requirements without the extra
+power approximations.
+For the convergent half we give the elementary lacunary second-moment
+argument in full.
+
+\subsection{The additional arithmetic constraints}
+
+Let $\norm{y}$ be distance to the nearest integer. Given $t>1$ and
+$c>0$, set
+\begin{equation}\label{exact}
+ \X(t,c)=\left\{x:
+    \liminf_{q\to\infty}q^t\norm{qx}=c,\quad
+    \liminf_{k\to\infty} b^{kt}\norm{b^kx}=c
+                  \ \text{for every integer } b\ge2\right\}.
+\end{equation}
+The first condition fixes a constant at the ordinary exponent.
+In classical exact-order questions, as in Bugeaud and Moreira
+\cite{BM}, one often requires infinitely many hits below a specified
+threshold as well. Here equality of the liminf permits approach
+from above. For $b\ge2$, let $q_b$ be the largest power of $b$
+dividing $q$. For $x$ satisfying the first condition, the second is
+equivalent to
+\begin{equation}\label{mixed}
+       \liminf_{q\to\infty}\frac{q^{t+1}}{q_b}\norm{qx}=c
+                       \qquad(b\ge2).
+\end{equation}
+Indeed, unless $q$ is a power of $b$, the integer $q/q_b$ is at
+least two. Thus the liminf along nonpowers is at least $2c$.
+For prime $b$ this realizes the maximal possible gap between the
+ordinary and mixed exponents of Bugeaud, Haynes and Velani
+\cite[\S4.2]{BHV}, with both normalized constants prescribed.
+
+\begin{theorem}[Exact constants on the support]\label{strong}
+Suppose $\int_1^\infty w(u)\,\dd u=\infty$. For every $t>1$, $c>0$
+and open interval $I$ there is a probability satisfying \eqref{four}
+with compact support in $\X(t,c)\cap I$ and
+\begin{equation}\label{frost}
+           \mu(U)\ll_s |U|^s\qquad
+           \left(0<s<\frac1{1+t}\right)
+\end{equation}
+for every interval $U$. In particular
+\[
+     \X(t,c)\subset\NN,\qquad
+     \dimH(\X(t,c)\cap I)=\frac1{1+t}.
+\]
+\end{theorem}
+
+\begin{proof}[The inclusion and the upper bound]
+Along the powers of $b$ realizing \eqref{exact},
+$\norm{b^{k+j}x}\le 2c b^{-tk/2}$ for $0\le j\le tk/2$ and $k$
+large. If the orbit were uniformly distributed then the empirical
+measures on these moving blocks would converge to Lebesgue measure,
+by subtracting two initial segments whose lengths are comparable
+to the block length. In fact they converge on the circle to the
+point mass at zero. For the upper bound use just $b=2$. In each
+bounded interval there are $O_I(2^k)$ intervals of radius
+$2c\,2^{-k(1+t)}$ at level $k$. Their $s$-costs are summable for
+$s>1/(1+t)$. Exhaust the line by bounded intervals.
+\end{proof}
+
+\subsection{The convergent half}
+
+Fix $b\ge2$ and a nonzero integer $h$. In the mean square of
+$N^{-1}\sum_{j=1}^N e^{2\pi i h b^j x}$ the diagonal contributes
+$1/N$. There are $O(N)$ pairs with both indices at most $\sqrt N$.
+All other off-diagonal frequencies have absolute value at least
+$b^{\sqrt N-1}$. Thus the mean square is
+\[
+                   \ll N^{-1}+w(\log N/3)
+\]
+for large $N$. It is summable along $N=\lfloor a^m\rfloor$ for
+each $a>1$ by monotonicity and the integral test. Almost sure
+convergence to zero along these sequences for $a=1+1/r$,
+$r\in\N$, gives convergence along all integers by bounding the
+intervening terms trivially and letting $r\to\infty$. Apply Weyl's
+criterion and countable intersection. The lower bound on $w$ was
+unnecessary for this direction.
+
+\section{A grid and an exclusion estimate}
+
+For the construction, integer translation allows us to start with a
+smooth probability density on a closed interval $J\subset(0,1)$ of
+positive length inside the prescribed interval after translation.
+We use smooth functions on $\T=\R/\mathbb Z$ and Lebesgue measure
+of total mass one. Fix
+\[
+       0<\kappa<\frac1{4(t+4)},\qquad
+       0<\lambda<\frac{\kappa(t-1)}4,\qquad
+       H(M)=\lfloor M^\kappa\rfloor.
+\]
+At step $n\ge1$ a prescribed base $b=b_n$ is used. Each integer base
+occurs infinitely often. Write $M=b^k$, $D=M^{-(1+t)}$,
+$\eta_n=1/(n+1)$, and choose a smooth probability bump $\psi_n$
+with compact support inside $(c(1+\eta_n),c(1+2\eta_n))$.
+The grid density of mass one is
+\begin{equation}\label{grid}
+ R_M(x)=\frac{1}{\varphi(M)}
+ \sum_{\substack{0\le j<M\\(j,M)=1}}\sum_{\ell\in\mathbb Z}
+       D^{-1}\psi_n\big((x-j/M-\ell)/D\big).
+\end{equation}
+For fixed $n,b$ the implicit constants below may depend on them,
+as well as on $c,t$. The factors satisfy
+\begin{align}
+ \norm{R_M}_\infty &\ll_{n,b} M^t,&
+ \norm{R_M'}_1 &\ll_{n,b} M^{1+t},\label{density}\\
+ \sup_U\left|\int_U(R_M-1)\right|&\ll_b M^{-1},&
+ \wt R_M(l)&=0\quad(0<|l|<M/\operatorname{rad}(b)).\label{disc}
+\end{align}
+Indeed $\varphi(M)/M=\varphi(b)/b$. The translated bumps are disjoint
+for large $M$. Inclusion--exclusion over the divisors of
+$\operatorname{rad}(b)=\prod_{p\mid b}p$ counts the reduced residues
+in any interval with error at most $2^{1+\#\{p:p\mid b\}}$.
+Averaging translates preserves the discrepancy bound. Translation by
+$\operatorname{rad}(b)/M$ permutes the centers, proving the last claim.
+
+\subsection{Cutoffs}
+
+For all sufficiently large $q$ choose a smooth $0\le g_q\le1$ which
+vanishes on $q^t\norm{qx}\le c$ and equals one on
+$q^t\norm{qx}\ge c(1+1/q)$. Scaling a fixed smooth transition on
+the two sides gives $\norm{g_q'}_\infty\ll_c q^{t+2}$.
+For integers $A_0<B_0$ put
+\[
+             F_{A_0,B_0}=\prod_{A_0\le q<B_0}g_q,\qquad
+             \norm{F_{A_0,B_0}'}_\infty\ll_c B_0^{t+3}.
+\]
+An empty product equals one. At a node with smooth nonnegative
+density $f$ and next unchecked denominator $A_0$, the children have
+density
+\begin{equation}\label{child}
+      f_M=f F_{A_0,H(M)}R_M
+      \quad\text{and next unchecked denominator }H(M).
+\end{equation}
+No normalization is made at a node. We shall keep every mass between
+$1/2$ and $3/2$.
+
+\begin{lemma}[Cost at a previously chosen grid]\label{off}
+Suppose $f$ is a child constructed at denominator $P$ at step $n$.
+By taking $P$ sufficiently large at that step, we have
+\begin{equation}\label{prune}
+   \int f(1-g_q)\ll_{c,t} P^\lambda q^{-t}
+                      \qquad(q\ge H(P)).
+\end{equation}
+Here the lower bound on $P$ may depend on its parent and the step.
+\end{lemma}
+\begin{proof}
+The density is supported in translates of intervals of length
+$O_c(P^{-1-t})$ around reduced $j/P$. On these intervals it is
+bounded by $P^{t+\lambda}$, by \eqref{density} and the fixed parent
+norm. We only need the intervals of radius $2c q^{-1-t}$ about
+fractions $z/q$ where the cutoff differs from one. Equality
+$j/P=z/q$ would give $q=hP$, so the scaled distance to $z/q$
+is at least $h^{t+1}c(1+\eta_n)>c(1+1/q)$ for $P$ sufficiently
+large. Here and below a lift of the circle is used, allowing all
+integer $z$ and taking the grid interval to the right of $j/P$.
+
+A nonzero determinant satisfies
+\[
+     0<|qj-Pz|\le C_c qP(P^{-1-t}+q^{-1-t}).
+\]
+There are at most twice the right hand side many pairs. In fact
+each determinant is a multiple of $\gcd(P,q)$ and fixes $j$ modulo
+$P/\gcd(P,q)$, leaving at most $\gcd(P,q)$ choices with $0\le j<P$.
+For each pair the length of overlap is
+$O_c(\min(P^{-1-t},q^{-1-t}))$. Hence the removed mass is
+\[
+ \ll_c P^{t+\lambda} qP(P^{-1-t}+q^{-1-t})
+                 \min(P^{-1-t},q^{-1-t})
+ \ll_c P^\lambda q^{-t}.
+\]
+\end{proof}
+
+\section{How to distribute mass over the scales}
+
+For a smooth function $h$ supported in $J$ put
+\[
+ \mathcal A(h)=\sup_{\xi\in\R}
+    \frac{|\int_0^1 e^{-2\pi i\xi x}h(x)\,\dd x|}{W(\xi)} .
+\]
+This is finite by integration by parts. All estimates use real
+frequencies, so no regularity of $w$ across jumps is needed.
+Write $\eps_n=2^{-n-5}$ for $n\ge1$.
+
+\begin{lemma}[Uniform cost of future cutoffs]\label{cut}
+When choosing a child $f_P$ at step $n$, $P$ may be taken so large
+that, for every $B_0\ge H(P)$,
+\[
+ \mathcal A\big(f_P(1-F_{H(P),B_0})\big)\le\eps_{n+1}.
+\]
+The root density $f_0$ has the corresponding property with bound
+$\eps_1$ after choosing its first cutoff index sufficiently large.
+\end{lemma}
+\begin{proof}
+Telescope the product into consecutive blocks $Y\le q<2Y$, starting
+at $Y=H(P)$ and truncating the last block as needed. Each increment
+$u$ is $f_P$ times the preceding product times one minus the block
+product, with the last difference taken as a single factor.
+By Lemma~\ref{off} and $P^\kappa\le 2Y$,
+\[
+       \norm u_1\ll P^\lambda Y^{1-t}
+                       \ll Y^{-3(t-1)/4}.
+\]
+Also $\norm{u'}_1\le Y^B$ for some fixed $B=B(t,\kappa)$, uniformly
+once $P$ is large. Indeed \eqref{child}, \eqref{density} and the
+cutoff derivative bound give $\norm{f_P'}_1\le P^{t+2}$ by absorbing
+fixed constants, and the other derivatives cost $O_c(Y^{t+3})$
+times the bounded mass. One can use the mass bound from
+\eqref{disc} applied to the uncut parent times $R_P$, which is at
+most two for large $P$ if the parent mass is at most $3/2$.
+
+Put $\beta=(t-1)/2$. For $|\xi|\le Y^{B+t+2}$ we use the first
+estimate and $1/W(\xi)\ll(\log(2Y))^A$, obtaining $O(Y^{-\beta})$
+after division by $W(\xi)$. For larger frequencies use integration
+by parts to bound the ratio by
+$O(Y^B(\log(e^e+|\xi|))^A/|\xi|)$, with the same conclusion.
+The sum over blocks is $O(H(P)^{-\beta})$. With a fixed smooth
+root density the bound for a single removed neighborhood is
+$O_{f_0,c}(q^{-t})$ by length alone. The same proof applies.
+\end{proof}
+
+\subsection{The gain from averaging}
+
+At a fixed parent $(f,A_0)$ let $h_M=fF_{A_0,H(M)}$ and put
+$V_M=h_M(R_M-1)$. Assume that the mass of $f$ lies between $1/2$
+and $3/2$. For any fixed step and all sufficiently large $M$,
+\begin{align}
+  |\wt V_M(\xi)|&\le4\qquad(\xi\in\R),\label{triv}\\
+  |\wt V_M(\xi)|&\le\eps_n W(\xi)
+        \qquad(|\xi|\notin [M^{1/2},M^{t+3}]).\label{outside}
+\end{align}
+To see this, $\int f R_M=\int f+O_{f,b}(M^{-1})$ by
+\eqref{disc} and integration by parts, proving \eqref{triv}.
+For $|\xi|<M^{1/2}$ use \eqref{disc} against
+$h_M(x)e^{-2\pi i\xi x}$. This gives
+\[
+       |\wt V_M(\xi)|\ll_{f,b,c}
+          M^{-1}(1+M^{\kappa(t+3)}+|\xi|)\ll_{f,b,c} M^{-1/2}.
+\]
+For $|\xi|> M^{t+3}$ integration by parts and \eqref{density}
+give $O_{f,b,c,n}(M^{1+t}/|\xi|)$. In both ranges the logarithmic
+upper bound on $1/W$ gives \eqref{outside}.
+
+\begin{lemma}[A finite choice at every node]\label{avg}
+Suppose $\int_1^\infty w=\infty$ and that
+$\mathcal A(f(1-F_{A_0,B_0}))\le\eps_n$ for every $B_0\ge A_0$.
+Above any prescribed lower bound there are finitely many distinct
+powers $M$ of $b_n$ and positive weights $a_M$ of sum one with
+\begin{equation}\label{weighted}
+          \mathcal A\left(\sum_M a_M f_M-f\right)\le3\eps_n .
+\end{equation}
+Every child has mass differing from the parent mass by at most
+$2\eps_n$.
+\end{lemma}
+\begin{proof}
+Choose an integer $r>2(t+3)$ and take $M_j=b_n^{r^j}$ starting
+arbitrarily far out. The exceptional frequency intervals in
+\eqref{outside} are pairwise disjoint. Since
+\[
+ L(M_j^{t+3})=j\log r+O_{b_n,t}(1),
+ \qquad \sum_j W(M_j^{t+3})=\infty,
+\]
+by monotonicity and the integral test, a finite consecutive group
+admits weights with $a_M\le\eps_n W(M^{t+3})/4$ and sum one.
+For instance normalize those upper bounds once their sum exceeds one.
+At each frequency at most one term of $\sum a_M\wt V_M$ needs
+\eqref{triv}. Its contribution is at most $\eps_n W(\xi)$, by the
+choice of weights and monotonicity. The other terms together cost
+at most $\eps_n W(\xi)$ by \eqref{outside}. Finally
+$f_M-f=V_M-f(1-F_{A_0,H(M)})$. This proves \eqref{weighted}.
+At zero \eqref{outside} holds for each child, proving the individual
+mass estimate.
+\end{proof}
+
+The finite average is important. No single very large grid is
+required to have small Fourier coefficients at its own resonant
+frequencies. The integral test states precisely when there is enough
+total weight available for these disjoint frequency intervals.
+
+\section{Passage to a compact support}
+
+Start with $f_0$ as above. Make the choices of Lemma~\ref{avg}
+separately at each node, using Lemma~\ref{cut} to maintain its
+hypothesis for the following step. All scales can be required to
+exceed any lower bounds depending on the parent and the step.
+In particular $H(M)$ strictly increases along each path and
+$M$ more than doubles. The mass estimates give
+$|\int f-1|\le 2\sum_n\eps_n<1/2$ along every path, which closes
+the induction.
+
+For later use put $\zeta_n=\min(\lambda,1/n)$.
+In addition to the earlier requirements impose, for each child $M$
+of step $n$ and each interval $U\subset[0,1]$,
+\begin{align}
+ \norm{f_M}_\infty&\le M^{t+\zeta_n},\label{normchild}\\
+ \int_U f_M &\le \int_U f + M^{-1+\zeta_n},\label{up}\\
+ M^{-1+\zeta_n}&\le 2^{-n} P^{-1-t}
+      \quad\text{if the parent has denominator }P.\label{fast}
+\end{align}
+For the last inequality we can and do take $\lambda<1/2$.
+The first follows from \eqref{density}. For the second, discard
+the cutoff, use \eqref{disc} and integrate by parts against the
+fixed parent. The third follows by increasing the starting scale.
+
+Let $\nu_n$ have density given by the average of all level $n$
+densities, weighted by products of the edge probabilities $a_M$.
+Thus $\nu_0=f_0\,\dd x$ and \eqref{weighted} gives
+\[
+        |\wt\nu_n(\xi)-\wt\nu_{n-1}(\xi)|
+                        \le 3\eps_n W(\xi).
+\]
+Compactness gives a weak limit along a subsequence, of mass between
+$1/2$ and $3/2$. The summable estimate and smoothness of $f_0$
+give \eqref{four} for its normalization $\mu$.
+
+\subsection{All support points}
+
+At each level the union of the supports of the finitely many node
+densities is closed. Later unions are contained in it, so it contains
+$\supp\mu$. For every point of the support there is a path containing
+it at every step, by finite branching. The cutoffs along this path
+force $q^t\norm{qx}\ge c$ for every $q$ from the root threshold on.
+At step $n$, the path visits a denominator $M=b_n^k$ for which
+\[
+          c(1+\eta_n)\le M^t\norm{Mx}\le c(1+2\eta_n).
+\]
+This follows from the bump location, taking $M$ large enough to
+make the displayed numerator the nearest. Each base occurs
+infinitely often and $\eta_n\to0$, proving \eqref{exact} everywhere
+on the support. This proves the divergent direction of
+Theorem~\ref{test}.
+
+\subsection{Dimension of the same measure}
+
+Fix $0<s<1/(1+t)$. Along a finite path take consecutive denominators
+$P,M$ at steps $n-1,n$ with
+\[
+                M^{-1-t}\le u=|U|< P^{-1-t}.
+\]
+By \eqref{normchild} and \eqref{up}, the mass in $U$ at step $n$
+is at most
+\[
+       P^{t+\zeta_{n-1}}u+M^{-1+\zeta_n}\le 2u^s
+\]
+for all sufficiently large $n$. Indeed the first ratio to $u^s$
+is at most $P^{(1+t)s-1+\zeta_{n-1}}$, the second at most
+$M^{(1+t)s-1+\zeta_n}$. Each subsequent step increases this mass
+by at most $2^{-j}M^{-1-t}$ at step $j>n$, by \eqref{up} and
+\eqref{fast}. The total additional mass is at most $u$.
+For any sufficiently small fixed $u$ the crossing occurs beyond
+the required initial levels on every path since those levels are
+finite. It occurs before a common finite depth since the minimum
+denominator tends to infinity. Thus the averages at all larger
+depths satisfy the same bound. Pass to the weak limit on open
+intervals and enlarge arbitrary intervals slightly. This proves
+\eqref{frost}. Summing the estimate over interval covers gives the
+Hausdorff lower bound and completes Theorem~\ref{strong}.
+
+\section{Exactly which bases are forced to be non-normal?}
+
+Let $S$ be any nonempty set of integer bases. Denote by $\X_S(t,c)$
+the set in \eqref{exact} with the second condition required only for
+$b\in S$. For bases $b,d\ge2$ write
+\[
+  \rho(b,d)=\frac{\log d}{\log b}
+       \max_{p\mid b}\frac{\nu_p(b)}{\nu_p(d)},\qquad
+  \mathcal B_t(S)=\{d\ge2:\ \rho(b,d)<1+t
+                          \text{ for some }b\in S\}.
+\]
+A zero denominator in the maximum gives infinity. The quantity
+$\rho$ measures how far along the powers of $d$ one has to go to
+obtain divisibility by a given power of $b$, on a logarithmic scale.
+
+\begin{theorem}[Base selection]\label{base}
+Every element of $\X_S(t,c)$ is non-normal in every base in
+$\mathcal B_t(S)$. In the divergent case of Theorem~\ref{test}
+there is a measure satisfying \eqref{four} and \eqref{frost} with
+compact support in $\X_S(t,c)\cap I$ which gives full measure to
+numbers normal in every integer base outside $\mathcal B_t(S)$.
+Thus the subset having precisely the indicated normality behaviour
+has Hausdorff dimension $1/(1+t)$ in $I$.
+\end{theorem}
+
+For example, for $S=\{2\}$ and $t=2$, base $6$ is forced to be
+non-normal even though it is multiplicatively independent of $2$.
+Base $10$ can be normal. At $t=\log_2(6)-1$ base $6$ is itself on
+the normal side of the threshold.
+
+\begin{proof}[Forced bases]
+For $b\in S$ and $\rho(b,d)<1+t$, the least $j$ with $b^k\mid d^j$
+is the ceiling of $\rho(b,d)k\log b/\log d$. Along the infinitely
+many approximations of error at most $2c b^{-k(1+t)}$ to fractions
+with denominator $b^k$, all the powers $d^i$ from this $j$ up to
+\[
+   \left\lfloor \frac{\rho(b,d)+1+t}{2}
+                         \frac{k\log b}{\log d}\right\rfloor
+\]
+send $x$ to within $2c b^{-k(1+t-\rho(b,d))/2}$ of an integer.
+This block has length comparable to $k$. The moving-block argument
+of Section~1 proves non-normality.
+\end{proof}
+
+\subsection{Orthogonality on the unconstrained bases}
+
+Use the preceding construction with only the bases in $S$, each
+occurring infinitely often. Fix $d\notin\mathcal B_t(S)$,
+$h\in\mathbb Z\setminus\{0\}$, $a>1$, and put
+\[
+     Z_N(x)=N^{-1}\sum_{i=1}^{N}e^{2\pi i h d^i x},
+                  \qquad N_m=\lfloor a^m\rfloor .
+\]
+Consider a fixed parent at the next base $b$, and let $M=b^k$
+tend to infinity. We claim
+\begin{equation}\label{positive}
+   \sum_{m\ge1}
+   \left(\int |Z_{N_m}|^2 f_M-\int |Z_{N_m}|^2 f\right)_+
+                   \longrightarrow0 .
+\end{equation}
+The cutoffs can only reduce the first integral, so we may replace
+$f_M$ by $f R_M$. For $N_m\le T=(\log_d M)/2$ use discrepancy
+against $f|Z_{N_m}|^2$. The derivative is $O_{f,h,d}(1+d^{N_m})$,
+so the contribution is $O_{f,h,d,b,a}(M^{-1/2}\log(2+\log M))$.
+
+For larger $N$ we bound the first integral alone by
+$\norm f_\infty\int |Z_N|^2 R_M$. The diagonal gives $1/N$ in
+the last integral. The off-diagonal terms with $i>j$ vanish unless
+\begin{equation}\label{divides}
+     M/\operatorname{rad}(b)\mid h d^j(d^{i-j}-1).
+\end{equation}
+This is the translation invariance used in \eqref{disc}. Whenever
+$i>L_0=(1+t)\log_d M$, each term before division by $N^2$ is
+$O_{n,d,h}((1+d^{i-L_0})^{-2})$, by the Fourier transform of
+the smooth bump in \eqref{grid}. Their absolute sum is
+$O_{n,d,h}(1+\log M)$, since each $i$ has at most $i$ choices of
+$j$. We bound the remaining pairs with $i\le L_0$.
+
+If every prime of $b$ divides $d$, choose a prime attaining the
+maximum in $\rho$. Since that prime cannot divide $d^{i-j}-1$,
+\eqref{divides} forces
+\[
+      j\ge \rho(b,d)\log_d M-O_{b,d,h}(1)
+                  \ge L_0-O_{b,d,h}(1).
+\]
+Only a bounded number of pairs remain, including in the case of
+equality $\rho(b,d)=1+t$.
+
+Otherwise take $p\mid b$ with $p\nmid d$. For large $k$ put
+$e_k=k\nu_p(b)-1-\nu_p(|h|)>0$. The multiplicative order
+$\ell_k$ of $d$ modulo $p^{e_k}$ tends to infinity, because each
+fixed positive power of $d$ differs from one by a fixed nonzero
+integer. By \eqref{divides}, $\ell_k\mid i-j$. Thus there are
+$O((\log M)^2/\ell_k)$ possible pairs in this range.
+
+In either case, uniformly for $N>T$,
+\[
+       \int |Z_N|^2 R_M
+       \le \frac1N+\frac{o((\log M)^2)}{N^2}.
+\]
+Summing over the geometric subsequence $N_m>T$ gives $o(1)$.
+The constant $\norm f_\infty$ is fixed during the choice of the
+child scales. This proves \eqref{positive}.
+
+\begin{proof}[Completion of Theorem~\ref{base}]
+Enumerate the test triples $(d,h,1+1/r)$ with $r\ge1$ integral,
+omitting forced bases. When choosing the children at step $n$,
+require the sum in \eqref{positive} to be at most $2^{-n}$ for each
+of the first $n$ tests. This is just an additional lower bound on
+the starting scale at each node, so Lemma~\ref{avg} still applies.
+For any one test the sum of the mean squares is finite at its
+starting level, by smoothness of the finitely many densities
+and the convergent argument of Section~1. More explicitly, Fourier
+decay $O((1+|k|)^{-1})$ bounds the mean square by $O(1/N)$ using
+the same separation of pairs. Subsequent increases summed over
+$m$ are at most $2^{-n}$ at step $n$, by averaging
+\eqref{positive} over the edges and parents. Thus the series of
+mean squares stays uniformly bounded. Pass to the weak limit in
+each finite partial sum and then let its length tend to infinity.
+The same geometric subsequence argument gives simultaneous
+normality almost surely. The dimension bounds follow from
+\eqref{frost} and the cover using powers of any one $b\in S$.
+\end{proof}
+
+\section{Prescribed normality without the power conditions}
+
+The divisibility threshold in Theorem~\ref{base} is a consequence
+of the exceptionally good approximations imposed there. We now
+remove those approximations. The same averaging argument then works
+for arbitrary compatible base requirements, using biased digits and
+an equidistribution theorem in place of the determinant bound.
+
+\begin{theorem}[Compatible requirements]\label{compat}
+Let $B_-$ be a nonempty collection of integer bases, and $B_+$
+a collection of bases each multiplicatively independent of every
+element of $B_-$. Suppose $\int_1^\infty w=\infty$ and $0<s<1$.
+In any open interval there is a compactly supported probability
+satisfying \eqref{four} and $\mu(U)\ll |U|^s$ such that
+\begin{enumerate}
+\item every point of the support is non-normal in every base of $B_-$,
+\item almost every point is normal in every base of $B_+$.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{test} supplies the converse for summable rates. The
+compatibility requirement is the one in \cite{PZ}. Our conclusion
+about the normal bases is a full-measure statement. We use Host's
+equidistribution theorem in the multiplicatively independent form
+stated in \cite[p.~2]{Hochman}. Mere coprimality of the two bases
+is not assumed.
+
+\subsection{Biased blocks}
+
+Choose $0<\delta<1-s$. For each $b\in B_-$ fix a probability
+vector $\pi$ on its digits, with all entries positive,
+$\pi_0>1/b$ and $\max_i\pi_i<b^{-1+\delta/2}$. These choices
+are made once per base. For $M=b^k$, take independent digits that
+are uniform in positions $1,\ldots,k$, have law $\pi$ in positions
+$k+1,\ldots,2k$, and are uniform afterwards. Let $R^*_M$ be the
+resulting piecewise constant density. Condition the middle block
+to contain at least $k(\pi_0+1/b)/2$ zero digits, obtaining $R_M$.
+The conditioning event has probability tending to one by the law
+of large numbers. In this section $R_M$ denotes this new density.
+
+Each interval of the grid of length $1/M$ has mass $1/M$.
+The density is constant on intervals of length $M^{-2}$. Thus
+for large $M$,
+\begin{equation}\label{digitbounds}
+  \sup_U\left|\int_U(R_M-1)\right|\le 2/M,\quad
+  \norm{R_M}_\infty\le 2M^{\delta/2},\quad
+  \operatorname{Var}(R_M)\le 2M^2 .
+\end{equation}
+The variation bound follows by summing twice the cell heights.
+It holds also for $R^*_M$.
+
+Cycle through $B_-$, visiting each base infinitely often. Starting
+with the same smooth root, take children $f_M=f R_M$ with no
+cutoffs. All parent densities have bounded variation.
+At frequencies $|\xi|<M^{1/2}$ the discrepancy bound gives
+$|\wt{(f_M-f)}(\xi)|\ll_f M^{-1/2}$ by integration by parts.
+For $|\xi|>M^4$ the variation bound gives
+$O_f(M^2/|\xi|)$. At all frequencies the trivial bound is four as
+before, since the mass change tends to zero. Consequently the proof
+of Lemma~\ref{avg} applies with exceptional intervals
+$[M^{1/2},M^4]$, using an integer $r>8$. The finite tree averages
+give \eqref{four}. Every path has infinitely many biased blocks of
+proportional length in each required base, contradicting the
+frequency of zero for a normal number. At endpoints one takes the
+closures of the allowed digit cylinders. A $b$-adic rational is
+already non-normal in base $b$, and all other points have unique
+prefixes at the relevant levels.
+
+For clarity, impose $\norm{f_M}_\infty\le M^\delta$ and
+$\int_U f_M\le\int_U f+M^{-1+\delta}$ for each child, using
+\eqref{digitbounds} and the fixed parent. Also require
+$M^{-1+\delta}\le 2^{-n}P^{-2}$ if the parent scale is $P$.
+When $M^{-2}\le u=|U|<P^{-2}$, there are two ranges. If $u\le1/M$,
+the child mass is at most $M^\delta u\le u^{1-\delta}$. Otherwise
+it is at most $P^\delta u+M^{-1+\delta}\le2u^{1-\delta}$.
+Later increases total at most $u$ as before. This gives the stated
+Frostman estimate after averaging and passing to the limit.
+
+\subsection{A positive Fourier majorant}
+
+Fix a base $b\in B_-$. There is a single ergodic, positive entropy
+probability $\sigma$ invariant under multiplication by $b$ on
+the circle, independent of $k$, such that
+\begin{equation}\label{domination}
+           |\wt {R^*_M}(l)|\le \wt\sigma(l)
+                           \qquad(l\in\mathbb Z).
+\end{equation}
+To see this let $p$ be either the uniform digit law or $\pi$,
+and $\phi_p(y)=\sum_j p_j e^{-2\pi i j y}$. Keeping just the
+pair of digits zero and one in $1-|\phi_p|^2$ gives
+\[
+           |\phi_p(y)|\le 1-2p_0p_1\sin^2(\pi y).
+\]
+Choose $0<\alpha<1/2$ so small that
+$4\alpha(1-\alpha)\le 2p_0p_1$ for both laws. Let $\sigma$ be
+the distribution modulo one of the difference of two independent
+base-$b$ expansions with digits zero and one of probabilities
+$1-\alpha,\alpha$. Its Fourier factors are
+$1-4\alpha(1-\alpha)\sin^2(\pi l/b^j)$, $j\ge1$.
+Taking products proves \eqref{domination}.
+
+The measure is an ergodic factor of a Bernoulli shift. To check
+its entropy, each interval of length $b^{-m}$ has mass at most
+$3(1-\alpha)^m$ under the first expansion by the cylinder count.
+Conditioning on the second expansion gives the same bound on the
+circle for $\sigma$. Hence the Shannon entropy of the length-$m$
+digit partition is at least $-m\log(1-\alpha)-\log 3$.
+Dividing by $m$ proves positive dynamical entropy. By the
+equidistribution theorem cited above, for $d\in B_+$ the averages
+$Z_N$ of the preceding section satisfy
+$\int |Z_N|^2\,\dd\sigma\to0$ by bounded convergence.
+Expanding the square in \eqref{domination} gives, uniformly in $M$,
+\[
+              \int |Z_N|^2 R^*_M
+                    \le \int |Z_N|^2\,\dd\sigma=o(1).
+\]
+No quantitative equidistribution estimate is required.
+
+\begin{proof}[Completion of Theorem~\ref{compat}]
+We verify \eqref{positive}. Up to $T=(\log_d M)/2$ the discrepancy
+argument is unchanged for the fixed bounded-variation parent.
+Between $T$ and $8T$ there are only $O_a(1)$ indices of the
+geometric subsequence. Use $f_M\le 2\norm f_\infty R^*_M$ and
+the uniform $o(1)$ estimate. For $N>8T$ first retain the sum up
+to $\lfloor 8T\rfloor$. Its mean square with normalization $N$
+is $o(1) (8T/N)^2$ under $R^*_M$. The remaining sum has normalized
+mean square
+\[
+   \ll_{h,d} N^{-1}+N^{-2}\sum_{i>8T} i M^2 d^{-i}
+                \ll_{h,d} N^{-1}
+\]
+by the variation bound at frequencies $h(d^i-d^j)$, $i>j$.
+The square of the whole sum is at most twice the sum of the two
+squares. The bounds are summable over $N_m>8T$ with sum tending
+to zero. This proves \eqref{positive} with the new densities.
+Apply the finite lists of tests and the limit argument of
+Theorem~\ref{base}. Initial bounded-variation densities have
+Fourier decay $O(1/|l|)$ as needed. This completes the proof.
+\end{proof}
+
+\section{What the integral test separates}
+
+At $t=2$, $c=1$, the support above has Hausdorff dimension $1/3$.
+At each prime the ordinary and mixed exponents are $2$ and $3$.
+The ratios realizing the normalized mixed constant must eventually
+use pure prime powers along any sequence approaching that constant.
+This last rigidity uses the value of the constant. An exponent
+condition alone permits a cofactor growing more slowly than any
+fixed power of the denominator.
+
+The proof uses $t>1$ exactly where the cost of the cutoffs is
+summed. It says nothing about a positive ordinary constant at $t=1$.
+For compatible bases Theorem~\ref{compat} does not require every
+point of the closed support to be normal in the designated bases.
+Obtaining the same conclusion there at every support point is a
+separate question.
+
+\paragraph{Draft status.}
+Prepared with OpenAI Codex for mathematical review. The proof,
+literature comparison and priority require independent assessment.
+No formal verification of this manuscript is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BHV} Y. Bugeaud, A. Haynes and S. Velani.
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning
+the mixed Littlewood conjecture}. \emph{Int. J. Number Theory}
+\textbf{7} (2011), 593--609.
+\bibitem{BM} Y. Bugeaud and C. G. Moreira.
+\href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/146/2/82745/sets-of-exact-approximation-order-by-rational-numbers-iii}{Sets
+of exact approximation order by rational numbers III}.
+\emph{Acta Arith.} \textbf{146} (2011), 177--193.
+\bibitem{Hochman} M. Hochman.
+\href{https://math.huji.ac.il/~mhochman/preprints/Host-alternate-proof.pdf}{A short
+proof of Host's equidistribution theorem}. See p.~2 for the
+multiplicatively independent version.
+\bibitem{PZ} M. Pramanik and J. Zhang.
+\href{https://arxiv.org/abs/2408.03473}{Measures supported on partly normal
+numbers}. Preprint, 2024. See especially pp.~9 and 58--61.
+\end{thebibliography}
+\end{document}

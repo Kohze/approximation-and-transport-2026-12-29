@@ -1,0 +1,17 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+1b6b56ca6715ab2cccf7f7967261ab0136f7fdb74af80ceb497d1547b2b636c9 Budget.lean
+lean -j3 -DwarningAsError=true -o 12-Dimension\lean\build\Budget.olean Budget.lean
+'DimensionBudget.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionBudget.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionBudget.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+7.2 seconds
+leanchecker -v --fresh Budget
+replaying Budget with --fresh
+
+165.8 seconds
+Kernel replay passed.

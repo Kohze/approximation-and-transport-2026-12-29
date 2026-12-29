@@ -1,0 +1,4 @@
+﻿Rational convex grid: 5027 profiles, 1021 feasible.
+Exact three-dimensional comparison: 1665 tuples.
+LP with separate coordinates: 835 trials. Minimum m histogram {0: 374, None: 173, 2: 108, 1: 2, 3: 68, 4: 49, 5: 34, 6: 19, 7: 7, 8: 1}
+Boundary controls passed.

@@ -1,0 +1,5 @@
+980 checks of the all-prime formula on two coordinates
+Inconsistent rows, ties, maximal gap and joint-prime examples passed
+Example with a corner 10 [((Fraction(3, 4), Fraction(0, 1)), Fraction(3, 2)), ((Fraction(1, 1), Fraction(3, 4)), Fraction(32, 15)), ((Fraction(1, 1), Fraction(1, 4)), Fraction(26, 15)), ((Fraction(1, 1), Fraction(1, 4)), Fraction(26, 15))] [(Fraction(0, 1), Fraction(17, 61), Fraction(2, 27), Fraction(14, 27)), (Fraction(17, 61), Fraction(1, 1), Fraction(28, 225), Fraction(76, 225))]
+Example with increasing slopes 137 [((Fraction(1, 2), Fraction(1, 1), Fraction(3, 4)), Fraction(29, 12)), ((Fraction(0, 1), Fraction(1, 2), Fraction(0, 1)), Fraction(28, 15)), ((Fraction(0, 1), Fraction(3, 4), Fraction(3, 4)), Fraction(127, 60))] [(Fraction(0, 1), Fraction(16, 17), Fraction(2, 43), Fraction(14, 43)), (Fraction(16, 17), Fraction(1, 1), Fraction(0, 1), Fraction(3, 8))]
+10000 sampled systems, 8762 feasible, 8892 affine pieces. LP comparisons passed.

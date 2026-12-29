@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Rare perturbations of quadratic transport}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rare perturbations of quadratic transport}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\essinf}{\operatorname{ess\,inf}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tp}{\mathcal T}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Rare perturbations of quadratic transport\\[3pt] recover the law of a summand\par}
+\end{center}
+
+\begin{abstract}
+Compare the squared distance to a standard Gaussian before
+and after a rare downward shift, correcting for the variance
+of the perturbation. We give an exact representation by a
+weighted average of positive parts of quantile differences.
+For a fixed law with a finite lower endpoint the limiting
+curve determines the law up to translation. For standardized
+sums a shift of order $\sqrt n$ with probability $e^{-\lambda n}$
+recovers a truncated square root of the Cram\'er rate function.
+Under a one-sided exponential moment, one value of $\lambda$
+and an arbitrarily short interval of shift sizes at zero
+determine the summand law. At intermediate scales we identify
+the first cumulant beyond the Gaussian moments from the
+difference with the Gaussian response, also for lattice laws.
+The observations are population transport costs. Their required
+precision can be exponentially small.
+\end{abstract}
+
+\section{The statistic and the main results}
+
+Let $W_2^2$ denote the minimum mean squared difference over
+all couplings. Write $\gamma$ for the standard normal law,
+$\Phi$ and $g$ for its distribution function and density,
+$z=\Phi^{-1}$ and $I(u)=g(z(u))$ for $0<u<1$, extended by
+zero at the endpoints. For a real square integrable $U$,
+an independent Bernoulli variable $B_p$ of parameter
+$0<p<1$ and a shift size $h\ge0$, define
+\begin{equation}\label{response}
+ \A_p(U,h)=
+ \frac{W_2^2(U,\gamma)-W_2^2(U+h(p-B_p),\gamma)
+                         +p(1-p)h^2}{2 I(p)} .
+\end{equation}
+The shift is centered. Its variance is precisely the last
+term of the numerator. The normalizing constant satisfies
+$I(p)\sim p\sqrt{2\log(1/p)}$ as $p\downarrow0$ by the
+normal tail estimate. We keep the same reference on both
+sides of the comparison.
+
+\begin{theorem}[Fixed distributions]\label{fixed}
+For each $U$, $\A_p(U,\cdot)$ is translation invariant in
+$U$, convex and nondecreasing, vanishes at zero and is
+$1$-Lipschitz. As $p\downarrow0$, locally uniformly for $h\ge0$,
+\begin{equation}\label{law}
+ \A_p(U,h)\ \longrightarrow\
+ \begin{cases}
+  \E(h-(U-m))_+,& m=\essinf U>-\infty,\\
+  0,& m=-\infty .
+ \end{cases}
+\end{equation}
+In the first case the right derivative of the limit is the
+distribution function of $U-m$, including an atom at zero
+when present.
+\end{theorem}
+
+For sums the useful observation has a different scale. Let
+$X$ have mean zero and variance one, let $X_i$ be independent
+copies, and set $S_n=n^{-1/2}\sum_{i=1}^n X_i$.
+Define the one-sided rate function
+\[
+  J(y)=\sup_{t\ge0}\{ty-\log\E e^{-tX}\},\qquad y\ge0 ,
+\]
+where a divergent moment contributes $-\infty$.
+
+\begin{theorem}[One exponential probability scale]\label{cramer}
+Fix $\lambda>0$. If $\log(1/p_n)/n\to\lambda$ then, locally
+uniformly for $h\ge0$,
+\begin{equation}\label{clt}
+  \frac{\A_{p_n}(S_n,h\sqrt n)}{\sqrt n}\longrightarrow
+       F_\lambda(h)=\int_0^h\min\{1,\sqrt{J(y)/\lambda}\}\,dy .
+\end{equation}
+If $\E e^{-tX}<\infty$ for some $t>0$, then for any $\eta>0$
+the values of $F_\lambda$ on $(0,\eta)$ determine the law of
+$X$. If all such moments are infinite, $F_\lambda$ is zero.
+\end{theorem}
+
+For example, for the standard normal law the integrand in
+\eqref{clt} is $\min(1,y/\sqrt{2\lambda})$. For fair signs
+$J(y)=((1+y)\log(1+y)+(1-y)\log(1-y))/2$ on $[0,1]$,
+with $0\log0=0$, and $J(y)=+\infty$ above one.
+If $\lambda>\log 2$ the limiting function has a corner at
+one, recording the endpoint even though the law is discrete.
+These formulas follow by optimizing the displayed supremum.
+
+\begin{theorem}[Intermediate scales]\label{mod}
+Suppose $\E e^{t_0|X|}<\infty$ for some $t_0>0$. Let
+$b_n\to\infty$, $b_n=o(\sqrt n)$ and
+$\log(1/p_n)/b_n^2\to\lambda>0$. Then locally uniformly
+for $h\ge0$,
+\begin{equation}\label{mod1}
+ \frac{\A_{p_n}(S_n,h b_n)}{b_n}
+        \longrightarrow\int_0^h \min\{1,y/\sqrt{2\lambda}\}\,dy .
+\end{equation}
+Let $r\ge3$ be an integer. If the moments of $X$ through
+order $r-1$ agree with those of a standard normal $G$ and
+$b_n^{r-1}/n^{(r-3)/2}\to\infty$, then uniformly for $h\ge0$,
+\begin{multline}\label{mod2}
+ \frac{n^{(r-2)/2}}{b_n^{r-1}}
+ \left[\A_{p_n}(S_n,h b_n)-\A_{p_n}(G,h b_n)\right]\\
+ \longrightarrow
+ \frac{\kappa_r(-\sqrt{2\lambda})^{r-1}}{r!\,r}
+            \min\left\{1,\frac{h}{\sqrt{2\lambda}}\right\}^{r},
+\end{multline}
+where $\kappa_r$ denotes the $r$th cumulant of $X$.
+\end{theorem}
+
+In particular the skewness correction holds for every
+diverging intermediate scale. For a symmetric non-Gaussian
+law with nonzero fourth cumulant the next formula applies
+when $n^{1/6}=o(b_n)$. There is no continuity condition on
+the summands. Subtracting the response of the Gaussian at
+the actual probability $p_n$ is important since the approach
+of the Gaussian response to its own limit can be slow.
+
+\paragraph{Context.}
+The cost of unperturbed sums contains both arithmetic and
+smooth contributions \cite{CLT,Cancel}. Small noise at a fixed
+relative amplitude can detect arithmetic frequencies \cite{Noise}.
+Here the probability of the noise tends to zero and the shift
+can grow. This regime probes the tails of the summand. We use
+the one-dimensional quantile formula, a one-sided version of Cram\'er's theorem
+(see \cite{Cerf} for the general result) and a quantile coupling estimate related to the normal
+coupling problem studied, for example, in \cite{Tusnady}.
+We include proofs of the estimates needed below.
+
+\section{An exact probability law on quantile pairs}
+
+Write $F$ for the distribution function of $U$ and $Q$
+for its left quantile. On the triangle $0<u<v<1$ put
+\begin{equation}\label{triangle}
+   d\mu_p(u,v)=
+     \frac{p(1-p)}{I(p) I((1-p)u+p v)}\,du\,dv .
+\end{equation}
+
+\begin{proposition}\label{exact}
+The measure $\mu_p$ is a probability measure. If
+$(U_p,V_p)$ has this law, then
+\begin{equation}\label{pair}
+   \A_p(U,h)=\E\big(h-Q(V_p)+Q(U_p)\big)_+ .
+\end{equation}
+In particular the right derivative at $h$ gives the probability
+that the quantile spacing is at most $h$.
+\end{proposition}
+\begin{proof}
+The Gaussian density in quantile coordinates satisfies
+$I'=-z$ and $-I''=1/I$. For $0\le a\le b\le1$ integration
+of the mixed derivative gives
+\begin{equation}\label{diff}
+ I((1-p)a+pb)-(1-p)I(a)-pI(b)
+    =p(1-p)\int_a^b\int_u^b\frac{dv\,du}{I((1-p)u+p v)} .
+\end{equation}
+For instance differentiate in $b$ using $z'=1/I$ and the
+common zero at $a=b$. Endpoint cases follow by monotone
+convergence. Taking $a=0$, $b=1$ proves normalization.
+
+Monotone coupling with the normal quantile gives
+\[
+  W_2^2(U,\gamma)=\E U^2+1-2\int_{\R} I(F(x))\,dx .
+\]
+Indeed the maximal covariance is $\int_0^1 Q(u)z(u)\,du$.
+Write $Q(u)$ as the integral of
+$\1_{\{u>F(x)\}}-\1_{\{0>x\}}$ over $x$ and integrate first
+in $u$. Absolute integrability after multiplication by $z$
+follows by Cauchy--Schwarz. The two distributions in
+\eqref{response} have second moments differing by $p(1-p)h^2$.
+A common translation of the perturbed variable leaves its
+maximal covariance unchanged. Thus $\A_p$ equals the integral
+in $x$ of the left side of \eqref{diff} divided by $I(p)$
+at $a=F(x)$ and $b=F(x+h)$. By Tonelli and \eqref{diff},
+for a given pair $u<v$ the length counted is the measure
+of $\{x:F(x)<u,\ v\le F(x+h)\}$, which equals
+$(h-Q(v)+Q(u))_+$. Boundary conventions do not affect the
+integral. This proves \eqref{pair}.
+\end{proof}
+
+\subsection{The rare limit of the two coordinates}
+
+The second coordinate has density and distribution function
+\begin{equation}\label{second}
+  f_p(v)=\frac{p[z(v)-z(pv)]}{I(p)},\qquad
+  G_p(v)=\frac{I(pv)-pI(v)}{I(p)} .
+\end{equation}
+Given $V_p=v$, the variable $z((1-p)U_p+pv)$ is uniform on
+$[z(pv),z(v)]$ by the derivative formula for $z$.
+In particular we can take independent uniform variables
+$V,T$ on $(0,1)$ and set
+\begin{equation}\label{couple}
+ V_p=G_p^{-1}(V),\qquad
+ U_p=\frac{\Phi((1-T)z(V_p)+Tz(p V_p))-p V_p}{1-p}.
+\end{equation}
+
+\begin{lemma}\label{rare}
+Put $L=\log(1/p)$. Under this coupling as $p\downarrow0$,
+almost surely
+\[
+ V_p\to V,\quad \frac{z(U_p)}{\sqrt{2L}}\to -T,\quad
+                       \frac{\log(1/U_p)}{L}\to T^2 .
+\]
+The second convergence also holds in every finite $L^q$.
+The moments of $z(V_p)$ of every fixed positive order
+stay bounded.
+\end{lemma}
+\begin{proof}
+The normal tail estimate implies $G_p(v)\to v$ on $(0,1)$,
+so $V_p\to V$. Then $z(pV_p)/\sqrt{2L}\to-1$. The argument
+of $\Phi$ in \eqref{couple}, divided by $\sqrt{2L}$, tends
+to $-T$. Thus that distribution value is
+$\exp(-(T^2+o(1))L)$, which dominates $pV_p$ almost surely.
+This gives the other limits.
+
+For $p\le1/4$, $f_p(v)\le C(1+|z(v)|)$ by the normal tail
+bound and $\sqrt{\log(1/v)}\le C(1+|z(v)|)$.
+The density of $U_p$ is
+\begin{equation}\label{first}
+  \frac{(1-p)[z(p+(1-p)u)-z(u)]}{I(p)}
+                 \le C p^{-1}(1+|z(u)|).
+\end{equation}
+Here $1-(p+(1-p)u)\ge (1-u)/2$. For $|z(u)|>3\sqrt L$
+the resulting Gaussian tail beats $p^{-1}$ even with any
+fixed polynomial weight. On the complement the normalized
+variable is bounded. This proves the moment assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+The shape assertions follow from \eqref{pair}. Almost surely
+$Q(V_p)\to Q(V)$ since the quantile is monotone and $V$
+is continuous in law, while $Q(U_p)\to m$, possibly $-\infty$.
+Use bounded convergence for the positive part at each $h$
+and the Lipschitz bound for local uniformity. Right
+differentiation gives the last assertion.
+\end{proof}
+
+\section{A finite comparison with tail probabilities}
+
+A direct bound also gives a converse for general sequences.
+For $b>0$, $p\le1/4$ and $y>0$ put
+\[
+  D_{p,b}(y)=\min\left\{1,
+     \sqrt{\frac{\log(1/F(-by))}{\log(1/p)}}\right\},
+       \qquad \log(1/0)=+\infty .
+\]
+
+\begin{proposition}\label{finite}
+There is a universal $C$ such that
+\begin{equation}\label{fin}
+ \left|\frac{\A_p(U,hb)}b-\int_0^h D_{p,b}(y)\,dy\right|
+   \le C\left(\frac{\|U\|_2}b+\frac h{\sqrt{\log(1/p)}}\right)
+                                \qquad (h\ge0).
+\end{equation}
+For $p_n\downarrow0$, $b_n\to\infty$ and inputs with uniformly
+bounded second moments, local uniform convergence of the
+normalized responses is equivalent to convergence of the
+corresponding $D_{p_n,b_n}$ at all continuity points of some
+nondecreasing limit on $(0,\infty)$. This limit is the right
+derivative of the limiting response at its continuity points.
+\end{proposition}
+
+\begin{proof}
+In \eqref{pair} replace $Q(V_p)-Q(U_p)$ by $(-Q(U_p))_+$.
+The change is bounded by $|Q(V_p)|$ since $Q(U_p)\le Q(V_p)$.
+By \eqref{second} and the density bound in Lemma~\ref{rare},
+$\E |Q(V_p)|\le C\|U\|_2$.
+Integrating the distribution function of the new nonnegative
+variable divided by $b$ gives the integral from zero to $h$ of
+\[
+ H_p(F(-by)),\qquad H_p(u)=\Prb(U_p\ge u)
+               =\frac{I(p+(1-p)u)-(1-p)I(u)}{I(p)} .
+\]
+This holds for almost every $y$, since a distribution has
+only countably many atoms.
+
+Uniformly for $0\le u\le1$, with $L=\log(1/p)$, we claim
+\begin{equation}\label{mills}
+ H_p(u)=\min\{1,\sqrt{\log(1/u)/L}\}+O(L^{-1/2}).
+\end{equation}
+For $p\le u\le1/2$ use
+\[
+  I(p+(1-p)u)-(1-p)I(u)
+     =p I(u)+\int_u^{u+p(1-u)}-z(v)\,dv .
+\]
+On that interval $u\le v\le 2u$ and $v\le5/8$.
+The standard normal tail bounds give
+$-z(v)=\sqrt{2\log(1/u)}+O(1)$ uniformly, including bounded
+arguments. Since $u\sqrt{\log(1/u)}$ is bounded, the numerator
+is $p(\sqrt{2\log(1/u)}+O(1))$. Likewise
+$I(p)=p(\sqrt{2L}+O(1))\asymp p\sqrt L$.
+For $u\le p$ and $u\ge1/2$ use monotonicity and the estimates
+at $p$ and $1/2$. This proves \eqref{mills} and \eqref{fin}.
+
+Finally the primitives of the nondecreasing functions $D_{p,b}$
+are convex and $1$-Lipschitz. Convergence of the primitives
+forces convergence of the integrands at differentiability
+points of the limit by the two secant slope bounds. Conversely
+use bounded convergence and equicontinuity.
+\end{proof}
+
+\subsection{Exponential probabilities for sums}
+
+\begin{proof}[Proof of Theorem~\ref{cramer}]
+We include a short argument for the one-sided large deviation
+input. Write $Y=-X$ and $M=\esssup Y$. For $0<y<M$,
+\begin{equation}\label{ld}
+   -\frac1n\log\Prb(Y_1+\cdots+Y_n\ge ny)\longrightarrow J(y).
+\end{equation}
+The lower bound for the negative logarithm follows by the
+exponential Markov inequality, also when the only finite moment
+on this side is at zero. For the other bound restrict all
+variables to $|Y_i|\le K$ and set
+$\psi_K(t)=\log\E[\1_{\{|Y|\le K\}}e^{tY}]$.
+For large $K$, $\psi_K'(0)<y$ and the restricted support
+has points strictly above $y$. For $y'>y$ sufficiently close
+to $y$, tilt the restricted measure by
+$\exp(tY-\psi_K(t))$ where $\psi_K'(t)=y'$. Under this
+probability law the sample mean belongs to $[y,2y'-y]$ with
+probability tending to one. Undoing the tilt and letting
+$y'\downarrow y$ bounds the upper limit in \eqref{ld} by
+$\sup_{t\ge0}(ty-\psi_K(t))$. The optimizing parameters lie
+in a common compact interval for large $K$, using fixed
+positive mass above $y$ by a fixed margin. These suprema
+decrease to $J(y)$. Indeed take a subsequential limit of
+maximizers and bound with each fixed earlier truncation
+before removing it. This proves \eqref{ld}. For $y>M$ both
+rates are infinite. A single endpoint has no effect on the
+integral.
+
+Apply Proposition~\ref{finite} at $b=\sqrt n$ and use bounded
+convergence. This gives \eqref{clt}. If
+$\psi(t)=\log\E e^{-tX}$ is finite for some $t>0$, it is
+strictly convex near zero with $\psi'(0+)=0$ and
+$\psi''(0+)=1$ by dominated convergence. For small $y>0$
+the unique maximizer satisfies $\psi'(t)=y$. The integrand
+in \eqref{clt} is continuous and below one there, so
+$J(y)=\lambda F_\lambda'(y)^2$ is determined near zero.
+Then $\psi(t)=\sup_{0<y<\eta'}(ty-J(y))$ for sufficiently
+small $t>0$ and a small recovered interval $(0,\eta')$.
+Equality of the Laplace transforms on this interval determines
+the law, for example by analytic continuation in the open
+strip and uniqueness of the characteristic function of an
+exponential tilt. In the absence of all positive moments
+of $e^{-X}$ the rate is identically zero by definition.
+\end{proof}
+
+\section{The correction at intermediate scales}
+
+We prove the intermediate result by comparing normal and
+non-normal quantiles on the same pair \eqref{couple}. This
+preserves the finite-$p$ Gaussian contribution exactly.
+
+\subsection{Comparison by the signed rate function}
+
+Write $K(t)=\log\E e^{tX}$ under the exponential moment
+hypothesis of Theorem~\ref{mod}. For small $y$ let
+$\tau(y)$ solve $K'(\tau(y))=y$ and put
+\[
+  w(y)=\operatorname{sgn}(y)
+       \sqrt{2(y\tau(y)-K(\tau(y)))} .
+\]
+This is analytic near zero, since the quantity under the
+square root equals $y^2(1+O(y))$. Denote its local inverse
+by $\eta$. With matching moments through order $r-1$,
+\begin{equation}\label{inverse}
+   \eta(u)=u+\frac{\kappa_r}{r!}u^{r-1}+O(|u|^r).
+\end{equation}
+Indeed $K(t)=t^2/2+\kappa_r t^r/r!+O(|t|^{r+1})$, and
+$\tau(y)=y+O(|y|^{r-1})$. Completing the square in
+$y\tau-\tau^2/2$ gives the rate $y^2/2-\kappa_r y^r/r!
++O(|y|^{r+1})$, from which \eqref{inverse} follows.
+
+\begin{lemma}\label{quant}
+For the left quantile $Q_n$ of $S_n$ there are $\epsilon,C>0$
+such that for all large $n$ and $|x|\le\epsilon\sqrt n$,
+\[
+ \left|Q_n(\Phi(x))-\sqrt n\,\eta(x/\sqrt n)\right|
+                                                 \le C/\sqrt n .
+\]
+\end{lemma}
+\begin{proof}
+We first compare upper tails for $0\le x\le2\epsilon\sqrt n$.
+Put $y=\eta(x/\sqrt n)$ and $t=\tau(y)$. Under the exponential
+tilt of each summand by $t$, the centered sum divided by
+$\sqrt{nK''(t)}$ has distribution function within $C/\sqrt n$
+of $\Phi$ by Berry--Esseen, since the tilted third absolute
+moments are uniformly bounded and $K''(t)$ is bounded away
+from zero. Undo the tilt by integration of a function of
+bounded variation to get
+\begin{equation}\label{tilt}
+ \Prb(S_n\ge\sqrt n\,y)
+   =e^{-x^2/2}\left(M(t\sqrt{n K''(t)})+O(1/\sqrt n)\right),
+ \quad M(a)=\int_0^\infty e^{-au}g(u)\,du .
+\end{equation}
+The same formula holds for the strict inequality.
+Here $M(a)\asymp(1+a)^{-1}$ and $|M'(a)|\ll(1+a)^{-2}$
+for $a\ge0$ by direct integration. The argument in \eqref{tilt}
+is $x+O(x^2/\sqrt n)$, comparable with $x$ for sufficiently
+small $\epsilon$. Since $1-\Phi(x)=e^{-x^2/2}M(x)$,
+the logarithm of either tail differs from $\log(1-\Phi(x))$
+by $O((1+x)/\sqrt n)$, reducing $\epsilon$ once if necessary.
+All constants can first be fixed on a common small tilt interval.
+
+The negative logarithmic derivative of the normal upper tail
+is comparable to $1+x$ on $x\ge0$. For $x\ge1$, applying the
+last comparison at $x\pm C_0/\sqrt n$ with sufficiently large
+fixed $C_0$ therefore brackets the desired quantile, using
+both endpoint conventions. The derivative of $\eta$ is
+bounded on the interval. For $x\le-1$ reflect $X$, again
+using both conventions to accommodate atoms. For $|x|\le1$
+the ordinary Berry--Esseen inequality suffices because the
+normal density is bounded below on a larger compact interval
+and $\eta(u)=u+O(u^2)$.
+\end{proof}
+
+\subsection{Evaluating the correction}
+
+\begin{proof}[Proof of Theorem~\ref{mod}]
+Use \eqref{couple} at $p=p_n$, with $b=b_n$ and
+$D=\sqrt{2\lambda}$. Under this coupling, in all fixed
+finite moments,
+\[
+       z(U_p)/b\to-DT,\qquad z(V_p)/b\to0 .
+\]
+The following estimates permit use of Lemma~\ref{quant} at
+these random coordinates. For $A_p=U_p$ or $V_p$ and any
+fixed $j\ge0$,
+\[
+ \E\left[(1+|z(A_p)|^j+|Q_n(A_p)|)
+        \1_{\{|z(A_p)|>\epsilon\sqrt n\}}\right]\le e^{-c_0 n}
+\]
+for some $c_0>0$ and all large $n$. Indeed the marginal
+densities are bounded by $C p^{-1}(1+|z(u)|)$ by
+\eqref{second} and \eqref{first}. Apply Cauchy--Schwarz in
+Lebesgue measure using $\int_0^1 Q_n(u)^2du=1$, the normal
+tail and $p^{-1}=e^{o(n)}$.
+
+With $d_n=b^{r-1}/n^{(r-2)/2}$ and matching moments as in
+the second assertion, \eqref{inverse} and Lemma~\ref{quant}
+give in $L^1$
+\begin{equation}\label{random}
+  \frac{Q_n(A_p)-z(A_p)}{d_n}
+   =\frac{\kappa_r}{r!}\left(\frac{z(A_p)}b\right)^{r-1}
+         +o(1).
+\end{equation}
+In fact the mean remainder is bounded by a constant times
+$b/\sqrt n+1/(d_n\sqrt n)$ plus an exponentially small term,
+and the size condition on $b$ makes both terms tend to zero.
+With $r=3$ this estimate requires only the initial assumptions
+of Theorem~\ref{mod}.
+
+Put $Z_n=z(V_p)-z(U_p)$ and
+$W_n=Q_n(V_p)-Q_n(U_p)$. The estimate at $r=3$ gives
+$W_n/b\to DT$ in $L^1$, since $d_n/b\to0$.
+Formula \eqref{pair} proves \eqref{mod1}. Under the further
+hypotheses, \eqref{random} gives
+\[
+    \frac{Z_n-W_n}{d_n}\longrightarrow
+       \frac{\kappa_r}{r!}(-DT)^{r-1}
+                         \quad\text{in } L^1 .
+\]
+The difference $(hb-W_n)_+-(hb-Z_n)_+$ is $Z_n-W_n$ times
+the average of $\1_{\{s<hb\}}$ on the segment between $W_n$
+and $Z_n$, with the point value for a zero length segment.
+Replace this average by $\1_{\{DT<h\}}$. After normalization
+and expectation the error tends to zero uniformly in $h$.
+Indeed the limiting multiplier is bounded, and both endpoints
+divided by $b$ tend in probability to $DT$. Outside an event
+of probability tending to zero, disagreement requires $DT$
+within an arbitrarily small fixed distance of $h$. The law of
+$DT$ has bounded density. Finally integrate
+$(-DT)^{r-1}\1_{\{DT<h\}}$ over $T\in(0,1)$ to obtain
+\eqref{mod2}.
+\end{proof}
+
+\section{The logarithmic correction at exponential probabilities}
+
+There is also a second term in \eqref{clt}. Suppose again
+that $X$ has a two-sided exponential moment. Continue the
+signed rate and its inverse along the interval of finite
+interior tilts, where $K''>0$. Put $D=\sqrt{2\lambda}$.
+
+\begin{theorem}\label{logcorr}
+Suppose $\eta$ is defined by interior tilts on a neighborhood
+of $[-D,0]$, and put $a=-\eta(-D)$. For $p=e^{-\lambda n}$,
+uniformly for $h\ge0$,
+\begin{equation}\label{secondorder}
+  \frac{\A_p(S_n,h\sqrt n)}{\sqrt n}
+   = F_\lambda(h)+\frac{\log n}{4\lambda n}
+           F_\lambda(\min(h,a))+O(n^{-1}).
+\end{equation}
+In particular the logarithmic coefficient is present even for
+a Gaussian summand. It comes from converting the perturbation
+probability to a normal quantile.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{quant} remains valid when $x/\sqrt n$ ranges in
+a slightly enlarged interval $[-D-\epsilon,\epsilon]$.
+To justify the extra range, reflect the variable and use
+\eqref{tilt} on a compact tilt interval away from zero.
+There the integral after removing the exponential is bounded
+above by $C/\sqrt n$. For the lower bound restrict the centered,
+standardized tilted sum to $(0,C_1/\sqrt n]$ with $C_1$ large.
+Berry--Esseen gives probability $\gg1/\sqrt n$ and the tilt
+factor there is bounded below. Thus the log tail differs
+from the corresponding normal log tail by $O(1)$, which is
+absorbed by a quantile shift $C_2/\sqrt n$ on this range
+since $|x|\gg\sqrt n$. Shrink the added interval to allow
+for bracketing.
+
+Use \eqref{couple} and write $Z=z(V_p)$, $W=z(U_p)$.
+We claim, with errors bounded in $L^1$,
+\begin{equation}\label{W}
+ \frac W{\sqrt n}=-DT+(1-T)\frac Z{\sqrt n}
+             +\frac{T\log n}{2Dn}+O_{L^1}(n^{-1}),
+ \qquad |\E Z|=O(n^{-1/2}).
+\end{equation}
+First the normal tail estimate, including the factor $1/|z|$
+in the tail, gives
+$z(p)=-D\sqrt n+(\log n)/(2D\sqrt n)+O(n^{-1/2})$.
+Also $|z(pv)-z(p)|\le C\log(1/v)/\sqrt n$ by integration of
+$z'=1/I$. The density bound for $V_p$ gives the same order
+$O(n^{-1/2})$ in mean. Formula \eqref{second} gives
+$|\E Z|=O(n^{-1/2})$ on using $\int_0^1 z(v)\,dv=0$
+to subtract the constant $z(p)$ in that integral.
+
+It remains to account for the subtraction of $pV_p$ inside
+\eqref{couple}. The change from $W$ to
+$z((1-p)U_p+pV_p)$ lies between zero and
+$D_p(U_p)$ where $D_p(u)=z(p+(1-p)u)-z(u)$.
+By \eqref{first} its mean is at most
+\[
+  \frac{1-p}{I(p)}\int_0^1 D_p(u)^2du=O(n^{-1/2}).
+\]
+Indeed $z'(u)\le C/(u(1-u))$ implies
+$D_p(u)\le C\log(1+p/((1-p)u))$, whose squared integral
+is $O(p)$ by scaling. This proves \eqref{W}.
+
+For use in the quantile approximation, the events
+$W<-(D+\epsilon)\sqrt n$ and $Z>\epsilon\sqrt n$
+have exponentially small probability by \eqref{first} and
+\eqref{second}. The contributions of the corresponding
+quantiles require a little care since $p^{-1}$ is exponential.
+For $W$ on the lower exceptional tail choose a fixed $q$ so
+large that $(1-1/q)(D+\epsilon)^2/2>\lambda$. Apply
+H\"older in Lebesgue measure to $|Q_n(u)|$ and the density
+bound $Cp^{-1}(1+|z(u)|)$ on that tail. The $q$th moments
+of $S_n$ are at most polynomial by the triangle inequality.
+This gives an exponentially small expectation there. For
+$Z$ on either tail use its polynomial density bound in
+$|z(v)|$. For $W$ on the upper exceptional tail use $U_p<V_p$
+and monotonicity of $Q_n$, which is positive there for large
+$n$. The corresponding bounds for $Z$ below $-\epsilon\sqrt n$
+follow directly from its density. Thus one may apply the
+extended quantile approximation in mean, extending $\eta$
+smoothly with bounded first two derivatives outside the
+interval where used.
+
+Put $q(t)=-\eta(-Dt)$ for $0\le t\le1$. Taylor expansion
+using \eqref{W}, the bounded derivatives and $\E Z^2=O(1)$
+now gives
+\[
+ \frac{Q_n(V_p)-Q_n(U_p)}{\sqrt n}
+  =q(T)+[1-(1-T)\eta'(-DT)]\frac Z{\sqrt n}
+       -\frac{\log n}{2Dn} T\eta'(-DT)+O_{L^1}(n^{-1}).
+\]
+For the positive part in \eqref{pair}, the first-order
+expansion at $q(T)$ is valid in expectation to $O(n^{-1})$
+uniformly in $h$. Indeed after discarding the $L^1$ error
+the displacement is bounded by
+$R=C(|Z|/\sqrt n+(\log n)/n)$. Linearization can fail only
+for $|q(T)-h|\le R$, with error at most $2R$. Given $Z$,
+$T$ is uniform and $q'$ is bounded below by a positive constant.
+The expected error is $O(\E R^2)=O(n^{-1})$.
+
+The term linear in $Z$ has mean $O(n^{-1})$ after multiplication
+by the indicator, by independence and \eqref{W}. Now
+$J(q(t))=\lambda t^2$, hence
+$\E(h-q(T))_+=F_\lambda(h)$. The logarithmic term is
+\[
+   \frac{\log n}{2D^2 n}\int_0^1
+             t q'(t)\1_{\{q(t)<h\}}\,dt
+   =\frac{\log n}{4\lambda n}F_\lambda(\min(h,a))
+\]
+by changing variables. This proves \eqref{secondorder}.
+\end{proof}
+
+\subsection{Comparison for fair signs}
+
+With $h=5/8$ and $\lambda=2/5$, the integral in \eqref{clt}
+is approximately $0.22231414$. Here $\lambda<\log 2$
+and $J(h)<\lambda$, so Theorem~\ref{logcorr} predicts a
+coefficient $F_\lambda(h)/(4\lambda)\simeq 0.13894634$
+for $(\log n)/n$. The last column is the difference of the
+two preceding columns times $n$.
+\[
+ \begin{array}{rrrr}
+ \toprule
+ n& \A_p(S_n,h\sqrt n)/\sqrt n
+   &\text{two-term prediction}& n\,\text{residual}\\\midrule
+ 32&0.23781935&0.23736262&0.01462\\
+ 128&0.22774206&0.22758111&0.02060\\
+ 512&0.22402353&0.22400709&0.00842\\
+ 2048&0.22283292&0.22283143&0.00305\\
+ 8192&0.22246710&0.22246698&0.00099\\
+ 32768&0.22235823&0.22235823&0.00024\\
+ 131072&0.22232663&0.22232663&-0.00001\\
+ \bottomrule
+ \end{array}
+\]
+
+The script \texttt{check\_rare.py} works with the exact binomial
+support grid. At each step of the distribution function put
+$u=F(x)$ and $\Delta=F(x+h\sqrt n)-u$. The integral for
+the change of maximal covariance uses
+\[
+  \frac{I(u+p\Delta)-I(u)}p
+       =-\Delta\int_0^\infty z(u+p\Delta e^{-s}) e^{-s}\,ds .
+\]
+This follows by integrating $I'=-z$. The denominator $I(p)/p$
+is given by the same expression with $u=0,\Delta=1$.
+Thus the calculation can use log probabilities even when
+$p$ underflows. The table uses 64-point Gauss--Laguerre
+integration. At the displayed sizes a 24-point check changes
+the values by less than $10^{-10}$. This comparison does not
+control other numerical errors. A second run with $\lambda=1$
+and $h=5/4$ crosses the endpoint of the sign distribution.
+Only the first-order formula is invoked for that run.
+
+\paragraph{Scope.}
+The results concern exact distributional costs. By
+\eqref{response}, an error of size $\epsilon$ in the difference
+of the squared costs can cause an error $\epsilon/(2I(p))$
+in the statistic. Under \eqref{clt} this factor grows
+exponentially. The uniqueness assertion also uses continuation
+of a Laplace transform. We make no claim of stable recovery
+of a summand law from ordinary sample estimates.
+
+This research draft was prepared with OpenAI Codex. The results,
+literature comparisons and authorship require independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Tusnady} A. Carter and D. Pollard.
+\href{https://doi.org/10.1214/009053604000000733}{Tusn\'ady's
+inequality revisited}. \emph{Ann. Statist.} 32 (2004).
+\bibitem{Cerf} R. Cerf and P. Petit.
+\href{https://arxiv.org/abs/1002.3496}{A short proof of
+Cram\'er's theorem in $\mathbb R$}. Preprint, 2010.
+\bibitem{CLT} R. Gounder and S. Schmidt.
+\href{https://github.com/Kohze/polynomial-rates-exact-transport/releases/tag/v1.0.0}{Polynomial rates and exact costs in the multivariate central
+limit theorem}. Preprint, December 2026.
+\bibitem{Cancel} R. Gounder and S. Schmidt.
+\href{https://github.com/Kohze/wasserstein-cancellation/releases/tag/v1.0.0}{Cancellation across Wasserstein orders in the central limit
+theorem}. Preprint, December 2026.
+\bibitem{Noise} \emph{One perturbation detects arithmetic errors
+in the central limit theorem}. Companion research draft,
+29 December 2026.
+\end{thebibliography}
+\end{document}

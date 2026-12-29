@@ -1,0 +1,122 @@
+# Approximation and transport
+
+**Public research drafts · 29 December 2026 · v1.0.0**
+
+Fourteen manuscripts on Diophantine approximation, successive minima and quadratic transport. Prepared with OpenAI Codex. The results are proposed for independent review. The Lean replays cover specific statements. Authorship and priority remain open.
+
+**[Collected reader](Collected-Drafts.pdf)** · **[Research guide](00-Guide/Research-Guide.pdf)** · [Source](00-Guide/Research-Guide.tex) · [How to verify the evidence](checks/README.md)
+
+[Immutable release and checksums](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.0.0)
+
+## Where to start
+
+1. [Exact ordinary and mixed approximation at all primes](01-Mixed/Exact-Mixed.pdf) · [LaTeX](01-Mixed/Exact-Mixed.tex) · [Verification boundaries](01-Mixed/VERIFICATION.md)
+
+   For finite ordinary exponent t and prescribed gaps δₚ at every prime, the claimed Hausdorff dimension is (2 − sup δₚ)/(1 + t). The new [formal upper bound](01-Mixed/lean/SharpUpper.lean) covers the entire family on [0,1]. The written construction gives packing dimension one and a stronger critical-gauge assertion below dimension one. The finite-product criterion gives a sharp gain of 1/r invisible on all proper subsets of r primes. Review the off-diagonal exclusion and the passage to the variable-limit lemma first.
+
+2. [The large finite part of the mixed intermediate spectrum](03-Uniform/Finite-Tail.pdf) · [LaTeX](03-Uniform/Finite-Tail.tex) · [Exact path tests](03-Uniform/check_systems.py)
+
+   The proposed criterion describes the remaining finite ordinary exponents at a given uniform tuple and infinity count, for sufficiently large ordinary simultaneous exponent. The new proof works directly from Roy’s correspondence. See the [review](03-Uniform/REVIEW.md) and [formal growth estimate](03-Uniform/lean/Peak.lean). The large-scale threshold is not optimized. The central question is whether every transition in the construction preserves the prescribed upper and lower limits uniformly over highly unequal ratios.
+
+3. [Fourier spectra of exact mixed approximation](02-Fourier/Fourier-Mixed.pdf) · [LaTeX](02-Fourier/Fourier-Mixed.tex) · [Exact calculator](01-Mixed/finite_profiles.py)
+
+   The claimed Fourier dimension in the full-mass convention is 2(1 − sup δₚ)/(1 + t). A single measure reaches the interpolating spectrum in the all-prime problem. With only two weighted observations its best possible value can switch between two different measures. Section 7 gives an inverse theorem for the family of exceptional sets. Section 8 gives a compact subset of the exact set with the entire sharp spectrum when Δ ≥ max(1/t, (3−t)/2) and a specified range of sharp moments below that threshold. See [measure conventions](02-Fourier/REVIEW.md).
+
+4. [Sharp Fourier decay for absolutely non-normal numbers](04-Normality/Sharp-Decay.pdf) · [LaTeX](04-Normality/Sharp-Decay.tex) · [Review notes](04-Normality/REVIEW.md)
+
+   A proposed integral test separates forced absolute normality from compact supports in the absolutely non-normal set. It includes the inverse double logarithm and a further logarithmic improvement. The arithmetic result fixes the same positive liminf constant for all denominators and powers of every base. A second construction allows compatible normal and non-normal bases. Normality there is only asserted almost everywhere. This manuscript can be read independently.
+
+5. [Least dilations on the Dirichlet fibre of the intermediate spectrum](05-Dilations/Open-Dilation.pdf) · [LaTeX](05-Dilations/Open-Dilation.tex) · [Checks and scope](05-Dilations/REVIEW.md)
+
+   The paper proposes a finite test for the entire dilation ray at fixed ordinary data on the Dirichlet fibre. The individual lower bounds are attained through dimension five. In every dimension from six on, an open family has an excluded endpoint above the separate bounds. The six-dimensional example gives the ray (42/25, ∞) and a sharp logarithmic count. [Check a 100-piece period](05-Dilations/verify_period.py) or [solve new inputs](05-Dilations/dilation.py).
+
+6. [One perturbation detects arithmetic errors in the central limit theorem](06-Noise/Noise-Response.pdf) · [LaTeX](06-Noise/Noise-Response.tex) · [Proof review and numerical checks](06-Noise/REVIEW.md)
+
+   A fixed noise distribution tests the strict frequency condition under an assumed quadratic transport rate. The response curve recovers limiting frequencies and heights even when the unperturbed cost hides oscillations. In a golden-ratio example the jump sizes recover the ideal counts of the quadratic field of discriminant five. The paper includes a quantitative comparison theorem, with a much stronger accuracy requirement than the plotted computations can deliver.
+
+7. [Recovering lattice orbits from two transport costs in the central limit theorem](07-Orbits/Transport-Orbits.pdf) · [LaTeX](07-Orbits/Transport-Orbits.tex) · [Review and tests](07-Orbits/REVIEW.md)
+
+   For scalar projections of finite lattice laws the two-amplitude difference removes the common smooth error. It detects bad approximation and recovers regular lattices up to transverse rotations in any open interval. The full curve for arbitrary lattices recovers the absolute first coordinates paired with squared transverse lengths, sufficient for uniqueness through dimension three. Section 4 includes an exact four-dimensional counterexample. The final examples show the practical loss of precision in short intervals.
+
+8. [Rare perturbations of quadratic transport recover the law of a summand](08-Rare/Rare-Shifts.pdf) · [LaTeX](08-Rare/Rare-Shifts.tex) · [Review and tests](08-Rare/REVIEW.md)
+
+   The statistic has an exact representation by quantile spacings. One exponential perturbation probability scale gives the lower large-deviation rate up to truncation, and under a one-sided exponential moment determines the entire summand law. There are also intermediate cumulant corrections and a logarithmic second term at the exponential scale. The small probability makes population accuracy a serious restriction.
+
+9. [Counting rational approximations on prime-divisible grids](09-Counts/Prime-Grids.pdf) · [LaTeX](09-Counts/Prime-Grids.tex) · [Review and verification](09-Counts/REVIEW.md) · [Exact calculator](09-Counts/profile_data.py)
+
+   A complete profile of the loss of uniformity in the counts is proposed, including a range theorem and a dimension formula. It distinguishes numbers that agree on every mixed order with weights tending to zero. The universal return argument completes the subcritical part of the limit set for every irrational. At equality the proposed classification includes arbitrary relative Gδ sets of empty subsequences under a strict Lipschitz condition. Section 6 also treats the compatibility criterion when equality occurs, including an explicit description on all prime axes.
+
+10. [All limits of rational approximation counts with congruence conditions](10-Limits/All-Limits.pdf) · [LaTeX](10-Limits/All-Limits.tex) · [Scope and tests](10-Limits/REVIEW.md)
+
+    A proposed classification of all simultaneous limiting patterns, including the information in every residue class. Exact prescriptions retain the rational approximation gauge law for nontrivial patterns. A second construction combines Fourier decay and interval bounds at the dimensional exponent. The area-only case has a different gauge test. See the worked example in Section 8.
+
+11. [Recurrence and logarithmic frequencies of successive minima](11-Graph/Recurrence.pdf) · [LaTeX](11-Graph/Recurrence.tex) · [Scope and tests](11-Graph/REVIEW.md)
+
+    A proposed classification of the joint limiting path set and all empirical path laws, extending the project's earlier finite graph approach. The manuscript also gives a closed box excluded from a classical three-exponent projection. Two implementations agree on the exclusion.
+
+12. [Hausdorff and packing dimension from limiting trajectories of successive minima](12-Dimension/Trajectory-Dimension.pdf) · [LaTeX](12-Dimension/Trajectory-Dimension.tex) · [Scope and tests](12-Dimension/REVIEW.md)
+
+    A proposed exact evaluation of dimension in a sublinear equivalence class, using the overlaps of height intervals. A single representative attains both average rates. The paper also proposes polynomial approximation of the closed joint set of exponents and dimension bounds, and gives examples with identical classical exponents and different dimensions.
+
+13. [Excursion frequencies and dimension in Diophantine approximation](13-Frequencies/Excursion-Laws.pdf) · [LaTeX](13-Frequencies/Excursion-Laws.tex) · [Scope and tests](13-Frequencies/REVIEW.md)
+
+    A proposed formula for prescribing a maximum depth and its time distribution. It covers all irrational real directions and an edge in higher dimensions. For ordinary exponent 3 the example gives Hausdorff dimensions from 1/4 through 1/2, with full packing dimension. A rational calculator reproduces the numbers.
+
+14. [The dimension of directions with successive minima prescribed to a given accuracy](14-Accuracy/Accuracy.pdf) · [LaTeX](14-Accuracy/Accuracy.tex) · [Scope and tests](14-Accuracy/REVIEW.md)
+
+    A proposed formula for dimension at a specified tolerance, with an exact range for four functions of the error exponent when the normalized minima converge to the diagonal. In dimension two the dimension curve in the error constant recovers the time distribution of rescaled excursion heights when the two dimensions agree. Section 5 gives the inversion formula.
+
+## Evidence and scope
+
+[Original strict-inequality replay](checks/original-bhv-replay.log) · [Original uniform lemmas replay](checks/original-uniform-replay.log) · [New sieve replay](01-Mixed/lean/replay.log) · [All-prime replay](01-Mixed/lean/sharp-replay.log) · [Finite profile comparisons](01-Mixed/check_profiles.log) · [Subset comparisons](01-Mixed/check_subsets.log)
+
+The original Lean statements and the new sieve statements have separate scopes. The probability measures, the complete Hausdorff and Fourier theorems, and the large finite spectrum are not certified by these replays. Computations are designed to expose mistakes in finite steps. No priority claim or independent peer review is implied.
+
+## Reproduce the checks
+
+Run these commands from the collection root. For the optional combined reader, install PyMuPDF 1.28.2 or compatible. The LaTeX build uses pdfLaTeX, with Poppler's pdftoppm for optional page images. The comparison scripts use Python 3.11, NumPy and SciPy. The exact finite-path test uses only Python's standard library. The Lean replay requires a separate pinned Mathlib checkout as described in the verification note.
+
+The command `python run_checks.py --workers 3` runs the first 28 finite Python checks below. Run the final two commands for the additional accuracy and lattice checks. It stores individual logs in build/finite-recheck. The default uses one worker. The separate output check uses Poppler's pdfinfo and pdftotext and validates LaTeX labels. It does not evaluate proofs.
+
+    python build_papers.py --render
+    python check_outputs.py
+    python 01-Mixed/check_profiles.py --cases 10000
+    python 01-Mixed/check_subsets.py --trials 3000
+    python 02-Fourier/check_blocks.py
+    python 03-Uniform/check_systems.py --seed 731947 --cases 4000 --rounds 2 4 15 32
+    python 03-Uniform/check_systems.py --cases 10000
+    python 05-Dilations/check_dilation.py --depth 200
+    python 05-Dilations/verify_period.py
+    python 04-Normality/check_blocks.py
+    python 06-Noise/check_signs.py
+    python 06-Noise/check_probe.py
+    python 06-Noise/check_ideals.py --limit 100000
+    python 07-Orbits/check_orbits.py
+    python 07-Orbits/check_geometry.py
+    python 08-Rare/check_pairs.py
+    python 08-Rare/check_rare.py
+    python 09-Counts/check_grids.py --cases 40000
+    python 09-Counts/profile_data.py
+    python 09-Counts/check_data.py --cases 4000
+    python 10-Limits/check_patterns.py
+    python 10-Limits/check_labels.py
+    python 11-Graph/check_clock.py --trials 10000
+    python 11-Graph/gap.py 24,132,100,80,100 24,132,100,50,50 24,132,100,150,150
+    python 11-Graph/verify_gap.py
+    python 12-Dimension/check_sweeps.py --side 13
+    python 12-Dimension/finite_dimension.py
+    python 13-Frequencies/check_excursions.py --cases 20000
+    python 13-Frequencies/law_bounds.py
+    python 02-Fourier/check_progressions.py
+    python 14-Accuracy/check_accuracy.py
+    python 07-Orbits/check_tetralattice.py
+    python verify_evidence.py
+    python build_reader.py
+    python package_review.py Review
+
+The package command validates local Markdown links and checks the archived bytes against the SHA-256 manifest. The original source releases are external inputs. They are left in place, outside this collection.
+
+## A link between the new papers
+
+The most direct comparison is [Section 10 of the Fourier paper](02-Fourier/Fourier-Mixed.pdf#page=16). For t > 1 it proposes two families sharing every weighted exponent and the same positive ordinary approximation constant. The families have the same Hausdorff dimension 1/(1+t). One consists of absolutely normal numbers, the other of absolutely non-normal numbers. Their mixed approximation constants distinguish them. Its second construction appears in [the normality paper](04-Normality/Sharp-Decay.pdf).
+

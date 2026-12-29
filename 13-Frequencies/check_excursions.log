@@ -1,0 +1,7 @@
+periods 20000 excursions 130365 tight budgets 1634
+max numerical log discrepancy 4.440892098500626e-16
+r=3 c 1 p and dimension 0.0 1/4
+r=3 c 4/3 p and dimension 0.20751874963942185 1/3
+r=3 c 3 p and dimension 0.5 7/16
+r=3 c 10 p and dimension 0.6769924925288455 14/29
+r=3 c 100 p and dimension 0.8073888172367006 149/299

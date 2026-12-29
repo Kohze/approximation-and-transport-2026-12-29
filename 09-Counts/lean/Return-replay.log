@@ -1,0 +1,16 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+925cadfcb37b94a6f5a2a6d4a40d9ec7fa4c88860625f6878229727bfffd9f6d Return.lean
+lean -j3 -DwarningAsError=true -o 09-Counts\lean\build\Return.olean Return.lean
+'MixedRecurrence.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRecurrence.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+7.3 seconds
+leanchecker -v --fresh Return
+replaying Return with --fresh
+
+180.6 seconds
+Kernel replay passed.

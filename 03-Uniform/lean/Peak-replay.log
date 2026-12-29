@@ -1,0 +1,17 @@
+﻿d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+7e38c8050554664ebec00372581211a3e08c0d41e190ec93ab6a23c238adb5fa Peak.lean
+lean -j3 -DwarningAsError=true -o 03-Uniform\lean\build\Peak.olean Peak.lean
+'FiniteTail.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTail.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTail.strict_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+9.5 seconds
+leanchecker -v --fresh Peak
+replaying Peak with --fresh
+
+175.9 seconds
+Kernel replay passed.

@@ -1,0 +1,3 @@
+trials 10000 edges 992640 lifted pieces 1170127 bottom class departures 131201
+max cumulative clock residual 1.4921397450962104e-13
+max observed / allowed mean error 0.04002363962162113 rational proxy 0.033685441289349596

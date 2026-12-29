@@ -1,0 +1,20 @@
+d=2 m 4 H 46 base vertices 92 lifted vertices 1564 edges 21352
+  witness 1 prefix 0.48484848 0.48484848 budgets 1 1
+  witness 19 prefix 0.10133428 0.5 budgets 1/8 7/8
+  distance to finite model 31/256 1/8
+  general error bound 40 before truncation by ambient diameter
+d=2 m 5 H 83 base vertices 166 lifted vertices 4316 edges 80886
+  witness 8 prefix 0.36607557 0.49019608 budgets 7/25 2/5
+  witness 32 prefix 0.10366597 0.5 budgets 2/25 23/25
+  distance to finite model 5/64 21/256
+  general error bound 32 before truncation by ambient diameter
+d=2 m 6 H 131 base vertices 262 lifted vertices 9694 edges 239649
+  witness 1 prefix 0.5 0.5 budgets 1 1
+  witness 23 prefix 0.11918979 0.5 budgets 1/12 4/9
+  distance to finite model 21/256 11/128
+  general error bound 80/3 before truncation by ambient diameter
+d=2 m 8 H 269 base vertices 538 lifted vertices 34970 edges 1401140
+  witness 1 prefix 0.5 0.5 budgets 1 1
+  witness 60 prefix 0.08060484 0.5 budgets 5/64 15/16
+  distance to finite model 15/256 1/16
+  general error bound 20 before truncation by ambient diameter

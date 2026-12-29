@@ -1,0 +1,18 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+83db0b1f7ad28bc30bcfd34fe6c9e86cbda09f1feb0179c26ac23607dd2c5528 Levels.lean
+lean -j3 -DwarningAsError=true -o 11-Graph\lean\build\Levels.olean Levels.lean
+'LevelGraph.visible' depends on axioms: [propext, Quot.sound]
+'LevelGraph.invisible' depends on axioms: [propext, Quot.sound]
+'LevelGraph.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelGraph.descending' depends on axioms: [propext, Quot.sound]
+
+7.8 seconds
+leanchecker -v --fresh Levels
+replaying Levels with --fresh
+
+166.5 seconds
+Kernel replay passed.
