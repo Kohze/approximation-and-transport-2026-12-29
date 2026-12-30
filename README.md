@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 36 · A variational principle for critical counts on prime-divisible grids
+
+[PDF](peak-schedules/36-PeakSchedules/Peak-Schedules.pdf) · [Proof and verification notes](peak-schedules/36-PeakSchedules/README.md) · [Immutable release v1.14.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.14.0)
+
+A proposed dimension formula above an explicit threshold for simultaneous prescriptions of empty subsequences and failures of full counts. Includes a maximal dimension criterion for constant peaks and a four-prime dimension spectrum. The sufficient covering base in draft 35 decreases from 64 to 64/5.
+
 ## Draft 35 · Exponential covers and the dimension of exact prescriptions on prime grids
 
 [PDF](cover-rates/35-CoverRates/Cover-Rates.pdf) · [Proof and verification notes](cover-rates/35-CoverRates/README.md) · [Immutable release v1.13.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.13.0)
