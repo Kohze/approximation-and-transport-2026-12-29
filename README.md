@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 55 · Joint Lagrange spectra across norms and directional lower bounds
+
+[PDF](norm-profiles/55-NormProfiles/Norm-Profiles.pdf) · [Proof and verification notes](norm-profiles/55-NormProfiles/README.md) · [Immutable release v1.33.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0)
+
+A proposed compatibility criterion for small positive Lagrange profiles on any compact family of norm pairs. Includes an inverse formula for the family of all norms, exact local dimensions in the compact case and a classification of extremal directions. Uses drafts 52 to 54 and records the prior result of Wei and Yang on weighted simultaneous approximation.
+
 ## Draft 54 · Exact levels and directions in matrix Lagrange spectra
 
 [PDF](exact-levels/54-ExactRay/Exact-Levels.pdf) · [Proof and verification notes](exact-levels/54-ExactRay/README.md) · [Immutable release v1.32.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0)

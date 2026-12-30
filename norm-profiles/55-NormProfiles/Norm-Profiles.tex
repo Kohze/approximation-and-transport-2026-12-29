@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Joint Lagrange spectra across norms}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Joint Lagrange spectra across norms}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Joint Lagrange spectra across norms\\[3pt]and directional lower bounds\par}
+\end{center}
+
+\begin{abstract}
+We study the approximation constants of a single
+system of linear forms tested in many norms. For any
+compact family of norm pairs we propose a necessary
+and sufficient condition on all sufficiently small
+positive profiles. The condition consists of taking
+a supremum over norms followed by a minimum over
+directions. The exact profile and the corresponding
+simultaneous lower bounds have equal local Hausdorff
+and packing dimensions, given by a survivor entropy.
+For the family of all norms, an inverse formula recovers
+the lowest accumulation value in each projective
+direction. We give a realization theorem for arbitrary
+positive lower semicontinuous directional data in a
+small bounded range. This work relies on three companion
+drafts on orbit connections, continuity and exact levels.
+\end{abstract}
+
+\section{The compatibility test}
+Fix $m,n\ge1$, $N=mn$ and $D=m+n$. Use Euclidean
+lengths $|\cdot|$ as reference and put
+$\Sph=\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}$ with
+the quotient of the product spherical metric.
+For a pair $a=(\mu,\nu)$ of norms on $\R^m,\R^n$
+define
+\[
+  P_a(\theta)=\mu(w)^m\nu(z)^n,\qquad
+           \theta=([w],[z]),\quad |w|=|z|=1.
+\]
+Signs are independent here because each norm is even.
+Write $e$ for the Euclidean pair.
+
+
+For $X\in\Mat_{m,n}(\R)$ put
+\[
+  p_X(b,q)=|Xq-b|^m|q|^n,\quad
+  \theta_X(b,q)=([Xq-b],[q]),\quad
+  \LIM_X(a)=\liminf_{|q|\to\infty}
+                 \min_{b\in\Z^m}\mu(Xq-b)^m\nu(q)^n .
+\]
+Here $q\in\Z^n\setminus\{0\}$, and directions are used
+only in the absence of an exact relation. The product
+tested in $a$ is $p_X P_a(\theta_X)$.
+
+Let $\mathcal A$ be a nonempty compact family of norm
+pairs for the topology of uniform convergence on
+the respective unit spheres. For a bounded positive
+function $H$ on $\mathcal A$ set
+\begin{equation}\label{trans}
+   W_H(\theta)=\sup_{a\in\mathcal A}
+               \frac{H(a)}{P_a(\theta)},\quad
+   \widehat H(a)=\min_{\theta\in\Sph} W_H(\theta)P_a(\theta).
+\end{equation}
+The functions $P_a$ are uniformly bounded above and
+below by positive constants and uniformly Lipschitz.
+Thus $W_H$ is Lipschitz even without regularity of $H$,
+and $\widehat H$ is continuous. Always $\widehat H\ge H$.
+
+\begin{theorem}\label{compact}
+For each $\mathcal A$ there is $\epsilon>0$ such that
+for $0<H(a)\le\epsilon$ the following are equivalent:
+\begin{enumerate}
+\item Some $X$ satisfies $\LIM_X(a)=H(a)$ for all
+$a\in\mathcal A$.
+\item $\widehat H=H$ on $\mathcal A$.
+\end{enumerate}
+When these hold, the exact profile set and the set with
+$\LIM_X(a)\ge H(a)$ for all $a$ have the same Hausdorff
+and packing dimensions in every nonempty open set. The
+dimension is $\hh(W_H)/D$ as defined in Section 3.
+On the exact profile set one may additionally require
+\[
+    p_X(b,q)> W_H(\theta_X(b,q))
+                       \quad\text{outside finitely many pairs}
+\]
+without changing these dimensions. In particular
+one exceptional finite set suffices for all norms.
+\end{theorem}
+
+\begin{corollary}\label{two}
+For two norm pairs $a_1,a_2$, a sufficiently small
+positive pair $h_1,h_2$ occurs exactly when
+\[
+       \min_{\Sph}\frac{P_{a_1}}{P_{a_2}}
+        \le \frac{h_1}{h_2}\le
+       \max_{\Sph}\frac{P_{a_1}}{P_{a_2}} .
+\]
+This includes both endpoints.
+\end{corollary}
+\begin{proof}
+The first value is attained in \eqref{trans} precisely
+when $h_1\ge h_2 P_{a_1}/P_{a_2}$ somewhere.
+Interchange indices for the other value.
+\end{proof}
+
+\begin{example}
+Pairwise tests do not suffice. Let $m=2$, $n=1$ and
+use the absolute value denominator norm. Take the
+Euclidean numerator norm and the two ellipsoidal norms
+whose squares on the unit circle are
+$P_1=w_1^2+4w_2^2$ and $P_2=4w_1^2+w_2^2$.
+For small $t>0$ the proposed values $(t,3t,3t)$ pass
+each two-norm test. But $P_1+P_2=5$, so $W_H$ is
+everywhere at least $6t/5$. The Euclidean value cannot
+equal $t$.
+\end{example}
+
+
+For context, Wei and Yang \cite[Theorems 1.1 and 1.2]{wy}
+proved Hall-ray existence and a lower bound tending
+to full dimension for weighted simultaneous approximation
+with each fixed norm. Their equal-weight product constant
+is our $\LIM_X(a)$ for $n=1$ and $\nu=|\cdot|$. Their
+preprint of 28 December predates and was omitted from
+the bibliography of \cite{ray}. The present question
+concerns the same matrix across norms. We work with
+equal weights within each block. The ingredients from
+\cite{con,cont,ray} are research drafts requiring
+independent verification.
+
+
+\section{Inverting the profile}
+Suppose $\LIM_X(e)>0$. For $\theta\in\Sph$ let
+$w_X(\theta)$ be the infimum of limits of $p_X(b_j,q_j)$
+along sequences with $|q_j|\to\infty$ and
+$\theta_X(b_j,q_j)\to\theta$. Use $+\infty$ when
+no finite limit occurs. The finite accumulation pairs
+form a closed set in $\Sph\times[0,\infty)$ by a diagonal
+selection. Hence finite infima are attained and $w_X$
+is lower semicontinuous, by compactness on bounded
+product ranges. The Euclidean liminf is finite by
+Dirichlet's theorem.
+
+\begin{proposition}\label{inverse}
+For every such $X$,
+\begin{equation}\label{recover}
+  \LIM_X(a)=\min_\theta w_X(\theta)P_a(\theta),\qquad
+  w_X(\theta)=\sup_{a\ {\rm all\ norm\ pairs}}
+                             \frac{\LIM_X(a)}{P_a(\theta)}.
+\end{equation}
+Ellipsoidal norms suffice in the second identity.
+Consequently the compatibility condition in
+Theorem~\ref{compact} is necessary at all positive scales.
+\end{proposition}
+\begin{proof}
+A sequence approaching $\LIM_X(a)$ has bounded reference
+products, so take a subsequence converging in direction
+and product. Conversely any finite directional minimum
+is approached by actual pairs. This proves the first
+formula and one inequality in the second.
+
+For a fixed direction, use norms that are Euclidean along
+its two lines and multiply lengths by $R$ in the respective
+orthogonal complements before taking the Euclidean norm.
+Their $P_a$ equals one at the target, is at least one
+everywhere, and tends uniformly to infinity off any
+neighbourhood of the target as $R\to\infty$.
+Since $\inf w_X>0$, any bounded subsequence of minima
+must have its minimizing directions converging to the target.
+Lower semicontinuity proves the other inequality,
+including infinite values.
+
+
+If $H=\LIM_X|_{\mathcal A}>0$, equivalence of norms
+gives $\LIM_X(e)>0$. Now $W_H\le w_X$ and therefore
+$\widehat H\le H$. This proves necessity.
+\end{proof}
+
+\begin{theorem}\label{lsc}
+There is a constant $\epsilon_*>0$ depending only on
+the block sizes with the following property.
+For every lower semicontinuous
+$W:\Sph\to(0,\epsilon_*]$ there is $X$ in every
+nonempty open set $I$ with $w_X=W$. In fact, writing
+$f(t)=\dimH\{X:p_X>t\text{ outside finitely many pairs}\}$,
+\[
+ f(\sup W)\le
+ \dimH(\{X:w_X=W\}\cap I)\le
+ \dimP(\{X:w_X=W\}\cap I)\le f(\inf W).
+\]
+In this range, the profiles over all norms arising from
+such $W$ are therefore in one-to-one correspondence with
+the directional functions through \eqref{recover}.
+\end{theorem}
+
+\begin{proof}
+Write $b=\sup W$ and $a=\inf W>0$, using lower
+semicontinuity and compactness. Choose a sequence
+$(\theta_j,W(\theta_j))$ whose limit set equals the
+closure of the graph, for example by finite nets from
+the graph. Its lowest limiting value over each direction
+is exactly $W(\theta)$ by lower semicontinuity.
+
+
+Use the construction of \cite[Sections 3--5]{ray} with
+Euclidean ordinary segments at threshold $s>b^{1/D}$
+near $b^{1/D}$ and prescribed segments of lengths $2j$
+with vectors
+\[
+            W(\theta_j)^{1/D}(w_j,z_j),\qquad
+                   ([w_j],[z_j])=\theta_j,\quad
+                          |w_j|=|z_j|=1.
+\]
+We record details to justify the varying radii.
+By \cite[Proposition 3]{ray} each vector is primitive
+on a lattice whose full orbit keeps every vector off
+its line above a common fixed length. Since the radii
+are at least $a^{1/D}$, for large $j$ the segment from
+time $-j$ to $j$ has endpoints in a common compact set
+independent of $a,b$. Use the same fixed small plaque
+radius and central accuracy $c e^{-j}$ for the connection
+to that segment. The compact bound on connections
+in \cite[Theorem 1]{con} is independent of $j$.
+Take $\epsilon_*$ so small that off-line vectors and
+vectors during all these connections after the preliminary
+step stay above $2b^{1/D}$, allowing the bounded
+perturbations there.
+
+At the middle times the marked vectors are changed by
+relative $O(e^{-j})$, giving every specified graph
+limit. Conversely, for any sequence of approximations
+with product tending to a value at most $b$, move each
+to the time at which its two components have equal
+length. These times tend to infinity: $|q|$ tends to
+infinity and products stay bounded. Exact relations
+are impossible since late shortest lengths are bounded
+below, using the lower radius $a^{1/D}$ and the bounded
+distortions. The balanced lengths are the $D$-th roots
+of the products.
+
+ Thus eventually the balanced vectors
+are integer multiples of the marked vectors on prescribed
+segments. The multipliers and the distances in time from
+the middle are bounded in terms of $a,b$, since before
+perturbation at time $t$ relative to the middle the
+marked length is $W(\theta_j)^{1/D}\max(e^{nt},e^{-mt})$.
+On any such bounded time interval the perturbations
+tend uniformly to the identity. After taking subsequences,
+limiting products thus have the form $|k|^D u$ with
+$k\ne0$ integral and $(\theta,u)$ in the closure of
+the graph. Hence $w_X=W$.
+
+As in \cite[Sections 4 and 5]{ray}, place $j^2$ ordinary
+steps before prescribed step $j$. Connections to prescribed
+segments still take $O(j+1)$ time, independently of
+the ordinary choices. Separation and the image measure
+calculation on ordinary steps give dimension at least
+$f(s^D)$ after taking the ordinary length to infinity and
+the entropy loss to zero. Let $s\downarrow b^{1/D}$ and
+use \cite[Theorem 1]{cont}. The packing upper bound
+follows from $\LIM_X(e)=a$ by the same theorem.
+\end{proof}
+
+
+\section{An angular constraint on lattices}
+Write $W=r^D g$ with $\max g=1$ and assume
+\[
+             \min g\ge \delta>0,\qquad
+             \LL(g)\le M<\infty .
+\]
+For $v=(w,z)$ put $|v|_*=\max(|w|,|z|)$ and
+\begin{equation}\label{height}
+   G_g(v)=\max\left\{|v|_*,
+        \left(\frac{|w|^m|z|^n}{g([w],[z])}\right)^{1/D}
+                     \right\}.
+\end{equation}
+Set the second term to zero on the axes.
+We use
+\[
+  \lambda_g(x)=\min_{v\in x\setminus\{0\}}G_g(v),
+  \quad K(W)=\{x:\lambda_g(a_t x)\ge r\ (t\in\R)\},
+  \quad \hh(W)=\Ent(a_1|_{K(W)}),
+\]
+on the space of unimodular lattices, with
+$a_t=\diag(e^{nt}I_m,e^{-mt}I_n)$.
+Define $\BadM(W)$ by the strict eventual product
+inequality $p_X>W(\theta_X)$, excluding exact relations.
+
+
+\begin{proposition}\label{angular}
+For $r$ sufficiently small in terms of $\delta,M,m,n$,
+$\hh(r^Dg)$ is continuous in $r$ and the following sets
+have local Hausdorff and packing dimensions $\hh(W)/D$:
+\[
+    \{X:w_X\ge W\},\qquad \BadM(W),\qquad
+            \{X:w_X=W\}\cap\BadM(W).
+\]
+Here and throughout the notation $w_X$ requires
+$\LIM_X(e)>0$.
+\end{proposition}
+
+\begin{proof}
+We first give the changes required in the entropy
+argument of \cite{cont}. The point of the maximum in
+\eqref{height} is that $G_g$ is homogeneous and
+uniformly Lipschitz, with
+$|v|_*\le G_g(v)\le\delta^{-1/D}|v|_*$. Indeed
+on $|v|_*=1$ the second term is inactive near the axes,
+and where active both component lengths are bounded
+below in terms of $\delta$. Homogeneity extends the
+Lipschitz bound to the whole space. Consequently
+a matrix perturbation of size $\epsilon$ about the
+identity changes the height by at most the relative
+amount $C\epsilon$. For all $v$ the infimum of
+$G_g(a_t v)$ over real time is the second term of
+\eqref{height}, by balancing. Thus the product
+condition holds on the full orbit exactly when
+this infimum is at least $r$ for each nonzero vector.
+
+
+Compactness and the tracking argument of
+\cite[Lemma 2]{cont} give left continuity in $r$ and the
+packing upper bound for $\BadM(W)$. For clarity,
+a matrix eventually satisfying the strict product
+condition enters the forward survivor under the
+expanding embedding $U_X\Z^D$, since every exceptional
+pair has nonzero error and eventually leaves the
+height sublevel, and vectors with denominator zero
+do likewise. Conversely a forward tail in the survivor
+at $s^Dg$, $s>r$, forces strict eventual avoidance at
+$r^Dg$: any large denominator violating this has
+balanced time tending to infinity and $G_g$ at most
+$r$ there. The entropy tends uniformly to $DN$ since
+$K(W)$ contains the ordinary Euclidean survivor at
+threshold $r$.
+
+The main estimate to check is the plaque covering
+in \cite[Lemma 4]{cont}. At a unit observation
+period whose minimum height is between $r$ and
+$(1+\epsilon)r$ on $K(W)$, move a parameter ball to
+its observation time as in that proof. In bounded
+expanding parameters $B$ around a constrained centre
+the possible witnesses are $(w+Bz,z)$ from boundedly
+many vectors $(w,z)$ of size $O(r)$, by the minimum
+star length $\delta^{1/D}r$ at the centre.
+One necessarily has
+\[
+  1\le \frac{|w+Bz|^m |z|^n}{r^D g([w+Bz],[z])}
+                                       \le (1+\epsilon)^D .
+\]
+In particular $|w+Bz|/r$ and $|z|/r$ are bounded above
+and below. The $\epsilon$-neighbourhood in $B$ still
+has volume $O(\epsilon)$: for small $\epsilon$ the
+quotient changes by $O(\epsilon)$ there by the Lipschitz
+bounds. Slice in a column with $|z_j|/r$ bounded below
+and integrate in polar coordinates of $(w+Bz)/r$.
+On each ray the allowed radii occupy length
+$O(\epsilon)$ since $g$ is independent of the radius.
+Larger $\epsilon$ are trivial.
+
+
+Taking $\epsilon=e^{-Dk}$ gives the same covering
+number $O(e^{D(N-1)k})$ on the refined scale.
+The backward assertion uses the other component.
+Thus \cite[Lemmas 5 and 6]{cont} give the same clearance
+and endpoint estimates: the conditional dimension
+formula is unchanged, and the disjoint-interval argument
+uses only this covering bound. All constants in the
+endpoint estimate are uniform over $g$ in this class.
+Consequently \cite[Sections 4 and 5]{cont} apply with
+$\lambda_g$ replacing shortest length. Indeed on a
+fixed compact set the height is bounded below uniformly.
+On a good segment the relative loss from central,
+contracting and expanding perturbations at time
+$i\le t\le i+1$ is at most
+\[
+           C c\max(e^{-\gamma L},e^{-Di},e^{-D(L-1-i)})
+\]
+with plaque radius $c$, central accuracy $c e^{-\gamma L}$
+and segment length $L$. Choose $c$ small uniformly.
+The endpoint compact set is fixed by the same escape
+of mass bound, so the compact connection theorem
+\cite[Theorem 1]{con} gives the required common time
+$O(1+\gamma L)$, independently of $g$. This proves
+right continuity by the same concatenation, and
+supplies separated ordinary segments with perturbed
+height at least $s$ at entropy rate arbitrarily close
+to $\hh(s^Dg)$ for any slightly larger $s$.
+
+
+If $w_X\ge W$ then $X\in\BadM(t^Dg)$ for every
+$0<t<r$, by compactness of the direction space and
+continuity of $g$. Also $\BadM(W)\subset\{w_X\ge W\}$
+by continuity. The packing upper bounds thus follow
+by left continuity.
+
+For the other direction repeat the insertion proof of
+Theorem~\ref{lsc} with the ordinary segments just obtained
+and prescribed radii
+\[
+                  r_j=(1+1/j)W(\theta_j)^{1/D},
+\]
+using a sequence with limit set the full graph of $W$.
+Here $r<s<2r$. On ordinary segments $G_g$ remains at
+least $s$, and on connecting segments it is bounded
+below by the star length, above $2r$ for all late
+connections. On the prescribed segments all off-line
+vectors are above $2r$ in star length after the bounded
+perturbations, by \cite[Proposition 3]{ray} and smallness
+of $r$. On the distinguished line the unperturbed
+height of each nonzero multiple is at least
+$r(1+1/j)$ by \eqref{height}. Any vector on this
+line with perturbed height at most $2r$ must be within
+bounded time of the middle, since the base radii are
+at least $\delta^{1/D}r$ and the star lengths grow
+exponentially in both directions. On that bounded
+interval the relative loss is $O_\delta(e^{-j})$
+with constants also depending on $M$. Therefore
+$\lambda_g>r$ eventually along the entire constructed
+orbit. As above, this gives $\BadM(W)$ by balancing
+any violating large-denominator pair. At the middle
+times the limiting graph gives $w_X\le W$. The same
+time count and separation as before give a Hausdorff
+lower bound $\hh(s^Dg)/D$ in each open set.
+Letting $s\downarrow r$ finishes the proof.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{compact}]
+Let $W=W_H$. Uniform norm bounds show that
+$\max W$ is comparable to $\sup H$,
+$\min W\gg\sup H$ and $\LL(W)\ll\sup H$.
+Hence the normalized $g=W/\max W$ meets the hypotheses
+of Proposition~\ref{angular} with fixed constants.
+For small enough $\sup H$ the proposition applies.
+By \eqref{recover}, $\LIM_X\ge H$ on $\mathcal A$
+is equivalent to $w_X\ge W$. The latter also requires
+$\LIM_X(e)>0$, which follows already from any one of
+the original positive lower bounds. If $\widehat H=H$,
+the subset with $w_X=W$ and strict eventual avoidance
+realizes the exact profile by \eqref{trans}.
+The two bounding sets have identical dimensions by
+Proposition~\ref{angular}. Necessity was proved in
+Proposition~\ref{inverse}.
+\end{proof}
+
+
+\section{Prescribing the extremal directions at every norm}
+Suppose $\widehat H=H$ in Theorem~\ref{compact}.
+Write
+\[
+           E_a=\{\theta: W_H(\theta)P_a(\theta)=H(a)\}.
+\]
+Each $E_a$ is nonempty, and their union is $\Sph$:
+the supremum defining $W_H$ is attained since
+$H=\widehat H$ is continuous. For a matrix with the
+exact profile, let $A_X(a)$ consist of the limiting
+projective directions of sequences approaching the
+liminf at $a$ with denominator norm tending to infinity.
+
+\begin{theorem}\label{directions}
+The possible families $(A_X(a))_{a\in\mathcal A}$ at
+profile $H$ are exactly
+\[
+        (C\cap E_a)_{a\in\mathcal A},\qquad
+        C\subset\Sph\ \text{closed and meeting every } E_a.
+\]
+Each such family occurs with the full dimension
+$\hh(W_H)/D$ of the exact profile, locally for both
+dimensions, even with strict eventual avoidance.
+\end{theorem}
+\begin{proof}
+For any realization take $C=\{\theta:w_X(\theta)=W_H(\theta)\}$.
+It is closed by $w_X\ge W_H$, lower semicontinuity of
+$w_X$ and continuity of $W_H$. At each $a$ a sequence
+attaining the liminf with limiting direction $\theta$
+must have limiting reference product
+$H(a)/P_a(\theta)\le W_H(\theta)$. Equality is forced.
+Conversely if $\theta\in C\cap E_a$ the defining
+sequence for $w_X(\theta)$ works for $a$. This proves
+necessity and shows that $C$ is uniquely determined
+as the union of the prescribed directions.
+
+Given such a closed set $C$, use the insertion proof of
+Proposition~\ref{angular} with a sequence in $C$ whose
+limit set is $C$, keeping $s>r$ fixed throughout each
+construction. It gives $w_X\ge W_H$ and equality on $C$,
+hence the specified values at every norm.
+If $w_X(\theta)=W_H(\theta)$, take a realizing sequence
+and move its vectors to their balanced times. Then
+$G_g$ tends to $r$. Ordinary segments have a fixed
+gap $s-r$ and the connections also have a fixed gap.
+On prescribed segments such vectors must be multiples
+of the marked vector within bounded time of the
+middle, as above. Their limiting directions therefore
+belong to $C$. This proves that there are no additional
+extremal directions. The choice of $\theta_j$ does not
+enter the ordinary separation or time count, so taking
+the same limits gives the asserted dimensions.
+\end{proof}
+
+
+\paragraph{Limitations and checks.}
+The compact-family threshold is not explicit. The bounds
+for general lower semicontinuous data need not coincide.
+The tests check finite profile transforms, the two-norm
+criterion and a three-norm obstruction. The file
+\texttt{NormProfile.lean} checks algebraic implications
+of compatibility and attainment. The arguments in this
+draft and its inputs require independent review, as does
+priority. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{wy} Y. Wei and B. Yang,
+\href{https://arxiv.org/abs/2612.44598v1}{Hall's ray and level sets in weighted Lagrange spectra},
+arXiv:2612.44598v1.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{ray}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0}{Exact levels and directions in matrix Lagrange spectra}.
+Companion draft 54, 2026.
+\end{thebibliography}
+\end{document}
