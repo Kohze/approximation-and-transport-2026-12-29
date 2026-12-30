@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 49 · Rank corrections to the Hausdorff gauge for rational avoidance
+
+[PDF](rank-volumes/49-RankVolumes/Rank-Volumes.pdf) · [Proof and verification notes](rank-volumes/49-RankVolumes/README.md) · [Immutable release v1.27.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.27.0)
+
+For m+n at least three, this draft proposes a polynomial expansion of the critical gauge through degree m+n−1. The quadratic coefficient is strictly positive in every such size. The bounded remainder in the exponent holds for the stated monotone profiles above decay power 1/(m+n).
+
 ## Draft 48 · The second term in the Hausdorff gauge for rational avoidance
 
 [PDF](second-term/48-SecondTerm/Second-Term.pdf) · [Proof and verification notes](second-term/48-SecondTerm/README.md) · [Immutable release v1.26.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.26.0)

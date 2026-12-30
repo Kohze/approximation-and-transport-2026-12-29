@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Rank corrections to rational avoidance}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rank corrections to rational avoidance}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gg}{\operatorname{SL}}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\indep}{\mathrm{ind}}
+\newcommand{\thalf}{\tfrac12}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Rank corrections to the Hausdorff gauge\\[3pt]for rational avoidance\par}
+\end{center}
+
+\begin{abstract}
+Let $D=m+n\ge3$. We give a polynomial of degree at most
+$D-1$ governing the critical Hausdorff gauge for eventual
+avoidance by systems of $m$ linear forms in $n$ variables.
+The parameter is the $m$th power of the ratio of the
+approximation radius to the Dirichlet rate. The integrated
+expansion has bounded error for monotone regular profiles
+with this parameter $O(t^{-p})$ at logarithmic time $t$,
+when $p>1/D$. The quadratic coefficient is strictly
+positive in every such size. It counts the excess of
+pairs over the number needed to account for a plane of
+primitive hits. We derive the coefficients from finite
+Haar avoidance probabilities and prove exponential convergence
+of their increments. The transfer to Hausdorff measure uses
+a companion finite-history theorem.
+\end{abstract}
+
+\section{A polynomial test}
+Fix $m,n\ge1$ with $D=m+n\ge3$, and set $N=mn$,
+$\beta=1+n/m$ and $\kappa=n2^{D-1}/\zeta(D)$. Use
+supremum norms. Let $h$ be positive, nonincreasing,
+Lipschitz with a common constant on the separate unit
+intervals $[j,j+1)$ for integers $j\ge1$, and put
+\[
+  a(t)=h(t)^m,\qquad
+  a(t)\ll t^{-p},\qquad 1/D<p\le1,\qquad
+                    \int_1^\infty a(t)\,\dd t=\infty .
+\]
+Write $B_h$ for the matrices $X\in\Mat_{m,n}(\R)$
+with only finitely many solutions to
+\begin{equation}\label{avoid}
+        |Xq-b|<|q|^{-n/m}h(\log|q|),
+     \qquad (b,q)\in\Z^m\times\Z^n,\quad |q|\ge3 .
+\end{equation}
+We use continuous nondecreasing gauges $g$ vanishing
+at zero and positive elsewhere.
+
+
+\begin{theorem}\label{main}
+There are real constants $c_r=c_r(m,n)$, $1\le r<D$,
+with $c_1=\kappa$ and $c_2>0$, such that, setting
+\[
+ P(x)=\sum_{r=1}^{D-1} c_r x^r,\qquad
+ G(\rho)=\rho^N
+     \exp\left(\int_1^{\beta^{-1}\log(1/\rho)} P(a(t))\,\dd t\right),
+\]
+we have in every nonempty open set
+\[
+ \HH^g(B_h)=
+ \begin{cases}
+ 0&\text{if }\displaystyle\liminf_{\rho\downarrow0}g(\rho)/G(\rho)=0,\\
+ \infty&\text{if this lower limit is positive}.
+ \end{cases}
+\]
+The same conclusion holds when \eqref{avoid} counts only
+primitive pairs, meaning the combined coordinates have no
+common factor.
+\end{theorem}
+
+For example, if $a(t)=\gamma/\sqrt t$, $\gamma>0$, the
+critical gauge up to constant factors is
+\[
+   \rho^N\exp(2\kappa\gamma\sqrt T)\ T^{c_2\gamma^2},
+                  \qquad T=\beta^{-1}\log(1/\rho).
+\]
+Dropping just the power of $T$ gives zero measure.
+More generally if $\int_1^\infty a^2=\infty$ the integrated
+linear term alone always gives zero measure, by positivity
+and $a(t)\to0$. Terms with $rp>1$ can be omitted.
+
+Simmons \cite[Theorem 1.4]{sim} treats the two sides of a
+first-order threshold under monotonicity, including more
+general norms. The examples here distinguish gauges at
+equality. We use \cite[Theorem 1]{recent}, which gives a
+test by finite conditional probabilities for all $p>0$
+under the stated regularity. The contribution of the present
+paper is to evaluate their accumulated logarithms up to
+bounded error in the indicated range. This is different
+from $D=2$, where a logarithmic correction at second order
+is obtained in \cite{second}. We impose no sign assertion
+on coefficients above degree two.
+
+
+\section{A stationary avoidance problem}
+Let $\Haar$ denote probability Haar measure on
+$\cL=\Gg_D(\R)/\Gg_D(\Z)$, viewed as unimodular lattices.
+For $x>0$ and integer $L\ge1$ put
+\[
+  U_L(x)=\{(w,v)\in\R^m\times\R^n:
+  1\le |v|<e^L,\ v>_{\rm lex}0,\ |w|<x^{1/m}|v|^{-n/m}\}.
+\]
+The sign condition chooses the first nonzero coordinate
+of $v$ positive. For $\Lambda\in\cL$ let $E_L(x,\Lambda)$
+be the finite set of primitive lattice vectors in $U_L(x)$.
+Define
+\[
+    F_L(x)=-\log\Haar\{\Lambda:E_L(x,\Lambda)=\varnothing\}.
+\]
+These are $L$ consecutive observations of a stationary
+process: hit $U_1(x)$ under the maps
+$g_j=\operatorname{diag}(e^{nj/m} I_m,e^{-j}I_n)$,
+$0\le j<L$. By Siegel's formula \cite[Theorem 2.2]{sie}
+the mean number of primitive hits is
+$|U_L(x)|/\zeta(D)=\kappa Lx$. In particular $F_L$ is
+finite for $Lx$ small.
+
+\begin{theorem}\label{stat}
+There are coefficients $f_r(L)$, $1\le r<D$, such that
+uniformly for sufficiently small $Lx$,
+\begin{equation}\label{poly}
+           F_L(x)=\sum_{r=1}^{D-1} f_r(L)x^r+O((Lx)^D).
+\end{equation}
+For some $\delta>0$ and the constants in
+Theorem~\ref{main},
+\begin{equation}\label{rate}
+             f_r(L+1)-f_r(L)=c_r+O(e^{-\delta L}).
+\end{equation}
+If $t_W$ denotes the number of members of $E_L(1,\Lambda)$
+in a plane $W$ through the origin, then
+\begin{equation}\label{plane}
+      f_2(L)=\int_{\cL}
+             \sum_{W:t_W\ge2}\binom{t_W-1}{2}\,\dd\Haar(\Lambda).
+\end{equation}
+Only finitely many planes contribute for each lattice.
+\end{theorem}
+
+Although $F_L(1)$ may be infinite, the coefficient
+formula \eqref{plane} uses a finite expectation. We first
+establish \eqref{poly} and \eqref{plane} and treat the time dependence
+in \eqref{rate} separately.
+
+
+\section{Independent tuples and the full-rank error}
+For a lattice $\Lambda$, a sum over independent tuples
+below is over ordered linearly independent vectors.
+
+\begin{lemma}\label{tuple}
+In dimension $d$, for $1\le r<d$, the mean counting
+measure on independent $r$-tuples of lattice vectors is
+Lebesgue measure on $(\R^d)^r$. Requiring each vector
+primitive gives the factor $\zeta(d)^{-r}$. At $r=d$ the
+mean count in $K_1\times\cdots\times K_d$ for bounded
+centrally symmetric convex bodies centred at zero is
+\[
+                        \ll_d \prod_i |K_i|.
+\]
+\end{lemma}
+\begin{proof}
+We give the argument including the bound at full rank.
+Mark the first vector as a positive multiple $kz$ of
+a primitive vector. Unfold $z$ with measure
+$\dd z/\zeta(d)$ for $d\ge2$. In determinant-one
+coordinates with first basis vector $z$, remaining vectors
+are of the form
+\[
+      (l+\alpha u,Bu),\qquad l\in\Z,\quad u\in\Z^{d-1},
+\]
+where $B\Z^{d-1}$ has Haar law and $\alpha$ given the
+representative $B$ is a uniform torus row. Indeed the
+space with one marked primitive vector quotients by the
+integer stabilizer of the first basis vector. Its fibre is
+the real stabilizer modulo the integer one, with product
+Haar measure in these coordinates, reducing $B$ first
+and then the row modulo integers. The normalization is
+the primitive Siegel formula.
+
+Independence requires the projected vectors $u_i$,
+$2\le i\le r$, to be independent. Their row products
+$\alpha u_i$ modulo one are jointly uniform, since the
+induced torus map is surjective by full real rank.
+Averaging and summing the $l_i$ thus integrates the
+first coordinates independently. If $r<d$ use induction
+on the projected tuples, starting at Siegel's formula.
+The change back to original coordinates has determinant one,
+and summing $k^{-d}/\zeta(d)$ from the change $z\mapsto kz$
+gives one. This proves the formula on products, hence on
+nonnegative Borel functions. For coordinatewise primitivity
+invert the positive multiples separately. Absolute convergence
+follows from $\sum_{k\ge1} k^{-d}<\infty$ on bounded sets.
+
+For $r=d$, induction starts at the integer lattice in
+dimension one, whose nonzero count in a centred interval
+is at most its length. In the adapted coordinates majorize
+each integrated section of $K_i$, $i\ge2$, by its maximum
+length times the indicator of its projection. The product
+of maximum length and projected volume is $\ll_d |K_i|$:
+the central section has maximal length by symmetry and
+convexity, and above half the projection the length is at
+least half that maximum. The projected bodies are again
+centrally symmetric and convex. Apply the full-rank bound
+in dimension $d-1$ and sum and integrate the first vector
+as before.
+\end{proof}
+
+
+\section{Grouping by linear span}
+For a finite set $E$ of nonzero vectors and a space $W$
+spanned by a subset let
+\[
+ b_E(W)=\sum_{\substack{S\subset E\\\Sp S=W}}(-1)^{\# S},
+ \qquad
+ d_E(W)=\#\{\text{unordered bases of }W\text{ from }E\}.
+\]
+The sum of $b_E$ over all spans, including the zero space,
+is the indicator of $E=\varnothing$. We will use
+\begin{equation}\label{basis}
+          0\le(-1)^{\dim W} b_E(W)\le d_E(W).
+\end{equation}
+Indeed, fix an ordering of $E$. In each subset scan from
+left to right, retaining a vector when it increases the span.
+For a fixed resulting basis the subsets producing it contain
+every basis element and can freely include precisely those
+other elements lying in the span of the earlier basis
+elements. The alternating sum vanishes if there is any
+such optional element. This proves \eqref{basis}.
+
+Take $E=E_L(x,\Lambda)$ and group the expectation of the
+indicator by dimension of span. The zero space gives one.
+The full space contributes $O((Lx)^D)$ by \eqref{basis}
+and Lemma~\ref{tuple}, covering the $L$ unit blocks by
+centred boxes of volume $O(x)$ each and summing over the
+assignments of $D$ vectors to these boxes.
+
+
+\subsection{Exact homogeneity below full rank}
+Let $1\le r<D$. Write the sum for this rank as
+\[
+  \frac1{r!}\sum_{(z_1,\ldots,z_r)\in E^r_{\indep}}
+     \frac{b_E(\Sp(z_i))}{d_E(\Sp(z_i))}.
+\]
+Each summand in the fraction has modulus at most one.
+Given the tuple $Z=(z_1,\ldots,z_r)$, record the group
+\[
+                   M_Z=\{u\in\R^r:Zu\in\Lambda\}.
+\]
+It contains $\Z^r$ with finite index, since the tuple
+in lattice coordinates has a nonsingular integer minor.
+There are only countably many possibilities. The group is
+unchanged when an element of $\Gg_D(\R)$ acts on the tuple
+and lattice together. On each stratum of fixed $M_Z$ the
+mean counting measure for primitive independent tuples,
+before restriction to the window, is therefore a constant
+multiple of Lebesgue measure. Indeed it is locally finite
+by Lemma~\ref{tuple}, and the action on independent
+$r$-tuples is transitive with a unique invariant measure
+up to scale by uniqueness of Haar measure on homogeneous
+spaces. The constants sum to $\zeta(D)^{-r}$.
+
+On this stratum the points of $E$ in the span are exactly
+$Zu$ for primitive elements $u$ of $M_Z$ whose images lie
+in $U_L(x)$. Primitivity within the section suffices
+because any divisor of a vector also lies in its span.
+Thus changing variables on each column by
+$\operatorname{diag}(x^{1/m}I_m,I_n)$ from the window
+at one to the window at $x$ preserves the entire pattern
+of linear dependencies and the weight in the sum.
+Its Jacobian for $r$ columns is $x^r$. We conclude that
+the contribution is exactly $x^r B_r(L)$, where
+\[
+ B_r(L)=\int\sum_{\dim W=r} b_{E_L(1,\Lambda)}(W)
+                                      \,\dd\Haar(\Lambda),
+        \qquad |B_r(L)|\ll L^r .
+\]
+The bound and passage across the strata follow from
+\eqref{basis} and Lemma~\ref{tuple}.
+
+The void probability is therefore
+$1+\sum_{1\le r<D}x^r B_r(L)+O((Lx)^D)$.
+Take the negative logarithm for $Lx$ sufficiently small.
+This proves \eqref{poly} with
+\begin{equation}\label{coeff}
+  f_r(L)=[X^r]\left(-\log\left(1+\sum_{i=1}^{D-1}
+             B_i(L) X^i\right)\right),\qquad f_r(L)\ll L^r .
+\end{equation}
+The bracket means coefficient extraction in a formal series.
+
+
+\subsection{The sign and size of the second term}
+There are no collinear pairs of distinct hits, so
+$B_1(L)=-\kappa L$. In a plane with $t\ge2$ hits
+the alternating sum over spanning subsets is $t-1$.
+By Lemma~\ref{tuple} the mean unordered pair count at
+$x=1$ is $(\kappa L)^2/2$, using $D\ge3$. Consequently
+\[
+    f_2(L)=(\kappa L)^2/2-B_2(L)
+      =\int\sum_{W:t_W\ge2}
+           \left(\binom{t_W}{2}-(t_W-1)\right)\dd\Haar,
+\]
+as asserted in \eqref{plane}.
+
+The function $b(t)=\binom{t-1}{2}$ for integers $t\ge2$,
+extended by zero at zero and one, is superadditive:
+$b(x+y)-b(x)-b(y)=xy-1$ when $x,y\ge1$.
+Splitting into unit shells and applying Haar invariance
+therefore gives $f_2(L)\ge L f_2(1)$.
+Also $f_2(1)>0$. Choose independent vectors $z_1,z_2$
+with first denominator coordinates close to $1.1$, other
+denominator coordinates small and error coordinates small.
+They and $z_1+z_2$ lie strictly in $U_1(1)$ since
+$2.2<e$. Complete them to a real determinant-one basis,
+possible since $D\ge3$. The three lattice vectors are
+primitive and persist in the window on an open set of
+positive Haar measure. Thus \eqref{rate} will imply
+$c_2\ge f_2(1)>0$.
+
+
+\section{Decay of second differences}
+The following argument applies the separated intervals
+method of \cite[Section 4]{recent} directly to Haar
+probability. We give details because the time scale and
+required error here are different. Let $A_i$ be a hit
+in $U_1(x)$ by $g_i\Lambda$ and write $\Pr$ for Haar
+probability. All estimates in this section are uniform
+for $0<x\le1$.
+
+\begin{lemma}\label{mix}
+Fix $C>0$. Let $M\ge1$ and let $E$ be any Boolean test of
+events at consecutive times starting at $i$, covering at
+most $CM+1$ observations. For any Boolean test $G$ at
+nonnegative times up to $s\le i-K_C M$,
+\[
+                 |\Pr(G\cap E)-\Pr(G)\Pr(E)|\ll_C e^{-M}
+\]
+with a sufficiently large $K_C$.
+\end{lemma}
+\begin{proof}
+Use invariance to work at time $s$. Write
+$u_Y=\left(\begin{smallmatrix}I_m&Y\\0&I_n\end{smallmatrix}\right)$.
+The window lies in a fixed ball and the volume of the
+$\epsilon$-neighbourhood of its boundary is $O(\epsilon)$
+uniformly in $x$, by its bounded Lipschitz faces and
+the sign hyperplane. This also covers very thin windows.
+The test based at time $i$ has smooth upper and lower bounds
+with Haar integral gap $O(e^{-2M})$ and group derivatives
+to any fixed finite order bounded by $\exp(O_C(M))$.
+Indeed thicken and erode each window by $e^{-4M}$ at
+its observation time. For ambiguous events allow either
+truth value and maximize or minimize the test over all
+choices. The ambiguity has measure $O((CM+1)e^{-4M})$
+by Siegel's formula. Convolve with a smooth probability
+bump of radius $e^{-B_C M}$ at the starting time. With
+$B_C$ large the group displacement at every observation
+is sufficiently small by the exponential adjoint bound,
+so the resulting bounds are pointwise. Differentiating
+the bump gives the asserted derivative cost.
+
+Use the effective expanding translate estimate of
+Kleinbock and Margulis \cite[Theorem 2.3 and proof]{km},
+in the normalization of \cite[Section 3]{matrix}. For a
+smooth test $\Phi$ with the requisite derivative and
+supremum bounds $\le H$ it gives
+\[
+  \left|\int f_r(Y)\Phi(g_bu_Y\Lambda)\,\dd Y-\Haar(\Phi)\right|
+           \ll H(r+r^{-c_0} e^{-c_1 b})
+\]
+with fixed $c_0,c_1>0$, for a smooth rescaled probability
+bump of radius $r$ when the group chart is injective
+to radius $2r$. Except for probability $O(e^{-2M})$,
+the shortest vector at time $s$ is at least $e^{-2M}$
+by Siegel's formula. There the chart is injective to
+radius $\gg e^{-2DM}$ by Minkowski's second theorem
+applied to independent vectors as in \cite{matrix}.
+Take $r=e^{-B M}$ with $B$ sufficiently large and
+then $K_C$ sufficiently large for the bound to be
+$O(e^{-2M})$ with $b=i-s$.
+
+
+It remains to undo this averaging on $G$. By invariance
+the cost is at most the probability of a change in a past
+test under a shift at time $s$. At $s-k$ the shift
+has size $O(r e^{-\beta k})$ by conjugation. A change
+requires a lattice vector in the corresponding boundary
+layer. By Siegel the total cost is
+$O(\sum_{k\ge0} r e^{-\beta k})=O(r)$. This proves the
+lemma even for long histories.
+\end{proof}
+
+\subsection{Forgetting the first block}
+Fix $k=D$ and choose $M=\delta_0 L$ with $\delta_0>0$
+small, to be fixed after the constants below. At a time
+$j\le L$ partition a stretch immediately before $j$,
+backwards, into $2k$ consecutive intervals $I_1,\ldots,I_{2k}$
+of lengths $\lceil C_d M\rceil$, respectively. Let
+$s_d$ be the time immediately before $I_d$.
+Write $H_d$ for at least one hit in $I_d$ and
+$E_d=A_j\cap H_1\cap\cdots\cap H_d$, with $E_0=A_j$.
+Choose $C_d$ successively large enough to apply
+Lemma~\ref{mix} to $E_{d-1}$ with past ending at $s_d$.
+The time span of $E_{d-1}$ is already fixed before this
+choice. Require also that every interval is long enough
+to separate single observations in the lemma.
+
+Let $S_{a,b}$ be survival from time $a$ through $b$,
+$a=0$ or $1$, and $u_{a,j}=\Pr(A_j\mid S_{a,j-1})$.
+Assume $s_{2k}\ge1$ and $\kappa (L+1)x<1/2$. All survival
+probabilities here are at least $1/2$ by the union bound.
+Expanding successively with $\1_{H_d^c}=1-\1_{H_d}$ gives
+\[
+  \1_{S_{a,j-1}}\1_{A_j}
+    =\sum_{d=1}^{2k}(-1)^{d-1}\1_{S_{a,s_d}}\1_{E_{d-1}}
+                 +\1_{S_{a,s_{2k}}}\1_{E_{2k}} .
+\]
+The last probability is $O((Lx)^k+L^k e^{-M})$.
+Indeed choose one hit from each odd interval. Each choice
+requires $k$ separated hits, of probability
+$O(x^k+e^{-M})$ by using Lemma~\ref{mix} repeatedly
+on the latest observation. There are $O(L^k)$ choices.
+
+On the other terms apply Lemma~\ref{mix} and divide by
+the survival probability. With
+$b_{j,d}=(-1)^{d-1}\Pr(E_{d-1})=O(x)$ independent of $a$,
+we obtain
+\[
+ u_{a,j}=\sum_{d=1}^{2k} b_{j,d}
+          \prod_{i=s_d+1}^{j-1}(1-u_{a,i})^{-1}
+            +O((Lx)^k+L^k e^{-M}).
+\]
+The products are bounded by two. Telescoping their
+differences or using the logarithm on $[1/2,1]$ gives
+\[
+ |u_{0,j}-u_{1,j}|
+    \ll Lx\max_{s_{2k}<i<j}|u_{0,i}-u_{1,i}|
+                          +(Lx)^k+L^k e^{-M}.
+\]
+Iterate $k$ times starting at $j=L$. By choosing
+$\delta_0$ small enough, the total possible backwards
+distance of all $k$ iterations, including their intervals,
+is below $L/2$ for all large $L$. Starting with the
+trivial bound one at the deepest level yields
+\[
+               |u_{0,L}-u_{1,L}|\ll (Lx)^D+L^D e^{-M}.
+\]
+
+
+\subsection{Interpolation in the volume parameter}
+By stationarity the two quantities $-\log(1-u_{a,L})$ are
+$F_{L+1}-F_L$ and $F_L-F_{L-1}$, respectively. Their
+difference has the same upper bound. Choose
+$0<\lambda<\delta_0/D$. At the $D-1$ values
+$x=i e^{-\lambda L}$, $1\le i<D$, the mixing error is
+absorbed by $(Lx)^D$. Substitute \eqref{poly} and use
+$\Delta^2 f(L)=f(L+1)-2f(L)+f(L-1)$ to get
+\[
+   \left|\sum_{r=1}^{D-1} i^r e^{-r\lambda L}
+                         \Delta^2 f_r(L)\right|
+                       \ll L^D e^{-D\lambda L}.
+\]
+The matrix $(i^r)_{1\le i,r<D}$ is invertible. Hence
+$|\Delta^2 f_r(L)|\ll L^D e^{-(D-r)\lambda L}$.
+Summing the exponential tail proves \eqref{rate},
+completing Theorem~\ref{stat}.
+
+
+\section{Returning to matrices}
+We prove Theorem~\ref{main}. Use primitive pairs with
+$q>_{\rm lex}0$. The criterion in \cite[Theorem 1]{recent}
+uses the conditional probability $z_j$ under uniform $X$
+on $\tor$ of a hit in $j\le\log|q|<j+1$, given none in
+the preceding $w=w_j=\lceil(\log j)^2\rceil$ blocks.
+It gives precisely the asserted lower-limit test with
+$\int_1^T P(a(t))\,\dd t$ replaced by
+$\sum_{j_0\le j\le\lfloor T\rfloor}-\log(1-z_j)$ for a
+sufficiently large starting index $j_0$.
+
+For each calculation freeze all $w+1$ blocks at $x=a(j)$,
+using the constant profile $x^{1/m}$. For any fixed
+nonzero $q$, $Xq$ modulo one is uniform. Summing the
+changed volumes over the blocks costs at most
+\[
+           O\big((w+1)(a(j-w)-a(j+1))\big),
+\]
+since $\sum |q|^{-n}$ is bounded on each block. This
+also bounds changes for primitive pairs by ignoring
+primitivity in the difference shells. The changes are
+summable: each decrement $a(i)-a(i+1)$ receives weight
+$O((1+\log i)^4)$ and we use summation by parts and
+$a(i)\ll i^{-p}$. All conditioning probabilities tend
+to one since $w j^{-p}\to0$.
+
+For the frozen profile replace the torus probabilities
+of the two survival events by Haar probabilities, at cost
+$O(j^{-10})$ as in \cite[Sections 2 and 4.2]{recent}.
+Indeed on $g_{j-w}u_X\Z^D$ the tests are consecutive
+observations of $U_1(x)$ on $w+1$ or $w$ blocks.
+Smooth as in Lemma~\ref{mix} to Haar error $O(j^{-12})$
+with derivative cost $\exp(O(w+\log j))$. At time
+$\lfloor j/2\rfloor$ the exceptional set with shortest
+vector $<j^{-12}$ has volume $O(j^{-12})$, by counting
+$|q|<j^{-12}\exp(\lfloor j/2\rfloor)$ and using the
+uniform error modulo one for each $q$. Average shifts
+at that time with radius $\exp(-C(w+\log j))$ for
+large $C$. Torus volume is translation invariant, the
+chart is injective on the required scale off the exception
+and the mixing term decays exponentially in $j$ up to
+$\exp(O(w+\log j))$. This proves the replacement.
+
+The log costs therefore agree up to summable errors with
+\[
+ F_{w+1}(x)-F_w(x)
+      =P(x)+O\big(xe^{-\delta w}+(wx)^D\big)
+\]
+by Theorem~\ref{stat}. These last errors are summable
+because $pD>1$. Replacing sums of each $a(j)^r$ by the
+integral to $T$ costs $O(1)$ by monotonicity. This gives
+the proposed gauge up to constant factors. Finally,
+reduction preserves a success by monotonicity, apart
+from possibly bounded reduced denominators. Infinitely
+many successes reducing to bounded denominators require
+an exact relation $Xq=b$. These lie on countably many
+proper affine subspaces, null in the positive lower-limit
+case because $G(\rho)=\rho^{N-o(1)}$. In the zero case
+unrestricted avoidance is a subset of primitive avoidance.
+This proves both conclusions.
+
+
+\paragraph{Verification scope.}
+Finite tests check grouping subsets by span, the plane
+correction and the interpolation calculation.
+The accompanying \texttt{RankVolumes.lean} checks selected
+scalar implications. The transfer relies on a companion
+draft and the equidistribution estimate cited above.
+The proof, dependencies and priority need independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/abs/math/0702433}{On effective equidistribution of expanding translates of certain orbits in the space of lattices},
+arXiv:math/0702433.
+\bibitem{sie} M. Skenderi,
+\href{https://arxiv.org/abs/1909.05205}{Some results on random unimodular lattices},
+arXiv:1909.05205.
+\bibitem{matrix}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0}{Critical Hausdorff gauges for avoidance in systems of linear forms}.
+Companion draft 46, 2026.
+\bibitem{recent}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0}{A local test at the critical Hausdorff gauge for systems of linear forms}.
+Companion draft 47, 2026.
+\bibitem{second}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.26.0}{The second term in the Hausdorff gauge for rational avoidance}.
+Companion draft 48, 2026.
+\end{thebibliography}
+\end{document}

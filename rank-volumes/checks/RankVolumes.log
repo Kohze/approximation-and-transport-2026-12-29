@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+b009a034f60c29791382e74c685326ba3aab8bc9c2edd59536f9e061dfa6d7a9 RankVolumes.lean
+lean -j3 -DwarningAsError=true -o build\RankVolumes.olean RankVolumes.lean
+
+6.1 seconds
+leanchecker -v --fresh RankVolumes
+replaying RankVolumes with --fresh
+
+133.8 seconds
+Kernel replay passed.
