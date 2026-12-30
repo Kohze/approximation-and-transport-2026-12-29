@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+ff0e1efa3483283dd57c049804e17b6c6f2cd6f162f4a12eb5ff72a3d3b139d6 AngularCost.lean
+lean -j3 -DwarningAsError=true -o build\AngularCost.olean AngularCost.lean
+
+6.0 seconds
+leanchecker -v --fresh AngularCost
+replaying AngularCost with --fresh
+
+129.5 seconds
+Kernel replay passed.

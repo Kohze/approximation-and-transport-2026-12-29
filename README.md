@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 59 · Dimension loss under directional changes of an approximation threshold
+
+[PDF](directional-changes/59-AngularCost/Directional-Changes.pdf) · [Proof and verification notes](directional-changes/59-AngularCost/README.md) · [Immutable release v1.37.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.37.0)
+
+A proposed two-sided estimate for the dimension lost on tightening a directional lower bound. It uses the integral of the change in threshold over both direction spaces. The exponents approach one as the permissible scale shrinks. The proof depends in particular on drafts 52, 53, 54, 55, 56 and 58.
+
 ## Draft 58 · Power bounds for badly approximable dimensions from compact connections
 
 [PDF](power-bounds/58-PowerBounds/Power-Bounds.pdf) · [Proof and verification notes](power-bounds/58-PowerBounds/README.md) · [Immutable release v1.36.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.36.0)
