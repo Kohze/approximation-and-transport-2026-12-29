@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 29 · Escape of mass for weighted matrices
+
+[PDF](middle-rank/29-Drift/Middle-Rank.pdf) · [Proof and verification notes](middle-rank/29-Drift/README.md) · [Immutable release v1.7.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0)
+
+This draft proposes a finite-time upper bound for rectangular weighted matrix trajectories with arbitrary initial lattice. Together with [draft 28](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0) it gives matching dimensions for singular matrices when either weight list is constant, including under arbitrarily slow divergence.
+
 ## Draft 28 · Weighted singular matrices and slow divergence
 
 [PDF](weighted-singular-matrices/28-Slabs/Weighted-Singular-Matrices.pdf) · [Proof and verification notes](weighted-singular-matrices/28-Slabs/README.md) · [Immutable release v1.6.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0)

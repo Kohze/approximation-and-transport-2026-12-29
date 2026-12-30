@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Escape of mass for weighted matrices}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Escape of mass for weighted matrices}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Escape of mass for weighted matrices\\[3pt]by a middle-rank height estimate\par}
+\end{center}
+
+\begin{abstract}
+Let the two lists of positive weights each have sum
+one and largest entries $a_1,b_1$. We obtain the upper
+bound $mn-\rho/(a_1+b_1)$ for packing dimension at
+lower escape proportion at least $\rho$, and for
+Hausdorff dimension at upper escape proportion at
+least $\rho$. The starting lattice is arbitrary.
+With a companion lower bound this determines the
+dimension of the weighted singular set whenever
+either list is constant, including under arbitrarily
+slow escape. We sum an anisotropic function of short
+vectors on the lattice and its dual. A single additional
+height on rational $m$-planes controls the entry of new
+vectors. This avoids separate losses from the smallest
+weights in the two lists.
+\end{abstract}
+
+\section{Escape estimates}
+Let $m,n\ge1$, $d=m+n$, and let $a_1\ge\cdots\ge a_m>0$,
+$b_1\ge\cdots\ge b_n>0$ have sums one each. Put
+\[
+  g_s=\diag(e^{a_i s},e^{-b_j s}),\quad
+  u_X(p,q)=(p+Xq,q),\quad M=a_1+b_1,\quad \wt_{ij}=a_i+b_j.
+\]
+Use any fixed unimodular lattice $\Lambda$ and write
+$\Delta_s(X)=g_s u_X\Lambda$ for $X\in\R^{m\times n}$.
+Let $\lambda$ be the Euclidean shortest length. Define
+\[
+ A_{T,\delta}(X)=T^{-1}|\{s\in[0,T]:\lambda(\Delta_s(X))<\delta\}|,
+ \qquad
+ P^\pm(X)=\lim_{\delta\downarrow0}\lim_{T\to\infty}^{\pm}
+                      A_{T,\delta}(X),
+\]
+using limsup for $+$ and liminf for $-$. All dimensions
+use the usual metric.
+
+\begin{theorem}\label{esc}
+For $0\le \rho\le1$,
+\begin{align*}
+ \dimH\{X:P^+(X)\ge\rho\}&\le mn-\rho/M,\\
+ \dimP\{X:P^-(X)\ge\rho\}&\le mn-\rho/M .
+\end{align*}
+Both bounds remain valid for the dual shortest length.
+\end{theorem}
+
+\begin{corollary}\label{dim}
+Suppose $d\ge3$ and either weight list is constant.
+Then on every nonempty open set the divergent set
+$\{X:\lambda(\Delta_s(X))\to0\}$ and the divergent-on-average
+set $\{X:P^-(X)=1\}$ both have Hausdorff and packing
+dimensions
+\[
+                        mn-\frac1M .
+\]
+This holds also for the divergent set subject to the
+eventual bounds
+\[
+ f(s)\le-\log\lambda(\Delta_s(X))\le
+ \max_i|\log\lambda_i(\Delta_s(X))|\le F(s)
+\]
+for any positive functions satisfying
+$1+\sup_{[T,4T]} f=o(\min(T,\inf_{[T,4T]}F))$.
+Here $\lambda_i$ denote successive minima.
+\end{corollary}
+\begin{proof}
+Divergence implies $P^-=1$. Apply Theorem~\ref{esc}
+and the lower bound in \cite[Theorem 1]{slabs}.
+For a constant list $a$, $\sum_i a_i/(a_i+b_1)=1/M$.
+The case of constant $b$ uses transposition.
+\end{proof}
+
+For the standard lattice these are weighted singular
+and weighted singular-on-average matrices. For instance
+with $a=(1/2,1/2)$ and $b=(3/4,1/4)$ both dimensions
+are $16/5$. If both lists vary the upper bound may
+exceed the companion lower bound. For $a=b=(2/3,1/3)$
+the two bounds are $13/4$ and $19/6$.
+
+\paragraph{Related work.}
+Kadyrov, Kleinbock, Lindenstrauss and Margulis
+\cite{kklm} use contraction of heights and covering
+estimates in the equal-weight problem. See also
+\cite{dfsu} for the variational principle and exact
+dimensions. The matrix bounds of Aggarwal and Ghosh
+\cite[Theorem 1.3]{ag} apply also to certain fractals.
+Their indicated choices in the full cube give a
+singularity dimension loss $\min(m a_m,n b_n)/M$.
+We work with Lebesgue measure on the parameter space
+and obtain $1/M$ instead. For weighted vectors
+see Yang and Zhu \cite{yz} and Mirzadeh \cite{mir}
+for sharp dimension and escape results.
+
+The argument below gives a finite-time estimate,
+including an extra terminal depth constraint. The
+single-vector function may become large near coordinate
+subspaces even on a compact set of lattices. We therefore
+use a process of independent bounded matrix increments.
+Its conditional expectations are taken at the actual
+partial sums. No comparability of this function at
+neighboring lattices is needed.
+
+\section{Two vector sums}
+Use Euclidean norms and the associated norms on
+exterior powers. Let $Y$ be uniform on $[-2,2]^{m n}$
+and $G=g_t u_Y$ for a large fixed $t$.
+All implied constants may depend on the weights and
+dimensions but are independent of $t$ unless indicated.
+For $v=(p,q)$ with $q\ne0$ define
+\[
+  \ph(v)=\prod_{i=1}^m \max(|p_i|,\norm q)^{-1},
+  \qquad
+  S_+(\Delta)=\sum_{\substack{v\in\Delta\\0<\norm v\le1}}\ph(v).
+\]
+Write $\Delta^\vee$ for the dual lattice with the two
+blocks interchanged. Let $S_-(\Delta)$ be the same sum
+on $\Delta^\vee$ with weights interchanged, and set
+$S=S_++S_-$. We use these sums on lattices having
+no nonzero horizontal vector of length $\le1$ either
+on $\Delta$ or on $\Delta^\vee$. This condition is
+preserved by $G$, since $q=0$ is invariant in both
+directions and the dual evolution in switched
+coordinates uses $-Y^{\mathsf T}$ with weights $b,a$.
+In particular
+\begin{equation}\label{dominates}
+       \lambda(\Delta)^{-m}\le 1+S_+(\Delta),\qquad
+       \lambda(\Delta^\vee)^{-n}\le1+S_-(\Delta).
+\end{equation}
+
+\begin{lemma}\label{vector}
+Uniformly in $v=(p,q)$ with $q\ne0$,
+\[
+       \E\,\ph(Gv)\ll (1+t)^m e^{-t}\ph(v).
+\]
+\end{lemma}
+\begin{proof}
+Put $R=\norm q$. The new contracting norm is at least
+$e^{-b_1t}R$. Row $i$ contributes at most
+\[
+ e^{-a_i t}\max\big(|p_i+Y_iq|,
+                        e^{-(a_i+b_1)t}R\big)^{-1}.
+\]
+If $|p_i|>4\sqrt n R$ the first entry in the maximum
+is at least $|p_i|/2$. Otherwise $Y_iq$ has density
+$O(1/R)$ by conditioning on all but a largest coordinate
+of $q$. Integrating the truncated reciprocal over
+an interval of length $O(R)$ costs $O((1+t)/R)$.
+Multiply the bounds using independence of the rows
+and $\sum_i a_i=1$.
+\end{proof}
+
+For a $\Delta$-rational $k$-plane $V$ put
+$h_\Delta(V)=1/\vd(\Delta\cap V)$ in its Euclidean
+span. Write $\al_k(\Delta)$ for the maximum of
+$h_\Delta$ at rank $k$, using $\al_0=\al_d=1$.
+The maximum exists by discreteness of the exterior
+lattice. Denote the middle height $\al_m$ by $A$,
+where the middle refers to the block boundary and need
+not mean $d/2$.
+For $0<k<m$, Minkowski's theorem on $V$ and
+\eqref{dominates} imply
+\[
+             \al_k\ll \lambda(\Delta)^{-k}
+                        \le (1+S)^{k/m}.
+\]
+For $m<k<d$ one has
+$\al_k\ll(1+S)^{(d-k)/n}$ by duality. Indeed a
+primitive basis extends to a lattice basis, and the
+complementary dual basis vectors span the integral
+annihilator with the same covolume by the cofactor
+identity. Consequently, with $\gamma=1-1/\max(m,n)<1$,
+\begin{equation}\label{sub}
+          \max_{k\ne m}\al_k(\Delta)\ll (1+S)^\gamma.
+\end{equation}
+
+\begin{lemma}\label{entry}
+There are constants $C,c>0$ such that
+\[
+ \E S(G\Delta)\le C(1+t)^d e^{-t} S(\Delta)
+          + C e^{ct}\big(A(\Delta)+(1+S(\Delta))^\gamma\big).
+\]
+\end{lemma}
+\begin{proof}
+For terms already present, omit the terminal cutoff and
+use Lemma~\ref{vector} on each side. If $\norm v>1$
+and $\norm{Gv}\le1$, then $\norm v\ll e^t$ and
+$\norm{p+Yq}\le e^{-a_m t}$. Thus $\norm q\gg1$,
+so $\ph(Gv)\ll e^{m b_1t}$. The number of lattice
+points in a ball of radius $R\ge1$ is
+$\ll R^d\max_k\al_k$. To see this, in the $k$-dimensional
+span of those points a sublattice generated by $k$
+independent vectors from the ball has covering radius
+$O_d(R)$. The Voronoi cells of the full lattice in
+that span therefore fit in a ball of radius $O_d(R)$
+when centered at the counted points. The rank-zero
+case is immediate. Apply this bound, its dual with
+$\al_n(\Delta^\vee)=A(\Delta)$, and \eqref{sub}.
+\end{proof}
+
+\section{The middle rank}
+\begin{lemma}\label{det}
+For an orthonormal $m$-frame $\binom{P}{Q}$ with
+$P$ of size $m\times m$,
+\[
+   \E\left[\max\left(|\det(P+YQ)|,e^{-2t}\right)^{-1}\right]
+                      \ll (1+t)^m .
+\]
+\end{lemma}
+\begin{proof}
+Rotate the frame on the right so that $Q^{\mathsf T}Q$
+is diagonal. The positive columns are then mutually
+orthogonal, of lengths $\sqrt{1-s_i^2}$ where the
+negative columns have lengths $s_i$. After orthogonal
+changes in the two blocks the columns in the determinant
+are
+\[
+           \sqrt{1-s_i^2}\,e_i+s_i y_i ,
+\]
+where the $y_i$ with $s_i>0$ are distinct columns of a
+rotated matrix variable. Orthogonal transformations
+preserve Lebesgue measure. Bound the density above by
+a constant times uniform product measure on a fixed
+larger cube, so these variables may be taken independent.
+
+Put the columns with $s_i$ smaller than a fixed sufficiently
+small constant first. Their volume is bounded below
+uniformly by perturbation of an orthonormal family.
+Condition on them. Each remaining column has bounded
+density and bounded support in $\R^m$. Conditional on
+the earlier columns, its distance $D_i$ from their
+span satisfies $\pr(D_i<x)\ll x$ for $0<x\le1$,
+by projecting onto any unit normal. Hence the conditional
+expectation of $\max(D_i,e^{-2t})^{-1}$ is $O(1+t)$.
+By Gram--Schmidt the determinant is the product of the
+distances and the initial volume in absolute value.
+Since all distances are bounded above, the product of
+the truncated distances is at most a fixed multiple of
+$\max(|\det(P+YQ)|,e^{-2t})$. Iterated integration proves
+the lemma.
+\end{proof}
+
+\begin{lemma}\label{mid}
+With constants of the same kind as before,
+\[
+             \E A(G\Delta)
+               \le C(1+t)^m e^{-t} A(\Delta)
+                        + C e^{ct}(1+S(\Delta))^\gamma.
+\]
+\end{lemma}
+\begin{proof}
+For a fixed $m$-plane $V$ take the frame in
+Lemma~\ref{det} to span $V$. The volume expansion by
+$G$ is at least $e^t|\det(P+YQ)|$ from its all-positive
+minor, and at least $c_0 e^{-t}$ since the sum of all
+negative weights is $-1$ and the shear and its inverse
+are bounded. Thus
+\[
+       \E h_{G\Delta}(GV)\ll(1+t)^m e^{-t}h_\Delta(V).
+\]
+To take the maximum, fix a maximizing plane $V_0$
+before the step. Heights change by factors between
+$K^{-1}$ and $K$ with $K=C_0 e^t$.
+If $V_0$ remains maximizing for all $Y$, we are done.
+Otherwise there is a distinct $V$ with
+$h_\Delta(V)\ge K^{-2}A(\Delta)$. The covolume inequality
+gives
+\[
+ K^{-2}A(\Delta)^2
+ \le h_\Delta(V_0)h_\Delta(V)
+ \le h_\Delta(V_0\cap V)h_\Delta(V_0+V).
+\]
+Indeed extend an integral basis of the intersection
+separately on both sides. After projecting off the
+intersection the combined volume is at most the product
+of the two projected volumes, and taking the saturated
+lattice in the sum can only decrease covolume. Both
+ranks on the right differ from $m$, so \eqref{sub}
+and the bound $A(G\Delta)\le K A(\Delta)$ give the
+second term.
+\end{proof}
+
+\begin{proposition}\label{drift}
+For all large $t$ there is $1\le k_t\le e^{O(t)}$
+such that $H=S+k_t A$ satisfies
+\[
+              \E H(G\Delta)\le u_t H(\Delta)+C_t,\qquad
+        u_t=C(1+t)^d e^{-t},\qquad 1\le C_t\le e^{O(t)}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $k_t$ exponential in $t$, large enough that
+the $A$ term from Lemma~\ref{entry} is bounded by
+$e^{-t}k_t A$. Add the two inequalities with this
+coefficient on Lemma~\ref{mid}. The combined remainder
+is at most $e^{C't}(1+S)^\gamma$. It is bounded by
+$e^{-t}S+e^{C''t}$ for a sufficiently large $C''$
+since $\gamma<1$. This gives the claim.
+\end{proof}
+
+The proof uses the critical exponent one for the middle
+height. Using a power strictly below one there would
+leave a linear term from entering vectors uncontrolled
+by this argument.
+
+\section{Independent increments and coverings}
+We may assume there are no short horizontal vectors
+as stipulated in Section 2. Indeed, replacing the
+initial lattice by $g_{s_0}\Lambda$ achieves this
+on both sides for large fixed $s_0$. Simultaneously
+change the parameter by the fixed invertible map
+$X_{ij}\mapsto e^{\wt_{ij}s_0}X_{ij}$. This shifts time
+and preserves dimensions. By translating the parameter
+and changing the initial lattice by a fixed shear we
+may work on $[-1,1]^{mn}$. Translation preserves the
+condition on horizontal vectors. We state a finite-time
+bound in these coordinates.
+
+\begin{proposition}\label{finite}
+There are positive constants $c,C$ depending only on
+the weights and dimensions such that the following holds
+for all sufficiently large $t$, $T=Nt$, $N\in\N$.
+For $0\le \rho\le1$, $z\ge0$, let $E$ in the unit cube
+$[-1,1]^{mn}$ be given by
+\[
+ A_{T,e^{-ct}}(X)\ge\rho,\qquad
+                  \lambda(\Delta_T(X))\le e^{-zT}.
+\]
+It can be covered by at most
+\begin{equation}\label{boxes}
+ C_{\Lambda,t}\exp\left((m+n-\rho-mz+
+                        C\log(1+t)/t)T\right)
+\end{equation}
+rectangles of side lengths $e^{-\wt_{ij}T}$, and
+by at most
+\begin{equation}\label{balls}
+ C'_{\Lambda,t}\exp\left((mnM-\rho-mz+
+                        C\log(1+t)/t)T\right)
+\end{equation}
+balls of radius $e^{-MT}$. For $z=0$ the terminal
+condition may be omitted. For a terminal bound on
+$\lambda(\Delta_T(X)^\vee)$ use $nz$ in place of
+$mz$. The occupation condition can independently
+use the dual shortest length.
+\end{proposition}
+\begin{proof}
+Let $Y_k$ be independent copies of $Y$, and let
+$(D_sY)_{ij}=e^{-\wt_{ij}s}Y_{ij}$. Set
+\[
+ X_0=0,\quad X_k=\sum_{\ell<k}D_{\ell t}Y_\ell,\qquad
+ \Delta_k'=\Delta_{kt}(X_k).
+\]
+Then $\Delta_{k+1}'=g_tu_{Y_k}\Delta_k'$. Put
+$F=H+C_t$ from Proposition~\ref{drift}, with $u_t<1$.
+Given the past, the expectation of $F(\Delta_{k+1}')$
+is at most $2 F(\Delta_k')$, and at most
+$2u_t F(\Delta_k')$ if $H(\Delta_k')\ge2C_t/u_t$.
+For a fixed set of indices $I\subset\{0,\ldots,N-1\}$
+the resulting estimate is
+\begin{equation}\label{iterate}
+ \E\left[F(\Delta_N')
+   \prod_{k\in I}\1_{\{H(\Delta_k')\ge 2C_t/u_t\}}\right]
+        \le 2^N u_t^{|I|} F(\Lambda).
+\end{equation}
+This follows by conditioning at the last step and
+iterating backwards. No upper bound on the height at
+missed visits was used.
+
+Tile parameter space by half-open rectangles of the
+sizes in \eqref{boxes}, and take the union of those
+meeting $E$. The distribution of $X_N$ has density
+bounded below by $4^{-mn}$ throughout this union for
+large $t$. Indeed $Y_0$ is uniform on the doubled cube
+and the sum of all later increments has norm
+$O(e^{-\min\wt_{ij}t})$. If $X_N$ belongs to the union,
+choose a witness $X\in E$ in its tile. For $0\le k\le N$,
+\[
+           |(X-X_k)_{ij}|\ll e^{-\wt_{ij}kt}
+\]
+by the geometric tail and the tile size. Hence
+$\Delta_{kt}(X)$ differs from $\Delta_k'$ by a bounded
+shear, also on the dual side. In any interval
+$[kt,(k+1)t]$ with a visit below $e^{-ct}$ the
+corresponding minimum at $\Delta_k'$ is $\ll e^{t-ct}$.
+Choose $c$ large enough, using \eqref{dominates} and
+$C_t\le e^{O(t)}$, to force $H(\Delta_k')\ge 2C_t/u_t$.
+At least $\rho N$ intervals are needed. The endpoint
+gives $F(\Delta_N')\gg e^{mzT}$, or $e^{nzT}$ on the
+dual side.
+
+Sum \eqref{iterate} over at most $2^N$ choices of
+visit indices of size at least $\rho N$. This bounds
+the volume of the union by
+$O(F(\Lambda)4^N u_t^{\rho N}e^{-mzT})$ in the primal
+terminal case. Each tile has volume $e^{-(m+n)T}$
+since $\sum_{ij}\wt_{ij}=m+n$. This proves
+\eqref{boxes}. A tile costs $O(\exp((mnM-m-n)T))$
+ordinary balls at the stated radius, proving
+\eqref{balls}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{esc}]
+The case $\rho=0$ is immediate. For $0<r<\rho$ and
+fixed large $t$, points with $P^+\ge\rho$ satisfy
+the occupation condition with $r$ in place of $\rho$
+for infinitely many $T=Nt$. Rounding time loses only
+$O(1/N)$ of the proportion. By \eqref{balls} the
+$s$-powers of the covering diameters are summable for
+\[
+             s>mn-(r-C\log(1+t)/t)/M.
+\]
+If $P^-\ge\rho$ the occupation condition holds for
+all sufficiently large $N$. Fixing the starting index
+gives the corresponding upper box dimension bound
+since successive radii have constant ratio. Take a
+countable union for packing dimension. Let $t$ tend
+to infinity and $r$ increase to $\rho$.
+\end{proof}
+
+\section{Terminal depth and fixed thresholds}
+\begin{corollary}\label{linear}
+For $z\ge0$, let $V_z$ consist of parameters with
+$\liminf_{s\to\infty} -s^{-1}\log\lambda(\Delta_s(X))\ge z$.
+Then
+\[
+    \dimP (V_z\cap\{P^-\ge\rho\})\le mn-(\rho+mz)/M .
+\]
+The corresponding Hausdorff upper bound uses $P^+$
+with the same $V_z$. In particular for $z>0$ one may
+take $\rho=1$. If the right side is negative the set
+is empty.
+\end{corollary}
+\begin{proof}
+Use \eqref{balls} with every smaller nonnegative
+terminal exponent if $z>0$, then take limits. For
+$z=0$ omit the terminal bound. For negative right side
+the integer covering count is eventually zero.
+\end{proof}
+
+For the standard lattice suppose that for all large
+$Q$ there are $q\ne0$ and $p$ integral with
+$|q_j|\le Q^{b_j}$ and $|p_i+(Xq)_i|\le Q^{-a_i(1+w)}$
+for $w>0$. At $s=(1+\xi)\log Q$ take
+$\xi=a_m w/(a_m+b_n)$. The contracting and expanding
+coordinates are bounded by $Q^{-b_n\xi}$ and
+$Q^{-a_m(w-\xi)}$, respectively. Thus one may use
+\[
+                 z=\frac{a_m b_n w}{a_m+b_n+a_m w}.
+\]
+The same conclusion holds when $w$ is a lower bound
+on the supremum of admissible exponents, by passage
+from below.
+
+There is also a quantitative consequence for remaining
+below a fixed threshold. For all sufficiently small
+$\delta>0$ the set on which $\lambda(\Delta_s(X))\le\delta$
+eventually has packing dimension at most
+\[
+              mn-\frac1M+
+                 O\left(\frac{\log|\log\delta|}{|\log\delta|}\right).
+\]
+Indeed use $t=|\log\delta|/(2c)$ and every occupation
+proportion less than one in the finite-time estimate.
+This argument gives no sharp rate of convergence.
+
+\paragraph{Checks.}
+The program \texttt{drift.py} tests finite examples
+of the covolume and determinant arguments, row integrals
+and covering arithmetic. The file \texttt{MiddleRank.lean}
+checks selected scalar inequalities. The uniform geometric
+estimates, conditioning and limiting arguments require
+independent review. Prepared with OpenAI Codex.
+No priority claim is intended.
+
+\begin{thebibliography}{9}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{kklm}
+S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems
+of linear forms and non-escape of mass in the space of
+lattices}, J. Anal. Math. 133 (2017), 253--277.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{slabs}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0}{Slow divergence and thin slabs for weighted
+singular matrices}, companion draft 28, 30 December 2026.
+\bibitem{yz}
+B. Yang and T. Zhu,
+\href{https://arxiv.org/abs/2609.35009v1}{Hausdorff Dimension
+of Weighted Singular Vectors}, arXiv:2609.35009v1.
+\end{thebibliography}
+\end{document}

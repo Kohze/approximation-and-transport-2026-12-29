@@ -1,0 +1,6 @@
+{
+  "integer_frames": 20000,
+  "gram_tests": 20000,
+  "conditioned_rows": 100000,
+  "cover_tests": 100000
+}

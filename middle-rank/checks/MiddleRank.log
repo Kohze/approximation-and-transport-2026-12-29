@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+e2bbf10759c642dc82cfe49fef146dd8a93e6b9858d55a7050d8868f80adcdfe MiddleRank.lean
+lean -j3 -DwarningAsError=true -o build\MiddleRank.olean MiddleRank.lean
+
+5.8 seconds
+leanchecker -v --fresh MiddleRank
+replaying MiddleRank with --fresh
+
+133.4 seconds
+Kernel replay passed.
