@@ -1,0 +1,919 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Escape spectra of weighted matrices and the distribution of depth}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\XXb}{\overline{\mathcal X}}
+\newcommand{\HHw}{\dim_{\mathrm H}^{\wt}}
+\newcommand{\PPw}{\dim_{\mathrm P}^{\wt}}
+\newcommand{\emp}{\mathcal E}
+\newcommand{\hst}{\mathfrak h}
+
+\title{\vspace{-32pt}Escape spectra of weighted matrices\\and the distribution of depth\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint 34, revision 2\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Let $\Phi(p)$ be the fractional number of largest
+expansion speeds required to reach total $p$. We
+obtain Hausdorff dimension $mn-\Phi(\beta)$ and
+packing dimension $mn-\Phi(\alpha)$ at lower and
+upper escape proportions $\alpha,\beta$, respectively.
+Both values persist on a common recurrent set for
+fixed and moving cusp thresholds. More generally
+we prescribe evolving distributions of logarithmic
+depth exponents under a condition at the changes
+of slope, and arbitrary compact connected families of
+limiting distributions. At fixed escape fraction we
+also characterize the simultaneous time fractions
+above all sublinear growing powers of time with
+logarithmic factors. The proof
+uses the finite history construction for full escape
+with a fractional precision requirement. Rectangular
+volume estimates and a rigidity argument identify
+the statistics of the remaining time.
+\end{abstract}
+
+\section{A piecewise linear spectrum}
+Let $m,n\ge1$, $d=m+n\ge3$. Let the lists $a,b$
+of lengths $m,n$ have positive entries, each list
+of sum one. For a fixed unimodular lattice $\Lambda$
+and $X\in\R^{m\times n}$ use
+\[
+  \Delta_t(X)=g_tu_X\Lambda,\quad
+  g_t=\diag(e^{a_it},e^{-b_jt}),\qquad u_X(p,q)=(p+Xq,q).
+\]
+Put $\wt_{ij}=a_i+b_j$, $w=\min\wt_{ij}$ and $D=\sum\wt_{ij}=d$.
+Order the speeds with multiplicity as
+$s_1\ge\cdots\ge s_{mn}$. For $0\le p\le1$ let
+\[
+  k=\min\{j:\sum_{h\le j}s_h\ge p\},\qquad
+  \Phi(p)=k-1+\frac{p-\sum_{h<k}s_h}{s_k}.
+\]
+Thus $\Phi$ is increasing, piecewise linear and convex.
+For example if both lists equal $(4,3,3)/10$, then
+\[
+  \Phi(p)=\begin{cases}
+     5p/4&0\le p\le4/5,\\
+     1+10(p-4/5)/7&4/5\le p\le1.
+  \end{cases}
+\]
+
+Write $\lambda$ for shortest Euclidean length,
+$h(\Delta)=\max(0,-\log\lambda(\Delta))$ and
+$P^\pm$ for the upper and lower escape proportions
+\[
+   P^\pm(X)=\lim_{B\to\infty}\lim_{T\to\infty}^\pm
+       \frac1T|\{t\in[0,T]:h(\Delta_t(X))>B\}|.
+\]
+Here $+$ uses limsup and $-$ liminf.
+For a measurable $\psi(t)\to\infty$ with $\psi(t)=o(t)$
+let $P^\pm_\psi$ use $B=\psi(t)$ without the outer
+limit. A star on these symbols uses the dual lattice.
+
+\begin{theorem}\label{spectrum}
+For $0\le\al\le\beta\le1$ the ordinary dimensions of
+$\{X:P^-=\al,\ P^+=\beta\}$ are
+\[
+       \dimH=mn-\Phi(\beta),\qquad
+       \dimP=mn-\Phi(\al).
+\]
+The same formulas hold for the moving pair and
+on the common set having the same two proportions
+for all four pairs (fixed and moving, primal and
+dual) for a prescribed $\psi$. They hold even on
+requiring infinitely many visits to one compact set
+chosen in the proof and $h(\Delta_t(X))=o(t)$.
+All statements hold in every nonempty open set.
+\end{theorem}
+
+\section{Prescribed distributions}
+Write $\XX$ for the space of unimodular lattices,
+$\XXb=\XX\cup\{\infty\}$ for its one-point
+compactification and $\mu$ for Haar probability.
+Let
+\[
+ e_t(\Delta)=\min\left(1,\frac{\log(1+h(\Delta))}{\log(2+t)}\right),
+ \quad
+ \emp_T=\frac1T\int_0^T
+   \delta_{(\Delta_t,e_t(\Delta_t),e_t(\Delta_t^*))}\,\dd t
+\]
+on $\XXb\times[0,1]^2$, suppressing $X$. For a
+subprobability $\zeta$ on $[0,1]$ with mass $|\zeta|$
+put
+\[
+  \Theta(\zeta)=(1-|\zeta|)\mu\otimes\delta_{(0,0)}
+                 +\int\delta_{(\infty,y,y)}\,\dd\zeta(y).
+\]
+Take any weakly measurable family of subprobabilities
+$\eta_t$. Put $\bar\eta_T=T^{-1}\int_0^T\eta_t\,\dd t$
+and $p(T)=|\bar\eta_T|$. 
+We give a condition on the mass that uses only the
+actual changes of slope of $\Phi$. Put $A(T)=Tp(T)$,
+$A(0)=0$ and let
+\[
+  \mathcal B=\left\{\sum_{s_i>r}s_i:\ r\in\{s_i\}\right\}
+                         \cap(0,1).
+\]
+For an interval $I=[u,v]$ write $A(I)=A(v)-A(u)$.
+For two intervals write $I\prec J$ if $I$ ends at or
+before the beginning of $J$. Assume that
+\begin{equation}\label{cross}
+ \delta(T):=\frac1T\sup_{\substack{\lambda\in\mathcal B\\
+                    I\prec J,\ I,J\subset[0,T]}}
+   \big(\min\{\lambda |I|-A(I),\,A(J)-\lambda |J|\}\big)_+
+               \longrightarrow0 ,
+\end{equation}
+taking the empty supremum here to be zero. In words, a
+deficit below a slope change and a later excess above
+the same change cannot both be of order $T$.
+
+This includes all profiles if $\Phi$ is linear. More
+generally the instantaneous masses may oscillate arbitrarily
+in the closure of any one interval of linearity. Another
+sufficient condition is
+\begin{equation}\label{slow}
+         \sup_{T\le s\le 2T}|p(s)-p(T)|\to0.
+\end{equation}
+Indeed this gives $A(t)=tp(T)+o(T)$ uniformly on
+$[0,T]$ by finitely many dyadic comparisons on $[cT,T]$
+and then letting $c$ decrease to zero. Neither condition
+restricts how the mass is distributed among the powers.
+
+\begin{theorem}\label{profile}
+Let $\al=\liminf p(T)$, $\beta=\limsup p(T)$.
+The set on which
+\[
+                    \emp_T-\Theta(\bar\eta_T)\to0
+                       \qquad\text{weakly}
+\]
+has the dimensions in Theorem~\ref{spectrum}, including
+with the same recurrence, sublinear depth and locality
+requirements. Alternatively, for any nonempty compact
+connected set $\mathcal C$ of subprobabilities, require
+the limit set of $\emp_T$ to be exactly
+$\Theta(\mathcal C)$. The formulas then hold with
+$\al,\beta$ the minimum and maximum masses in
+$\mathcal C$.
+\end{theorem}
+
+For example, the dimension at a fixed escaped mass
+is unchanged by prescribing a probability distribution
+among depth exponents on the escaping part. The mass
+at $(\infty,0,0)$ is distinct from the mass assigned
+to bounded regions.
+
+\paragraph{Relation to other work.}
+For equal weights see \cite{dfsu}. For weighted
+vectors Mirzadeh \cite[Theorems 1.1 and 1.3,
+Corollary 1.4]{mir} already gives the joint spectra
+at fixed and moving thresholds, including simultaneous
+primal and dual moving tests and the linear form case.
+For weighted matrices see \cite{ag}. The profile
+result of \cite[Theorem 1]{occ} gives ordinary dimensions
+when one weight list is constant and adapted metric
+dimensions for all weights. Here we obtain ordinary
+dimensions when both lists vary, with a condition
+only at actual changes of slope. Section~\ref{many}
+adds simultaneous prescriptions at a whole family
+of moving thresholds. We rely on the construction and covering
+estimates of \cite{all}, and the fixed-measure deviation
+estimate in \cite{occ}, based on \cite{drift,ksw}.
+For both weight lists varying, a linear interpolation
+between the endpoint dimension losses can miss the
+intermediate spectrum. In the example of Section 1
+at $p=4/5$ one has $\Phi(p)=1<p\Phi(1)=36/35$.
+We use fractionally occupied blocks in place of
+alternating whole blocks of full escape and no escape.
+
+\section{Covering inputs}
+Call a box with side lengths $e^{-\wt_{ij}T}$ a
+time-$T$ rectangle, allowing fixed multiplicative
+constants in its sides. On any bounded parameter
+region we use two estimates.
+\begin{enumerate}
+\item For every $v\in[0,1]$ and $\delta>0$ the set which
+spends fraction at least $v$ above a sufficiently high
+fixed depth up to $T$ is covered by at most
+$e^{(D-v+\delta)T}$ time-$T$ rectangles for large
+integer $T$. This is \cite[Appendix A]{all}, or
+\cite[Proposition 8]{drift}. Rounding to the time
+mesh there costs $O(1)$ in time and arbitrarily
+little in the proportion. One may use the dual
+instead, and thresholds tending to infinity give
+the same estimate by discarding a bounded initial
+time and decreasing $v$ slightly.
+\item Fix $0\le v<1$ and a probability $\nu\ne\mu$
+on $\XX$. Some weak neighborhood of
+$(1-v)\nu+v\delta_\infty$ in probabilities on
+$\XXb$ has the following property. Parameters with
+time-$T$ empirical lattice measure in that neighborhood
+are covered by at most $e^{(D-v-\xi)T}$ time-$T$
+rectangles for some $\xi>0$, all large integer $T$.
+This is the finite-time conclusion in the proof of
+\cite[Theorem 2, Section 5]{occ}. The witness conditions
+there consist of strict inequalities on one bounded
+continuous integral, time in a compact set with
+interior mass strictly above the required threshold,
+and time in an open neighborhood of infinity.
+They hold in a common weak neighborhood. The proof
+bounds the volume of meeting tiles separately for each
+of finitely many offsets and then counts those tiles.
+Their side lengths differ from the ones here by fixed
+factors. One may work on a fixed closed parameter
+cube throughout.
+\end{enumerate}
+Time shifts and fixed changes of parameter that occur
+in these estimates do not affect the exponential
+rates. For the second estimate, the initial finitely
+many shifts are harmless by first taking a smaller
+neighborhood.
+
+A time-$T$ count of exponent $D-v$ gives ordinary
+dimension bound $mn-\Phi(v)$ by subdivision at
+radius $e^{-s_kT}$ for the index $k$ at $v$.
+\[
+         D-v+\sum_h(s_k-s_h)_+=(mn-\Phi(v))s_k .
+\]
+An extra saving $\xi$ in the count decreases this
+bound by $\xi/s_k$. Summation over infinitely many
+times gives Hausdorff upper bounds. An eventual
+condition gives packing upper bounds by upper box
+dimension and countable stability. Taking $v$ tending
+to the respective upper and lower proportions proves
+the upper bounds in Theorem~\ref{spectrum}, with
+zero proportions using the ambient bound. The same
+bounds apply in Theorem~\ref{profile}. Indeed continuous
+cutoffs for the neighborhood of infinity give lower
+and upper escape proportions equal to the extremal
+masses, by compactness and the form of $\Theta$.
+
+\section{Blocks with a fractional requirement}
+Order $a_i$ nonincreasingly and $b_j$ nondecreasingly.
+Use $0\le v<1$ and fill the speeds in descending
+order up to total $v$, resolving ties consistently
+with the row order and then descending column indices.
+Write $z_{ij}(v)$ for the amounts and $c_i(v)$ for
+the row sums. Each entry is 1-Lipschitz in $v$, as
+is each row sum. Write $c_i=c_i(v)$ here.
+
+We record the exact modifications of
+\cite[Sections 2--6]{all}. Use groups of consecutive
+blocks of a common large length $L$ and parameter $v$.
+In the notation of that proof take
+$\Gamma=B g_T u_{X_T}\Lambda$ at a block start $T$,
+with the zero-sum tilt
+\begin{equation}\label{tilt}
+   B=\diag(e^{(v a_i-c_i)L},1,\ldots,1).
+\end{equation}
+This map has determinant one. Increments of the center
+have entries $e^{-\wt_{ij}T-(v a_i-c_i)L}Y_{ij}$ with
+$Y$ bounded. On consecutive blocks with fixed $B$ the
+normalized lattice evolves by $g_Lu_Y$. We keep
+$\lambda(\Gamma)\ge\kappa$ at all endpoints, with
+$\kappa>0$ the dimension-only constant from quantitative
+nondivergence in \cite[Section 5]{all}.
+
+Fix an integer $J>n(3+2/w)$. The following properties hold, uniformly over starting
+lattices with this minimum bound, for $L$ sufficiently
+large depending on $v$.
+\begin{enumerate}
+\item On a block, conditional on its past, we sample
+$Y$ by normalized volume on a set of volume
+$\ge e^{-vL-O(\sqrt L)}$.
+\item Omitting at most $J$ final blocks of a group,
+the limit parameter satisfies, for $0\le s\le vL$,
+\begin{equation}\label{active}
+      h(\Delta_{T+s})\ge c\min(s,vL-s)-C .
+\end{equation}
+The same holds for the dual with adjusted constants.
+Both depths are $O(L)$ on the entire block.
+\item In counting the children of a normalized grid
+cell at an ordinary radius $e^{-R}$, the logarithmic
+branching bound on an interior block is
+\begin{equation}\label{branch}
+  \sum_i L\left(\sum_{j:\wt_{ij}T>R}\wt_{ij}-c_i\right)_+
+                                                +O(1).
+\end{equation}
+Omit the first $n$ and last $J$ blocks of each group
+and the threshold blocks $|\wt_{ij}T-R|\le 5(1+L)$
+for any entry. There the trivial $O(L)$ suffices.
+\end{enumerate}
+
+\begin{proof}[Verification]
+Choose $t_{ij}$ by filling each $c_i$ in increasing
+order of speeds within the row. At each step select
+a bounded vector of the normalized lattice with the
+minor property of \cite[Section 3]{all}. Keep the
+$r_i$ equations in row $i$ where $r_i$ is least
+with $\sum_{j\le r_i}\wt_{ij}>c_i$.
+The formal initial rows are restarted in each group.
+The selected lattice vector, the old trial solution
+and the triangular basis are taken in the normalized
+coordinates, where no lower bound for the minimum of
+the unnormalized lattice is needed.
+The row perturbations in \cite[equation (12)]{all}
+have sizes $e^{-t_{ij}L-4\sqrt L}$ in the triangular
+basis there. The change to \eqref{tilt} cancels in
+the ratios of successive coordinate scales within
+the group.
+
+In the matching argument of \cite[Lemma 6]{all}
+the expected gain in the nontrivial injection cases
+is at least $x+(q/p)(1-x)-v/p$, where $p\ge q\ge1$
+are the larger and smaller matching sizes before
+injection and $x\ge0$ is the fixed weight contribution.
+It is at least $(1-v)/p>0$. Thus the exceptional
+wedge does not arise, and no second compactness test
+is needed. Quantitative nondivergence gives the
+endpoint requirement, and the Jacobian gives part 1.
+
+Here is the detail needed at a change of group. The
+normalized tail at the end of the last block must be
+bounded, but it need not solve any remaining equations.
+For an equation introduced at block $k$, denote its
+absolute normalized error on the actual limit by $E_k$,
+as in \cite[Lemma 4]{all}. As long as its release is
+inside the group, the elimination in that proof gives
+\[
+ E_k\le C\big(e^{-c_iL-4\sqrt L}+e^{-P_{i,r_i}L}
+                +e^{-wL}\max_{1\le h<r_i} E_{k+h}\big),
+ \qquad P_{i,r_i}=\sum_{j\le r_i}\wt_{ij}.
+\]
+An empty maximum is zero. At the end we use the
+crude $O(1)$ bound for the unfinished equations.
+Iterate at most $\lceil 2/w\rceil$ times, using the
+crude bound for the last errors. This is valid before
+the discarded $J$ blocks and gives $E_k\ll e^{-c_i L}$
+because $P_{i,r_i}>c_i$ and $c_i\le1$. The physical
+positive errors at relative time $s$ are therefore
+$O(e^{-a_i(vL-s)})$ by \eqref{tilt}. Negative errors
+are $O(e^{-b_1 s})$. This proves \eqref{active}.
+Use transference and Minkowski's second theorem on
+the dual and compactness in the normalized coordinates
+for the upper estimates.
+
+Finally the grid count \cite[Lemma 8]{all} uses
+equations of at most the last $n$ ages, now with
+errors $O(e^{-c_iL})$. The same minor and volume
+estimates apply since \eqref{tilt} is constant through
+the group. This proves \eqref{branch}.
+\end{proof}
+
+\paragraph{Connections.}
+Between successive groups of lengths per block $L,L'$
+insert two unrestricted steps, each of length
+$C_0(L+L')$ with $C_0$ sufficiently large. At the
+middle endpoint use the identity tilt. At the outer
+endpoints use the adjacent tilts. On such a step
+of length $t$ the normalized update is
+$B_{\rm new} B_{\rm old}^{-1}g_tu_Y$.
+Use a bounded parameter ball and require normalized
+compactness at the end. The unrestricted minor test
+of \cite[Section 5]{all} gives exponential gains at
+least $\min(\min a_i,\min b_j)t$ before the tilt
+change and loses at most $O_d(L+L')$ in the logarithm.
+This gives normalized volume bounded below uniformly.
+The ratios of next to previous coordinate widths
+are $O(e^{-wt/2})$ by increasing $C_0$. Thus the
+tail in every center's coordinates stays bounded.
+At the middle endpoint the tilt is the identity and
+the normalized tail is a bounded shear. By compactness
+the middle endpoints give actual compact visits,
+and both depths on the connections are $O(L+L')$.
+Initialization uses an unrestricted step in a
+smaller ball inside the given open set. All increments
+can be kept there by starting sufficiently late.
+
+\section{Choosing the groups}
+First assume \eqref{cross}. Partition a final time interval into
+consecutive windows starting at $x$ of length $W=x/j$.
+Here $j=j(x)$ is a nondecreasing integer tending to
+infinity sufficiently slowly. In particular take
+$j(x)\sup_{T\ge x}\delta(T)\to0$.
+Partition the exponent interval $[0,1]$ into $j$ equal
+bins with representatives $y$. Let $v_0$ be the mass of
+\[
+                        W^{-1}\int_x^{x+W}\eta_t\,\dd t.
+\]
+Choose $v$ within $1/j$ of $v_0$ from
+$\{0,1/j,\ldots,(j-1)/j\}$. Use this same
+$v$ for the whole window. We only need the mass
+on the window itself. We do not replace $v_0$
+by the cumulative mean.
+
+Divide the time of the window in the proportions
+of the bin masses of the displayed measure, normalized
+by $v_0$. When $v_0=0$ use just one arbitrary bin.
+In each bin use a group of blocks, rounding the count
+down, with length per block
+\begin{equation}\label{length}
+             L=\min(x/j^4,\ \max(j^4,x^y)).
+\end{equation}
+One may round the length to an integer. Omit empty
+groups and insert the connecting steps. The total
+rounding, discarded-block and connection lengths
+contributed per window are $O((J+C_0)j x/j^4)=o(W)$,
+charging each half of a connection cost to the group
+whose length defines it. There are arbitrarily many
+blocks in each late window. We can assume in addition
+that $\log j=o(\log x)$, and that all estimates for
+the finite grid of $v$'s at level $j$ apply uniformly
+on these lengths.
+
+For precision about this last choice one may replace
+the lower cutoff $j^4$ in \eqref{length} by a fixed
+$H_j\ge j^4$ large enough for all the estimates at
+level $j$, including tolerance $1/j$ for any
+asymptotic errors. Choose successive starting
+thresholds for $j$ so large that $H_j\le x^{1/j}$
+and $H_j\le x/j^4$, and
+$\sup_{T\ge x}\delta(T)\le j^{-2}$.
+This realizes all the requirements. The actual clock
+differs from the window clock by $o(T)$ cumulatively,
+by summing the errors relative to $W$. Unfinished
+windows have length $o(T)$, and a single connection
+is $o(T)$ as well.
+
+Call the first $vL$ units of each retained block
+active. On the active portion remove strips of
+length at most $L/j$ at both ends, negligible in total.
+By \eqref{active} the remaining depths, primal and
+dual, are between $cL/j-C$ and $CL$. Hence both
+exponents differ from the bin representative by
+$o(1)$ uniformly, and the lattice tends uniformly
+to infinity there. The cumulative active time
+is $Tp(T)+o(T)$ and the active contribution to the
+joint empirical measure differs weakly by $o(1)$
+from
+\[
+                   \int\delta_{(\infty,y,y)}\,\dd\bar\eta_T(y).
+\]
+Indeed each window has this assertion before normalization
+with an error $o(W)$ on each continuous test by uniform
+continuity, and the unmatched terminal time is $o(T)$.
+All paths have $h=o(t)$.
+
+For the moving-threshold assertion keep only the
+mass data, use one group per window, and take
+$L=x/j^4$ with $j$ also slow enough that
+$\sup_{[x/2,2x]}\psi\le x/j^6$. Then the same active
+portions exceed both thresholds. These modifications
+do not assert simultaneous prescription of an arbitrary
+depth-exponent distribution and an unrelated moving
+threshold.
+
+\section{Dimension bounds and the remaining time}
+Let $\sigma$ be the distribution of the limits.
+Uniformly for time-$T$ rectangles $Q$,
+\begin{equation}\label{box}
+           \log\sigma(Q)\le -DT+Tp(T)+o(T).
+\end{equation}
+Indeed use the normalized grids of \cite[Section 6]{all}
+through the last complete block before $T$. Conditional
+on the past a final tile restricts the current increment
+to widths $O(e^{-\wt_{ij}L})$ on regular steps.
+Dividing by the available volume costs $vL+O(\sqrt L)$
+in log mass. Connecting steps may be counted with
+conditional probability one. In converting a final
+rectangle to normalized tiles the change of endpoint,
+the tilt and the last length cost $o(T)$ in the logarithm.
+More explicitly, one can stop at the last grid time
+$T'\le T$, subdivide $Q$ into intersections with at
+most $\exp(O(T-T'+\norm{\log B_{T'}}))$ tiles and
+apply the tail bound relative to each earlier step.
+Here $B_{T'}$ is the tilt at that grid time. All
+consecutive scale ratios contract uniformly. The
+regular lengths tend to infinity and $vL$ sums
+to $Tp(T)+o(T)$, proving \eqref{box}.
+
+Now consider ordinary balls of radius $e^{-R}$ and
+use a final grid at the first time past $R/w$.
+Put $v(t)$ equal to the block value on regular
+steps and zero elsewhere. By \eqref{branch} and
+\eqref{box} in normalized grid form, log mass is
+at most
+\begin{align}
+  &\int_0^{R/w}\left[-D+v(t)+\sum_i
+      \left(\sum_{j:\wt_{ij}t>R}\wt_{ij}
+                             -c_i(v(t))\right)_+\right]\dd t
+                             +o(R) \notag\\
+  &\qquad =-mnR+\sum_{ij}\int_0^{R/\wt_{ij}}
+                            z_{ij}(v(t))\,\dd t+o(R).
+                                                      \label{ordinary}
+\end{align}
+For the equality, the entries with $\wt_{ij}t>R$
+come first in the filling order, so the positive
+part is the sum of $\wt_{ij}-z_{ij}$ over those
+entries of the row. The total connection and discarded
+times are $o(R)$ and any threshold steps are confined
+to $o(R)$-neighborhoods of finitely many times by
+sublinearity of the lengths. Trivial subdivision on
+these steps costs $o(R)$ in the logarithm.
+
+\subsection{The cost at a change of slope}
+Let $F_R(t)=\sum_{s_i t>R}s_i$. By the initial filling
+order the loss added to $-mnR$ in \eqref{ordinary} is
+\[
+             L_R=\int_0^{R/w}(v(t)-F_R(t))_+\,\dd t.
+\]
+Write $V(u)=\int_0^u v(t)\,\dd t$. We have
+$V(u)=A(u)+o(u)$ by the window and clock estimates.
+Consequently $V(u)=A(u)+o(R)$ uniformly for $u\le CR$
+at every fixed $C$. We will use the stronger fact
+that for each $\lambda\in\mathcal B$,
+\begin{equation}\label{ordered}
+ \sup_{0\le u\le CR}
+ \min\left\{\int_0^u(\lambda-v(t))_+\,\dd t,\
+        \int_u^{CR}(v(t)-\lambda)_+\,\dd t\right\}=o(R).
+\end{equation}
+To see this, discard an initial interval of length $cR$
+and a window straddling $u$, and allow the negligible
+clock errors. Each remaining window used in this
+comparison has nominal length at least
+$cR/(2j(2CR))$ and lies in $[0,2CR]$ for large $R$.
+For any fixed $\eps>0$, there cannot be a window with
+$v<\lambda-\eps$ followed by one with
+$v>\lambda+\eps$. The two nominal intervals would
+contradict \eqref{cross} at $2CR$, using the choice
+of $j$ and the rounding error. Hence at least one of
+the integrals is at most $(c+C\eps)R+o(R)$, uniformly
+in $u$. Let $c,\eps$ decrease to zero.
+
+It follows that
+\begin{equation}\label{prefix}
+ L_R=\max_{0\le u\le R/w}
+       \left(A(u)-\sum_i(s_i u-R)_+\right)+o(R).
+\end{equation}
+Indeed first use $V$ instead of $A$.
+The difference between $L_R$ and the signed integral
+up to a cut $u$ is exactly
+\begin{equation}\label{defect}
+ \int_0^u(F_R-v)_+\,\dd t+\int_u^{R/w}(v-F_R)_+\,\dd t.
+\end{equation}
+Choose a cut where the continuous first term and
+second term coincide. If both were of order $R$
+along a subsequence, some constant piece of $F_R$
+before the cut would carry a deficit of order $R$.
+Its value $\lambda$ must be positive and less than
+one, since $F_R$ is nondecreasing and the second term
+is positive. It belongs to $\mathcal B$. The later
+excess is also an excess above $\lambda$, contradicting
+\eqref{ordered}. This proves \eqref{prefix}.
+
+For constant mass $q\in[0,1]$ the maximum with $A(u)=qu$
+is $R\Phi(q)$, by taking $u=R/s_k$ at the filling index
+for $q$. Thus $L_R/R\le\Phi(\beta)+o(1)$ uniformly, since
+$A(u)\le\beta u+o(R)$ on the relevant range.
+
+For packing, take $T$ tending to infinity along
+$p(T)\to\al$. Put $C=2\max_i s_i/w$. We can choose a speed
+$r$ at which
+\[
+ a=\sum_{s_i>r}s_i\le\al\le b=\sum_{s_i\ge r}s_i,
+ \qquad
+ \int_0^T(a-v)_+\,\dd t+
+       \int_T^{CT}(v-b)_+\,\dd t=o(T).
+\]
+When $0<a<\al$, the excess over $a$ on $[T,CT]$ is
+at least $(C-1)(\al-a)T+o(T)$, by the definition
+of the liminf and the choice of $T$. Use \eqref{ordered}
+at $a$ for the first integral. When $\al<b<1$ the
+deficit below $b$ on $[0,T]$ is at least
+$(b-\al)T+o(T)$, giving the second integral in the
+same way. At $a=0$ or $b\ge1$ the corresponding
+integral is zero. At an interior change of slope
+$\al$ there are two adjacent choices, one with
+$a=\al$ and one with $b=\al$. Use \eqref{ordered}
+at $\al$ and choose the one with smaller outstanding
+integral at each $T$. This proves the claim, including
+ties among the speeds.
+
+Set $R=rT$. Up to $T$ the capacity $F_R$ is at most
+$a$, and after $T$ it is at least $b$. Thus
+\eqref{defect} at $T$ is $o(R)$ and
+$L_R/R=\Phi(\al)+o(1)$ on these scales.
+On every full measure subset the uniform ball bounds
+now give the desired Hausdorff dimension from below
+by mass distribution. Along the selected scales
+every subset of positive outer measure has at least
+the required upper box dimension, giving the packing
+bound by the countable-cover characterization.
+
+\paragraph{Why the ordering matters.}
+For the weights in Section 1 take $R=56$. The capacity
+is zero through time 70 and $4/5$ from 70 to 80.
+With $v=0$ through time 75 and $v=1$ thereafter,
+$L_R=1$ but every signed prefix is nonpositive.
+The same discrepancy scales linearly under dilation
+of the schedule and $R$. Thus the step from the
+positive part to the best signed prefix needs an
+argument. This example concerns that step alone.
+
+\paragraph{Identifying all the mass.}
+Take any joint accumulation point of $p(T)$ and
+the empirical lattice measure of a path. Write
+the first coordinate as $v$ and the escaped mass as
+$u$. The active intervals give $u\ge v$ by compact
+cutoffs. For almost every path equality holds and
+the finite part is $(1-v)\mu$. Here are details
+that also address the uncountable set of candidate
+accumulation points.
+
+If $u>v$, choose a fixed high threshold and an
+occupation fraction strictly between the two,
+with small slack. The first covering estimate of
+Section 3 applies on a weak neighborhood of the
+lattice measure since the open neighborhood of
+infinity above that threshold has mass at least $u$.
+If $u=v<1$ but the finite part differs from
+$(1-v)\mu$, use the second estimate. In both cases
+the exponent in the count is $\le D-v-\xi$ for
+some $\xi>0$. Restrict the $p(T)$ coordinate to
+within $\xi/3$ of $v$. By \eqref{box} the probability
+of such a joint observation is exponentially small
+in integer $T$ and thus summable. Use a countable
+subcover of the unwanted pairs in this second
+countable product space and Borel--Cantelli.
+Any accumulation point can be detected along integer
+times by boundedness of the test functions and the
+running mean formula. This proves the assertion.
+
+Consequently after the active portions have been
+removed, the remaining empirical measures are
+asymptotically tight on $\XX$ and differ weakly
+from $(1-p(T))\mu$ by $o(1)$, with normalization
+still by $T$. On a compact set both exponents tend
+to zero uniformly and the growing thresholds are
+eventually missed. This proves the assertion for
+the prescribed distributions, and for the moving
+version gives all four required pairs with proportions
+the lower and upper limits of $p(T)$.
+
+\paragraph{Choosing limits.}
+Select a sequence $\zeta_k$ in $\mathcal C$ with
+successive bounded Lipschitz distances tending to
+zero and accumulation set $\mathcal C$. Visit a
+finite $1/j$-net by chains of step at most $1/j$
+at each stage $j$, using connectedness. Such chains
+exist since the equivalence classes of chain
+connectivity at any fixed positive tolerance
+are relatively open and closed. Repeat endpoints
+if needed. Set $\eta_t=\zeta_k$ on
+$[T_{k-1},T_k)$ with $T_{k-1}/T_k\to0$.
+Then $\bar\eta_{T_k}$ approaches $\zeta_k$ in distance.
+Between the endpoints the average is a convex
+combination of the preceding average and $\zeta_k$,
+hence stays uniformly close to $\zeta_k$. This
+proves \eqref{slow} and realizes the required
+limit set. For the moving version choose
+$\mathcal C=\{u\delta_0:\al\le u\le\beta\}$ and
+use only the masses. This completes both proofs.
+
+\section{Simultaneous moving thresholds}\label{many}
+The freedom to choose block lengths gives a simultaneous
+statement even when individual thresholds carry atoms
+in the distribution of exponents.
+
+Let a finite or countable ordered family $\psi_i$ of
+positive measurable functions satisfy
+\begin{equation}\label{separated}
+ \sup_{x/2\le t\le2x}\psi_i(t)
+       =o\left(\inf_{x/2\le t\le2x}\psi_j(t)\right)
+                   \quad(i<j),
+\end{equation}
+including comparison with the constant one below
+the family and the function $t$ above it. For each
+index let $Q_i(T)$ be the time fraction through $T$
+on which $h(\Delta_t)>\psi_i(t)$. Use $Q_i^*(T)$
+for dual depth. For a measurable lattice test $f$
+write $\nu_T(f)=T^{-1}\int_0^T f(\Delta_t)\,\dd t$.
+
+\begin{theorem}\label{chain}
+Let $\rho(t)\in[0,1]$ be measurable with primitive $A$
+as in \eqref{cross}, satisfying that condition. Write
+$p(T)=A(T)/T$ and use its liminf and limsup for
+$\al,\beta$. Prescribe any measurable rates
+$0\le q_i(t)\le \rho(t)$ nonincreasing in the index.
+The set where, for every $i$ and every $f\in C_c(\XX)$,
+\[
+ \begin{split}
+ \nu_T(f)&=(1-p(T))\mu(f)+o(1),\\
+ Q_i(T),\ Q_i^*(T)&=\frac1T\int_0^Tq_i(t)\,\dd t+o(1)
+ \end{split}
+\]
+has Hausdorff and packing dimensions $mn-\Phi(\beta)$
+and $mn-\Phi(\al)$, respectively, with the same
+locality, recurrence and sublinear depth options.
+\end{theorem}
+
+\begin{proof}
+The first line already fixes the lower and upper
+escape fractions by compact cutoffs. For the lower
+bound use the same windows with $v_0$ the average of
+$\rho$ and the same rounding to $v$. At stage $j$ order
+the first $j$ members of an enumeration, or the whole
+finite family if shorter. For $k$ members use the $k+1$
+successive differences in the list of window averages
+of $\rho$, the $q_i$ in that order, and zero, as the bin
+masses. Use their normalized proportions for the groups
+as before. On the active portion of a group for the
+$l$th gap, numbered from zero, arrange that exactly
+the lowest $l$ thresholds are exceeded, on both sides,
+apart from the discarded strips.
+
+Indeed take $L$ between $H_j$ and $x/j^4$ so that
+the supremum of the highest required threshold on
+$[x/2,2x]$ is $o(L/j)$, and $L$ is little-oh of the
+infimum of the next threshold there. Omit a condition
+when its threshold is absent. For each fixed stage,
+the ratio of the smaller of $x/j^4$ and the upper
+constraint to the larger of $H_j$ and the lower
+constraint tends to infinity by \eqref{separated}.
+Choose the geometric mean of these two bounds, rounded
+to an integer, and delay the stage so the two ratios
+to the ends are at least $j^2$ in the appropriate
+directions. The actual clock stays in $[x/2,2x]$
+throughout the window for large $x$. The depth bounds
+after removing the strips prove the assertion.
+Rounding changes each required time fraction by
+$o(1)$, including when $v_0=0$.
+
+All mass and branching estimates only used the common
+$v$ and the length cutoffs. The identification of the
+remaining time used only escape on active portions
+and the rectangular mass estimate. In particular it
+makes the contribution to each fixed $Q_i,Q_i^*$
+from the remainder negligible by tightness.
+This proves all the conditions on one full measure
+subset and gives the lower dimensions.
+\end{proof}
+
+\begin{corollary}\label{powers}
+Order the pairs
+\[
+ \mathcal A=((0,1)\times\R)\ \cup\
+      (\{0\}\times(0,\infty))\ \cup\
+      (\{1\}\times(-\infty,0))
+\]
+lexicographically. At a fixed escape fraction $p$,
+a function $q$ is realized as the simultaneous limiting
+time fractions for all thresholds $t^r(\log t)^s$,
+$(r,s)\in\mathcal A$, for both depths, exactly when
+$q$ is nonincreasing with values in $[0,p]$.
+Both dimensions are $mn-\Phi(p)$, with the same options
+as in Theorem~\ref{chain}.
+\end{corollary}
+
+\begin{proof}
+Only times $t\ge2$ matter. Eventual ordering and the
+escape fraction give necessity, using transference
+for the fixed-threshold dual escape fraction.
+Only countably many first coordinates $r$ can have a
+nonconstant fibre, since the nonempty open intervals
+between their extreme values of $q$ are disjoint.
+Take those first coordinates, the endpoints and a
+countable dense set of powers including all discontinuities
+of $r\mapsto q(r,0)$ in the interior. On each chosen
+fibre take a countable dense set of second coordinates
+and include all jumps of the restriction there. Apply
+Theorem~\ref{chain} with constant rates on this countable
+family, which satisfies \eqref{separated}. On chosen
+fibres use monotonicity and continuity off the jumps.
+On every other fibre squeeze between nearby chosen
+powers. These are deterministic implications on the
+same set of paths, without taking an uncountable
+intersection of full measure sets.
+\end{proof}
+
+For example, at one specified $0<r<1$, any decreasing
+function of $s$ with values in $[0,p]$ is allowed, with
+constant values $p$ and zero on the fibres strictly
+below and above $r$. In this case the escaping part
+has depth exponent $r$ on both sides in the limiting
+distribution. Indeed outside any fixed neighbourhood
+of $r$ the escaping fraction is zero by the bounds
+at nearby powers and tightness of the remainder.
+Thus the exponent distribution alone loses information
+that these simultaneous limits recover.
+
+\paragraph{Checks and limitations.}
+The numerical and exact arithmetic tests in
+\texttt{spectrum.py} check finite allocations,
+branch counts and finite window schedules.
+\texttt{EscapeSpectrum.lean} checks selected scalar
+estimates. The files \texttt{SpeedBand.lean} and
+\texttt{FirstDeficit.lean} check the finite sum cutoff
+identity and the estimate with a first deficit cut.
+The geometric reasoning, references to
+other drafts and limiting arguments need independent
+review. Priority is
+unverified.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+OpenAI Codex also helped review and revise the arguments in this version.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{ksw}
+D. Kleinbock, R. Shi and B. Weiss,
+\href{https://arxiv.org/abs/1505.06717}{Pointwise
+equidistribution with an error rate and with respect
+to unbounded functions}, arXiv:1505.06717.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{drift}
+\href{https://doi.org/10.5281/zenodo.25806979}{Escape of mass for weighted matrices by a
+middle-rank height estimate}, companion draft 29,
+30 December 2026.
+\bibitem{occ}
+\href{https://doi.org/10.5281/zenodo.25806999}{Cusp occupation and rigidity for weighted
+matrix trajectories}, draft 30, 30 December 2026.
+\bibitem{all}
+\href{https://doi.org/10.5281/zenodo.25807011}{The Hausdorff and packing dimensions of weighted
+singular matrices}, draft 33, 30 December 2026.
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\end{thebibliography}
+\end{document}

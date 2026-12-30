@@ -1,0 +1,1292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Equilibrium states and the K-property for badly approximable systems}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ddim}{\mathfrak d}
+\newcommand{\Safe}{\mathcal Y}
+
+\newcommand{\Surf}{\sigma}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\JH}{\mathfrak H}
+\newcommand{\proj}{\operatorname{pr}}
+
+\newcommand{\Prod}{\mathcal X}
+\newcommand{\amp}{\operatorname{osc}}
+\newcommand{\HP}{\mathfrak p}
+\newcommand{\Avg}{\mathcal A}
+\newcommand{\normal}{\mathcal W}
+\newcommand{\costM}{\mathfrak C}
+\newcommand{\entry}{\mathcal V}
+
+\title{\vspace{-32pt}Equilibrium states and the K-property\\for badly approximable systems\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint 60, revision 2\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Impose a small positive lower bound on the approximation
+product of every nonzero vector of a lattice. We propose
+that the time-one map of the diagonal flow on this compact
+invariant set has a unique measure of maximal entropy
+and that this measure has completely positive entropy.
+We also estimate the pressure loss and the probability
+of violating an additional directional constraint.
+The proof treats small-oscillation H\"older potentials
+on finite products, including interactions between
+different lattices. It uses a volume comparison that
+transfers the weight of an orbit family from an upper
+covering estimate to a lower estimate for joining that
+family to a prescribed past. Long connections are
+allowed because their multiplicity pays most of their
+pressure cost. The argument relies on several earlier
+research drafts.
+\end{abstract}
+
+\section{Statement}
+Let $m,n\ge1$, $D=m+n$, $N=mn$ and
+$\cL=\slg_D(\R)/\slg_D(\Z)$. Equip this space of
+unimodular lattices with the quotient metric from a
+right invariant Riemannian metric on the group. Put
+\[
+ a_t=\diag(e^{nt}I_m,e^{-mt}I_n),\qquad F=a_1,
+ \qquad \Theta=\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}.
+\]
+Use Euclidean lengths and the quotient spherical
+metrics on the direction spaces. Fix $0<\delta<1$,
+$M>0$ and use functions $g$ on $\Theta$ with
+$\delta\le g\le1$ and Lipschitz constant at most $M$.
+Define $K_g(r)$ by requiring for every nonzero
+$(w,z)$ in the lattice that both components are nonzero and
+\[
+             |w|^m|z|^n\ge r^D g([w],[z]).
+\]
+Take $p\ge1$ copies, allowing different shapes and
+thresholds. Use the maximum metric and write
+\[
+            X=\prod_{j=1}^p K_{g_j}(r_j).
+\]
+Use $F$ also for the simultaneous map on $X$. For a
+continuous $\phi$ on $X$ put
+$P_X(\phi)=\sup_\mu(h_\mu(F)+\int\phi\,\dd\mu)$ over
+invariant probabilities. A maximizer is an equilibrium
+state.
+
+
+\begin{theorem}\label{main}
+Fix $0<\alpha\le1$. There are $r_*>0$ and $\beta_*>0$
+depending only on $m,n,p,\delta,M,\alpha$ such that
+for $0<r_j<r_*$ and every $\alpha$-H\"older $\phi$
+with $\amp\phi<\beta_*$, the equilibrium state
+exists, is unique and has the K-property.
+\end{theorem}
+
+Here $\amp\phi=\max\phi-\min\phi$. The H\"older
+constant can be arbitrarily large. By the K-property
+we mean that every nontrivial measurable factor has
+positive entropy. In particular we obtain mixing of all
+orders. For the zero potential the unique maximal
+entropy measure is also invariant under the flow, since
+its translates are again maximizing. The result covers
+arbitrary pairs of norms by taking $g$ proportional
+to the reciprocal of the product of their powers
+on the Euclidean unit spheres and rescaling $r$.
+For general potentials the time-one map is essential
+to the formulation.
+
+\paragraph{Strategy.}
+The argument for uniqueness by varying the place of
+a transition between two empirical behaviours is
+related to Pavlov's proof for non-uniform specification
+\cite{pav}. Here motion along the flow alone rules out
+expansivity on the nonempty survivor. We establish no
+general specification hypothesis. The transitions
+used below take a large multiple of the logarithm of
+the data length. One needs enough distinct transitions
+that the remaining loss is a small fraction of that
+logarithm. The main work is to obtain a lower bound
+for the total weight of the joinable pieces of each
+candidate equilibrium state. We apply the argument
+also on a square and use the relative product idea
+of Ledrappier \cite{led}. For the product criterion
+and a related approach to flows see Call and Thompson
+\cite[Theorem 2.5]{call}. The new dynamical input
+needed here is the weighted orbit count for this
+nonexpansive system, including the square with its
+interaction terms.
+
+\paragraph{Dependencies.}
+We specify below the uses of the proposed compact
+connection theorem \cite{con}, the high entropy
+estimates in \cite{cont,norm,strict}, the entrance
+estimates of \cite{power} and the conditional covers
+of \cite{angular}. These are companion research drafts.
+Our result is contingent on their proofs. The quantitative
+application in Section~\ref{response} also uses the marker
+volume bound in \cite[Lemma 8]{angular}. No assumption
+of uniqueness on any factor is used.
+
+
+\section{Geometry, pressure and parameters}
+Write $\Haar$ for product Haar probability on $\cL^p$.
+For a single coordinate let $\lambda_g$ denote the minimum
+over nonzero lattice vectors of
+\[
+ G_g(w,z)=\max\left(|w|,|z|,
+                (|w|^m|z|^n/g([w],[z]))^{1/D}\right)
+\]
+with zero last term on the axes. This is a Lipschitz
+height comparable to Euclidean length on vectors, uniformly
+since the last term can dominate only away from the
+axes in direction. Balancing the components shows that
+$K_g(r)$ is given by $\lambda_g(a_t x)\ge r$ for all
+real $t$. Allowing only $t\ge0$ defines $K_g^+(r)$.
+Both sets are compact by Mahler's criterion.
+Write $X^+$ for the product of the forward sets.
+Every invariant probability on $X^+$ is supported on
+$X=\bigcap_{i\ge0}F^i X^+$.
+
+Subtract $\max\phi$ and write $-\beta\le\phi\le0$.
+Extend to the ambient product with the same range and
+H\"older constant, by the Lipschitz extension formula
+for the metric raised to $\alpha$ followed by truncation.
+Set
+\[
+   S_l\phi=\sum_{i=0}^{l-1}\phi\circ F^i,\qquad
+   A=pDN,\qquad P=P_X(\phi),\qquad \Delta=A-P.
+\]
+By the variational principle the pressure on $X^+$
+also equals $P$. The number $\Delta$ is nonnegative
+and can be made arbitrarily small by reducing $r_*$
+and $\beta_*$. Indeed the single-coordinate entropies
+are at most $DN$ and tend uniformly to $DN$ as $r\to0$
+by \cite[Proposition 6]{norm} and comparison with
+the constant shape. Product entropies add.
+
+
+Equilibrium states exist. On $X$ each sufficiently
+small Bowen ball of length $l$ can be covered at
+any smaller scale by a bounded number of Bowen balls
+of length $l$, independently of $l$. Indeed the unique
+small group displacement tracks by conjugation through
+the observations, by uniform injectivity and bounded
+one-step distortion on the compact set. In coordinates
+$U_Y h S_Z$, upper unipotent, block diagonal of total
+determinant one and lower unipotent, the coordinates
+are scaled by $e^{Di},1,e^{-Di}$ at time $i$. Grid
+the three coordinates at the finer scale multiplied by
+$e^{-D(l-1)},1,1$ respectively, with a fixed small
+factor. The ranges have these same length factors.
+Do this in every coordinate. Thus a partition of
+sufficiently small mesh computes the entropy of every
+invariant probability. For instance, for an ergodic
+measure this follows by covering typical partition
+names from Shannon--McMillan--Breiman at every finer
+scale and applying Brin--Katok \cite{bk}. Then use
+ergodic decomposition. At a given probability take the
+partition with null boundaries to obtain upper
+semicontinuity by finite name entropies. The maximizing
+set is compact and its ergodic components maximize
+almost surely.
+
+Fix constants
+\[
+  \gamma=D\alpha/4,\qquad 0<\eta<\gamma/1000,\qquad
+  \rho=e^{-Dk},\qquad L=\lfloor e^{\gamma k}\rfloor.
+\]
+We take integers $k\to\infty$ after fixing the thresholds
+and potential. Connection and entrance times will be
+$T=Bk$ and $T'=B'k$ respectively with fixed positive
+integers $B,B'$ depending only on the block sizes.
+Require
+\begin{equation}\label{small}
+       (1+2B+2B')(\Delta+\beta)<\eta .
+\end{equation}
+All other smallness requirements on $r_*$ and $\beta_*$
+below are independent of the H\"older constant and the
+ratios of the $r_j$. Multiplicative constants in
+counts, bounded errors and the minimum $k$ can depend
+on the individual $r_j$ and the potential.
+For lengths $l\le4L$ an orbit perturbation at times
+$0\le i<l$ of size
+\begin{equation}\label{shadow}
+             O(\rho+e^{-Di}+e^{-D(l-i)})
+\end{equation}
+changes $S_l\phi$ by $O(1)$, by the two geometric sums
+and $L\rho^\alpha\le1$.
+
+
+\section{Endpoint tests and conditional counts}
+In coordinate $j$ write
+\[
+ d_i^j(x)=\min_{0\le t\le1}
+           \lambda_{g_j}(a_{i+t}x_j)/r_j-1 .
+\]
+An initial endpoint $x$ is usable when all $x_j$ are
+in a fixed relatively compact open $Q$ and
+$d_i^j(x)>e^{-Di}$ for $K_0\le i\le k$ in all
+coordinates. For a terminal endpoint use $d_{-i-1}^j$
+in place of $d_i^j$. A segment is clear if
+$d_i^j>\rho$ throughout its indices and coordinates.
+
+Here is the covering convention. Use finitely many
+product boxes with coordinates $P_0 U_Y x_0$, where
+$P_0$ is block lower triangular in each factor.
+Subdivide $P_0$ once at mesh $a_0\rho$ with small fixed
+$a_0$. A conditional cover at time $i\ge k$ starts in
+one such cell with the expanding parameters in a ball
+of radius $e^{-Di}$. A length $l$ step covers the
+remaining parameters by balls of radius $e^{-D(i+l)}$,
+retaining the cell and any restrictions imposed.
+We allow labelled subsets within balls. Count each
+with weight
+\[
+            \sup\exp(S_l\phi(F^i x)-lP)
+\]
+over its retained points. Uniform upper bounds on these
+normalized costs multiply under successive steps and
+add under unions. Ambient cost is at most $C e^{\Delta l}$
+by Euclidean subdivision. After the last step a fixed
+subdivision gives arbitrarily fine Bowen diameter for
+the entire orbit, refining the initial mesh also if
+needed. The latter refinement can instead be applied
+at the end since conjugation does not magnify triangular
+errors. These one-time costs can depend on $k$ and the
+chosen radius.
+
+
+\begin{lemma}\label{tails}
+One can fix $Q,K_0$ and take $r_*,\beta_*$ sufficiently
+small so that the following hold for large $k$.
+\begin{enumerate}
+\item Under each ergodic equilibrium state the probability
+of failure of either given endpoint test is below $1/20$.
+\item A run of $t$ unusable starts or $t$ unusable ends
+has conditional cost at most
+$C\exp(\eta k-\tau t)$ for some fixed $\tau>0$.
+Here end tests for a time interval are made at its
+right endpoints.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We detail how to vary the exceptional proportion in
+\cite[Lemma 2]{strict}. Put $b=1/(20p)$. Choose the same $Q,K_0$
+large enough for the following proof at both $b$ and
+$b/2$.
+In one coordinate the separated count for length $t$
+with at least $bt$ failures has bound
+\begin{equation}\label{few}
+       C\exp(C_* k+(DN-\tau_0)t)
+\end{equation}
+for fixed $\tau_0>0$ and $C_*$ independent of the lower
+threshold. Use a fixed sufficiently small Bowen scale
+for the individual compact survivor. If at least $bt/2$
+observations are outside $Q$, the entropy argument
+there using \cite[Theorem 1.3]{kklm} gives a gap
+at least $bN/4$ in the limiting rate by taking $Q$
+large. Namely the averaged uniform distributions on
+separated sets have invariant limits giving $Q$ mass
+at most $1-b/2$. Small partitions with null boundaries
+bound the growth rate by the entropy of such a limit.
+Take the error in that escape estimate below $bN/4$.
+
+Otherwise at least $bt/2$ observations have a witness
+at depth $u\in[K_0,k]$. Select disjoint intervals of
+length $2u$ starting at these observations in decreasing
+length order. Their triples cover the union, so
+$\sum u\ge bt/12$. The calculation of
+\cite[Lemma 2]{strict} saves $Du$ in log count per
+second half by a radial layer estimate in one
+expanding column. The layer has relative thickness
+$O(e^{-Du})$ and the number of candidate vectors is
+uniform by packing at scale $r_j$. The cost for all
+interval positions and constant factors is
+$O((t+2k)\log K_0/K_0)+O(1)$ in the logarithm by
+listing endpoints. The initial triangular subdivision
+and time extension by $2k$ cost at most $C_*k+O(1)$.
+Choose $K_0$ large and then $\tau_0$ small to obtain
+\eqref{few}. The end version uses time reversal.
+Only the prefactor in \eqref{few} needs to depend
+on the individual radius.
+
+
+For an ergodic equilibrium state every marginal is
+ergodic with entropy at least $DN-\Delta$ by
+subadditivity and $\phi\le0$. If failure probability
+in one coordinate were at least $b$, apply \eqref{few}
+with $b/2$ instead throughout and use the ergodic theorem
+and Brin--Katok. The finer scale covering observation
+of Section 2 makes the rate bound valid for entropy.
+Take $\Delta$ below the resulting gap. Summing over
+coordinates proves the first assertion.
+
+In a run of failures one coordinate has at least $t/p$
+failures. Use \eqref{few} in that coordinate, and
+ambient counts in the others. A separated bound at fixed
+small scale gives a conditional count up to a constant
+as in \cite[Section 4]{power}. In detail, subdivide the
+rescaled initial expanding ball a bounded number of
+times so that initial displacements are in the tracking
+range. If two retained points are Bowen close, tracking
+of their relative group element and boundedness of
+the triangular factors force their expanding parameters
+to be within $C e^{-D(i+t)}$ at the original scale.
+Thus a spanning cover gives the claimed count.
+Interpolate with ambient counts, raising the improved
+bound to a power $0<\theta<1$ with $\theta C_*<\eta$
+and the ambient bound to $1-\theta$. After normalization
+the exponent in $t$ is $\Delta-\theta\tau_0$.
+Take $\Delta<\theta\tau_0/2$.
+\end{proof}
+
+
+\section{Transferring the weight of an orbit family}
+Fix $1\le l\le4L$. Let $\mathcal C\subset X$ consist
+of starts of clear length $l$ segments with usable
+endpoints, with arbitrary further restrictions.
+Split into $\mathcal C_u$ according to
+$u\le S_l\phi<u+1$ for integers $u$. Put
+\begin{align*}
+ Y_u&=\{P' U_E y:\ y\in\overline{\mathcal C_u},\
+       \|P'-I\|\le a_1\rho,\quad |E|\le a_1 e^{-Dl}\},\\
+ V(\mathcal C)&=e^{\Delta l}\sum_{u}e^u\Haar(Y_u).
+\end{align*}
+Here $P'$ is lower triangular in blocks in each
+coordinate and all size bounds are coordinatewise.
+Choose $a_1$ small and $a_0$ smaller. By the clearance
+calculation in \cite[Section 2.3]{angular} all
+$y'\in Y_u$ have the following property.
+Under any perturbations
+\begin{equation}\label{tube}
+ U_{e^{-D(l-t)}V}\,h S_{e^{-Dt}Z}\,a_t y',
+ \qquad |V|\le2c,\quad |Z|\le c,\quad
+              \|h-I\|\le c\rho,\qquad 0\le t\le l ,
+\end{equation}
+the height constraints still hold. Here $c>0$ is
+sufficiently small, $h$ is block diagonal, and $a_t$
+acts in all coordinates.
+Indeed each coordinate has relative margin at index
+$i$ at least $\max(\rho,e^{-Di},e^{-D(l-1-i)})$
+before enlargement, using compactness within $K_0$
+steps of an endpoint and small $r_*$. The loss is at
+most a fixed multiple of $a_1+c$ times that margin.
+Both enlargements together satisfy \eqref{shadow}
+relative to an original segment in the closure, so
+the perturbed sum lies in $[u-C,u+C]$. Endpoints
+belong to a fixed compact set independent of all $r_j$.
+
+
+\begin{lemma}\label{transfer}
+For large $k$ the following statements hold.
+\begin{enumerate}
+\item The conditional cost of $T'$ unrestricted steps
+followed by a length $l$ member of $\mathcal C$ is at
+most $C e^{\Delta T'}V(\mathcal C)$.
+\item Starting at any point in a fixed compact
+neighbourhood of the endpoint set, there is a finite
+collection of choices of expanding parameter giving
+a connection of duration $T$ followed by a segment
+as in \eqref{tube}. Their total normalized weight
+is at least $C^{-1}e^{-2\eta k}V(\mathcal C)$.
+The weights are lower bounds valid for every
+continuation using these rules. Choices at a given
+length are separated at a fixed positive Bowen scale,
+also after continuation. All resulting infinite orbits
+are in $X^+$.
+\item $V(\mathcal C)\le C e^{2\eta k}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The size $T'$ in part 1 matters. At zero entrance
+time a whole expanding disk in an injective chart
+can sit in a target of arbitrarily small ambient
+volume, by shrinking the transverse thickness.
+For part 1 use the packing step of
+\cite[Lemma 5]{power} as stated in
+\cite[Section 2.2]{angular}. The number of children
+for a bin is at most
+\[
+                        C e^{A(T'+l)}\Haar(Y_u).
+\]
+To see this also for a joint restriction, take
+separated successful expanding parameters at the
+final mesh and thicken by a small multiple of that
+mesh. At entrance, after replacing the initial triangular
+part by the diagonal blocks of the cell representative,
+every point in these balls still lands in $Y_u$ even
+after an additional triangular change of size $c_1\rho$.
+This is the single-coordinate factorization there in
+each coordinate. The triangular error is bounded by
+$O(a_0\rho+e^{-D(i+T')})$, and the expanding error
+by a small multiple of $e^{-Dl}$.
+
+
+All targets used here are compact, as specified
+before \cite[Lemma 4]{power}. See also \cite{note}
+for the measurable-target qualification.
+In rescaled coordinates the balls have radius comparable
+to $e^{-D(T'+l)}$. Their total volume is at most
+$C\Haar(Y_u)$ by \cite[Lemma 4]{power} applied in
+successive coordinates. More explicitly, on compact
+sets let $E_j Y$ consist of points staying in $Y$
+under every such triangular change in coordinate $j$.
+These operations commute, preserve compactness here
+and the balls map into $E_1\cdots E_pY_u$.
+Integrating the first parameter with the others held
+fixed gives at most a constant times the Haar measure
+of the corresponding section of $E_2\cdots E_pY_u$.
+Interchange integrals and continue. The rescaled
+parameter domain is enlarged to a product of fixed
+balls. Its plaque centres stay in a compact set
+since we started in a ball meeting the retained set.
+This proves the count. The normalized weight per
+child is at most $e^{u+1-P(T'+l)}$ since $\phi\le0$.
+Summing gives part 1.
+
+For part 2 use the proof of \cite[Lemma 3]{power}.
+For each target $y'\in Y_u$ and current point $x$
+there are at least
+\[
+           C^{-1}\rho^{pd}\exp(AT-\eta k),\qquad
+                   d=m^2+n^2-1 ,
+\]
+choices of $W$ separated by a fixed multiple of
+$e^{-DT}$ such that $a_T U_W x=h S_Z y'$ as in
+\eqref{tube}, with $|W|<c/4$, in a fixed compact
+connection region. This is the product of the
+individual counts of \cite[Theorem 7]{con} with
+loss per time below $\eta/(pB)$. Choose $B$ first
+so the required central accuracy is available.
+Use a fixed small radius for $W$ in the injectivity
+range at the current points. The compact set of
+current points includes $h S_{e^{-Dl}Z}F^l y'$,
+by boundedness at endpoints. The connections, even
+with the later shifts, obey all height constraints
+by taking $r_*$ small after fixing this region.
+
+
+Partition the $W$ range into cubes of side
+$e^{-D(T+l)}$. For each cube with centre $W_0$ all
+its targets lie in a tube
+\[
+   S_{-Z}h^{-1} U_{E'} a_T U_{W_0}x,\qquad
+                  |E'|\le C e^{-Dl}.
+\]
+It has volume at most $C\rho^{pd} e^{-Al}$ by group
+coordinates. Each target occurs in at least a constant
+times the indicated number of choices in distinct
+cubes. Integrate the indicators of these containing
+tubes for occupied cubes in a bin over $Y_u$. This
+gives at least $C^{-1}e^{A(T+l)-\eta k}\Haar(Y_u)$
+occupied cubes for that bin.
+
+To combine bins, the path from $W_0$ during its data
+segment differs from every assigned original segment
+by \eqref{shadow}. Therefore $S_l\phi$ on that path
+lies within $O(1)$ of each associated $u$. This also
+holds for each neighbouring cube within any fixed
+multiple of the mesh, by the terminal exponential in
+\eqref{shadow}. There are boundedly many bins per cube.
+Choose one actual pair per occupied cube with maximal
+$e^u$ and retain a residue class of cube indices in each
+dimension giving separation at least $10c e^{-D(T+l)}$
+and keeping a fixed fraction of total weight, by taking
+the best joint class. A retained choice contributes at
+least
+\[
+                e^{u-C-\beta T-P(T+l)} .
+\]
+Summation and \eqref{small} give the asserted bound.
+
+All later shifts pulled back to a data endpoint sum to
+at most $2c$ by geometric decay. Thus the height and
+weight estimates persist. At a first differing choice
+of equal length the initial translations at that node
+still differ by at least $5c e^{-D(T+l)}$. Compact
+tracking gives separation at a fixed scale since
+conjugation expands them by $e^{D(T+l)}$ at the end.
+Decreasing the scale by a fixed factor moves an end
+observation to the previous time. The scale may depend
+on the thresholds.
+
+
+Finally repeat a fixed family arbitrarily often.
+A uniform lower bound greater than one on the
+normalized weight at each node would give pressure
+strictly above $P$ on $X^+$ by separated sets, taking
+one infinite continuation per finite word.
+This proves part 3.
+\end{proof}
+
+\section{An upper estimate uniform over the past}
+
+\begin{lemma}\label{ordinary}
+For $k$ large and length $n\le4L$ an unrestricted
+step on $X$ has conditional cost at most $e^{10\eta k}$.
+\end{lemma}
+\begin{proof}
+First suppose the whole step is clear. Use the first
+usable start at or after $T'$ within the step and the
+last usable end strictly after that start as in
+\cite[Lemma 5]{angular}. Write $i$ for the prefix
+length, $l$ for the middle length and $v$ for the
+suffix length. Use $i=n$ if there is no such start and
+$l=0$ if there is no such middle. For $n<T'$ use ambient
+cost. Otherwise the final $T'$ times of the prefix
+plus the middle cost at most $C e^{\Delta T'+2\eta k}$
+by Lemma~\ref{transfer}, also valid when $l=0$.
+The prefix before this free part has at most $T'$
+initial ambient times followed by $(i-2T')_+$ unusable
+starts. The suffix has $v$ unusable ends. Hence the
+sum is bounded by
+\[
+  C e^{5\eta k}\sum_{i,v\ge0}e^{-\tau((i-2T')_++v)}
+          \le C(1+k)e^{5\eta k}\le e^{7\eta k}
+\]
+by Lemma~\ref{tails} and \eqref{small}.
+
+A failure of clearance at the first time of an interval
+of length $k$ gives conditional cost at most
+$C\exp((\Delta-D)k)$. Use the layer calculation of
+\cite[Section 5]{power} in one witnessing coordinate
+and ambient counts in the others, summing over the
+$p$ choices. This step uses no free times, since
+a layer in just one expanding column suffices.
+
+
+Take the earliest failure with at least $k$ times left,
+count the next $k$ times including that failure and
+repeat beyond them. Use ambient cost on the last
+unscanned margin of at most $k$ times and the clear
+bound on the gaps. For $q$ selected indices there
+are at most $\binom nq$ choices. Summing gives cost
+at most
+\[
+           C e^{8\eta k}
+                (1+C e^{(8\eta-D)k})^n
+                    \le e^{10\eta k}
+\]
+for large $k$, since $n\le4 e^{\gamma k}$.
+\end{proof}
+
+\section{Typical families must have weight}
+
+\begin{proposition}\label{positive}
+Let $\mu$ be an ergodic equilibrium state. Suppose
+$L\le l\le2L$ and a Borel set $G\subset X$ of
+$\mu$-measure at least $3/4$ consists of starts of
+length $l$ pieces with usable endpoints. Let
+$\mathcal C$ be its subset of clear pieces. Then
+\[
+                          V(\mathcal C)\ge e^{-18\eta k}
+\]
+for all sufficiently large $k$, uniformly in $G,l$.
+\end{proposition}
+\begin{proof}
+Use blocks of length $b=T'+l+k\le4L$ with a segment
+of length $l$ starting after $T'$ times. Call the block
+marked if that segment starts in $G$. On the clear
+part the cost of a marked block is at most
+\[
+                 C e^{\Delta(T'+k)} V(\mathcal C)
+\]
+by Lemma~\ref{transfer}. On the rest specify any
+witness to failure of clearance among the $l$ indices.
+Charge the interval of length $k$ starting there,
+which fits by the terminal reserve. Use
+Lemma~\ref{ordinary} on both sides. This costs at most
+\[
+                 C l e^{(20\eta+\Delta-D)k}
+                                  \le e^{-40\eta k}.
+\]
+Thus failure of the proposed lower bound gives a
+conditional cost at most $e^{-15\eta k}$ on marked
+blocks. The cost on unmarked blocks is at most
+$e^{10\eta k}$.
+
+
+After $k$ initial times take $s$ consecutive blocks.
+The expected fraction marked is at least $3/4$ by
+invariance. Hence the set with at least half marked
+has measure at least $1/2$. This uses no ergodicity
+of powers. Cover this set by summing over at most
+$2^s$ label sequences. The total normalized cost
+at any fixed fine Bowen scale is at most
+\[
+           C_k\,2^s e^{(-15+10)\eta k s/2}
+                              \le C_k e^{-\eta k s}
+\]
+for large $k$, with the scale dependence implicit in
+$C_k$. This contradicts equilibrium as $s\to\infty$ at
+fixed $k,l$. Indeed for any $\zeta>0$ take the scale
+small enough that, for all large lengths $n=k+sb$,
+on a set of measure above $3/4$ the Bowen ball mass
+is at most $e^{-n(h_\mu-\zeta)}$ and the potential
+sum is at least $n(\int\phi\,\dd\mu-\zeta)$, by
+Brin--Katok and Birkhoff. Cover elements meeting
+the intersection have total normalized cost at least
+$\tfrac14 e^{-2n\zeta}$ by choosing a point in the
+intersection in each such element. Take
+$2b\zeta<\eta k$.
+\end{proof}
+
+
+\section{Switching the empirical average}
+\begin{proof}[Proof of uniqueness in Theorem~\ref{main}]
+Suppose that there are two different ergodic equilibrium
+states $\mu,\nu$. Choose a bounded Lipschitz observable
+$f$ on the ambient space with respective means
+$a<b$. Put $\epsilon=(b-a)/10$. For a piece of
+length $l$ require every prefix and every suffix of
+length at least $J$ to have average within $\epsilon$
+of the specified mean. Under the corresponding state
+the probability of this event is at least $9/10$
+for a fixed large $J$ and every $l$. Use the forward
+ergodic theorem at the beginning and the backward one
+at the end, using invariance. Imposing the two endpoint
+tests as well gives a set $G_l$ of measure above $3/4$
+by Lemma~\ref{tails}.
+
+For each state and each $L\le l\le2L$ use
+Proposition~\ref{positive} and Lemma~\ref{transfer}.
+At each node the choices for a connection followed by
+a data piece of that length have total normalized
+weight at least
+\[
+                            e^{-21\eta k}
+\]
+for large $k$. Their actual data segments under all
+continuations have the stated average bounds with
+$2\epsilon$ in place of $\epsilon$. Indeed the original
+tests pass to the closure with non-strict inequalities,
+and the error in an average on a subinterval of
+length $j$ is at most $C_f(\rho+1/j)$ by
+\eqref{shadow}. Enlarge $J$ first, then take $k$ large.
+
+
+Take a letter to be a $\mu$ choice of variable data
+length $l\in[L,2L]$ followed by a $\nu$ choice of fixed
+data length $2L$, each with its preceding time $T$.
+Space the allowed $l$ by $T+J$.
+Relative to the start of the letter, the first data
+interval is $[T,T+l)$ and the second is
+$[2T+l,2T+l+2L)$. For $l<l'$ the common test interval
+is exactly $[2T+l,T+l')$ since $l'-l\le L$. There are at least
+$e^{\gamma k/2}$ choices of length for large $k$.
+If two lengths $l<l'$ occur at the first differing
+letter, the earlier $\nu$ piece overlaps the later
+ending $\mu$ piece for
+\[
+                            l'-l-T\ge J
+\]
+times, a prefix of one and a suffix of the other.
+Their averages differ by at least $b-a-4\epsilon$,
+so there is separation at a fixed positive scale by
+the Lipschitz bound on $f$. When lengths agree, use
+separation in Lemma~\ref{transfer} at the first
+different choice within the letter.
+
+A test on whole pieces alone would not justify
+this inference. Consider a binary record equal
+to zero until time $T+l'$ and one thereafter. Both
+first pieces have average zero. Both second pieces
+have average close to one when $0<l'-l-T\ll L$.
+The earlier second piece, however, has average zero
+on its overlapping prefix. This is precisely where
+the stronger tests exclude such an ambiguity.
+
+The total normalized weight of all immediate letters
+at any node is at least $e^{(\gamma/2-42\eta)k}>2$
+for large fixed $k$. After $s$ letters some common
+duration $n\le s(4L+2T)$ has normalized weight at
+least $2^s/(1+s(4L+2T))$. Extend each word to an
+infinite path. The resulting separated set in $X^+$
+has at least this normalized weight. Taking
+$s\to\infty$ gives pressure at least
+$P+\log(2)/(4L+2T)$, a contradiction. Ergodic
+decomposition gives uniqueness.
+\end{proof}
+
+
+\begin{proof}[Proof of the K-property]
+Reduce $r_*,\beta_*$ so uniqueness also applies to
+$2p$ coordinates and $\phi(x)+\phi(y)$ on the square.
+The only equilibrium state there is $\mu\times\mu$,
+since the pressure doubles by entropy subadditivity
+and the product attains it. We spell out the relative
+product argument because the system need not be
+expansive.
+
+If there were a nontrivial zero entropy factor, take
+the joining obtained by sampling independently twice
+from the conditional law over that factor. We may
+use a countably generated factor by taking the shifts
+of a nontrivial event. Invariance follows from equivariance of conditional
+laws under the invertible map. The joining is
+different from the product since the two samples agree
+on the event. For any finite partition $\mathcal P$
+the entropy of the pair of length $n$ names is at
+least its conditional entropy given the factor, equal
+to twice the conditional entropy of one name. Divide
+by $n$ and take limits, then take the supremum over
+partitions. By the entropy addition formula the
+relative entropy of one copy is $h_\mu$ since the
+factor has zero entropy. The joining therefore has
+entropy $2h_\mu$, making another equilibrium state on
+the square. This contradiction proves the assertion.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}
+On each fixed $X$ in the theorem the equilibrium state
+varies weakly continuously under uniform convergence
+of potentials in the stated class to a member of that
+class. For any continuous $f$ on $X$,
+\[
+           \left.\frac{\dd}{\dd t}P_X(\phi+t f)
+           \right|_{t=0}=\int f\,\dd\mu_\phi .
+\]
+\end{corollary}
+\begin{proof}
+Pressure is Lipschitz for the uniform norm.
+By upper semicontinuity of entropy every limit of
+maximizers maximizes for the limiting potential.
+Apply uniqueness. This works also for arbitrary
+continuous approximations to $\phi$ with any choice
+of maximizer. The difference quotient lies between
+the integrals of $f$ for the original and the perturbed
+maximizers by the variational inequalities.
+\end{proof}
+
+
+\begin{corollary}
+The maximal entropy measure varies weakly continuously
+in the positive thresholds and in the shapes in the
+uniform topology, within the small range of the theorem.
+\end{corollary}
+\begin{proof}
+Use a common compact ambient set near the limiting
+parameters since all limiting thresholds are positive.
+Every weak limit is supported on the limiting survivor
+by the continuous height constraints. The entropies
+converge by additivity and the single-coordinate
+dimension and entropy identities of
+\cite[Proposition 6]{norm}. Indeed uniform convergence
+of strictly positive shapes and convergence of the
+radii sandwich each survivor between those for the
+limiting shape at nearby radii, where continuity holds.
+Upper semicontinuity on a common larger compact survivor
+and uniqueness identify the limit.
+\end{proof}
+
+\section{Pressure and detection of a directional change}\label{response}
+We give a quantitative application of the preceding estimates.
+It allows interactions between coordinates. The potential
+used for the two survivors must be the same, including its
+additive normalization.
+
+Replace the shape in coordinate one by either $a$ or $b$,
+where $\delta\le a\le b\le1$ and both satisfy the fixed
+Lipschitz bound. Denote the two spaces by $X_a,X_b$,
+their pressures for $\phi$ by $P_a,P_b$, and put
+\[
+ I=\int_\Theta (b-a)\,\dd\sigma,\qquad
+ U=\{x\in X_a:\min_{0\le t\le1}
+                  \lambda_b(a_t x_1)<r_1\},
+\]
+where $\sigma$ is normalized spherical product measure
+on the projective directions. The assertion holds equally
+for any one coordinate.
+
+\begin{theorem}\label{quantitative}
+For each $0<\epsilon<1$ we may decrease $r_*,\beta_*$
+in Theorem~\ref{main} so that
+\begin{align*}
+ c I^{1+\epsilon}\le{}&P_a-P_b\le C I^{1-\epsilon},\\
+ c I^{1+\epsilon}\le{}&\mu_a(U)\le C I^{1-\epsilon},
+\end{align*}
+where $\mu_a$ is the equilibrium state on $X_a$.
+Here $\phi$ is $\alpha$-H\"older on $X_a$ and is
+restricted to $X_b$. The constants can be taken uniformly
+on compact subintervals of positive admissible radii and
+for a fixed bound on the H\"older constant. The allowed
+upper radius and oscillation are independent of this
+last bound.
+\end{theorem}
+
+At the zero potential the first estimate recovers the
+directional dimension comparison in \cite{angular}
+after dividing by $D$. The proof uses the geometric
+estimates of that draft. We include the details because
+a product cover of separate coordinate projections
+would lose control of the weights for interacting
+potentials.
+
+\subsection{Comparison parameters}
+Use one bounded H\"older extension of $\phi$ to the
+ambient product, with range in $[-\beta,0]$, as in
+Section 2. Require the smallness estimates there with
+the same bounds on $\beta$ and $A-P$ for every comparison
+survivor, including shapes with lower bound $\delta/2$.
+All the intermediate survivors have pressures tending
+uniformly to $A$ as the radii and oscillation tend to
+zero. In this section we write $K$ for the depth
+parameter used in Sections 2--7 in place of $k$.
+Assume $I>0$ small, and put
+\[
+ H=\log(1/I),\quad K=\left\lceil(1+\epsilon/2)H/\gamma\right\rceil,
+ \quad L=\lfloor e^{\gamma K}\rfloor,\quad
+ \rho=e^{-DK},\quad T=BK,\quad T'=B'K .
+\]
+Thus $L\asymp I^{-1-\epsilon/2}$ and $\rho\le I^4$.
+The integer $k=\lceil H/D\rceil$ will be used only for
+the shorter marked excursion. We have $K\ge4k$ for
+small $I$. Set $C_\alpha=2/\gamma$, so that
+$K\le C_\alpha H$ eventually. Fix $\eta$ as in Section 2
+with $100 C_\alpha\eta<\epsilon/4$. The two time
+coefficients $B,B'$ are chosen independently of $\eta$.
+Enlarge them first if needed for the comparison targets.
+Choose $\beta_*,r_*$ last.
+
+\subsection{An upper estimate on pressure}
+We specify a consequence of the previous conditional
+counts. Measure costs with normalization $P_b$. Inside
+the full survivor $X_a$, each interval of length
+$n\le L$ which is clear for the $b$-system in every
+coordinate has conditional cost at most $e^{7\eta K}$.
+Here clearance and usability refer to the target
+thresholds. The same holds for any of the slightly
+weakened comparison systems below with its own pressure.
+
+To justify this use of different survivors, consider
+a clear interval in the underlying full survivor.
+It stays above the target in each coordinate on that
+interval. The unusable run estimate of
+Lemma~\ref{tails}(2) still holds on such runs. In its
+proof discard $K+C_0$ observations from each end when
+selecting witnesses, with $C_0$ a fixed bound on the
+balancing time plus two. Indeed the full underlying
+product bound is at least a fixed multiple of the
+target scale to power $D$, so a witness with star
+length at most twice that scale has both components
+comparable to that scale. Its balance thus occurs
+inside the interval after the discard. This is the
+finite-segment argument of \cite[Lemma 4]{angular}.
+For runs shorter than a sufficiently large multiple of
+$K+C_0$ use the ambient bound with $e^{C_*K}$ overhead
+before interpolation. For longer runs some coordinate
+has a fixed positive proportion of failures. After
+the discard retain at least half the required proportion
+of witnesses, or use the compact escape estimate when
+outside visits account for the failures. The same
+interpolation with ambient counts gives the asserted
+exponential gain.
+
+For the usable middle take closures of the underlying
+clear segments, using the target tests. The thickness
+and robustness estimates for $Y_u$ in Lemma~\ref{transfer}
+use only these finite tests and compact endpoints.
+Part 1 applies to the actual starting points. Parts
+2 and 3 build paths in the \emph{target} forward
+survivor, so the pressure bounding their normalized
+weight is exactly the target pressure. The potential
+on all paths comes from the common extension. The
+first paragraph of the proof of Lemma~\ref{ordinary}
+now gives the stated clear cost.
+
+A failure of target clearance in the first coordinate
+admits the entrance bound of \cite[Lemma 6]{angular}
+with depth $K$ and volume factor $C I$.
+Indeed a witnessing vector at time zero has comparable
+component lengths at scale $r_1$, up to constants
+depending on the block sizes and shape bounds. Its
+normalized product lies between $a(\theta)$ and
+$(1+\rho)^D b(\theta)$. The enlarged angular layer
+has volume $O(I+\rho)=O(I)$ by polar coordinates and
+Siegel's formula. A failure in any unchanged coordinate
+has the better volume bound $O(\rho)$ by the same
+argument. For this estimate use a union over witnessing
+coordinates and the ambient count in the others.
+With $T'$ free times immediately before a failure and
+$K$ times starting at it, the normalized cost is
+therefore at most
+\[
+                C I\exp((A-P_b)(T'+K)).
+\]
+Here we simply used $\phi\le0$ on this short piece.
+
+In a block of length $L$ search from $T'$ to $L-K$
+inclusive for the first failure, and after a selected
+failure at $i$ resume at $i+K+T'$. Use the above bound
+on each disjoint charged interval. In the remaining gaps
+use the clear bound except for up to $T'$ ignored times
+per gap and a terminal margin of at most $K$ times,
+which cost the ambient rate. Omit any part already
+charged. For $q$ selected indices the number $m_L$ of
+visits to $U$ is at most $(K+T')q+K+T'$.
+For $z\ge0$ give the block the additional weight
+$e^{zm_L}$. At fixed indices the estimate is uniform
+over the retained points. Summing over the indices
+and using \eqref{small} with $P_b$ bounds the
+conditional cost by
+\begin{equation}\label{tilt}
+ e^{12\eta K+z(K+T')}
+  \left(1+C I\exp(12\eta K+z(K+T'))\right)^L .
+\end{equation}
+Indeed each selected interval and adjacent ignored
+part uses at most $K+2T'$ ambient times in the excess
+over the normalized rate, costing less than $\eta K$
+in the logarithm. Each clear gap costs at most $7\eta K$
+and fixed factors are absorbed for large $K$.
+
+Concatenate these upper bounds on successive blocks
+after $K$ initial observations, keeping the triangular
+mesh throughout. The logarithm of \eqref{tilt} divided
+by $L$ bounds
+\[
+          h_\nu(F)+\int\phi\,\dd\nu+z\nu(U)-P_b
+\]
+for every invariant probability $\nu$ on $X_a$. To see
+this take arbitrarily many blocks at fixed $K$ and
+refine once to fine Bowen diameter. Apply Brin--Katok
+and the ergodic theorem on typical points as in
+Proposition~\ref{positive}, now including the bounded
+Borel function $\mathbf 1_U$. The supremum over each
+retained set bounds the weight at its chosen typical
+point. Then apply ergodic decomposition. Take $z>0$
+fixed with $C_\alpha(12\eta+z(1+B'))<\epsilon/2$.
+We obtain
+\begin{equation}\label{upperresponse}
+          P_a-P_b+z\mu_a(U)
+                 \le C(K/L+I^{1-\epsilon/2}).
+\end{equation}
+Both terms on the left are nonnegative. The proof
+through this point also applies to the enlarged shape
+class, taking its lower bound into account at the outset.
+
+\subsection{Pressure gain from an excursion}
+Use an ergodic equilibrium state of $X_b$.
+For every $l\in[L,2L]$ the endpoint tests alone
+give a set of probability at least $9/10$. Apply
+Proposition~\ref{positive} and Lemma~\ref{transfer}
+at $P_b$ to obtain, from any current endpoint, data
+choices of length $l$ with preceding connection time
+$T$ and total normalized weight at least $e^{-21\eta K}$.
+They satisfy all $b$ constraints after continuation.
+
+In the first coordinate use the family in
+\cite[Lemma 8]{angular} of length $2k$ and Haar
+measure at least $c I e^{-\eta k/2}$, choosing the
+loss parameter there to be $\eta/2$. Its perturbation
+bounds permit depth $K\ge4k$. It stays above the
+$a$ threshold. It violates the $b$ threshold with a
+fixed gap for fixed parameters within $1/8$ of the
+middle, and satisfies that threshold at distances at
+least $p_0-1/4$ from the middle.
+
+In each remaining coordinate we need many choices
+even during this excursion. Fix a single lattice
+in a compact region and apply \cite[Theorem 7]{con}
+from it to itself at duration $2k$, central accuracy
+one and a fixed small plaque radius. With loss rate
+$\eta/(4p)$ this gives at least
+$c\exp(2k(DN-\eta/(4p)))$ parameters separated
+at scale $e^{-2Dk}$. Thicken in the expanding
+direction by a sufficiently small multiple of that
+scale and in the block lower triangular directions
+by a fixed small radius. These are disjoint product
+boxes in an injective initial chart, with total Haar
+measure at least $c\exp(-\eta k/(2p))$. All their
+paths remain in a fixed compact set because the
+two errors stay bounded under conjugation up to
+time $2k$. This remains true under \eqref{tube}.
+Use closed smaller boxes and take $r_*$ sufficiently
+small to ensure the height bound.
+
+The product family has volume at least
+$c I e^{-\eta k}$. Its endpoints lie in a fixed
+compact region. Enlarge the compact endpoint region
+in the transfer proof to include these endpoints
+before choosing the compact set for the final
+connections. All these choices precede the upper
+cutoff on the radii. Use the occupied cube argument
+of Lemma~\ref{transfer}(2) without potential bins
+to give at least
+\[
+           c I e^{A(T+2k)-\eta K-\eta k}
+\]
+separated choices with the preceding connection.
+Use the weight bound $\phi\ge-\beta$. Normalizing
+by $P_b$ gives total weight at least $e^{-5\eta K}I$
+for large $K$, since $P_b\le A$ and
+$\beta(T+2k)\le2\eta K$ by \eqref{small}.
+The family and its connections satisfy the $a$
+constraints throughout. The connections themselves
+satisfy the $b$ constraints.
+
+Follow each data choice by an excursion choice.
+Use $l$ in one residue class modulo $p_0$ in $[L,2L]$.
+At the first length disagreement the earlier excursion
+is detected at a time when the other path satisfies
+the $b$ constraint. The gap implies integer-time
+separation by uniform continuity of bounded-time
+translates on the compact survivor. Equal lengths
+use the parameter separation as in
+Lemma~\ref{transfer}. At every node the sum of
+weights normalized at $P_b$ is at least
+\[
+                     c L I e^{-26\eta K}>2
+\]
+for small $I$ by the choice of $\eta,K$.
+The common-duration argument in Section 7 now gives
+on $X_a^+$
+\begin{equation}\label{gaindata}
+ P_a-P_b\ge \frac{\log 2}{2L+2T+2k}
+                           \gg I^{1+\epsilon/2}.
+\end{equation}
+In particular no product assumption on the equilibrium
+measure was used.
+
+\subsection{From a pressure gap to actual violations}
+The preceding upper count used failures of clearance,
+which include nonviolations. To control actual visits,
+weaken \emph{every} target radius $r_j$ by the factor
+$1-2\rho$. Denote the resulting comparison pressure
+by $P^-$. Equivalently multiply each target shape by
+$(1-2\rho)^D$, by balancing on full orbits. Apply
+\eqref{upperresponse} to one shape at a time with the
+common extended potential. Each change has integral
+comparable to $\rho$, so
+\[
+                0\le P^--P_b\le C\rho^{1-\epsilon/2}
+                                      \le C I^2 .
+\]
+This use of the upper estimate has its own depth
+parameter for each smaller integral.
+
+At every index outside $U$ on $X_a$, all heights
+are at least the original target thresholds.
+Thus these times are clear at the weakened radii
+since $(1-2\rho)(1+\rho)<1$. Use the weakened
+\emph{radii} for this finite-time assertion, keeping
+the original target heights. For a block of length
+$L$ with $m_L$ actual visits, cut at each such index.
+At normalization $P^-$ the clear estimate applies on
+each gap. Charge individual visits at the ambient rate.
+The cost for a fixed list is bounded by
+$\exp(C_0K(m_L+1))$ with fixed $C_0$. Multiplying
+by $\exp(-C_1K m_L)$ with $C_1>C_0+D$ and summing
+over the lists gives cost at most
+\[
+                    e^{C_0K}(1+e^{-DK})^L .
+\]
+Repeat the fixed-block argument of \eqref{tilt} on
+$\mu_a$. The conclusion is
+\[
+        P_a-P_b
+        \le C_1K\mu_a(U)+O(K/L+\rho+I^2).
+\]
+Here the term $K/L$ is too large to compare with
+\eqref{gaindata} at the very same parameters.
+Apply \eqref{gaindata} with $\epsilon/2$ in place
+of $\epsilon$, reserving the smaller cutoffs in advance.
+Its lower bound $cI^{1+\epsilon/4}$ dominates all
+three errors. Dividing by $K\ll\log(e/I)$ gives the
+stated lower bound. For larger $I$ compare with
+an intermediate shape at a fixed small integral
+difference, using monotonicity of pressure and nesting
+of the violation sets on $X_a$. The upper estimates
+then follow by boundedness. At $I=0$ the two shapes
+coincide. This proves Theorem~\ref{quantitative}.
+
+\begin{corollary}\label{weightedcontinuity}
+On the smaller range of Theorem~\ref{quantitative},
+allow all shapes, radii and potentials to vary.
+Suppose the shapes converge uniformly, the radii
+converge to positive values, and the potentials have
+extensions to a common larger compact survivor given by constant
+lower thresholds in each coordinate. Suppose the extensions
+converge uniformly there, with the stated H\"older and
+oscillation bounds on this ambient set. Then the
+equilibrium states converge weakly.
+\end{corollary}
+\begin{proof}
+First keep the potential fixed at its limiting extension.
+It suffices to vary one coordinate. Express both constraints
+using the larger of the two radii by multiplying one
+shape by the corresponding ratio of radii to power $D$.
+The two resulting shapes are uniformly close. Their
+minimum and maximum remain in the Lipschitz class
+with lower bound $\delta/2$, and the integral between
+them tends to zero. Reserve the cutoffs for this enlarged
+class. Theorem~\ref{quantitative} and monotonicity squeeze
+the pressures together. Here the common ambient survivor
+can be taken with a fixed smaller constant threshold in
+each coordinate, so it contains the enlarged comparison
+spaces. For variable potentials add their uniform distance
+to this pressure estimate. Every subsequential weak limit
+is supported on the limiting space by the continuous
+height tests. Upper semicontinuity of entropy on the
+common compact survivor and convergence of the integrals
+make it maximizing. Uniqueness gives convergence.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+The argument gives no rate of mixing, Bernoulli
+property or description of the entire support. It
+requires fixed $p$ and a fixed positive H\"older
+exponent. The finite checks concern the relative
+product and the transfer of counts in finite models,
+the block deficit, and decoding transition times.
+\texttt{CompactPressure.lean} checks selected scalar
+steps. For Section~\ref{response}, \texttt{BoundaryResponse.lean}
+checks scalar implications of the cost and margin estimates.
+\texttt{JointErosion.lean} proves the two-factor measure
+inequality for compact targets from its marginal hypotheses.
+It assumes the one-coordinate estimates.
+\texttt{GreedyVisits.lean} checks the count of selected indices
+for a binary list with arbitrary overlap. The accompanying
+two-string test uses a digit shift and does not model
+time-one geometry. The proof, companion inputs and novelty require
+independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+OpenAI Codex also helped review and revise the arguments in this version.
+
+
+\clearpage
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{call} B. Call and D. J. Thompson,
+\href{https://arxiv.org/abs/1906.09315}{Equilibrium states for self-products of flows and the mixing properties of rank 1 geodesic flows}, arXiv:1906.09315.
+\bibitem{bk} M. Brin and A. Katok,
+\href{https://akatok.s3.amazonaws.com/pub/OnLocalEntropy.pdf}{On local entropy}.
+\bibitem{led} F. Ledrappier,
+\href{https://numdam.org/item/AST_1977__50__251_0/}{Mesures d'\'equilibre d'entropie compl\`etement positive},
+Ast\'erisque 50 (1977), 251--272.
+\bibitem{pav} R. Pavlov,
+\href{https://arxiv.org/abs/1702.02870}{On non-uniform specification and uniqueness of the equilibrium state in expansive systems},
+arXiv:1702.02870.
+\bibitem{angular}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.37.0}{Dimension loss under directional changes of an approximation threshold}.
+Companion draft 59, 2026.
+\bibitem{kklm} S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. A. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems of linear forms and non-escape of mass in the space of lattices},
+arXiv:1407.5310.
+\bibitem{note}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/2e782ea5f8702a2c2e37ddab922747cce4752aec/notes/draft-58-targets.md}{Scope clarification for draft 58}.
+Companion note on Lemma 4, 2026.
+\bibitem{power}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.36.0}{Power bounds for badly approximable dimensions from compact connections}.
+Companion draft 58, revision 2 (2026).
+The linked archive is the earlier version. For Lemma 4
+use the clarification in \cite{note}.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{norm}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0}{Joint Lagrange spectra across norms and directional lower bounds}.
+Companion draft 55, 2026.
+\bibitem{strict}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0}{Strict decrease of badly approximable dimensions and a local power bound}.
+Companion draft 56, 2026.
+\end{thebibliography}
+\end{document}

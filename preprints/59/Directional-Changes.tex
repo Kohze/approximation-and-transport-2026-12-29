@@ -1,0 +1,1099 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Dimension loss under directional changes of an approximation threshold}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ddim}{\mathfrak d}
+\newcommand{\Safe}{\mathcal Y}
+
+\newcommand{\Surf}{\sigma}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\JH}{\mathfrak H}
+\newcommand{\proj}{\operatorname{pr}}
+
+\title{\vspace{-32pt}Dimension loss under directional changes\\of an approximation threshold\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint 59, revision 2\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Tighten a lower bound for the approximation product of
+a real matrix by an amount depending on the error and
+denominator directions. For uniformly positive Lipschitz
+threshold shapes at small overall scale, we propose
+two-sided estimates in terms of the integral of the change
+over directions. The exponents can be taken arbitrarily
+close to one by reducing the permitted scale. Thus a
+nonzero tightening in any open set of directions strictly
+reduces dimension, even if the thresholds coincide
+elsewhere. Key steps are a volume estimate for visits to
+a thin angular region and a lower count using a family
+of distinguishable short-vector excursions. The same powers control the probability of violating
+the added constraint under maximal entropy measures.
+The proof relies on earlier research drafts.
+\end{abstract}
+
+\section{An integral estimate}
+Put $N=mn$, $D=m+n$ for positive integers $m,n$.
+Use Euclidean lengths. Let $\Theta$ be the product
+$\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}$ with the
+quotient spherical metrics, and $\Surf$ the probability
+induced by the two uniform sphere measures.
+Fix $0<\delta<1$ and $M>0$. Use shapes $g$ with
+\[
+            \delta\le g(\theta)\le1,\qquad
+                  \LL(g)\le M.
+\]
+Write $F_R(g)$ for the dimension of real $m$ by $n$
+matrices $X$ without exact relations satisfying
+\[
+ |Xq-p|^m|q|^n>R^D g([Xq-p],[q])
+\]
+for all but finitely many integer pairs $(p,q)$ with
+$q\ne0$. All dimensions in the theorem apply in every
+nonempty open set to both Hausdorff and packing dimension.
+
+
+\begin{theorem}\label{main}
+Given $0<\epsilon<1$, there exists $R_*>0$ such that
+for $R$ in any compact subinterval of $(0,R_*)$
+and any two shapes $a\le b$ as above,
+\begin{equation}\label{rate}
+     c\, I^{1+\epsilon}\le F_R(a)-F_R(b)
+                                 \le C\, I^{1-\epsilon},
+     \qquad I=\int_\Theta (b-a)\,\dd\Surf .
+\end{equation}
+The positive constants are uniform on the subinterval
+and the indicated class of shapes.
+\end{theorem}
+
+For unordered pairs the upper estimate with absolute
+values follows by comparing with the pointwise minimum
+and maximum. For ordered pairs this gives strict decrease
+as soon as the shapes differ. In particular, for a
+fixed nonconstant comparison of two norms one can
+add a second lower bound that changes the first only in
+a small angular region. The dimension loss is controlled
+by the volume of the added constraint. We do not obtain
+a linear estimate.
+
+\begin{example}
+Let $m=2$, $n=1$, and take the squared numerator error
+for the Euclidean norm and for the norm with square
+$w_1^2+2w_2^2$. The denominator norm is absolute value.
+Impose product lower bounds $R^3/2$ and $R^3(1+t)/2$
+respectively, $0<t<1/2$. Relative to the first
+constraint alone the change of shape on the unit circle is
+\[
+           \frac{(t-w_2^2)_+}{2(1+w_2^2)} .
+\]
+Thus $I\asymp t^{3/2}$ by integrating over
+$|w_2|<\sqrt t$ and using $|w_2|<\sqrt{t/2}$ for the
+lower bound. In fact $I/t^{3/2}\to 2/(3\pi)$ by
+putting $w_2=\sqrt{t}\,u$ in the integral with
+density $1/(\pi\sqrt{1-w_2^2})$. The powers in \eqref{rate} for this loss
+as a function of $t$ are $\tfrac32(1\pm\epsilon)$.
+\end{example}
+
+
+\section{Setup and uniform estimates}
+Let $\cL=\slg_D(\R)/\slg_D(\Z)$ have probability Haar
+measure $\Haar$ and a quotient metric from a right
+invariant Riemannian metric on the group. Put
+$a_t=\diag(e^{nt}I_m,e^{-mt}I_n)$, $F=a_1$. The
+subscript distinguishes the flow from the shape $a$.
+For $v=(w,z)$ put
+\[
+ |v|_*=\max(|w|,|z|),\quad P(v)=|w|^m|z|^n,\quad
+ G_g(v)=\max\left(|v|_*,
+        (P(v)/g([w],[z]))^{1/D}\right)
+\]
+with zero second term on the axes. Write $\lambda_g$
+for the shortest nonzero $G_g$ on a lattice,
+$K_g(R)=\{x:\lambda_g(a_t x)\ge R\ \forall t\in\R\}$,
+and $h_g(R)=\Ent(F|_{K_g(R)})$. By balancing the two
+components, the full constraint is equivalent to
+$P(v)\ge R^D g([w],[z])$ for each nonzero lattice
+vector, with neither component zero.
+
+For small $R$ we have $h_g(R)=D F_R(g)$ by
+\cite[Proposition 6]{norm}, normalizing $g$ by its
+maximum and adjusting the scale. This preserves $K_g(R)$
+by balancing, and the forward survivor has the same
+entropy by \cite[Lemma 2]{cont}. The permissible small
+range is uniform by the bounds on the normalized shapes.
+Also $h_g(R)\to DN$ uniformly since $K_g(R)$ contains
+the Euclidean survivor at $R$. The $G_g$ are uniformly
+Lipschitz and comparable to star length. In particular
+small group perturbations change them by at most
+a constant times the relative perturbation size.
+
+
+Fix a compact scale range $0<R_0\le R\le R_1$
+inside a sufficiently small interval. We first treat
+small $I>0$, writing
+\[
+           \rho=e^{-Dk}\le I< e^D\rho
+\]
+for a large integer $k$. Set $h_a=h_a(R)$,
+$h_b=h_b(R)$. Write $U_Y,S_Z$ for upper and lower
+unipotent block translations and $H$ for the identity
+component of the block diagonal subgroup of determinant
+one. Its dimension is $d=m^2+n^2-1$.
+
+We use volume estimates from \cite{power}. To clarify
+which constants can be made small, fix an arbitrarily
+small number $\eta>0$. All restrictions requiring $R_1$
+small may depend on $\eta,m,n,\delta,M$, independently
+of $R_0$. Multiplicative constants and the minimum
+permissible $k$ may also depend on $R_0$. We use
+$O(1)$ in an exponent only for terms independent of $k$
+and of segment lengths. The letter $C$ may change from
+line to line.
+
+\subsection{Robust families and their entrances}
+Fix a compact endpoint region $Q$ and a small fixed
+$c>0$. Say a family of segments of length $l$ with
+initial points $y$ and endpoints $F^l y$ in $Q$ is
+robust for a stated condition at precision $e^{-Dj}$
+if the condition holds throughout each path
+\begin{equation}\label{tube}
+      U_{e^{-D(l-t)}V}\,h S_{e^{-Dt} Z}\,a_t y,
+       \quad |V|\le2c,\quad |Z|\le c,\quad
+                       \|h-I_D\|\le c e^{-Dj}.
+\end{equation}
+We will use $j=k$ or $4k$. Volumes of families mean
+Haar measure of the starting sets.
+
+
+\begin{lemma}\label{entry}
+For any measurable family $Y$ of these segments and
+each current point in a fixed compact neighbourhood
+of $Q$, there are at least
+\[
+           C^{-1}\Haar(Y)
+                        \exp(DN(T+l)-\eta k)
+\]
+choices of initial expanding shift, separated by
+$10c e^{-D(T+l)}$, giving a connection followed by
+a segment of $Y$. The connecting time $T=Bk$ is common,
+with $B$ depending only on the block sizes. The entire
+connection stays in a fixed compact set. These choices
+can be concatenated with perturbations as in
+\eqref{tube}. If the family is robust for height
+$\lambda_g\ge R$, then
+\[
+       \Haar(Y)\le C\exp((h_g(R)-DN)l+\eta k).
+\]
+\end{lemma}
+\begin{proof}
+Use \cite[proof of Lemma 3]{power} at precision
+$e^{-4Dk}$. Choose $B$ so that this accuracy with a
+fixed small factor is allowed in \cite[Theorem 7]{con},
+then the entropy loss there below $\eta/B$. The
+separated connections per target have count at least
+$C^{-1}e^{-4Dkd}\exp(DN T-\eta k)$. In a parameter
+cube of side $e^{-D(T+l)}$ the possible target set has
+measure at most $C e^{-4Dkd}e^{-DNl}$ by the block
+factorization in that proof. Integration and bounded
+thinning give the first assertion. Use shifts of size
+below $c/4$ and a fixed enlarged compact set for
+current points to accommodate the terminal central and
+stable shifts. Later choices pulled back by expansion
+have total size below $2c$ at each endpoint. The
+connection parts stay above $R$ for small $R_1$ by
+compactness. When the family is robust for this height,
+free concatenation and compact tracking give the
+volume upper bound exactly as in that proof.
+\end{proof}
+
+
+\subsection{Conditional covers}
+In finitely many product boxes $P_0 U_Y x_0$ covering
+the initial compact set, $P_0$ block lower triangular,
+subdivide $P_0$ once at mesh $a_0 e^{-Dj}$, for a
+small fixed $a_0$. This costs $e^{O(j)}$ once.
+Within a cell at time $i\ge j$ take a ball in the
+expanding parameter $Y$ of radius $e^{-Di}$. A
+conditional count over length $l$ means the number
+of balls of radius $e^{-D(i+l)}$ needed for the
+remaining parameters. These counts multiply over
+successive pieces. All orbits being covered lie on
+the full survivor of some admissible threshold,
+inside a compact set fixed by the lower cutoff.
+The ambient count is $C e^{DNl}$. A separated count
+at a fixed sufficiently small Bowen scale also bounds
+the conditional count up to a constant by
+\cite[Section 4]{power}.
+
+We use the following specific entrance estimate.
+For a set $\mathcal C$ of possible starts of a length
+$l$ segment, let
+\[
+  Y_l=\{P' U_E y:\ y\in\overline{\mathcal C},
+        \ \|P'-I_D\|\le a_1 e^{-Dj},\
+                         |E|\le a_1 e^{-Dl}\},
+\]
+where $P'$ is lower triangular in blocks and $a_1$
+is small fixed. With $T'=B_1k$ free steps immediately
+before the segment the conditional count over $T'+l$
+is at most
+\begin{equation}\label{incoming}
+                 C e^{DN(T'+l)}\Haar(Y_l).
+\end{equation}
+
+
+Here $B_1$ is a fixed integer depending only on the
+block sizes. This is the packing step in
+\cite[Lemma 5]{power} before using its volume bound.
+Indeed at entrance, replacing $P_0$ by the block
+diagonal part of its representative costs
+$O(a_0e^{-Dj}+e^{-D(i+T')})$, which leaves room
+in the triangular thickening by making $a_0$ small.
+In the rescaled expanding plaque at time $i$, a
+successful parameter has a ball of radius
+$c_1e^{-D(T'+l)}$ mapping after $T'$ into $Y_l$ even
+after a further triangular change of size $c_1e^{-Dj}$.
+This follows by factoring a small expanding translation
+times the triangular error into triangular times
+expanding, as there. The target $Y_l$ is compact,
+as the continuous image of the compact closure and two
+closed bounded parameter sets. Its erosion is closed,
+so ordinary measure suffices in \cite{note}. Effective mixing
+\cite[Lemma 4]{power} bounds the total volume of these
+balls by $C\Haar(Y_l)$, giving \eqref{incoming}.
+Choose $B_1$ for both $j=k$ and $4k$. The exponent
+in the mixing estimate depends only on the block
+sizes, even though its prefactor uses the compact sets.
+
+\subsection{Segments with usable endpoints}
+For the current height $\lambda_g$ and scale $S$
+comparable to $R$ write
+\[
+          d_i^g(x)=\min_{0\le t\le1}\lambda_g(a_{i+t}x)/S-1.
+\]
+Use the endpoint tests in \cite[Section 2]{strict}
+with this height, upper depth $j$ and fixed large
+lower depth $K_0$. An initial point must be in a fixed
+relatively compact open set $Q_0$ and have
+$d_i^g>e^{-Di}$ for $K_0\le i\le j$. For an end use
+$d_{-i-1}^g$. A clear segment has $d_i^g>e^{-Dj}$
+throughout its integer indices $0\le i<l$.
+
+
+Take $\mathcal C$ to be the starts of a collection
+of clear segments with usable endpoints. Then $Y_l$
+above is robust for height $\lambda_g\ge S$.
+Indeed over $[i,i+1]$ the clearance is at least
+$\max(e^{-Dj},e^{-Di},e^{-D(l-1-i)})$, using the tests
+and compactness within $K_0$ steps of either endpoint.
+The relative effect of both thickenings and the
+perturbations in \eqref{tube} is at most a fixed
+multiple of $a_1+c$ times that maximum. Take these
+constants sufficiently small. Both endpoints of the
+enlarged families lie in a fixed compact set.
+
+\begin{lemma}\label{tails}
+Let the underlying points lie in the survivor of some
+admissible shape at scale comparable to $R$, and suppose
+the runs considered lie inside a segment with
+$\lambda_g\ge S$. A run of $t$ unusable starts, or
+unusable ends, for $\lambda_g,S$ costs at most
+\[
+           C e^{\eta k+(h-\tau')t}
+\]
+in conditional counts. Here $h$ can be any of the
+survivor entropies in use, and $\tau'>0$ is fixed.
+\end{lemma}
+\begin{proof}
+We explain the finite-segment issue when $g$ differs
+from the shape defining the underlying survivor.
+The proof of \cite[Lemma 2]{strict} gives a separated
+count at most
+\[
+             C e^{C_* k+(DN-\tau)t}
+\]
+for fixed $\tau>0$ and $C_*$ independent of $R_0$,
+with the following adjustments.
+The case of at least half the times outside $Q_0$
+is unchanged, by the compact entropy argument there
+using \cite[Theorem 1.3]{kklm} on the common ambient
+compact survivor. For the other case, discard the first
+and last $j+C_2$ starts from the witness selection.
+If $t$ is below $12(j+C_2)$ the ambient count suffices
+with the prefactor shown. Otherwise at least $t/3$
+starts still have witnesses.
+
+
+At a witness of depth $u\in[K_0,j]$, both components
+have length comparable to $S$: the full underlying
+survivor ensures a product lower bound by a fixed
+multiple of $S^D$, and the observed star length is
+at most $2S$. Its balance time is thus at bounded
+distance. Taking $C_2$ larger than that bound plus
+two, balancing is inside the segment with the
+$\lambda_g$ constraint. Consequently
+\[
+          S\le(P(v)/g(\theta_v))^{1/D}
+                         \le S(1+e^{-Du}),
+      \qquad \theta_v=([w],[z]) .
+\]
+This is exactly the layer estimate needed in the
+selected second halves of \cite[Lemma 2]{strict}.
+In a fixed triangular mesh of size $O(e^{-Dj})$
+at the run start the stable error at the witness
+is $O(e^{-Du})$. Slicing the expanding parameter in
+one column then saves a factor $e^{-Du}$ in the
+covering count. The constants for this estimate are
+uniform by the shape bounds. Choose disjoint intervals
+of lengths $2u$ in decreasing order as there, so
+$\sum u\ge t/18$. Their placement and the fixed
+per-interval factors cost at most $\exp(O(t\log K_0/K_0))$
+up to fixed factors by listing endpoints, with
+$O(j)$ extra logarithmic cost for the mesh and margins.
+This gives the claimed positive gap for large $K_0$.
+Reverse time for end runs. The separated count converts
+to a conditional one by tracking.
+
+Interpolate this bound with $C e^{DN t}$ using a small
+weight $\theta$ with $\theta C_*<\eta$. Then take
+$R_1$ small so $DN-h<\theta\tau/2$ uniformly, and take
+$\tau'=\theta\tau/2$.
+\end{proof}
+
+
+\begin{lemma}\label{sum}
+Consider conditional covers of clear segments of length
+$n$ in an underlying full survivor. Use an entropy $h$
+as in Lemma~\ref{tails}. Let $Y_l$ be the enlarged
+family of clear segments with usable endpoints of length
+$l$ from the same survivor, and put
+\[
+           V_0=1,\qquad V_l=e^{(DN-h)l}\Haar(Y_l)
+                                  \quad(l\ge1).
+\]
+There are numbers $w_u\ge0$, depending on $k$,
+with $\sum_{u\ge0}w_u\le C(1+k)$, such that the
+conditional count is at most
+\begin{equation}\label{sumup}
+           C e^{hn+3\eta k}
+                \sum_{l=0}^n w_{n-l}V_l .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cuts of \cite[Proposition 6]{power}. Take the
+first usable start at index $i\ge T'$, or $n$ if
+absent, and the last usable end later than $i$, giving
+middle length $l$ or zero if none. The suffix of length
+$v=n-i-l$ is unusable for ends. In the prefix take
+$T'$ free times immediately before $i$ to use
+\eqref{incoming} on the middle. If $l=0$ charge those
+times at the ambient rate. Before them the first at
+most $T'$ times cost the ambient rate and the
+remaining $(i-2T')_+$ form an unusable run for starts.
+When $n<T'$ use just ambient growth.
+
+The free parts cost at most $\eta k$ extra in the
+logarithm by $2B_1(DN-h)<\eta$ for small $R_1$.
+Both unusable runs cost at most $2\eta k$ extra
+together, with the exponential gains in Lemma~\ref{tails}.
+Hence use
+\[
+           w_u=\sum_{i+v=u}
+                     e^{-\tau'((i-2T')_++v)} .
+\]
+The two geometric sums give the claimed bound.
+\end{proof}
+
+\section{Upper bound on dimension loss}
+Use the full survivor $K_a(R)$ and the clear-segment
+test at $S=R$, $g=b$, $j=k$, with $h=h_b$.
+By Lemma~\ref{entry}, $V_l\le C e^{\eta k}$, and so
+a clear segment has conditional count
+$\le C e^{h_b n+5\eta k}$. The term $1+k$ has been
+absorbed by taking $k$ large.
+
+
+\begin{lemma}\label{hit}
+At an index failing the clear test, charge an interval
+of length $k$ starting at this index together with $T'$
+free times immediately before it. Its conditional
+count is at most
+\[
+                        C I\,e^{DN(T'+k)} .
+\]
+\end{lemma}
+\begin{proof}
+Use \eqref{incoming} with $l=k$ and the failing starts
+as $\mathcal C$. A witnessing vector at its observation
+time inside $[0,1]$ has both component lengths comparable
+to $R$ by the full lower bound from $a$ and the upper
+bound on $G_b$. The same holds at time zero with
+adjusted constants. At time zero it satisfies
+\[
+         a(\theta_v)\le P(v)/R^D\le(1+\rho)^D b(\theta_v)
+\]
+by invariance of products and directions. The enlargement
+defining $Y_k$ moves the vector at most $O(R\rho)$
+and the directions $O(\rho)$. Thus the allowed product
+interval on the right and left expands by $O(\rho)$
+in these normalized units. Its Euclidean vector volume
+is at most
+\[
+                 C R^D\int_\Theta (b-a+C\rho)\,\dd\Surf
+                               \le C I
+\]
+by polar coordinates in each component and the component
+bounds. Siegel's mean value formula gives this upper
+bound on $\Haar(Y_k)$. This uses the distribution of
+both directions. Counting only on an expanding plaque
+without the free time would keep the denominator
+component fixed.
+\end{proof}
+
+
+For orbit length $n$ search for the first failing
+index in $[k+T',n-k)$, charging its interval as in
+Lemma~\ref{hit}. After a hit at $i$ resume the search
+at $i+k+T'$. This keeps the charged intervals disjoint.
+In each remaining gap, except for at most $T'$ ignored
+times at its beginning, all scanned times are clear.
+The initial and terminal unscanned margins cost $O(k)$
+in the logarithm. This convention charges each time
+only once by omitting any ignored times already used
+in a hit interval.
+
+With $q$ selected indices the log separated count
+for fixed indices is therefore at most
+\[
+ n h_b+O(k)+O(q)+q\log I+
+       q\big(5\eta k+(DN-h_b)(k+2T')\big).
+\]
+Here the initial mesh and a bounded final subdivision
+give the separated count as in \cite[Section 5]{power}.
+Take $R_1$ sufficiently small that
+$(DN-h_b)(1+2B_1)<\eta$.
+Sum over at most $\binom nq$ choices and over $q$.
+Taking the exponential growth rate at fixed $k$ gives
+\[
+         h_a-h_b\le \log(1+C I e^{6\eta k})
+                            \ll I^{1-6\eta/D}.
+\]
+Take $6\eta/D<\epsilon$, and in particular below
+$1/4$. The same estimate applies on a slightly enlarged
+class with lower shape bound $\delta/2$, and on a
+slightly larger scale range by reserving room at the
+outset.
+
+
+\section{Lower bound on the volume available for data}
+Tighten $b$ slightly, using the survivor $K_b(S')$ with
+$S'=R(1+4\rho^4)$ and $h'=h_b(S')$. By the upper
+estimate just proved with shapes $b(R/S')^D$ and $b$
+at scale $S'$,
+\begin{equation}\label{reserve}
+                   0\le h_b-h'\le C\rho^3 .
+\end{equation}
+Use the clearance test at $g=b$, $S=R$, $j=4k$.
+Every segment from this tighter survivor is clear.
+The enlarged families $Y_l$ in Lemma~\ref{sum}
+are robust for the bound $\lambda_b\ge R$.
+
+\begin{lemma}\label{aggregate}
+For every integer $L\ge1$,
+\[
+   \sum_{l=1}^L e^{(DN-h')l}\Haar(Y_l)
+                           \ge C^{-1} L e^{-4\eta k}-1 .
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{sum} with $h=h'$. The right side
+of \eqref{sumup} must be at least $e^{h'n}$ for each
+$n$. Indeed start the conditional cover after $4k$
+observations, using ambient growth up to that time.
+Iterate the same bound on successive pieces of length
+$n$. The mesh for the triangular coordinate is used
+only once. We can initially refine that mesh by any
+fixed factor. With a fixed final subdivision of the
+expanding balls we obtain arbitrarily small Bowen diameter,
+because at time $i$ the triangular error stays small
+and the expanding parameter error is magnified by
+$e^{Di}$. Thus taking arbitrarily many pieces bounds
+the entropy on $K_b(S')$ by the logarithm of the
+conditional bound divided by $n$. This proves the
+assertion about \eqref{sumup}.
+Now divide by $e^{h'n}$ and sum through $L$. Use
+$\sum w_u\ll1+k\ll e^{\eta k}$ and $V_0=1$.
+\end{proof}
+
+
+\section{A positive volume of markers}
+Set $\Delta=b-a$. On the directions with
+$\Delta(\theta)\ge I/2$ consider
+\begin{equation}\label{strip}
+       a(\theta)+\Delta(\theta)/3
+       \le P(v)/R^D \le b(\theta)-\Delta(\theta)/3 .
+\end{equation}
+This set of directions contributes at least $I/2$
+to the integral of $\Delta$. Require also that the
+balance time of $v$ be in $[-1/8,1/8]$, meaning that
+$|e^{nt}w|=|e^{-mt}z|$ there. The Euclidean volume
+of the resulting vectors is $\gg R^D I$: in polar
+coordinates the change from the two positive radii
+to product and balance time has a constant density in these variables, up to the
+surface-area factors. Indeed for lengths $u,v$ and
+$t=D^{-1}\log(v/u)$,
+\[
+   \left|\frac{\partial(u^m v^n,t)}{\partial(u,v)}\right|
+       =u^{m-1}v^{n-1}.
+\]
+
+\begin{lemma}\label{marker}
+For large $k$ there is a compact family of starting
+lattices of Haar measure at least $C^{-1} I e^{-\eta k}$
+for segments of length $2k$ with endpoints in a fixed
+compact region. Under \eqref{tube} with $j=4k$, every
+such segment has $\lambda_a\ge R$ throughout. Also,
+for fixed $c_2>0$ and integer $p_0\ge2$,
+\begin{enumerate}
+\item within $1/8$ of the middle, at some real time
+one has $\lambda_b\le R(1-c_2 I)$,
+\item at distance at least $p_0-1/4$ from the middle
+one has $\lambda_b\ge R$.
+\end{enumerate}
+All fixed compact regions and $p_0,c_2$ in these
+assertions are independent of $R_0$. The multiplicative
+constant in the measure bound may depend on $R_0$.
+\end{lemma}
+
+
+\begin{proof}
+It suffices to find this much Haar measure at the
+middle time, with a primitive $v$ as in \eqref{strip}
+and with all vectors off its line having star length
+at least a fixed $b_0>0$ on $[-k,k]$. For large $k$
+the marked vector has also grown beyond $b_0$ at the
+ends. These conditions can be imposed by compact
+restrictions, or one can use inner regularity and a
+fixed factor loss.
+
+Indeed the line before perturbation has $G_a$ at least
+$R(1+c_3 I)$ by \eqref{strip}. At balance the vector
+has $G_b$ at most $R(1-c_3 I)$ by the other inequality,
+with some $c_3>0$. At distances above a fixed bound
+from the middle its star length exceeds $3R$ by
+exponential growth and $a\ge\delta$. Choose $p_0$
+accordingly. On the bounded middle interval the relative
+change in \eqref{tube} is $O(c e^{D p_0}\rho)$.
+Choose $c$ small since $\rho\le I$. Elsewhere use bounded
+distortion. Off the line take $R_1$ small compared
+to $b_0$. This gives the asserted robust conditions.
+
+\smallskip\noindent
+\textit{Lattice dimension at least three.}
+Consider a vector $v_0$ in the scaled annulus just
+described, with balance time of absolute value at most
+$1/8$. Take a lattice $x_0$ containing $v_0$ as in
+\cite[Proposition 3]{ray}. Apply that proposition at
+balance and translate back. The lower bound off the line
+is uniform in all directions and small scales.
+There are positive integer times $t_+,t_-$ bounded
+in terms of $R_0$ such that $a_{t_+}x_0$ and
+$a_{-t_-}x_0$ lie in a fixed compact set independent
+of $R_0$, by growth on the line. We take $k$ larger
+than these times.
+
+
+There is a set of small upper parameters $B$ of
+Lebesgue volume at least $C^{-1} e^{-\eta k/2}$
+such that $U_B x_0$ keeps all vectors off the marked
+line uniformly away from zero in forward time through
+$k$. To see this, at $a_{t_+}x_0$ use
+\cite[Theorem 7]{con} with a small fixed plaque
+radius and fixed small central accuracy, returning
+to its neighbourhood in time $k-t_+$ with entropy
+loss $\eta/2$. Thicken the separated parameters at
+a small fixed multiple of $e^{-D(k-t_+)}$.
+The orbits remain in a fixed compact set under that
+thickening and the disjoint balls have total volume
+$\gg e^{-\eta(k-t_+)/2}$. Pulling back costs the
+fixed factor $e^{-DN t_+}$ absorbed in the constant.
+Until $t_+$ the expanding perturbation remains small,
+so off-line vectors keep a uniform lower bound.
+The reverse construction supplies lower parameters
+$Z$ of volume at least $C^{-1} e^{-\eta k/2}$ with
+the backward bound.
+
+Use both choices simultaneously by putting
+\[
+           L(B,Z)=S_{Z(I-BZ)^{-1}} U_B .
+\]
+Then $L(B,Z)U_{-B}$ is block lower triangular
+and $L(B,Z)S_{-Z}$ is block upper triangular, both
+near the identity even under the respective conjugations.
+Thus $h L(B,Z)x_0$ has the asserted off-line bound,
+up to a fixed factor, for every $h\in H$ near the
+identity. These variables are smooth local group
+coordinates by their differentials at the origin.
+
+
+The map $h\mapsto h v_0/R$ is a submersion.
+Indeed one can vary each nonzero component by an
+arbitrary vector in its block, and alter the trace in
+a direction perpendicular to one component in a block
+of dimension at least two without moving that component.
+This makes the total trace zero. Compactness of the
+normalized annulus gives uniform submersion boxes.
+Thus for all sufficiently small $B,Z$, the map
+$h\mapsto h L(B,Z)v_0/R$ sends smooth volume on a
+fixed neighbourhood of the identity to a measure
+dominating a fixed positive multiple of Lebesgue
+measure on a ball of fixed radius about $v_0/R$.
+This follows in local coordinates by restricting
+the remaining variables to a smaller fixed box.
+Choose the two plaque radii sufficiently small.
+Cover the normalized target region by boundedly many
+such balls, taking centres from the region, and take
+one capturing volume $\gg I$. Use its centre to
+specify $v_0$. Multiplying the three volume estimates
+gives $\gg I e^{-\eta k}$ on the group. Its projection
+to lattice space has bounded multiplicity on the fixed
+coordinate boxes because $x_0$ is in a compact set
+depending on $R_0$. This proves the required lower bound.
+
+
+\smallskip\noindent
+\textit{Lattice dimension two.}
+The shapes are now constants. For $p$ with
+$p/R^2$ in the interval of \eqref{strip}, and $|t|\le1/8$, take
+$v=(\sqrt p\,e^{-t},\sqrt p\,e^t)$ and the lattice
+generated by $v$ and
+\[
+           (-\alpha v_1,(p^{-1}-\alpha)v_2),
+                      \qquad 0\le\alpha\le1 .
+\]
+These are smooth volume coordinates with nonzero
+Jacobian: the first column specifies $p,t$, and
+$\alpha$ is the shear in the second column. Multiplicity
+on our compact parameter set is bounded in terms of
+$R_0$.
+
+For some fixed small $b_1>0$, restrict to
+\[
+        \|j\alpha\|_{\R/\Z},\quad
+        \|j(p^{-1}-\alpha)\|_{\R/\Z}
+                       \ \ge b_1/j
+                \qquad (1\le j\le e^{2k}).
+\]
+For a vector with second coefficient $j\ne0$ in this
+range the two scalar factors of its components relative
+to $v_1,v_2$ are both at least $b_1/|j|$ in absolute
+value and one is at least $|j|/(2p)$ by subtraction.
+Thus its absolute product is at least $b_1/2$.
+For larger coefficients the larger component alone
+suffices, even after a contraction by $e^{-k}$.
+
+
+Here the allowed $\alpha$ have measure
+$\gg e^{-\eta k}$ uniformly in the translate $p^{-1}$.
+Take a large integer $B$, set $b_1=B^{-2}$ and
+subdivide each surviving interval into $B$ equal parts.
+At stage $i\ge1$ process denominators
+$B^{(i-2)/2}<j\le B^{(i-1)/2}$. The distinct rational
+centres in either family, ordinary and reflected
+translated, have spacing at least the parent length
+$B^{-(i-1)}$. The forbidden radius $b_1/j^2$ is no
+larger than a child length. At most three centres
+per family affect a parent and each removes at most
+four children. The surviving length after
+$\lceil4k/\log B\rceil+1$ stages is at least
+$(1-24/B)^{\lceil4k/\log B\rceil+1}$. Choose $B$ large
+in terms of $\eta$. Integration in $p,t$ now proves the
+lemma in this case too.
+\end{proof}
+
+
+\section{Encoding a dimension gain}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Take $c$ small enough for both families and keep it fixed.
+Enlarge the endpoint compact set in Lemma~\ref{entry}
+to include those of the markers. In the marker construction
+the separated count from \cite{con} was first applied
+at the endpoints of the seed excursion with a fixed
+small radius, before choosing this enlarged set.
+Thus there is no dependence on the compact set obtained
+in the final connection step. Take $R_1$ small enough
+for all these steps. The perturbations during connections
+then keep $\lambda_b>R$.
+
+At any current point the data family of length $l$
+provides at least
+\[
+           C^{-1}\Haar(Y_l)e^{DN(T+l)-\eta k}
+\]
+separated choices, and the marker family at least
+\[
+           C^{-1} I e^{DN(T+2k)-2\eta k}.
+\]
+These inequalities follow from Lemmas~\ref{entry}
+and \ref{marker}. Data paths and connections always
+satisfy $\lambda_b\ge R$, so also $\lambda_a\ge R$.
+Each marker satisfies the latter throughout and
+violates the former with a uniform gap for fixed $I$
+near its middle. Choose a letter consisting of a data
+choice of length $1\le l\le L$ followed by a marker
+choice, with their two connections. Its duration is
+$t_l=2T+l+2k$.
+
+Restrict $l$ to a residue class modulo $p_0$ retaining
+at least $1/p_0$ of the sum in Lemma~\ref{aggregate}.
+Distinct lengths then yield distinguishable paths:
+at a time within $1/8$ of the earlier marker centre
+the first path has $\lambda_b\le R(1-c_2 I)$ while
+the other has $\lambda_b\ge R$. The second path is
+in data, in a connection or at least $p_0-1/4$
+from its marker centre.
+
+
+This gives separation also at an integer time by
+uniform continuity of bounded-time translates on the
+compact region for fixed parameters. Choices at equal
+lengths separate at their first differing connection
+by the parameter separation and compact tracking as
+in \cite[Lemma 3]{power}. At a common node we fix just
+one target for each chosen parameter. All conclusions
+survive arbitrary continuations.
+
+Since $h'\le DN$, the sum of weights $e^{-h't_l}$
+of all immediate letters at any node is at least
+\[
+       C^{-1} I e^{-3\eta k}
+                   \big(C^{-1} L e^{-4\eta k}-1\big).
+\]
+Choose $L=\lceil I^{-1-\epsilon/2}\rceil$ and take
+$7\eta<D\epsilon/2$. This gives weight at least two
+for small enough $I$. Concatenating $q$ letters gives
+total weight at least $2^q$. Some integer time
+$t\le q(2T+L+2k)$ therefore has at least
+$2^q e^{h't}/(1+q(2T+L+2k))$ distinct words of that
+duration. Extending to infinite paths in the forward
+survivor of $a$ and taking $q\to\infty$ gives
+\[
+       h_a-h'\ge \frac{\log 2}{2T+L+2k}
+                           \gg I^{1+\epsilon/2}.
+\]
+Absorb \eqref{reserve} for small $I$. Dividing by $D$
+proves the asserted lower bound.
+For larger $I$ apply this bound to $a$ and an
+intermediate convex combination with $b$ having a
+fixed sufficiently small integral difference from
+$a$. Monotonicity then suffices, and the upper bound
+follows by boundedness of dimension. This completes
+the proof.
+\end{proof}
+
+
+\section{How often the added constraint is detected}\label{visits}
+For $a\le b$ put
+\[
+  U(a,b)=\{x\in K_a(R):\min_{0\le t\le1}\lambda_b(a_t x)<R\}.
+\]
+It is relatively open. These are actual violations of the
+tighter condition. The additional tolerance in the counting
+argument must be removed for a lower bound on their frequency.
+
+\begin{theorem}\label{mass}
+Under the hypotheses of Theorem~\ref{main}, after decreasing
+$R_*$, every invariant probability $\omega$ on $K_a(R)$
+satisfies, for $0<I\le1$,
+\begin{align*}
+ \omega(U(a,b))&\le C\big(I^{1-\epsilon}+h_a-h_\omega(F)\big),\\
+ h_a-h_\omega(F)+C\log(e/I)\,\omega(U(a,b))
+                         &\ge c I^{1+\epsilon/2}.
+\end{align*}
+In particular every probability of maximal entropy satisfies
+\[
+        c' I^{1+\epsilon}\le\omega(U(a,b))\le C I^{1-\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+Work first with small $I$. If $m_n$ counts the actual
+visits in the first $n$ indices, the selection in Section 3
+gives
+\[
+          m_n\le (k+T')q+O(k)
+\]
+because the scanned failures include every actual violation
+and the skips have length $k+T'$. The same separated count,
+weighted by $\exp(z m_n)$ with $z>0$, thus gives
+\[
+  h_\omega(F)+z\,\omega(U(a,b))\le
+  h_b+\log\!\left(1+C I\exp(6\eta k+z(k+T'))\right).
+\]
+Here and below the passage to measures uses the ergodic
+theorem and local entropy on typical sets, followed by
+ergodic decomposition. At each fixed $k$ a bounded
+refinement gives any finer Bowen scale, as in
+\cite[Theorem 2]{power}. Thus discontinuity of the
+indicator is harmless. Choose $\eta,z$ small with
+$6\eta+z(1+B_1)<D\epsilon$, and use $h_b\le h_a$.
+
+For the converse use depth $j=4k$ and the comparison
+shape $b^-=(1-2\rho^4)^D b$. Write $h^-=h_{b^-}(R)$.
+By the upper estimate of Theorem~\ref{main} with
+exponent $3/4$, reserving the class with lower bound
+$\delta/2$, we have $0\le h^--h_b\le C\rho^3$.
+At every index
+outside $U(a,b)$ apply the clear
+test with the unchanged shape $b$ at the smaller
+scale $S=R(1-2\rho^4)$. Then
+$\lambda_b\ge R>S(1+\rho^4)$ throughout that interval.
+The entropy for this test is exactly $h^-$ by balancing.
+
+Cut at each actual violation. On each remaining interval
+use Lemmas~\ref{sum} and \ref{entry} with this test and
+$h=h^-$. They apply to the underlying full $a$-survivor,
+even though there is no ordering between $a$ and $b^-$.
+The conditional count for a gap of length $l$ is at
+most $C e^{h^-l+5\eta k}$. Use the ambient cost on each
+single violating index. With the initial margin of $4k$
+and the initial mesh paid once, the log count for any
+fixed list of $m_n$ violations is therefore bounded by
+\[
+                  n h^-+C_0 k(m_n+1)
+\]
+at a fixed separating scale. Give each violation weight
+$e^{-B_2 k}$ and sum over the lists. Taking
+$B_2>C_0+3D$ gives
+\[
+ h_\omega(F)-B_2 k\,\omega(U(a,b))
+      \le h^-+\log(1+e^{(C_0-B_2)k})
+      \le h_b+C'\rho^3 .
+\]
+Apply Theorem~\ref{main} with exponent $1+\epsilon/2$
+for the lower dimension bound and use $k\asymp\log(e/I)$.
+For $I$ above the fixed small cutoff compare to a shape
+between $a$ and $b$ at that cutoff. Its violation set
+is smaller, so adjusting constants gives the second
+inequality on the full range. The first is automatic
+there. Finally $I^{\epsilon/2}\log(e/I)$ is bounded,
+which gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{angularmass}
+Fix a direction $\theta$ and a small $u>0$.
+In $K_a(R)$ let $E(\theta,u)$ be the set of lattices
+with a vector whose balance time lies in $[0,1)$, with
+$d(\theta_v,\theta)<u$ and
+\[
+                    0\le P(v)/R^D-a(\theta_v)<u.
+\]
+Uniformly in $\theta$, for each maximal entropy
+probability on this survivor one has
+\[
+  c u^{(D-1)(1+\epsilon)}
+        \le \omega(E(\theta,u))
+        \le C u^{(D-1)(1-\epsilon)}
+\]
+after possibly reducing the upper scale.
+\end{corollary}
+\begin{proof}
+For the lower estimate add to $a$ the function
+$(u-d(\,\cdot\,,\theta))_+$. For the upper estimate
+use $(2u-d(\,\cdot\,,\theta))_+$. Both have integral
+comparable to $u^{D-1}$ since the direction space has
+dimension $D-2$, also when it is a singleton. To keep
+the maximum at most one, divide both compared shapes
+by two and replace $R$ by $2^{1/D}R$. Use the enlarged
+Lipschitz class and lower bound $\delta/2$ throughout.
+The full survivors are unchanged.
+
+At its balance time a vector in $E(\theta,u)$ gives
+a strict violation for the larger addition: its product
+lies below the new bound and its star length is less
+than $2^{1/D}R$. Conversely a violation for the smaller
+addition supplies a vector in the required product and
+direction ranges. Its balance time differs by at most
+a fixed constant from the observation time, since its
+product is at least $\delta R^D$ and both components
+have length at most $2^{1/D}R$ there. An integer shift
+from a bounded list puts the balance time in $[0,1)$.
+Apply Theorem~\ref{mass} and invariance to this finite
+union. The events are Borel, for instance by enumerating
+the lattice vectors in local charts.
+\end{proof}
+
+The lower bound concerns every angular ball, however
+small. It gives a quantitative frequency statement at
+a fixed sufficiently small threshold. The range of
+thresholds still depends on $\epsilon$.
+
+\begin{corollary}\label{everydir}
+For almost every lattice under any maximal entropy
+probability on $K_a(R)$, every direction $\theta$ is
+approached by primitive vectors $v=(w,z)$ with
+$|z|\to\infty$ and $P(v)\to R^D a(\theta)$.
+\end{corollary}
+\begin{proof}
+Almost every ergodic component is maximizing. Take a
+countable base of angular balls with centres in a dense
+set and radii decreasing to zero. By
+Corollary~\ref{angularmass} and the ergodic theorem,
+almost every orbit visits each of the corresponding sets
+with positive lower frequency. For $u<\delta$ the
+witnesses are primitive: dividing by an integer of
+absolute value at least two would divide the product
+by at least $2^D$, violating the original bound.
+For an arbitrary direction choose shrinking balls
+around it from the base and visits at increasing times.
+Pull the witnesses back to the original lattice. Their
+denominator lengths diverge because they are bounded
+below at the visits and grow under the inverse flow.
+Products and directions are unchanged. Continuity of
+$a$ gives the assertion simultaneously in every direction.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+Uniformity here requires a fixed Lipschitz bound and
+a positive lower bound on the shapes. The allowed
+upper scale can shrink as the exponents tend to one.
+No differentiability or asymptotic coefficient is
+asserted. Finite tests concern angular integration,
+the two translated rational families, the coding
+of lengths and the placement of free intervals.
+\texttt{AngularCost.lean} checks scalar implications.
+The files \texttt{GreedyVisits.lean} and
+\texttt{BoundaryResponse.lean} check the count for a
+binary record, a strip estimate and the final scalar
+comparison with a weakened threshold.
+This argument and the results in the cited companion
+drafts require independent review, as does priority.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+OpenAI Codex also helped review and revise the arguments in this version.
+
+\begin{thebibliography}{9}\small
+\bibitem{kklm} S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. A. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems of linear forms and non-escape of mass in the space of lattices},
+arXiv:1407.5310.
+\bibitem{note}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/2e782ea5f8702a2c2e37ddab922747cce4752aec/notes/draft-58-targets.md}{Scope clarification for draft 58}.
+Companion note on Lemma 4, 2026.
+\bibitem{power}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.36.0}{Power bounds for badly approximable dimensions from compact connections}.
+Companion draft 58, revision 2 (2026).
+The linked archive is the earlier version. For Lemma 4
+use the clarification in \cite{note}.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{ray}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0}{Exact levels and directions in matrix Lagrange spectra}.
+Companion draft 54, 2026.
+\bibitem{norm}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0}{Joint Lagrange spectra across norms and directional lower bounds}.
+Companion draft 55, 2026.
+\bibitem{strict}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0}{Strict decrease of badly approximable dimensions and a local power bound}.
+Companion draft 56, 2026.
+\end{thebibliography}
+\end{document}

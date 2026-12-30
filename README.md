@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Ten revised preprints on Diophantine approximation
+
+[Read the papers and download the sources](preprints/README.md) · [Release v1.52.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.52.0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The new versions of papers 34, 53–56, 58–60, 65 and 67 are available on GitHub. The separate DOI index below covers the earlier Zenodo deposits.
+
 ## Zenodo records and citations
 
 [DOI index](DOIS.md) · [BibTeX](citations.bib) · [PDF manifest and checksums](manuscripts.csv) · [Download the collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.51.0/Approximation-and-Transport.zip)

@@ -1,0 +1,1122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact levels and directions in matrix Lagrange spectra}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\title{\vspace{-32pt}Exact levels and directions\\in matrix Lagrange spectra\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint 54, revision 2\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+For systems of linear forms with arbitrary fixed norms
+we propose an interval of attainable approximation
+constants at zero. At each sufficiently small positive
+constant the exact level has the same local Hausdorff
+and packing dimensions as the set satisfying the
+corresponding eventual lower bound. One may impose
+that lower bound strictly outside finitely many pairs
+and prescribe an arbitrary nonempty closed set of
+limiting directions of extremal approximations.
+We isolate a single prescribed primitive vector along
+a bounded two-sided lattice orbit, then insert increasingly
+accurate visits to such orbits at zero time density.
+The matrix argument uses the compact connection and continuity
+theorems of two companion drafts. In the scalar case a separate
+continued fraction argument gives the same conclusion, including
+the choice of signs, for the ordinary absolute values
+and $0<u\le1/(4\sqrt2)$. It gives a joint dimension formula
+for prescribed signs and primitive residue classes, and a
+pairwise criterion for unequal heights of rational translates.
+\end{abstract}
+
+\section{Exact approximation constants}
+For $m,n\ge1$ put $D=m+n$, $N=mn$.
+Fix norms $\mu$ on $\R^m$ and $\nu$ on $\R^n$. For
+$X\in\Mat_{m,n}(\R)$ define
+\[
+  p_X(b,q)=\mu(Xq-b)^m\nu(q)^n,\qquad
+  \ell(X)=\liminf_{\nu(q)\to\infty}\min_{b\in\Z^m}p_X(b,q)
+\]
+with $q\in\Z^n\setminus\{0\}$. Write $\BadM(u)$ for the
+set of $X$ with $p_X(b,q)>u$ outside finitely many pairs
+and $f(u)=\dimH\BadM(u)$.
+
+
+Let $\Dir$ be the product of the two unit spheres modulo
+the simultaneous sign change. When $\ell(X)>0$, define
+$\Orb(X)$ to be the set of all limits in $\Dir$ of
+\[
+  \left[\frac{Xq-b}{\mu(Xq-b)},\frac{q}{\nu(q)}\right]
+    \quad\text{along}\quad
+  \nu(q)\to\infty,\quad p_X(b,q)\to\ell(X).
+\]
+There are no exact relations in this case.
+
+\begin{theorem}\label{main}
+There is $u_0>0$ depending only on the fixed data such
+that for $0<u<u_0$, every nonempty closed $A\subset\Dir$
+and every nonempty open set $I$ in matrix space, the set
+\[
+      \lvl(u,A)=\{X\in\BadM(u):\ell(X)=u,\ \Orb(X)=A\}
+\]
+satisfies
+\[
+        \dimH(\lvl(u,A)\cap I)
+          =\dimP(\lvl(u,A)\cap I)=f(u).
+\]
+The same dimensions hold for $\{X:\ell(X)=u\}\cap I$.
+In particular $\ell$ takes all sufficiently small
+nonnegative values locally.
+\end{theorem}
+
+For $n=1$, $\nu=|\cdot|$, the usual simultaneous
+constant is $\ell(X)^{1/m}$. Thus the result would give
+a Hall ray for its reciprocal and identify the dimension
+of each level there. Kleinbock \cite{klein} proved a
+density theorem for multidimensional Lagrange spectra.
+Ward \cite[Question 2 and Theorem 1.1]{ward} asked about
+the dimension at one value and obtained dimension bounds
+for short windows. Cheung, Wang and Zhang
+\cite{cwz} proved the Hall ray for two-vectors for
+arbitrary norms. Wei and Yang \cite[Theorems 1.1 and 1.2]{wy}
+proved Hall-ray existence and a Hausdorff dimension lower bound
+$m-C/\log(1/u)$ for weighted simultaneous approximation in
+every dimension $m\ge2$ and every norm. Their preprint predates
+the first version of this manuscript. When all weights are
+$1/m$ their parameter $u$ is exactly our product constant
+for $n=1$, $\nu=|\cdot|$, since their dilation by $q/u$
+acts by the scalar $(q/u)^{1/m}$.
+
+Our question is the exact dimension, including for rectangular
+matrices and after specifying the limiting directions and the
+strict eventual bound. We use equal weights within each block.
+For instance, Theorem~\ref{main} and \cite[Theorem 1.3]{sim}
+give, for either dimension and uniformly in $A,I$,
+\[
+  \dim(\lvl(u,A)\cap I)
+       =mn-\frac{mn}{m+n}
+       \frac{V_\mu V_\nu}{2\zeta(m+n)}u+o(u)
+       \qquad(u\downarrow0),
+\]
+where $V_\mu,V_\nu$ are the respective unit ball volumes.
+This follows directly because the dimension equals $f(u)$
+and the threshold in \cite{sim} uses the same product.
+The general proof depends on two unreviewed companion drafts
+\cite{con,cont}. Section~\ref{scalarcheck} gives a separate
+proof for $m=n=1$.
+
+
+\section{An isolated short vector with prescribed components}
+Use the lattice space $\cL=\slg_D(\R)/\slg_D(\Z)$,
+with shortest nonzero length $\len$ in
+$|(w,z)|_*=\max(\mu(w),\nu(z))$. Let
+\[
+  a_t=\diag(e^{nt}I_m,e^{-mt}I_n),\qquad
+  U_B=\begin{pmatrix}I_m&B\\0&I_n\end{pmatrix},\qquad
+  S_C=\begin{pmatrix}I_m&0\\C&I_n\end{pmatrix}.
+\]
+Write $H$ for the identity component of the block
+diagonal subgroup of determinant one. It commutes
+with $a_t$. Use a group distance on $H$ induced by a
+left invariant Riemannian metric.
+
+\begin{lemma}\label{tails}
+For each compact $Q\subset\cL$ and fixed $\delta>0$
+there is $b>0$ such that for each $x\in Q$ one can
+choose $|B|,|C|<\delta$ with
+\[
+      \len(a_t U_B x)\ge b\quad(t\ge0),\qquad
+      \len(a_t S_C x)\ge b\quad(t\le0).
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma 4 of \cite{con} with both endpoints $x$
+and plaque radius below $\delta/2$, for lengths tending
+to infinity. Any limiting initial parameter works since
+all segments stay in a common compact set. Reverse time
+and exchange the two blocks for the other assertion.
+This use needs only the fixed-length mixing and
+branching argument of that lemma.
+\end{proof}
+
+
+\begin{proposition}\label{isolated}
+There are $c_*,r_*>0$ such that for any $0<r<r_*$
+and $\mu(w)=\nu(z)=1$ there is $x\in\cL$ containing
+the primitive vector $v=r(w,z)$ and satisfying
+\[
+           |a_t v'|_*\ge c_*
+         \quad(t\in\R,\ v'\in x\setminus\Z v).
+\]
+In particular the shortest length on this orbit has
+minimum $r$ when $r<c_*$, and outside a finite central
+time interval it is bounded below uniformly.
+\end{proposition}
+\begin{proof}
+Suppose first $D\ge3$. We give the construction in
+three steps.
+
+\smallskip\noindent
+\textit{Step 1. A finite path.}
+Choose a small fixed $c>0$ and consider $r<c$.
+Set
+\[
+  t_+=\frac1n\log(c/r),\qquad t_-=\frac1m\log(c/r).
+\]
+Thus $|a_t v|_*$ reaches $c$ at both ends of
+$[-t_-,t_+]$. Use Euclidean lengths $|\cdot|_2$ for
+orthogonal projections. Choose a Haar random lattice
+$L$ in $v^\perp$ of covolume $1/|v|_2$, and put
+$x_0=\Z v+L$, a unimodular lattice. For each fixed $t$
+the orthogonal projection of $a_t L$ onto $(a_t v)^\perp$
+is Haar random of covolume $1/|a_t v|_2$. Indeed the map
+on complements is a linear isomorphism with this
+covolume change by computing the full determinant with
+the distinguished column. A fixed linear isomorphism
+preserves the normalized Haar law between the corresponding
+covolume spaces.
+
+
+By Siegel's mean value theorem in dimension $D-1\ge2$,
+the probability that this projection has a nonzero vector
+of length at most $C c$ is $O_C(c^{D-1}|a_t v|_2)$.
+Test at the integers of the interval and the two
+endpoints, with $C$ large enough that any vector off
+$\Z v$ of star length below $c$ anywhere on the segment
+would be detected. This uses bounded distortion over
+one unit of time and that the projection of such a vector
+is nonzero. The sum of $|a_t v|_2$ over these tests is
+$O(c)$ by two geometric series. Thus the failure
+probability is $O(c^D)$ uniformly in $r,w,z$. Fix $c$
+so this is below one and take a successful lattice.
+Both endpoints lie in the fixed compact set
+$Q=\{y:\len(y)\ge c\}$.
+
+\smallskip\noindent
+\textit{Step 2. Bounded tails.}
+Use Lemma~\ref{tails} with fixed small radius at the
+right and left endpoints. Pulled back to time zero, the
+two corrections are $U_P$ and $S_R$, respectively,
+where $|P|\ll e^{-Dt_+}$ and $|R|\ll e^{-Dt_-}$.
+For $U_P x_0$ all vectors off the distinguished line
+stay uniformly away from zero in forward time: up to
+$t_+$ the correction is bounded by the chosen radius,
+and afterwards use the lemma. The corresponding backward
+assertion holds for $S_R x_0$.
+
+
+Take $R'=R(I-PR)^{-1}$ and $g=S_{R'}U_P$.
+Then $g U_{-P}$ is lower triangular in blocks and
+$g S_{-R}$ upper triangular, since $R'=(I+R'P)R$.
+Both are uniformly near the identity as $r\to0$, even
+under conjugation in the respective forward and backward
+directions. Thus $g x_0$ has the required two-sided
+bound for all vectors off $\Z g v$.
+
+\smallskip\noindent
+\textit{Step 3. Restoring the vector.}
+Choose $h\in H$ near the identity with $h g v=v$.
+Indeed $g v/r$ is uniformly close to $(w,z)$.
+Choose in each block a near-identity linear map taking
+the perturbed component to the prescribed one, for
+example by a rank-one correction using the Euclidean
+dual of the perturbed component divided by its squared
+length. Both components have Euclidean lengths uniformly
+bounded below. At least one block has dimension at least
+two. Postcompose there with a scaling on one perpendicular
+line fixing the target component, making the total
+determinant one. All changes tend uniformly to zero
+with $r$. Since $h$ commutes with the flow, $x=h g x_0$
+proves the claim after reducing the constants.
+For clarity, let $b$ be the lower bound on both tails and
+choose the plaque radius so the single corrections on
+their finite half-segments have inverse norm at most two.
+Then the off-line bound before combining the corrections
+is $\min(c/2,b)$. By decreasing $r_*$ one can bound the
+inverse norm of each of the two remaining changes
+(the triangular comparison and $h$) by two.
+Thus $c_*=\min(c/2,b)/4$ works uniformly in the directions.
+
+
+\smallskip\noindent
+\textit{The scalar case.}
+If $m=n=1$, put $v=(v_1,v_2)$ and $a=|v_1v_2|$.
+By Hall's sum theorem, as stated in \cite[proof of
+Theorem 2]{mor}, for all small $a$ we can write
+\[
+              a^{-1}=M+\alpha+\beta
+\]
+with $M$ an integer and $\alpha,\beta\in(0,1)$ having
+all partial quotients bounded by four. Indeed the
+sum interval $[\sqrt2-1,4(\sqrt2-1)]$ has length above
+one. Take the lattice generated by $v$ and
+$(-\alpha v_1,(M+\beta)v_2)$, of covolume one.
+For any integer coefficients $i,j$ with $j\ne0$ the
+two scalar factors
+$i-j\alpha$ and $i+j(M+\beta)$ have absolute values
+at least $1/(6|j|)$ by the continued fraction bound,
+and at least one has size at least $|j|/(2a)$ by
+subtraction. The absolute product of the two vector
+components is therefore at least $1/12$, invariant under
+the flow. This gives the required lower bound for any
+two scalar norms.
+\end{proof}
+
+
+\section{Ordinary and prescribed segments}
+Let $F=a_1$, $K_s=\{y:\len(a_t y)\ge s\ (t\in\R)\}$
+and $\hh(s)=\Ent(F|_{K_s})$. Use a quotient metric from
+a right invariant Riemannian metric on $\slg_D(\R)$.
+Here are the inputs from the companion drafts.
+
+\begin{itemize}
+\item By \cite[Theorem 1]{cont}, $f(s^D)=\hh(s)/D$
+is continuous for sufficiently small $s>0$ and also gives
+the packing dimension of $\BadM(s^D)$. This entropy
+tends to $DN$ by Simmons's asymptotic \cite{sim}.
+\item By \cite[Sections 4 and 5]{cont}, there are a
+fixed compact set $Q_0$ and a fixed small radius $c>0$
+with the following property. For all small $s>0$ and
+small $\gamma>0$, for all sufficiently large integers
+$L$ there is a family of segments $a_t y$,
+$0\le t\le L$, with both endpoints in $Q_0$, of
+cardinality
+\begin{equation}\label{ordinary}
+                    J\ge e^{(\hh(s)-3\gamma)L}.
+\end{equation}
+Even after separate perturbations of each path of
+the form
+\begin{equation}\label{pert}
+      U_{e^{-D(L-t)}V}\, h S_{e^{-Dt} Z}\,a_t y,
+      \qquad |V|\le2c,\quad |Z|\le c,\quad
+                           d(h,I_D)\le c e^{-\gamma L},
+\end{equation}
+the shortest lengths are at least $s$ and distinct
+choices of the original path remain separated by a
+fixed positive distance at some integer time within
+that segment. The separation may depend on $s,\gamma$.
+
+
+To recall this deduction, choose an ergodic measure on
+$K_s$ within $\gamma$ of the entropy supremum. The
+good-segment construction there gives relative clearance
+at least $\max(e^{-\gamma L},e^{-Di},e^{-D(L-1-i)})$
+over each unit interval $[i,i+1]$. The inverse distortion
+in \eqref{pert} is at most one plus a quarter of that
+maximum. Take the separated subfamily on the middle
+times as in the proof of \cite[Theorem 1]{cont}, losing
+at most $2\gamma$ in the entropy rate. This input remains
+true when $c$ is decreased.
+\item Given a compact $Q$ and small fixed plaque radius
+$c$, \cite[Theorem 1]{con} gives a time
+$T\le B\log(1/\epsilon)$, common to all $x,y\in Q$,
+and a connection
+\begin{equation}\label{bridge}
+     a_T U_W x=h S_Z y,\qquad
+     |W|,|Z|<c,\qquad d(h,I_D)<\epsilon .
+\end{equation}
+Here $0<\epsilon<1/2$. The full path
+$a_t U_W x$ for $0\le t\le T$ stays in a compact set
+depending only on $Q,c$, independently of accuracy.
+\end{itemize}
+
+Fix $r=u^{1/D}$ small and choose $r<s<2r$. We use
+ordinary segments as above, and a second type as follows.
+Choose a sequence $[w_j,z_j]$ in $A$ whose set of
+subsequential limits is $A$, for instance by concatenating
+finite $1/j$ nets. For large $j$, let
+\[
+             r_j=r(1+1/j),\qquad v_j=r_j(w_j,z_j)
+\]
+and take $x_j$ given by Proposition~\ref{isolated} with
+this vector. The prescribed segment is
+$a_t x_j$ for $-j\le t\le j$.
+
+
+Take $j$ sufficiently large in terms of $r$.
+Both endpoints are in the fixed compact set
+$\{\len\ge c_*\}$. Use perturbations of the form
+\eqref{pert} with length $2j$, elapsed time $t+j$,
+$y=a_{-j}x_j$, and central accuracy $c e^{-j}$.
+
+\begin{lemma}\label{visits}
+For small fixed $c,r$, all sufficiently late prescribed
+segments, including these perturbations, have shortest
+length strictly above $r$. At their middle times the
+images of $v_j$ are $v_j+O(r_j e^{-j})$. If vectors
+on a sequence of such perturbed segments have lengths
+tending to $r$ as $j\to\infty$, they are eventually
+the images of $\pm v_j$, at times $t$ tending to zero
+relative to the middle.
+\end{lemma}
+\begin{proof}
+Take $c$ small so that the forward and inverse norm
+distortions are bounded by $3/2$. Off the distinguished
+line the bound $2c_*/3$ suffices for small $r$. A
+nonzero multiple of $v_j$ has length before perturbation
+equal to the absolute multiplier times
+\[
+                        r_j\max(e^{nt}, e^{-mt}).
+\]
+Thus only multipliers $\pm1$ and $|t|<1$ need attention.
+There the multiplying matrix is $I_D+O(e^{-j})$, so the
+relative loss is less than $1/(2j)$ for large $j$.
+This proves all assertions.
+\end{proof}
+
+
+\section{Insertion at zero time density}
+Take a fixed compact neighbourhood $Q$ of the two compact
+endpoint sets. Shrink $c$ so that a central and contracting
+perturbation of size $c$ at an endpoint stays in $Q$.
+For any current point $x\in Q$ use \eqref{bridge} to
+reach the next chosen segment with starting point $y$,
+using its indicated central accuracy. Follow it for
+its duration $l$. The next current point is
+\[
+           x'=a_{T+l}U_W x=h S_{e^{-Dl}Z} a_l y\in Q .
+\]
+Thus one step starts from the new current point
+independently of how many choices remain. On a
+connection, even after an expanding perturbation of
+size $2c$ at its end pulled back by the flow, we remain
+in one fixed compact set. Impose a further fixed smallness
+condition on $r$ so that there $\len>2r$. All upper
+bounds imposed on $r$ can be taken independently of
+$s,\gamma,L,A,I$.
+
+For locality take $X_0$ in $I$ and $x=U_{X_0}\Z^D$
+as initial point. Use a single preliminary connection
+to a fixed point in $Q_0$, allowing a smaller plaque
+radius and central accuracy so that its endpoint is
+in $Q$ and its initial shift has norm below one quarter
+of a ball radius about $X_0$ contained in $I$. Make
+the time large enough that all future shifts pulled
+back to the start fit within another quarter. This
+is possible by the large-time construction of
+\cite[Theorem 1 and its proof]{con}, including $x$ in
+the compact set just for this preliminary connection.
+Its finite duration has no effect on the liminf.
+
+
+After that, for each $j$ starting at a sufficiently
+large integer, use $j^2$ ordinary steps with free choices
+among the $J$ segments and then one prescribed step
+of index $j$. An ordinary step has common duration
+\[
+           P=L+T,\qquad T\le B(\gamma L+\log(1/c)).
+\]
+A prescribed step has duration $2j+O(j+1)$.
+The times are chosen uniformly over the choices.
+Fix a connection at each finite node and choice.
+Writing $t_i$ for the starting time of step $i$ and $W_i$
+for its connecting shift, including the preliminary
+step at zero, define
+\[
+                     X=X_0+\sum_i e^{-Dt_i}W_i .
+\]
+Then $X\in I$. Indeed, at the end of any step the
+changes from later steps sum to an expanding translation
+of norm at most $c/(1-e^{-D})<2c$. This follows by
+conjugation and addition in the expanding group. Pulling
+back gives precisely the allowed perturbations of the
+segments and connections. In particular every branch
+avoids shortest lengths at most $r$ from the end of the
+preliminary connection onwards.
+
+
+\section{Exact values and dimension}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding avoidance implies $X\in\BadM(r^D)$.
+Indeed if $\nu(q)$ is large and $p_X(b,q)\le r^D$,
+then the vector of $U_X\Z^D$ from $(-b,q)$ has length
+at most $r$ at time $m^{-1}\log(\nu(q)/r)$. Only
+finitely many exceptions with bounded denominator are
+possible. At the middle times of prescribed segments,
+the vectors from Lemma~\ref{visits} have denominator
+components of norm asymptotic to $r$ in the moving
+lattice. Thus the original denominator norms tend to
+infinity, since these components have been contracted
+by $e^{-mt}$ at absolute time $t$. Products are flow
+invariant and tend to $r^D$, and direction pairs are
+unchanged by the flow. It follows that $\ell(X)=r^D$
+and $\Orb(X)$ contains $A$.
+
+Conversely, take any approximations approaching this
+liminf. Balance each vector by a time at which both
+component norms equal the $D$-th root of the product.
+These times tend to infinity. Since $s>r$ is fixed
+throughout this construction, such lengths tending to
+$r$ require prescribed segments eventually. By
+Lemma~\ref{visits} their direction pairs approach the
+set $A$, giving equality.
+
+
+Put uniform independent probabilities on the ordinary
+choices and take the image measure under the convergent
+series. Two sequences differing on a completed ordinary
+step by time $t$ give orbit points a fixed distance
+apart at some time $t'\le t$, by separation in
+\eqref{ordinary}--\eqref{pert}. Their matrix parameters
+therefore differ by at least $b e^{-Dt}$ with some
+$b>0$ independent of $t$: the two lattice points differ
+by the left action of $U_{e^{Dt'}(X-X')}$, and the
+quotient distance is bounded by the group distance to
+the identity. Thus a ball of radius $b e^{-Dt}/3$ in
+matrix space has mass at most $J^{-k(t)}$ with $k(t)$
+the number of completed ordinary steps.
+
+We have $k(t)/t\to1/P$. In fact through index $j$
+the total prescribed time is $O(j^2)$ against
+$\asymp j^3$ ordinary steps. At intermediate times
+the same estimate for elapsed prescribed time holds,
+and at most one ordinary step is partial. Consequently
+the mass distribution principle gives the lower bound
+\[
+  \dimH(\lvl(u,A)\cap I)\ \ge\
+  \frac{\log J}{DP}\ \ge\
+  \frac{(\hh(s)-3\gamma)L}
+       {D(L+B(\gamma L+\log(1/c)))} .
+\]
+Let $L\to\infty$ and then $\gamma\downarrow0$, keeping
+$s>r$ fixed. Now take $s\downarrow r$. Continuity in
+\cite{cont} gives $f(u)$ as claimed. For the upper bound,
+the whole level $\ell(X)=u$ lies in every
+$\BadM(u-\epsilon)$ for $0<\epsilon<u$. Apply the
+packing dimension identity and continuity again.
+Rational matrices supply the zero value locally.
+\end{proof}
+
+
+\section{A separate scalar theorem with congruence and sign conditions}\label{scalarcheck}
+For $x\in\R\setminus\Q$ write $K(x)$ for the limsup of
+$H_x(p,q)=1/(q|qx-p|)$ over reduced fractions $p/q$ with
+$q>0$ tending to infinity. Thus $K(x)=1/\ell(x)$ in the
+scalar case with ordinary absolute values. For $Q\ge1$
+partition the fractions by
+\[
+ c=(p\bmod Q,q\bmod Q,\operatorname{sign}(qx-p)).
+\]
+Write $\mathcal C_Q$ for the classes $(u,v,\pm)$ with
+$\gcd(u,v,Q)=1$, and $K_c(x)$ for the corresponding limsup. Each class
+has approximants with unbounded denominators: choose
+$q\equiv v$ positive and then $p\equiv u$ coprime to
+$q$ on the requested side of $qx$, by avoiding zero
+modulo the primes dividing $q$ but not $Q$.
+
+\begin{theorem}\label{colours}
+Prescribe arbitrary finite $T_c\ge4\sqrt2$ for all
+$c\in\mathcal C_Q$. The following three sets have the same
+Hausdorff and packing dimensions in every open interval:
+\begin{enumerate}
+\item $K_c(x)\le T_c$ for all $c$,
+\item $K_c(x)=T_c$ for all $c$,
+\item the second set with $H_x(p,q)<T_c$ for every fraction
+of class $c$ outside one finite exceptional set.
+\end{enumerate}
+The common dimension $\Delta_Q(T)$ is continuous in the
+whole vector $T$ in this range. Formula~\eqref{ratio} below
+computes it on a compact symbolic system.
+\end{theorem}
+
+For $Q=1$ the two signs may therefore have different
+prescribed heights. For a common height we will also
+allow just one sign to approach it. This proves the
+scalar part of Theorem~\ref{main} for $0<u\le1/(4\sqrt2)$
+independently of \cite{con,cont}. For comparison, Moreira
+\cite[Theorem 1]{mor} proved the classical continuity result
+and Moreira and Silva Villamil \cite[Theorem 1.1]{msv}
+already give the unrestricted exact-level Hausdorff
+dimension equality in this range. Hall rays for individual
+cusps were studied in \cite{amu}. Tseng \cite{tseng} uses
+finite projective states to control simultaneous rational
+translations. Erazo and Moreira \cite{em} resolve the
+ratio spectrum for a single rational transformation.
+
+Our own companion paper \cite{joint66} already gives
+the exact high-level dimension equality for simultaneous
+projective classes, as well as a criterion for rational
+transformations. Its general hypotheses allow an unspecified
+large threshold. Here we retain individual primitive columns
+before quotienting by units, distinguish both signs, impose
+strict avoidance and reach the explicit endpoint $4\sqrt2$.
+The proof is independent of the pressure estimates there.
+Section~\ref{translates} specializes the class calculation
+to give a direct pairwise criterion at specified heights.
+
+\subsection{States and the dimension formula}
+Write $x=[a_0;a_1,\ldots]$, with convergent columns
+$v_i=(p_i,q_i)^{\mathsf t}$, $v_{-1}=(1,0)^{\mathsf t}$.
+Just before reading $a_i$, $i\ge1$, the state consists of
+the matrix $(v_{i-2},v_{i-1})$ modulo $Q$ and the sign
+$\epsilon=(-1)^{i-1}$. Its determinant is $\epsilon$
+modulo $Q$. Reading $a$ means right multiplication by
+$B_a=\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$
+and sign reversal. The class tested at $i$ consists of
+the second column and sign before the step, equivalently
+the first column and opposite sign after it. In particular
+it is fixed from either side before choosing the digit.
+The height tested is
+\[
+ H_i=a_i+[0;a_{i-1},\ldots,a_1]+[0;a_{i+1},a_{i+2},\ldots]
+     =H_x(p_{i-1},q_{i-1}).
+\]
+An empty tail is zero. Every reduced fraction of height
+above two is a convergent by Legendre's criterion.
+
+Digits one and two connect all states satisfying the
+determinant condition by words of uniformly bounded
+length for fixed $Q$. Indeed, these permutations on
+a finite set generate their inverses. The products
+$B_1^{-1}B_2$ and $B_2B_1^{-1}$ are the elementary
+upper and lower unit shears. They generate
+$\slg_2(\Z/Q\Z)$: add a multiple of the second row to
+make the leading entry a unit, choosing the multiple
+modulo each prime dividing $Q$, then eliminate. A diagonal
+$(u,u^{-1})$ is also elementary, since the product of
+the upper, lower and upper shears of parameters
+$u,-u^{-1},u$ equals
+$\left(\begin{smallmatrix}0&u\\-u^{-1}&0\end{smallmatrix}\right)$.
+One more digit changes sign if required. Each primitive
+column completes to a matrix of either determinant by
+B\'ezout. For $Q=1$ only the alternating signs remain.
+
+Let $Y(T)$ be the compact two-sided shift of states and
+positive digits with the stated transitions and $H_i\le T_{c_i}$
+everywhere, using infinite tails on both sides. The digits
+are bounded by $\max T_c$. Put
+$\varphi=2\log(a_1+[0;a_2,\ldots])$ and let $\sigma$ be
+the left shift. We prove that
+\begin{equation}\label{ratio}
+ \Delta_Q(T)=\sup_{\lambda}
+ \frac{h_\lambda(\sigma)}{\chi_\lambda},
+ \qquad \chi_\lambda=\int\varphi\,d\lambda,
+\end{equation}
+where $\lambda$ runs over ergodic invariant probabilities
+on $Y(T)$. Below we use the variational principle for
+pressure, the ergodic theorem and the Shannon--McMillan--Breiman
+theorem in their usual finite-alphabet setting \cite{wal}.
+
+For a word $w$, let $q(w)$ denote its continuant,
+$q(\varnothing)=1$. Write $F_w$ for the composition
+of the maps $x\mapsto1/(a+x)$ in word order and
+$I_w=F_w([0,1])$. By the convergent formula
+\[
+ (2q(w))^{-2}\le |F_w'|\le q(w)^{-2},\qquad
+ |I_w|=\frac1{q(w)(q(w)+q(w^-))},
+\]
+where $w^-$ drops the last digit. The continuant is
+unchanged by reversal. Lengths are $O(2^{-|w|})$ by
+the Fibonacci bound. For an $n$-digit word the sum
+of $\varphi$ equals $2\log q(w)+O(1)$ by the chain
+rule. In particular $\chi_\lambda\ge\log2$.
+For any $s$ above the right side of \eqref{ratio},
+the pressure of $-s\varphi$ is strictly negative. The
+word definition of pressure and the derivative bounds
+then give, for some $n$,
+\[
+ \sum_{w\in\mathcal L_n(Y(T))} q(w)^{-2s}<1,
+\]
+counting states as well as digits.
+
+Every point in the first set of Theorem~\ref{colours}
+has eventually bounded digits and eventually all its
+$n$-blocks occur in this language. Otherwise extract a
+two-sided limit about infinitely many offending blocks.
+The heights converge at each fixed offset by uniform tail
+contraction, giving a contradiction. After fixing the
+exceptional prefix we may thus cover by concatenations
+of these $n$-blocks. Stop each branch when its cylinder
+length first falls below $\rho$. The stopped cylinders
+have total $s$-cost at most one by the derivative bound
+and lengths at least $c\rho$ by bounded distortion and
+finiteness of the list. This gives upper box dimension
+at most $s$ after fixing the prefix, hence packing
+dimension at most $s$ overall. The same finite list
+works for all $T'$ sufficiently close to $T$, by
+compactness and a common digit bound.
+
+\subsection{Free cuts in both directions}
+A cut is free towards the right when replacing its entire
+future by \emph{any} tail in $[0,1]$ preserves the weak
+height bounds at every position on the left. Define a
+cut free towards the left by reflection. These tests are
+separate. We show that for every ergodic $\lambda$ with
+$h_\lambda/\chi_\lambda>3/4$, each kind occurs with
+positive probability.
+
+For a prefix with $r=q(w^-)/q(w)$, or $r=0$ at the root,
+the relative cylinder lengths are
+\[
+ p_a(r)=\frac{1+r}{(a+r)(a+1+r)}.
+\]
+We need two estimates:
+\begin{equation}\label{twoweights}
+ \sup_{0\le r\le1}(p_1^{3/4}+p_2^{3/4})<0.866,\qquad
+ \inf_{0\le r\le1}\sum_{a=1}^4p_a^{3/4}>1.
+\end{equation}
+Indeed $p_1\le1/2$, $p_2\le7/40$. For the second,
+on $[l,l+1/4]$ use $p_1(l+1/4)$, $1/6$, $p_3(l)$ and
+$p_4(l)$ as lower bounds, by differentiation. For
+$l=0,1/4,1/2,3/4$ the sums of powers exceed
+$1.065,1.043,1.022,1.002$, respectively, by rounding
+fourth roots of cubes down to five decimals.
+
+Put $d_-=(\sqrt2-1)/2$, $d_+=4d_-$.
+Digits one to four preserve $[d_-,d_+]$, since
+$F_4(d_+)=d_-$ and $F_1(d_-)=d_+$. Therefore the
+full four-digit system lies in $Y(T)$, since
+$4+2d_+=4\sqrt2$. Its pressure at exponent $3/4$
+is positive by iterating the second inequality of
+\eqref{twoweights}. Hence the supremum in
+\eqref{ratio} exceeds $3/4$.
+
+Given the whole past and its boundary state, the possible
+tails satisfying its height inequalities form a closed
+interval $J\subset[0,1]$, by monotonicity of each
+fractional linear map. Appending $a$ makes the new
+interval
+\[
+ \{x\in[0,1]:1/(a+x)\in J,\ a+z+x\le T_c\},
+\]
+where $z$ is the past tail. At most two digits yield
+a nonempty proper interval. Indeed if $a<b<c'$ were
+three, the entire cylinder $I_b$ would lie between
+feasible points of $I_a$ and $I_{c'}$, hence in $J$.
+Also $b+z+1\le c'+z\le T_c$. Thus $b$ would allow
+every tail. The same argument applies from the other
+side because the class is known there as well and the
+transition is invertible for each digit.
+
+If a right-free cut has probability zero, condition on
+the infinite past and its state. Almost surely all
+successive cuts fail. The conditional digit tree then
+has at most two children at each vertex. With $h=h_\lambda$
+and $\chi=\chi_\lambda$, write $E_n$ for the conditional
+Shannon entropy of the next $n$ digits given this past,
+averaged over pasts. Then $E_n=nh$ by the chain rule, since the finite
+boundary state and the digits determine all new states.
+The sum of $|I_w|^{3/4}$ over the tree at depth $n$ is
+at most $0.866^n$, by monotonicity in the digit and
+\eqref{twoweights}. Comparing conditional probabilities
+with these weights normalized to sum one gives
+\[
+ nh\le \tfrac34\int-\log|I_{a_1\cdots a_n}|\,d\lambda
+                 + n\log(0.866)
+       =\tfrac34 n\chi+n\log(0.866)+O(1),
+\]
+a contradiction. The same entropy calculation in reverse
+uses continuant symmetry and proves the other assertion.
+
+\subsection{Uniform slack on long words}
+Fix $0<\alpha<\log2$. We first give the almost sure estimate
+\begin{equation}\label{slackcf}
+       T_{c_i}-H_i>e^{-\alpha|i|}\qquad(|i|\text{ sufficiently large}).
+\end{equation}
+For $i>0$ condition on the past through $a_i$, including
+the state. Failure restricts the future tail to an interval
+of length $e^{-\alpha i}$. For $k=\lfloor\beta i\rfloor$
+with $\beta>0$ small, every allowed $k$-cylinder has
+length at least $e^{-\alpha i}$ for large $i$, since
+$q(w)\le(1+\max T_c)^k$. At most three such cylinders
+can meet that interval. The conditional probability of
+the \emph{actual} next $k$ digits is almost surely at
+most $e^{-hk/2}$ for all sufficiently large $i$.
+Indeed its negative logarithm is the sum, at positions
+$i+1,\ldots,i+k$, of the stationary one-step information
+given the entire past. This integrable function has
+mean $h$. Subtract the two initial sums in Birkhoff's
+theorem and use $k/i\to\beta$. The event that the
+inequality fails in \eqref{slackcf} and the actual
+cylinder has probability at most $e^{-hk/2}$ has
+probability at most $3e^{-hk/2}$. Summation proves
+the assertion. Use the reversed process for $i<0$.
+
+At a cut free to one side the inequalities on the other
+side almost surely remain strict even at the worst
+external tail. In fact equality at any specified position
+would occur with external tail zero or one, by monotonicity.
+The infinite tail on the unmodified side of that position
+would then be determined by the finite intervening word,
+class and endpoint. Both one-sided digit laws are nonatomic
+by positive entropy, ergodicity and Shannon--McMillan--Breiman.
+There are only countably many tests. The effect of changing
+an external tail across $k$ intervening digits is
+$O(2^{-k})$. Combining strictness at finite distances
+with \eqref{slackcf}, we can thus select a constant
+$b>0$ for which each kind of free cut has a positive
+measure subset with slack at least $be^{-\alpha k}$
+at every distance $k$, uniformly over the exterior tail.
+
+For $3/4<s<h/\chi$ there are arbitrarily long words
+of a common length $n$ between such cuts, free towards
+the left at their start and towards the right at their
+end, with enough choices that
+\[
+             \sum_w (2q(w))^{-2s}>1.
+\]
+Indeed the measures of these intersections have positive
+Ces\`aro limit by ergodicity. At arbitrarily large $n$
+a set of uniformly positive measure remains after
+restricting to $n$-blocks of mass at most
+$e^{-(h-\eta)n}$ and $2\log q(w)\le(\chi+\eta)n$,
+by the two ergodic theorems above. Fix both endpoint
+states by pigeonholing, losing a bounded factor. This
+fixes the state path for each digit word. Take
+$\eta>0$ sufficiently small. The count proves the
+display with an exponentially growing lower bound.
+
+Even with both exterior tails arbitrary, every such word
+has strict slack for large $n$. Change the nearer tail
+first at any given position. If the two distances are
+$k\le l$, then $l\ge(n-1)/2$ and the remaining slack
+is at least $be^{-\alpha k}-O(2^{-l})>0$.
+Join every word back to its fixed starting state by
+the same word on one and two. The added heights are at
+most four, and the bounded length costs only a constant
+factor in the sum by the chain rule. We obtain a fixed
+finite family $\mathcal W$ of equal length loops with
+$\sum_{w\in\mathcal W}(2q(w))^{-2s}>1$ and uniform positive
+slack, which persists under small changes of $T$.
+
+\subsection{Marked blocks}
+We need a version of Hall's sum argument in which a
+large central digit cannot cause another height to exceed
+the smallest threshold. Let $C$ be the set of tails
+with digits one to four. Let $C'$ omit the initial
+pair $1,4$, with no further restrictions. Then
+\begin{equation}\label{hallrestricted}
+             C'+C'=[2d_-,\,2F_{13}(d_+)] .
+\end{equation}
+Here $13$ denotes the two digits one and three.
+
+For completeness we check the interval splitting.
+Write $[l_a,h_a]=F_a([d_-,d_+])$ with endpoints in
+increasing order. In the full set split off digits
+$1,2,3$ in sequence, leaving $4$. At split $a$ the
+gap has endpoints $h_{a+1},l_a$ and the two remaining
+intervals are $[d_-,h_{a+1}]$ and $[l_a,h_a]$.
+Even after applying any prefix branch, both lengths
+exceed the gap length. Indeed distances transform,
+up to a common factor, as
+\[
+                  (y-x)/((1+rx)(1+ry)),\qquad 0\le r\le1 .
+\]
+Each ratio of adjacent lengths is fractional linear
+in $r$. Substitution at zero and one gives lower bounds
+$2.3,2.1,1.3$ for the smaller ratio in the three
+splits, respectively. For $C'$ at the root shorten
+$[l_1,h_1]$ to $[l_1,F_{13}(d_+)]$. Split this
+shortened interval into the three cylinders $11,12,13$
+in that order. The first root gap still has both ratios
+above $2.6$. The two gaps inside the shortened child
+have both ratios above $1.2$, by substituting the
+endpoints $F_{1a}(d_\pm)$ for $a=1,2,3$. All further
+subdivisions are the full ones.
+
+In two copies of the hull always remove the largest
+remaining gap in either current interval, retaining
+a child whose sum with the other interval contains the
+desired sum. This is possible since the other length
+is at least the gap. Indeed both lengths have this
+property initially and after a split both children are
+at least as long as the removed gap. The latter fact
+holds even for a gap deeper in the subdivision. Indeed if a previous removal had shortened a
+side below the present gap length, the two removed gaps
+would be closer than the smaller of their lengths.
+This is impossible: in the subdivision tree a descendant
+gap has its adjacent interval towards an ancestor between
+the two, and gaps in disjoint subtrees are separated
+by an adjacent interval of each. The same argument
+applies at hull endpoints. Only finitely many gaps
+exceed any positive length. The nested intervals shrink
+to points since these Cantor sets have empty interior,
+proving \eqref{hallrestricted}.
+
+Choose a class $c$ with $T_c>4\sqrt2$. For large $j$
+write $T_c-1/j=M+\xi+\zeta$, with $\xi,\zeta\in C'$
+and integer $M\ge5$. This is possible because the
+interval in \eqref{hallrestricted} has length above
+one and $4\sqrt2>5+2d_-$. Place $M$ between the first
+$j$ digits of $\xi$ in reverse order and the first
+$j$ digits of $\zeta$ in direct order. Put a two at
+both outer ends. The central height is
+$T_c-1/j+O(2^{-j})$ independently of the exterior
+tails. All noncentral inserted heights are strictly
+below $4\sqrt2$. Indeed the outer twos send the incoming
+tails into the interior of $[d_-,d_+]$. From the
+centre the tail starts in $[0,1/5]$. An initial digit
+$2,3$ or $4$ sends it into the interior of that
+interval $[d_-,d_+]$. If the first digit is one,
+the next digit is at most three, and after the two
+digits the tail is again in the interior. The heights
+at these first two positions are strictly below
+$4\sqrt2$ by the same bounds (a digit at most three
+has height at most five). Thereafter use invariance.
+
+If $T_c=4\sqrt2$, use $4,1,4,1,\ldots,1,4$ of length
+$4j+1$ between two outer twos. Every four is strictly
+below threshold by the strict interior condition and
+the middle height tends to $4\sqrt2$. In either case
+we may connect to and from the loop state by words on
+one and two so as to put the central position in class
+$c$. Indeed choose a state for it and invert the
+preceding digit permutations. The extra lengths are
+uniformly bounded.
+
+\subsection{Completion of the proof}
+In any given open interval take a finite prefix and
+connect to the loop state. At stage $j$ choose $j^2$
+loops from $\mathcal W$ then one prescribed marked block
+including its connections. Cycle through all classes
+and begin at sufficiently large $j$. All heights satisfy
+the strict inequalities eventually and every prescribed
+limsup is attained. By Legendre's criterion this gives
+the third set of Theorem~\ref{colours}.
+
+Give the free choices independent probabilities
+proportional to $(2q(w))^{-2s}$. At any concatenation
+boundary the mass is at most the product of those
+weights over the completed loops. The cylinder length
+is at least the product of the minimum branch derivatives,
+including a fixed positive factor per inserted digit.
+The number of inserted digits is sublinear even during
+insertions. Since lengths shrink exponentially, the mass
+is $O_\eta(|I|^{s-\eta})$ at loop and inserted-digit
+boundaries for each $0<\eta<s$. Stopping at interval
+scale transfers this estimate to intervals: each step
+has a positive minimum relative length and incomparable
+cylinders have disjoint interiors. The mass distribution
+principle gives dimension at least $s$. This proves
+\eqref{ratio} and the three equalities. Uniform slack
+of the finite loop family gives the same lower bound
+for nearby $T'$ in the stated range by changing only
+the marked blocks. Together with the upper argument
+this gives continuity.
+
+For Theorem~\ref{main} take $Q=1$ and $T=1/u$ for
+both signs. Cycle only through the requested signs.
+For $T>4\sqrt2$ every noncentral inserted digit stays
+uniformly below $T$. At equality only the fours in
+the alternating block can approach $T$, and all have
+the central sign. Multiplying a reduced pair by $k$
+divides its height by $k^2$ and cannot add an extremal
+sign or a late violation. Fixed reduced pairs have
+only finitely many multiples above a fixed positive
+height. These facts give precisely the strict bound,
+the prescribed signs and the dimension $f(u)$, since
+the strict set lies between the constructed set and
+the weak limsup sublevel.
+
+\section{Simultaneous rational translations}\label{translates}
+Tseng \cite[Theorem 1.1]{tseng} proved in particular
+that all translates by $\frac1Q\Z$ can have a common
+Lagrange height $t\ge4\sqrt2 Q$, with dense realization.
+Here the prescribed heights may differ. The dimension
+below is in the variable $x$ for a fixed tuple of values.
+
+\begin{corollary}\label{rattrans}
+Fix $Q\ge1$ and a nonempty $J\subset\{0,\ldots,Q-1\}$.
+Let $t_j\ge4\sqrt2 Q$ be finite. There is an irrational
+$x$ with $K(x+j/Q)=t_j$ for every $j\in J$ if and only if
+\begin{equation}\label{pairwise}
+    t_i\ \ge\ \frac{\gcd(i-j,Q)^2}{Q^2}\,t_j
+        \qquad(i,j\in J).
+\end{equation}
+When compatible, the local Hausdorff and packing
+dimensions in every open interval are $\Delta_Q(T)$ for
+\[
+  g_j(c)=\gcd(p+jq,Q),\qquad
+  T_c=\min_{j\in J}\frac{Qt_j}{g_j(c)^2},
+       \quad c=(p\bmod Q,q\bmod Q,\pm).
+\]
+The dimensions are unchanged by replacing the equalities
+by upper bounds, or by retaining the equalities and
+requiring strict eventual upper bounds on all individual
+rational heights.
+\end{corollary}
+\begin{proof}
+Put $y=Qx$. Map a reduced fraction $p/q$ for $y$ to
+$(p+jq)/(Qq)$ for $x+j/Q$, with reduced denominator
+$Qq/g_j(c)$. This is a bijection of rational approximants
+and denominators change by a bounded factor. Directly,
+\[
+   K(x+j/Q)=\max_{c\in\mathcal C_Q} g_j(c)^2 K_c(y)/Q.
+\]
+Write $d=\gcd(i-j,Q)$. Then $\gcd(g_j,d)$ divides $g_i$,
+while $\operatorname{lcm}(g_j,d)$ divides $Q$, so
+$g_j d\le g_i Q$. This proves necessity.
+Conversely all $T_c\ge4\sqrt2$ and the simultaneous
+upper bounds are exactly the class bounds for $y$.
+For each $j$ the class $(-j,1,+)$ has $g_j=Q$ and
+$g_i=\gcd(i-j,Q)$ for all $i$. Thus \eqref{pairwise}
+makes $T_c=t_j/Q$ there. Realizing every class value
+exactly gives every required equality. The strict bounds
+transfer by the same height identity before the limsup.
+Apply Theorem~\ref{colours} and the similarity $y=Qx$.
+\end{proof}
+For instance $K(x)$ and $K(x+1/2)$ above or at $8\sqrt2$
+are compatible precisely for ratios in $[1/4,4]$,
+including the endpoints.
+
+\paragraph{One numerical enclosure.}
+For $(K(x),K(x+1/2))=(12,14)$ the thresholds on the
+three nonzero columns $(0,1),(1,0),(1,1)$ modulo two
+are $6,24,7$. A finite check in \texttt{verify\_pair.py}
+gives the dimension bounds
+$58263/65536\le\Delta_2(T)\le58522/65536$.
+The supporting note \texttt{scalar-certificate.md}
+details the integer inequalities. The calculation uses
+four previous digits and the two columns, checks heights
+on five consecutive digits, and bounds the conditional
+cylinder ratios $p_a(r)$ using both endpoints
+and any interior maximum. It bounds the weak sublevel
+directly. The identification with the joint exact level
+uses the preceding proof.
+
+\paragraph{Scope and checks.}
+The upper threshold for general matrices is unspecified. The scalar bound in Section~\ref{scalarcheck} is explicit.
+The argument does not classify the full spectrum.
+The companion tests check the scalar product bound,
+the block corrections and the growth of the insertion
+schedule. \texttt{ExactRay.lean} checks selected scalar
+steps. For Section~\ref{scalarcheck},
+\texttt{CutInterval.lean} checks the exclusion of three
+simultaneously restricted digits and the two-child weight
+bound, and \texttt{SignCut.lean} checks the four-digit lower
+bound. The file \texttt{TranslateHeight.lean} checks
+the divisor inequality used in Corollary~\ref{rattrans}.
+These statements do not formalize the construction.
+The proof, its dependencies and priority require
+independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+OpenAI Codex also helped review and revise the arguments in this version.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{cwz} Y. Cheung, Z. W. Wang and R. Zhang,
+\href{https://arxiv.org/abs/2609.23464v2}{Existence of a Hall ray in two-dimensional Lagrange spectra},
+arXiv:2609.23464v2.
+\bibitem{klein} D. Kleinbock,
+\href{https://arxiv.org/abs/2608.30735v3}{Density of the multidimensional Lagrange spectrum},
+arXiv:2608.30735v3.
+\bibitem{mor} C. G. Moreira,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v188-n1-p03-p.pdf}{Geometric properties of the Markov and Lagrange spectra},
+Annals of Mathematics 188 (2018).
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{amu} M. Artigiani, L. Marchese and C. Ulcigrai,
+\href{https://arxiv.org/abs/1710.02042}{Persistent Hall rays for Lagrange spectra at cusps of Riemann surfaces}, arXiv:1710.02042.
+\bibitem{tseng} J. Tseng,
+\href{https://arxiv.org/abs/2611.27825}{An arithmetic theory of simultaneous rational-translation Lagrange equality spectra}, arXiv:2611.27825.
+\bibitem{wal} P. Walters, \emph{An Introduction to Ergodic Theory}, Springer, 1982.
+\bibitem{em} H. Erazo and C. G. Moreira,
+\href{https://arxiv.org/abs/2606.22229}{The ratio spectrum of Lagrange constants under linear fractional transformations}, arXiv:2606.22229.
+\bibitem{joint66} R. Gounder and S. Schmidt,
+\href{https://doi.org/10.5281/zenodo.25807113}{Joint Lagrange ratios and approximation in congruence classes}, companion draft 66, 2026.
+\bibitem{msv} C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646v2}{Concentration of dimension in extremal points of left-half lines in the Lagrange spectrum}, arXiv:2309.14646v2.
+\bibitem{wy} Y. Wei and B. Yang,
+\href{https://arxiv.org/abs/2612.44598v1}{Hall's ray and level sets in weighted Lagrange spectra},
+arXiv:2612.44598v1, 28 December 2026.
+\bibitem{ward} B. Ward,
+\href{https://arxiv.org/abs/2609.05311v2}{Distribution of points near the origin in the $d$-dimensional Lagrange spectrum},
+arXiv:2609.05311v2.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\end{thebibliography}
+\end{document}
