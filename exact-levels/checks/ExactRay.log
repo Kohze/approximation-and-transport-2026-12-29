@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+39b53f87e7bf26d23428c43a86ea15c3437f727f2751455761b23cc32e31b1af ExactRay.lean
+lean -j3 -DwarningAsError=true -o build\ExactRay.olean ExactRay.lean
+
+6.0 seconds
+leanchecker -v --fresh ExactRay
+replaying ExactRay with --fresh
+
+140.9 seconds
+Kernel replay passed.

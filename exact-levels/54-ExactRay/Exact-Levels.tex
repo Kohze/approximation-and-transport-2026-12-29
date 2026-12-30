@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Exact levels in matrix Lagrange spectra}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact levels in matrix Lagrange spectra}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Exact levels and directions\\[3pt]in matrix Lagrange spectra\par}
+\end{center}
+
+\begin{abstract}
+For systems of linear forms with arbitrary fixed norms
+we propose an interval of attainable approximation
+constants at zero. At each sufficiently small positive
+constant the exact level has the same local Hausdorff
+and packing dimensions as the set satisfying the
+corresponding eventual lower bound. One may impose
+that lower bound strictly outside finitely many pairs
+and prescribe an arbitrary nonempty closed set of
+limiting directions of extremal approximations.
+We isolate a single prescribed primitive vector along
+a bounded two-sided lattice orbit, then insert increasingly
+accurate visits to such orbits at zero time density.
+The proof uses the compact connection and continuity
+theorems of two companion drafts.
+\end{abstract}
+
+\section{Exact approximation constants}
+For $m,n\ge1$ put $D=m+n$, $N=mn$.
+Fix norms $\mu$ on $\R^m$ and $\nu$ on $\R^n$. For
+$X\in\Mat_{m,n}(\R)$ define
+\[
+  p_X(b,q)=\mu(Xq-b)^m\nu(q)^n,\qquad
+  \ell(X)=\liminf_{\nu(q)\to\infty}\min_{b\in\Z^m}p_X(b,q)
+\]
+with $q\in\Z^n\setminus\{0\}$. Write $\BadM(u)$ for the
+set of $X$ with $p_X(b,q)>u$ outside finitely many pairs
+and $f(u)=\dimH\BadM(u)$.
+
+
+Let $\Dir$ be the product of the two unit spheres modulo
+the simultaneous sign change. When $\ell(X)>0$, define
+$\Orb(X)$ to be the set of all limits in $\Dir$ of
+\[
+  \left[\frac{Xq-b}{\mu(Xq-b)},\frac{q}{\nu(q)}\right]
+    \quad\text{along}\quad
+  \nu(q)\to\infty,\quad p_X(b,q)\to\ell(X).
+\]
+There are no exact relations in this case.
+
+\begin{theorem}\label{main}
+There is $u_0>0$ depending only on the fixed data such
+that for $0<u<u_0$, every nonempty closed $A\subset\Dir$
+and every nonempty open set $I$ in matrix space, the set
+\[
+      \lvl(u,A)=\{X\in\BadM(u):\ell(X)=u,\ \Orb(X)=A\}
+\]
+satisfies
+\[
+        \dimH(\lvl(u,A)\cap I)
+          =\dimP(\lvl(u,A)\cap I)=f(u).
+\]
+The same dimensions hold for $\{X:\ell(X)=u\}\cap I$.
+In particular $\ell$ takes all sufficiently small
+nonnegative values locally.
+\end{theorem}
+
+For $n=1$, $\nu=|\cdot|$, the usual simultaneous
+constant is $\ell(X)^{1/m}$. Thus the result would give
+a Hall ray for its reciprocal and identify the dimension
+of each level there. Kleinbock \cite{klein} proved a
+density theorem for multidimensional Lagrange spectra.
+Ward \cite[Question 2 and Theorem 1.1]{ward} asked about
+the dimension at one value and obtained dimension bounds
+for short windows. Cheung, Wang and Zhang
+\cite{cwz} proved the Hall ray for two-vectors for
+arbitrary norms. We address single values in all matrix
+sizes. Our argument depends on two other unreviewed
+drafts \cite{con,cont}. We specify what is needed below.
+
+
+\section{An isolated short vector with prescribed components}
+Use the lattice space $\cL=\slg_D(\R)/\slg_D(\Z)$,
+with shortest nonzero length $\len$ in
+$|(w,z)|_*=\max(\mu(w),\nu(z))$. Let
+\[
+  a_t=\diag(e^{nt}I_m,e^{-mt}I_n),\qquad
+  U_B=\begin{pmatrix}I_m&B\\0&I_n\end{pmatrix},\qquad
+  S_C=\begin{pmatrix}I_m&0\\C&I_n\end{pmatrix}.
+\]
+Write $H$ for the identity component of the block
+diagonal subgroup of determinant one. It commutes
+with $a_t$. Use a group distance on $H$ induced by a
+left invariant Riemannian metric.
+
+\begin{lemma}\label{tails}
+For each compact $Q\subset\cL$ and fixed $\delta>0$
+there is $b>0$ such that for each $x\in Q$ one can
+choose $|B|,|C|<\delta$ with
+\[
+      \len(a_t U_B x)\ge b\quad(t\ge0),\qquad
+      \len(a_t S_C x)\ge b\quad(t\le0).
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma 4 of \cite{con} with both endpoints $x$
+and plaque radius below $\delta/2$, for lengths tending
+to infinity. Any limiting initial parameter works since
+all segments stay in a common compact set. Reverse time
+and exchange the two blocks for the other assertion.
+This use needs only the fixed-length mixing and
+branching argument of that lemma.
+\end{proof}
+
+
+\begin{proposition}\label{isolated}
+There are $c_*,r_*>0$ such that for any $0<r<r_*$
+and $\mu(w)=\nu(z)=1$ there is $x\in\cL$ containing
+the primitive vector $v=r(w,z)$ and satisfying
+\[
+           |a_t v'|_*\ge c_*
+         \quad(t\in\R,\ v'\in x\setminus\Z v).
+\]
+In particular the shortest length on this orbit has
+minimum $r$ when $r<c_*$, and outside a finite central
+time interval it is bounded below uniformly.
+\end{proposition}
+\begin{proof}
+Suppose first $D\ge3$. We give the construction in
+three steps.
+
+\smallskip\noindent
+\textit{Step 1. A finite path.}
+Choose a small fixed $c>0$ and consider $r<c$.
+Set
+\[
+  t_+=\frac1n\log(c/r),\qquad t_-=\frac1m\log(c/r).
+\]
+Thus $|a_t v|_*$ reaches $c$ at both ends of
+$[-t_-,t_+]$. Use Euclidean lengths $|\cdot|_2$ for
+orthogonal projections. Choose a Haar random lattice
+$L$ in $v^\perp$ of covolume $1/|v|_2$, and put
+$x_0=\Z v+L$, a unimodular lattice. For each fixed $t$
+the orthogonal projection of $a_t L$ onto $(a_t v)^\perp$
+is Haar random of covolume $1/|a_t v|_2$. Indeed the map
+on complements is a linear isomorphism with this
+covolume change by computing the full determinant with
+the distinguished column. A fixed linear isomorphism
+preserves the normalized Haar law between the corresponding
+covolume spaces.
+
+
+By Siegel's mean value theorem in dimension $D-1\ge2$,
+the probability that this projection has a nonzero vector
+of length at most $C c$ is $O_C(c^{D-1}|a_t v|_2)$.
+Test at the integers of the interval and the two
+endpoints, with $C$ large enough that any vector off
+$\Z v$ of star length below $c$ anywhere on the segment
+would be detected. This uses bounded distortion over
+one unit of time and that the projection of such a vector
+is nonzero. The sum of $|a_t v|_2$ over these tests is
+$O(c)$ by two geometric series. Thus the failure
+probability is $O(c^D)$ uniformly in $r,w,z$. Fix $c$
+so this is below one and take a successful lattice.
+Both endpoints lie in the fixed compact set
+$Q=\{y:\len(y)\ge c\}$.
+
+\smallskip\noindent
+\textit{Step 2. Bounded tails.}
+Use Lemma~\ref{tails} with fixed small radius at the
+right and left endpoints. Pulled back to time zero, the
+two corrections are $U_P$ and $S_R$, respectively,
+where $|P|\ll e^{-Dt_+}$ and $|R|\ll e^{-Dt_-}$.
+For $U_P x_0$ all vectors off the distinguished line
+stay uniformly away from zero in forward time: up to
+$t_+$ the correction is bounded by the chosen radius,
+and afterwards use the lemma. The corresponding backward
+assertion holds for $S_R x_0$.
+
+
+Take $R'=R(I-PR)^{-1}$ and $g=S_{R'}U_P$.
+Then $g U_{-P}$ is lower triangular in blocks and
+$g S_{-R}$ upper triangular, since $R'=(I+R'P)R$.
+Both are uniformly near the identity as $r\to0$, even
+under conjugation in the respective forward and backward
+directions. Thus $g x_0$ has the required two-sided
+bound for all vectors off $\Z g v$.
+
+\smallskip\noindent
+\textit{Step 3. Restoring the vector.}
+Choose $h\in H$ near the identity with $h g v=v$.
+Indeed $g v/r$ is uniformly close to $(w,z)$.
+Choose in each block a near-identity linear map taking
+the perturbed component to the prescribed one, for
+example by a rank-one correction using the Euclidean
+dual of the perturbed component divided by its squared
+length. Both components have Euclidean lengths uniformly
+bounded below. At least one block has dimension at least
+two. Postcompose there with a scaling on one perpendicular
+line fixing the target component, making the total
+determinant one. All changes tend uniformly to zero
+with $r$. Since $h$ commutes with the flow, $x=h g x_0$
+proves the claim after reducing the constants.
+
+
+\smallskip\noindent
+\textit{The scalar case.}
+If $m=n=1$, put $v=(v_1,v_2)$ and $a=|v_1v_2|$.
+By Hall's sum theorem, as stated in \cite[proof of
+Theorem 2]{mor}, for all small $a$ we can write
+\[
+              a^{-1}=M+\alpha+\beta
+\]
+with $M$ an integer and $\alpha,\beta\in(0,1)$ having
+all partial quotients bounded by four. Indeed the
+sum interval $[\sqrt2-1,4(\sqrt2-1)]$ has length above
+one. Take the lattice generated by $v$ and
+$(-\alpha v_1,(M+\beta)v_2)$, of covolume one.
+For any integer coefficients $i,j$ with $j\ne0$ the
+two scalar factors
+$i-j\alpha$ and $i+j(M+\beta)$ have absolute values
+at least $1/(6|j|)$ by the continued fraction bound,
+and at least one has size at least $|j|/(2a)$ by
+subtraction. The absolute product of the two vector
+components is therefore at least $1/12$, invariant under
+the flow. This gives the required lower bound for any
+two scalar norms.
+\end{proof}
+
+
+\section{Ordinary and prescribed segments}
+Let $F=a_1$, $K_s=\{y:\len(a_t y)\ge s\ (t\in\R)\}$
+and $\hh(s)=\Ent(F|_{K_s})$. Use a quotient metric from
+a right invariant Riemannian metric on $\slg_D(\R)$.
+Here are the inputs from the companion drafts.
+
+\begin{itemize}
+\item By \cite[Theorem 1]{cont}, $f(s^D)=\hh(s)/D$
+is continuous for sufficiently small $s>0$ and also gives
+the packing dimension of $\BadM(s^D)$. This entropy
+tends to $DN$ by Simmons's asymptotic \cite{sim}.
+\item By \cite[Sections 4 and 5]{cont}, there are a
+fixed compact set $Q_0$ and a fixed small radius $c>0$
+with the following property. For all small $s>0$ and
+small $\gamma>0$, for all sufficiently large integers
+$L$ there is a family of segments $a_t y$,
+$0\le t\le L$, with both endpoints in $Q_0$, of
+cardinality
+\begin{equation}\label{ordinary}
+                    J\ge e^{(\hh(s)-3\gamma)L}.
+\end{equation}
+Even after separate perturbations of each path of
+the form
+\begin{equation}\label{pert}
+      U_{e^{-D(L-t)}V}\, h S_{e^{-Dt} Z}\,a_t y,
+      \qquad |V|\le2c,\quad |Z|\le c,\quad
+                           d(h,I_D)\le c e^{-\gamma L},
+\end{equation}
+the shortest lengths are at least $s$ and distinct
+choices of the original path remain separated by a
+fixed positive distance at some integer time within
+that segment. The separation may depend on $s,\gamma$.
+
+
+To recall this deduction, choose an ergodic measure on
+$K_s$ within $\gamma$ of the entropy supremum. The
+good-segment construction there gives relative clearance
+at least $\max(e^{-\gamma L},e^{-Di},e^{-D(L-1-i)})$
+over each unit interval $[i,i+1]$. The inverse distortion
+in \eqref{pert} is at most one plus a quarter of that
+maximum. Take the separated subfamily on the middle
+times as in the proof of \cite[Theorem 1]{cont}, losing
+at most $2\gamma$ in the entropy rate. This input remains
+true when $c$ is decreased.
+\item Given a compact $Q$ and small fixed plaque radius
+$c$, \cite[Theorem 1]{con} gives a time
+$T\le B\log(1/\epsilon)$, common to all $x,y\in Q$,
+and a connection
+\begin{equation}\label{bridge}
+     a_T U_W x=h S_Z y,\qquad
+     |W|,|Z|<c,\qquad d(h,I_D)<\epsilon .
+\end{equation}
+Here $0<\epsilon<1/2$. The full path
+$a_t U_W x$ for $0\le t\le T$ stays in a compact set
+depending only on $Q,c$, independently of accuracy.
+\end{itemize}
+
+Fix $r=u^{1/D}$ small and choose $r<s<2r$. We use
+ordinary segments as above, and a second type as follows.
+Choose a sequence $[w_j,z_j]$ in $A$ whose set of
+subsequential limits is $A$, for instance by concatenating
+finite $1/j$ nets. For large $j$, let
+\[
+             r_j=r(1+1/j),\qquad v_j=r_j(w_j,z_j)
+\]
+and take $x_j$ given by Proposition~\ref{isolated} with
+this vector. The prescribed segment is
+$a_t x_j$ for $-j\le t\le j$.
+
+
+Take $j$ sufficiently large in terms of $r$.
+Both endpoints are in the fixed compact set
+$\{\len\ge c_*\}$. Use perturbations of the form
+\eqref{pert} with length $2j$, elapsed time $t+j$,
+$y=a_{-j}x_j$, and central accuracy $c e^{-j}$.
+
+\begin{lemma}\label{visits}
+For small fixed $c,r$, all sufficiently late prescribed
+segments, including these perturbations, have shortest
+length strictly above $r$. At their middle times the
+images of $v_j$ are $v_j+O(r_j e^{-j})$. If vectors
+on a sequence of such perturbed segments have lengths
+tending to $r$ as $j\to\infty$, they are eventually
+the images of $\pm v_j$, at times $t$ tending to zero
+relative to the middle.
+\end{lemma}
+\begin{proof}
+Take $c$ small so that the forward and inverse norm
+distortions are bounded by $3/2$. Off the distinguished
+line the bound $2c_*/3$ suffices for small $r$. A
+nonzero multiple of $v_j$ has length before perturbation
+equal to the absolute multiplier times
+\[
+                        r_j\max(e^{nt}, e^{-mt}).
+\]
+Thus only multipliers $\pm1$ and $|t|<1$ need attention.
+There the multiplying matrix is $I_D+O(e^{-j})$, so the
+relative loss is less than $1/(2j)$ for large $j$.
+This proves all assertions.
+\end{proof}
+
+
+\section{Insertion at zero time density}
+Take a fixed compact neighbourhood $Q$ of the two compact
+endpoint sets. Shrink $c$ so that a central and contracting
+perturbation of size $c$ at an endpoint stays in $Q$.
+For any current point $x\in Q$ use \eqref{bridge} to
+reach the next chosen segment with starting point $y$,
+using its indicated central accuracy. Follow it for
+its duration $l$. The next current point is
+\[
+           x'=a_{T+l}U_W x=h S_{e^{-Dl}Z} a_l y\in Q .
+\]
+Thus one step starts from the new current point
+independently of how many choices remain. On a
+connection, even after an expanding perturbation of
+size $2c$ at its end pulled back by the flow, we remain
+in one fixed compact set. Impose a further fixed smallness
+condition on $r$ so that there $\len>2r$. All upper
+bounds imposed on $r$ can be taken independently of
+$s,\gamma,L,A,I$.
+
+For locality take $X_0$ in $I$ and $x=U_{X_0}\Z^D$
+as initial point. Use a single preliminary connection
+to a fixed point in $Q_0$, allowing a smaller plaque
+radius and central accuracy so that its endpoint is
+in $Q$ and its initial shift has norm below one quarter
+of a ball radius about $X_0$ contained in $I$. Make
+the time large enough that all future shifts pulled
+back to the start fit within another quarter. This
+is possible by the large-time construction of
+\cite[Theorem 1 and its proof]{con}, including $x$ in
+the compact set just for this preliminary connection.
+Its finite duration has no effect on the liminf.
+
+
+After that, for each $j$ starting at a sufficiently
+large integer, use $j^2$ ordinary steps with free choices
+among the $J$ segments and then one prescribed step
+of index $j$. An ordinary step has common duration
+\[
+           P=L+T,\qquad T\le B(\gamma L+\log(1/c)).
+\]
+A prescribed step has duration $2j+O(j+1)$.
+The times are chosen uniformly over the choices.
+Fix a connection at each finite node and choice.
+Writing $t_i$ for the starting time of step $i$ and $W_i$
+for its connecting shift, including the preliminary
+step at zero, define
+\[
+                     X=X_0+\sum_i e^{-Dt_i}W_i .
+\]
+Then $X\in I$. Indeed, at the end of any step the
+changes from later steps sum to an expanding translation
+of norm at most $c/(1-e^{-D})<2c$. This follows by
+conjugation and addition in the expanding group. Pulling
+back gives precisely the allowed perturbations of the
+segments and connections. In particular every branch
+avoids shortest lengths at most $r$ from the end of the
+preliminary connection onwards.
+
+
+\section{Exact values and dimension}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding avoidance implies $X\in\BadM(r^D)$.
+Indeed if $\nu(q)$ is large and $p_X(b,q)\le r^D$,
+then the vector of $U_X\Z^D$ from $(-b,q)$ has length
+at most $r$ at time $m^{-1}\log(\nu(q)/r)$. Only
+finitely many exceptions with bounded denominator are
+possible. At the middle times of prescribed segments,
+the vectors from Lemma~\ref{visits} have denominator
+components of norm asymptotic to $r$ in the moving
+lattice. Thus the original denominator norms tend to
+infinity, since these components have been contracted
+by $e^{-mt}$ at absolute time $t$. Products are flow
+invariant and tend to $r^D$, and direction pairs are
+unchanged by the flow. It follows that $\ell(X)=r^D$
+and $\Orb(X)$ contains $A$.
+
+Conversely, take any approximations approaching this
+liminf. Balance each vector by a time at which both
+component norms equal the $D$-th root of the product.
+These times tend to infinity. Since $s>r$ is fixed
+throughout this construction, such lengths tending to
+$r$ require prescribed segments eventually. By
+Lemma~\ref{visits} their direction pairs approach the
+set $A$, giving equality.
+
+
+Put uniform independent probabilities on the ordinary
+choices and take the image measure under the convergent
+series. Two sequences differing on a completed ordinary
+step by time $t$ give orbit points a fixed distance
+apart at some time $t'\le t$, by separation in
+\eqref{ordinary}--\eqref{pert}. Their matrix parameters
+therefore differ by at least $b e^{-Dt}$ with some
+$b>0$ independent of $t$: the two lattice points differ
+by the left action of $U_{e^{Dt'}(X-X')}$, and the
+quotient distance is bounded by the group distance to
+the identity. Thus a ball of radius $b e^{-Dt}/3$ in
+matrix space has mass at most $J^{-k(t)}$ with $k(t)$
+the number of completed ordinary steps.
+
+We have $k(t)/t\to1/P$. In fact through index $j$
+the total prescribed time is $O(j^2)$ against
+$\asymp j^3$ ordinary steps. At intermediate times
+the same estimate for elapsed prescribed time holds,
+and at most one ordinary step is partial. Consequently
+the mass distribution principle gives the lower bound
+\[
+  \dimH(\lvl(u,A)\cap I)\ \ge\
+  \frac{\log J}{DP}\ \ge\
+  \frac{(\hh(s)-3\gamma)L}
+       {D(L+B(\gamma L+\log(1/c)))} .
+\]
+Let $L\to\infty$ and then $\gamma\downarrow0$, keeping
+$s>r$ fixed. Now take $s\downarrow r$. Continuity in
+\cite{cont} gives $f(u)$ as claimed. For the upper bound,
+the whole level $\ell(X)=u$ lies in every
+$\BadM(u-\epsilon)$ for $0<\epsilon<u$. Apply the
+packing dimension identity and continuity again.
+Rational matrices supply the zero value locally.
+\end{proof}
+
+
+\paragraph{Scope and checks.}
+The size of the interval obtained here is unspecified.
+The argument does not classify the full spectrum.
+The companion tests check the scalar product bound,
+the block corrections and the growth of the insertion
+schedule. \texttt{ExactRay.lean} checks selected scalar
+steps. The proof, its dependencies and priority require
+independent review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{cwz} Y. Cheung, Z. W. Wang and R. Zhang,
+\href{https://arxiv.org/abs/2609.23464v2}{Existence of a Hall ray in two-dimensional Lagrange spectra},
+arXiv:2609.23464v2.
+\bibitem{klein} D. Kleinbock,
+\href{https://arxiv.org/abs/2608.30735v3}{Density of the multidimensional Lagrange spectrum},
+arXiv:2608.30735v3.
+\bibitem{mor} C. G. Moreira,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v188-n1-p03-p.pdf}{Geometric properties of the Markov and Lagrange spectra},
+Annals of Mathematics 188 (2018).
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{ward} B. Ward,
+\href{https://arxiv.org/abs/2609.05311v2}{Distribution of points near the origin in the $d$-dimensional Lagrange spectrum},
+arXiv:2609.05311v2.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\end{thebibliography}
+\end{document}

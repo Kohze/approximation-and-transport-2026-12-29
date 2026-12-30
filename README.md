@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 54 · Exact levels and directions in matrix Lagrange spectra
+
+[PDF](exact-levels/54-ExactRay/Exact-Levels.pdf) · [Proof and verification notes](exact-levels/54-ExactRay/README.md) · [Immutable release v1.32.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0)
+
+A proposed Hall ray for matrix Lagrange spectra with arbitrary fixed norms, and an exact local Hausdorff and packing dimension formula at every sufficiently small positive constant. The same dimension is proposed with strict eventual avoidance and a prescribed closed set of limiting directions. Uses drafts 52 and 53.
+
 ## Draft 53 · Continuity of badly approximable dimensions at small positive constants
 
 [PDF](continuity/53-Continuity/Continuity.pdf) · [Proof and verification notes](continuity/53-Continuity/README.md) · [Immutable release v1.31.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0)
