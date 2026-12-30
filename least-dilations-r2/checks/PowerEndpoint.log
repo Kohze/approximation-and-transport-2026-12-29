@@ -1,0 +1,18 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+7fc7efce6577781fa119e438f806d4bc33ca4f7750dccc3636af7fed47c84cbd PowerEndpoint.lean
+lean -j3 -DwarningAsError=true -o build\PowerEndpoint.olean PowerEndpoint.lean
+'PowerEndpoint.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEndpoint.pinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEndpoint.middle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerEndpoint.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.0 seconds
+leanchecker -v --fresh PowerEndpoint
+replaying PowerEndpoint with --fresh
+
+132.6 seconds
+Kernel replay passed.

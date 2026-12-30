@@ -15,6 +15,7 @@ The first page of each paper lists the authors and their affiliations. The final
 | 03 | [The large finite part of the mixed intermediate spectrum](03-Uniform/Finite-Tail.pdf) | [LaTeX](03-Uniform/Finite-Tail.tex) | 10 | [p. 10](03-Uniform/Finite-Tail.pdf#page=10) |
 | 04 | [Sharp Fourier decay for absolutely non-normal numbers](04-Normality/Sharp-Decay.pdf) | [LaTeX](04-Normality/Sharp-Decay.tex) | 10 | [p. 10](04-Normality/Sharp-Decay.pdf#page=10) |
 | 05 | [Least dilations on the Dirichlet fibre of the intermediate spectrum](05-Dilations/Open-Dilation.pdf) | [LaTeX](05-Dilations/Open-Dilation.tex) | 18 | [p. 18](05-Dilations/Open-Dilation.pdf#page=18) |
+| 05 rev. 2 | [Least dilations on the Dirichlet fibre of the intermediate spectrum](least-dilations-r2/05-Dilations-R2/Open-Dilation.pdf) | [LaTeX](least-dilations-r2/05-Dilations-R2/Open-Dilation.tex) | 23 | [p. 23](least-dilations-r2/05-Dilations-R2/Open-Dilation.pdf#page=23) |
 | 06 | [One perturbation detects arithmetic errors in the central limit theorem](06-Noise/Noise-Response.pdf) | [LaTeX](06-Noise/Noise-Response.tex) | 17 | [p. 17](06-Noise/Noise-Response.pdf#page=17) |
 | 07 | [Recovering lattice orbits from two transport costs in the central limit theorem](07-Orbits/Transport-Orbits.pdf) | [LaTeX](07-Orbits/Transport-Orbits.tex) | 15 | [p. 14](07-Orbits/Transport-Orbits.pdf#page=14) |
 | 08 | [Rare perturbations of quadratic transport recover the law of a summand](08-Rare/Rare-Shifts.pdf) | [LaTeX](08-Rare/Rare-Shifts.tex) | 9 | [p. 9](08-Rare/Rare-Shifts.pdf#page=9) |

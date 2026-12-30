@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+dafdd9502e57d125cca2b2079a505c0c82b82266a946719f96080f934cb9fb1a Endpoint.lean
+lean -j3 -DwarningAsError=true -o build\Endpoint.olean Endpoint.lean
+
+7.9 seconds
+leanchecker -v --fresh Endpoint
+replaying Endpoint with --fresh
+
+175.8 seconds
+Kernel replay passed.

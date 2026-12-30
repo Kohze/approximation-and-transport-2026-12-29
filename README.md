@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 5 · Revision 2 · Least dilations on the Dirichlet fibre of the intermediate spectrum
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](least-dilations-r2/05-Dilations-R2/Open-Dilation.pdf) · [Proof and verification notes](least-dilations-r2/05-Dilations-R2/README.md) · [Release v1.47.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.47.0) · [Paper index](PAPERS.md)
+
+Revision 2 of draft 5 gives a rational nine-dimensional example in which the minimum number of pieces per period has reciprocal growth at an excluded least dilation. The proof gives the logarithmic second term as well. A second theorem estimates complexity uniformly through a closed endpoint, allowing the exponent data to vary. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 67 · An entropy formula for the dimension cost of congruence restrictions
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
