@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 31 · The dimension of weighted singular two-by-two matrices
+
+[PDF](fast-fibers/31-Fibers/Fast-Fibers.pdf) · [Proof and verification notes](fast-fibers/31-Fibers/README.md) · [Immutable release v1.9.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0)
+
+This draft gives a proposed exact dimension for all weighted two-by-two matrices and for two-row matrices when the largest weights sum to at least one. It combines a count in a single coordinate with the upper estimate of [draft 29](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0). Deleting the fastest entry gives a projection of full Hausdorff dimension.
+
 ## Draft 30 · Cusp occupation and rigidity for weighted matrices
 
 [PDF](cusp-occupation/30-Occupation/Occupation-and-Rigidity.pdf) · [Proof and verification notes](cusp-occupation/30-Occupation/README.md) · [Immutable release v1.8.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.8.0)

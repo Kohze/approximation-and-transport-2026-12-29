@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Weighted singular two-row matrices}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted singular two-row matrices}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Eps}{\varepsilon}
+\newcommand{\logp}{\log^+}
+\newcommand{\be}{\mathbf e}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The dimension of weighted singular\\[3pt]two-by-two matrices\par}
+\end{center}
+
+\begin{abstract}
+We obtain the ordinary Hausdorff and packing dimension
+$4-1/(a_1+b_1)$ for weighted singular two-by-two
+matrices, where $a_1,b_1$ are the larger weights
+in the two unit-sum lists. More generally the argument
+works for two rows and $n\ge2$ columns if $a_1+b_1\ge1$.
+It allows any initial lattice and arbitrarily slow
+divergence. The new lower bound estimates fibers over
+all entries except one. Two auxiliary lattice changes
+are used. One renews a compactness condition from block
+to block. The other counts possible short vectors when
+only the fastest entry of the parameter can vary.
+\end{abstract}
+
+\section{Statement}
+Use weights $A\ge a>0$ and $b=b_1\ge\cdots\ge b_n>0$,
+with $A+a=\sum_j b_j=1$, $n\ge2$. Set
+\[
+  M=A+b,\quad d=n+2,\quad
+  g_t=\diag(e^{At},e^{at},e^{-b_jt}),\qquad
+  u_X(p,q)=(p+Xq,q).
+\]
+Here $X\in\R^{2\times n}$, $p\in\R^2$, $q\in\R^n$.
+For any fixed unimodular lattice $\Lambda$ write
+$\Delta_t(X)=g_tu_X\Lambda$. Denote the Euclidean
+successive minima by $\lambda_i$. Write $\Star$
+for the divergent set $\{\lambda_1(\Delta_t(X))\to0\}$.
+For any function $F(t)\to\infty$ put
+\[
+ \Star_F=\{X\in\Star:
+       \max_i|\log\lambda_i(\Delta_t(X))|\le F(t)
+                         \text{ for all sufficiently large }t\}.
+\]
+
+\begin{theorem}\label{main}
+Suppose $b\ge a$. In every nonempty open set the
+ordinary Hausdorff and packing dimensions of $\Star_F$,
+$\Star$, and the divergent-on-average set are all
+\[
+                         2n-\frac1{A+b}.
+\]
+\end{theorem}
+
+Divergence on average means that the proportion of time
+up to $T$ in any fixed compact set tends to zero as
+$T\to\infty$. The upper bound follows from the companion
+height estimate \cite[Theorem 1]{drift}. In particular
+for $n=2$ the hypothesis is automatic. At the standard
+lattice this proves the formula for weighted singular
+matrices in that size. The same range with two columns
+follows by switched duality and transposition, using
+transference for the logarithmic minima.
+
+\paragraph{The issue with ordinary balls.}
+For equal weights see \cite{dfsu}. For weighted upper
+bounds including fractals see \cite{ag}. The earlier
+slab construction \cite{slabs} estimates the matrix
+entries separately. It gives the dimension in the
+theorem if either list is constant but can lose
+dimension when both vary. For example, with both lists
+$(2/3,1/3)$ its bound is $19/6$, while the theorem
+gives $13/4$. We retain the slab but impose extra
+conditions on its distribution. The gain comes from
+estimating the number of possibilities for $X_{11}$
+once the other entries have been localized much more
+accurately. The inequality $M\ge1$ is precisely where
+the proposed branching exponent $M-1$ is nonnegative.
+
+We use the following consequence of Kleinbock--Margulis
+\cite[Theorem 5.2]{km}. Suppose $G(y)$ has affine entries
+in variables on a unit ball and is invertible throughout
+the enlarged ball of that theorem. If every nonzero
+lattice basis wedge $\xi$ of rank $1\le r\le d$ satisfies
+\[
+       \sup_y\norm{(\wedge^r G(y))\xi}\ge\rho,\qquad
+                     0<\rho\le1/d,
+\]
+then the transformed lattice has shortest length
+$\ge c_0\rho$ on at least $9/10$ of the ball. The
+constant depends only on dimensions. The determinant
+need not be one. Indeed polynomial coordinate functions
+of bounded degree give uniform goodness by interpolation,
+as detailed in \cite[Lemma 4]{slabs}. Use a sufficiently
+small fixed fraction of $\rho$ and norm equivalence.
+All coefficient estimates below use the equivalence of
+coefficient and supremum norms for polynomials of
+bounded degree on this ball.
+
+\section{Admissible lattices}
+Fix $0<\eps<a$ and set
+\[
+ h=a-\eps,\qquad z_j=h b_j,\qquad u=z_1,\qquad
+ R_L=\diag(e^{-(h+u)L},e^{uL},e^{z_jL}).
+\]
+Thus $\sum z_j=h$, $z_j<b_j$, and $R_L$ is unimodular.
+Fix $a<\sigma<\theta<1$. For a second, smaller scale
+$\tau$ define
+\[
+      B_\tau=\diag(1,e^{\sigma\tau},e^{-\sigma b_j\tau}).
+\]
+For a block of length $L$ write $L'$ for the next length
+and $\tau,\tau'$ for the two endpoint scales, with
+\[
+ L\to\infty,\quad L'/L\to1,\qquad
+ \tau,\tau'\to\infty,\qquad \tau+\tau'=o(L).
+\]
+Use $e^{o(L)}$ for uniform factors whose log divided by
+$L$ tends to zero, with either sign. Constants may
+depend on the weights and on $\eps$. A starting lattice
+$\Delta$ is admissible if
+\begin{equation}\label{admit}
+            \lambda_1(B_\tau\Delta),\
+            \lambda_1(R_L\Delta)\ge\kappa
+\end{equation}
+for sufficiently small fixed $\kappa>0$.
+In particular $\Delta$ has a basis and inverse basis
+of size $e^{o(L)}$. Every nonzero exterior lattice
+element for either $\Delta$ or its dual thus has norm
+$\ge e^{-o(L)}$. For $R_L\Delta$ and its dual this
+bound holds with a positive constant by compactness.
+
+As in \cite[Section 4]{slabs}, choose a primitive
+$v=(p,q)\in\Delta$ with
+\[
+ |q_1|\asymp e^{\sigma b\tau},\quad
+ |q_j|\ll e^{\sigma b_j\tau},\quad |p_i|\ll1
+\]
+from a bounded basis after $B_\tau$. On a unit ball of
+variables $(C,Z)$ take $C$ to be the last $n-1$ columns
+of $Y$ and solve for its first column by
+\begin{equation}\label{slab}
+     p_1+Y_1q=e^{-AL-2\tau'}Z_1,\qquad
+     p_2+Y_2q=e^{-aL-\sigma\tau'}Z_2 .
+\end{equation}
+Here $Y_i$ denotes the $i$th row. All entries are
+uniformly bounded. Put $\Delta'=g_L u_Y\Delta$.
+
+\begin{lemma}\label{renew}
+Each of the conditions
+\[
+      \lambda_1(B_{\tau'}\Delta')\ge\kappa,\qquad
+      \lambda_1(R_{L'}\Delta')\ge\kappa
+\]
+holds on at least $9/10$ of the ball for all large
+blocks, uniformly over admissible starts.
+\end{lemma}
+
+\begin{proof}
+The first condition is the calculation of
+\cite[Lemma 5]{slabs} with the exceptional fraction
+decreased as above. We prove the second.
+Use the input basis consisting of the two positive
+axes, $v$ and the last $n-1$ negative axes.
+The basis and inverse have size $e^{o(L)}$.
+In an exterior power write
+$\xi=\xi_0+v\wedge\xi_1$ with coefficients on the other
+axes. Recall that for $(p,q')\mapsto(p+Cq',q')$
+the minors with as many positive rows as possible
+determine an input wedge as polynomials in $C$.
+For each basis wedge retain just enough negative rows,
+and assign its remaining negative indices to distinct
+unused positive rows. The resulting monomial in the
+indicated minor recovers its coefficient up to sign.
+
+In rank two the all-positive minor at $Z=0$ detects
+$\xi_0$ with gain $e^{L-hL'}$. Its two coefficients
+of $Z_i$ detect $\xi_1$ with gains at least
+$e^{aL-hL'-o(L)}$, by using the other positive row
+on $\xi_1$. Both grow exponentially. In rank
+$2<r<d$ set $Z=0$ and use the projected space of
+two positive and $r-2$ negative rows. In the unscaled
+negative basis $q$ and the last $n-1$ axes, the minors
+with and without $q$ detect $\xi_1$ and $\xi_0$
+respectively. This costs $e^{o(L)}$. In the standard
+basis every projected coordinate gains
+\[
+             \exp\left(\sum_{j\in J}(b_j L-z_j L')\right),
+\]
+where $J$ is the nonempty set of omitted negative
+indices. Full rank uses the determinant.
+
+Rank one requires the starting condition on $R_L\Delta$.
+On a nonzero lattice multiple of $v$ use the second
+positive output $e^{uL'-\sigma\tau'}Z_2$ and
+primitivity. Otherwise write
+\[
+           \xi=c v+s\be_1+t\be_2+(0,0,0,r'),
+ \qquad U=\max(|t|,\norm{r'}).
+\]
+Here $\be_1,\be_2$ denote the positive axes and
+$r'$ is on the last $n-1$ negative axes.
+The nonzero wedge $R_L v\wedge R_L\xi$ has norm
+bounded below. In the first-axis part the largest
+exponent is $-h$. Among pairs omitting that axis
+each exponent is at most $2u$ since $u=\max z_j$. Thus
+\[
+       e^{-hL}|s|+e^{2uL}U\ge e^{-o(L)}.
+\]
+At $Z=0$ the two positive outputs detect $s$ and $U$
+respectively with factors $e^{AL-(h+u)L'}$ and
+$e^{aL+uL'}$. In the first alternative the net
+exponent is $A-u>0$, and in the second it is
+$a-u>0$. This gives the required supremum in all
+ranks. Quantitative nondivergence proves the lemma,
+choosing $\kappa$ from its dimension-only constant
+before taking the large length threshold.
+\end{proof}
+
+\section{A counting lattice}
+The third test is at the \emph{start} of the block
+after applying the chosen shear. Put
+\[
+              P_L=\diag(e^{-bL},e^{aL},1,\ldots,1).
+\]
+We need many shears for which $P_Lu_Y\Delta$ has
+no large last minimum. Its covolume is
+$e^{-(b-a)L}$. We test its dual.
+
+\begin{lemma}\label{counting}
+For a constant $C_d$ depending only on the dimension,
+at least $9/10$ of the ball in \eqref{slab} satisfies
+\[
+             \lambda_1((P_Lu_Y\Delta)^*)\ge
+                                      e^{-2\eps L}
+\]
+for all sufficiently large $L$. Consequently on this
+set the number of $w=(p',q')\in\Delta$ satisfying
+\begin{equation}\label{window}
+ |p'_1|\le e^{bL+o(L)},\qquad
+ |p'_2+Y_2q'|\le e^{-aL+o(L)},\qquad
+ \norm{q'}\le e^{o(L)}
+\end{equation}
+is at most $e^{(b-a+C_d\eps)L+o(L)}$ for any fixed
+choice of uniform sublinear errors.
+\end{lemma}
+
+\begin{proof}
+The dual map on covectors $(x,y,r)$ is
+\begin{equation}\label{dual}
+       (e^{bL}x,\ e^{-aL}y,\ r-Y_1^{\mathsf T}x-Y_2^{\mathsf T}y).
+\end{equation}
+We establish the supremum lower bound
+$e^{-\eps L-o(L)}$ on every nonzero dual exterior
+lattice element. We include nondecomposable ones to
+allow contraction in the last step. Write
+$\xi=\be_1^*\wedge\xi_1+\xi_0$ with both coefficients
+on the remaining axes. Let $J$ be the restriction of
+\eqref{dual} to those axes, so
+$J(y,r)=(e^{-aL}y,r-Y_2^{\mathsf T}y)$.
+
+For degrees $k\le n-1$, projection of $\wedge^k J$
+to all-negative minors detects every input with
+supremum loss at most $e^{o(L)}$. To verify this,
+write the input as $\zeta+\be_2^*\wedge\eta$ on
+negative axes and their wedges with the second
+positive axis. At $Z=0$ variations of $Y_2$ span
+$q^\perp$ with a right inverse of norm $e^{o(L)}$
+by \eqref{slab}. The variable coefficients detect
+$r_0\wedge\eta$ for $r_0$ in that hyperplane.
+These detect $\eta$, since its degree $k-1<n-1$:
+in an orthonormal basis adapted to the hyperplane
+each monomial omits at least one of its axes. The
+constant term then detects $\zeta$. Degree zero is
+immediate. In every degree the whole $\wedge^k J$
+has least expansion $\gg e^{-aL}$ since only one
+axis is contracted after a bounded shear.
+
+Denote the required output supremum in degree $k$
+by $N$. The component containing the first axis is
+$e^{bL}$ times the image of $\xi_1$ under the
+appropriate exterior power of $J$. The remaining
+part is the image of $\xi_0$ plus the wedge of
+$-Y_1^{\mathsf T}$ with the image of $\xi_1$.
+Thus $N$ controls the latter image times $e^{bL}$
+and also the image of $\xi_0$, uniformly up to a
+constant. For $k<n$ this gives
+$N\ge e^{-o(L)}$ by the preceding projection test
+and the starting exterior lattice bound.
+
+At $k=n$ we have
+\[
+ N\ge e^{-o(L)}
+             \max(e^{bL}\norm{\xi_1},e^{-aL}\norm{\xi_0}).
+\]
+On the other hand the image under the exterior power
+of $R_L^{-\mathsf T}$ has norm bounded below.
+Terms without the first axis have exponent at most
+$-h$ since the smallest sum of $n$ entries from
+$u,z_1,\ldots,z_n$ is $h$. Terms with that axis
+have exponent at most $2u$ by omitting the two
+largest entries. Thus
+\[
+           1\ll e^{2uL}\norm{\xi_1}+e^{-hL}\norm{\xi_0}.
+\]
+Since $2u=2hb\le b$ and $a-h=\eps$, this proves the
+claimed lower bound for $N$.
+
+In degree $n+1$ contract $\xi$ by the primal vector $v$.
+A nonzero contraction is an integral exterior element
+of degree $n$, and contraction after the dual map uses
+$P_Lu_Yv$, of norm $e^{o(L)}$ by \eqref{slab}. This
+suffices by the previous case. If the contraction is
+zero, the wedge represents a nonzero integer multiple
+of the volume form contracted by $v$, since $v$ is
+primitive. Its image has norm at least
+$e^{(b-a)L}\norm{P_Lu_Yv}$ by the determinant identity.
+This is sufficient since $b\ge a$ and $q_1$ is large.
+Full rank is immediate.
+Quantitative nondivergence now gives the first assertion.
+
+By transference the last minimum of $P_Lu_Y\Delta$
+is $O(e^{2\eps L})$. Every vector in \eqref{window}
+maps into a ball of radius $e^{o(L)}$, and the
+Voronoi cells there lie in a concentric ball of
+radius $O(e^{2\eps L})+e^{o(L)}$. Divide its volume
+by $e^{-(b-a)L}$ to get the second assertion with,
+for example, $C_d=2d$.
+\end{proof}
+
+\section{Concatenation}
+Choose times $T_{k+1}=T_k+L_k$, starting at large
+$T_0$, with $L_k\to\infty$, $L_{k+1}/L_k\to1$,
+$L_k=o(T_k)$ and $L_k=o(\inf_{[T_k,2T_k]}F)$.
+For example start at a sufficiently large integer
+length and increase by at most one at each step,
+increasing only when the square of the new length is
+at most $\min(T_k,\inf_{s\ge T_k}F(s))$.
+Take $\tau_k=\sqrt{L_k}$. All estimates apply from the
+start by choosing the initial length and then $T_0$
+sufficiently large.
+
+Initialize at $X_0$ in a fixed closed ball inside the
+prescribed open set, so that
+$\Delta_{T_0}(X_0)$ is admissible. Indeed on a smaller
+ball of parameters apply quantitative nondivergence
+separately after the two diagonal changes
+in \eqref{admit}. Without the slab constraint the
+maximal-positive minors detect all coefficients by
+the monomial argument. At each proper rank the minimal
+gain is $e^{\min(a,b_n)T_0}$ before the changes, and
+$L_0=o(T_0)$ suffices. The two good sets intersect.
+
+Put $\wt_{ij}=a_i+b_j$ with $(a_1,a_2)=(A,a)$ and
+$D=\sum_{ij}\wt_{ij}=n+2$. At step $k$ use
+$\Delta=\Delta_{T_k}(X_k)$, $L=L_k$, $L'=L_{k+1}$
+and the corresponding $\tau,\tau'$. Choose $Y=Y_k$
+by normalized volume on the intersection of the three
+good sets in Lemmas~\ref{renew} and \ref{counting}
+inside \eqref{slab}. The parameterization is affine
+with constant Jacobian. Thus in matrix coordinates
+this region has volume at least $e^{-L-o(L)}$ by
+\eqref{slab}, since $|q_1|=e^{o(L)}$. All choices are
+Borel, for instance by carrying a basis, enumerating
+integer vectors and choosing the first suitable $v$.
+Set
+\[
+            (X_{k+1})_{ij}=(X_k)_{ij}
+                             +e^{-\wt_{ij}T_k}(Y_k)_{ij}.
+\]
+The new lattice is $\Delta'$ and is admissible.
+Denote by $\mu$ the law of the uniform path limit
+$X=\lim X_k$, where uniformity of convergence follows from
+\begin{equation}\label{tail}
+                 |(X-X_k)_{ij}|\ll e^{-\wt_{ij}T_k}.
+\end{equation}
+All limits are in the prescribed open set.
+
+For clarity we verify the divergence assertion.
+In the center $X_{k+1}$, from relative time
+$\theta\tau$ to $L$ the vector in \eqref{slab} has
+negative coordinates $O(e^{-b_n(\theta-\sigma)\tau})$
+and positive ones $O(e^{-\sigma\tau'})$. Changing
+to $X$ is a bounded shear throughout this interval.
+For the next $\theta\tau'$ time units the positive
+coordinates at the center remain exponentially small
+in $\tau'$ since $2>A\theta$ and $\sigma>a\theta$.
+At the endpoint the contracting components are
+$O(e^{-b_nL+o(L)})$, so the error of the endpoint
+shear, even after subsequent expansion for $\theta\tau'$
+units, tends uniformly to zero. This proves divergence
+without any compact return. At $T_k$ the actual minima
+have logarithms $O(\tau_k+1)$ by \eqref{admit} and
+\eqref{tail}. They change by at most $L_k$ on the
+block, giving the required slow upper envelope.
+
+A final grid tile of side lengths $e^{-\wt_{ij}T_N}$
+has probability at most
+\begin{equation}\label{mass}
+                        \exp(-(D-1)T_N+o(T_N)).
+\end{equation}
+Indeed, given the past, membership of the limit in
+this tile requires each entry of $Y_k$ to lie in
+an interval of length $O(e^{-\wt_{ij}L_k})$ for
+$k<N$ by the tail at $k+1$. Multiply the volume
+bounds divided by $e^{-L_k-o(L_k)}$. A bounded
+factor per step costs $e^{o(T_N)}$.
+
+\section{Counting the fastest coordinate}
+Fix an ordinary ball of radius $e^{-r}$.
+Let $k_0$ and $N$ be the first indices with
+$M T_{k_0}\ge r$ and $(a+b_n)T_N\ge r$, respectively.
+Thus $T_{k_0}=r/M+o(r)$ and $T_N=r/(a+b_n)+o(r)$.
+Fix a tile at time $T_N$ on the entries other than
+$(1,1)$, and consider all path limits in that tile
+and in the ball. We estimate the number of final
+intervals for their remaining entry.
+
+\begin{lemma}\label{fiber}
+The number of intervals on the $e^{-MT_N}$ grid
+needed for $X_{11}$ is at most
+\[
+      \exp\big((b-a+2d\eps)(T_N-T_{k_0})+o(r)\big).
+\]
+\end{lemma}
+\begin{proof}
+At level $k$ use intervals of length
+\[
+                   l_k=e^{-M T_k+b L_k}.
+\]
+Initially $e^{o(r)}$ suffice since $L_{k_0}=o(r)$.
+Fix a nonempty interval at level $k<N$, and choose
+one reference path in it with starting lattice
+$\Delta=\Delta_{T_k}(X_k)$, shear $Y_k$ and limit $X$.
+Every other candidate limit $\widetilde X$ there
+is a shear of this starting lattice at $T_k$ with
+parameter
+\[
+              U_{ij}=e^{\wt_{ij}T_k}
+                         (\widetilde X-X_k)_{ij}.
+\]
+We have $|U_{11}|\ll e^{bL_k}$ by the interval and
+\eqref{tail}. On every other entry,
+\begin{equation}\label{precision}
+             |U_{ij}-(Y_k)_{ij}|\ll e^{-\wt_{ij}L_k}
+\end{equation}
+by the common final tile and the reference tail at
+$k+1$.
+
+Pull the candidate's chosen short vector for this
+block back to $\Delta$, writing it as $(p',q')$.
+More explicitly, transfer its integer lattice vector
+using the reference center $X_k$ in place of its own.
+All shears preserve the negative coordinates, so
+$\norm{q'}\le e^{o(L_k)}$ and $|q'_1|\gg1$.
+At the candidate limit the endpoint length of this
+vector is bounded by the slab and tail estimates.
+Consequently
+\[
+       |p'_1+U_1q'|\ll e^{-A L_k},\qquad
+       |p'_2+U_2q'|\ll e^{-a L_k}.
+\]
+These imply exactly the bounds \eqref{window} at
+the reference path, using \eqref{precision}.
+Lemma~\ref{counting} therefore supplies at most
+$e^{(b-a+2d\eps)L_k+o(L_k)}$ vectors. This uses the
+third test at just one reference path per interval.
+No regularity of conditional measures on the fixed
+entries has been assumed.
+
+For each vector, \eqref{precision} for the first row
+outside entry $(1,1)$ and the bound on $|q'_1|$
+confine $\widetilde X_{11}$ to an interval of length
+at most
+\[
+ e^{-MT_k-A L_k+o(L_k)}
+          =e^{-MT_{k+1}+bL_k+o(L_k)}
+          =l_{k+1}e^{o(L_k)} .
+\]
+Thus subdivision costs only a further $e^{o(L_k)}$.
+Multiply the counts. At the final level changing to
+the $e^{-MT_N}$ grid costs $O(e^{bL_N})=e^{o(r)}$.
+This proves the lemma, including an empty product
+when $k_0=N$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The number of possible tiles on all other entries
+is $\ll\exp((D-M)T_N-(2n-1)r)$. Combine
+\eqref{mass} and Lemma~\ref{fiber}. Since
+$b-a=M-1$, the coefficient of $T_N$ cancels
+apart from the error term, giving
+\[
+ \log\mu(B(X,e^{-r}))\le
+       -\left(2n-\frac1M\right)r
+          +2d\eps(T_N-T_{k_0})+o(r).
+\]
+The lower bound follows by mass distribution and
+then $\eps\downarrow0$. This completes the proof.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{main}, the
+projection of $\Star_F$ obtained by deleting entry
+$(1,1)$ has full Hausdorff dimension $2n-1$, even
+when the original matrices are restricted to an
+arbitrary nonempty open set.
+\end{corollary}
+\begin{proof}
+Use a ball on the remaining entries only. In
+Lemma~\ref{fiber} start at index zero with a bounded
+parameter range, covered by a fixed finite number
+of initial intervals. The proof gives the same count
+with $T_{k_0}$ replaced by $T_0$. Thus the projected
+log mass is at most $-(2n-1)r+2d\eps T_N+o(r)$.
+Again let $\eps\downarrow0$.
+\end{proof}
+
+\paragraph{Checks and limitations.}
+The program \texttt{fibers.py} tests the modified
+exterior exponents, the dual projection argument on
+coordinate wedges, and the fiber count arithmetic.
+\texttt{FastFibers.lean} checks selected scalar steps.
+The construction and the companion upper bound require
+independent proof and priority review. Prepared with
+OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{km}
+D. Kleinbock and G. Margulis,
+\href{https://arxiv.org/abs/math/9810036}{Flows on
+homogeneous spaces and Diophantine approximation on
+manifolds}, Ann. of Math. 148 (1998), 339--360.
+\bibitem{slabs}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0}{Slow divergence and thin slabs for weighted
+singular matrices}, companion draft 28, 30 December 2026.
+\bibitem{drift}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0}{Escape of mass for weighted matrices by a
+middle-rank height estimate}, companion draft 29,
+30 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+{
+  "trials": 80000,
+  "zero_branching": 20000,
+  "dual_pairs": 6253006,
+  "projection_terms": 196519
+}
