@@ -1,0 +1,2396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Regularity at large Lagrange values}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Regularity at large Lagrange values}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ga}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tv}{\operatorname{TV}}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\wt}{\widehat}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Absolute continuity and integer cusps\\[4pt]of the Lagrange dimension function\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
+\end{center}
+\begin{abstract}
+Let $D(T)$ be the Hausdorff dimension of the real numbers with
+Lagrange value at most $T$. We prove absolute continuity on a
+terminal ray. On $[N,N+1]$ the rescaled derivative $N^2D'$
+converges to $6/\pi^2$ in every fixed finite $L^p$ as $N$ tends
+to infinity through integers. Outside a common set of phases of
+Hausdorff dimension strictly below one, we give an exact
+derivative formula and prove convergence of all rescaled
+secant slopes through the phase, uniformly in the length
+of the secant. Yet at each sufficiently large
+integer $M$ both one-sided increments have order
+$M^{-2}h^{D(M)}$. In particular the derivative there is infinite.
+The critical integrability exponent is comparable to $N$.
+For every fixed $p>1$, the normalized $p$th power of
+the slope error relative to a smooth zeta model converges
+weakly to a finite measure with an atom at every rational
+phase and no other mass. At the first moment the error has
+a logarithmic correction and a diffuse limiting measure. The law for secants changes at
+the two scales $N^{-1}$ and $N^{-2}$.
+The main estimate controls a family of convolution densities
+simultaneously in the threshold. It uses exponential estimates
+for overlapping forbidden continued fraction words and a bound
+on variation in the parameter for finite approximants.
+\end{abstract}
+
+\section{Results}
+Write $\|y\|$ for distance to the nearest integer and set
+\[
+ k(x)=\limsup_{q\to\infty}\frac1{q\|qx\|},\qquad
+ D(T)=\dimH\{x\in(0,1)\setminus\Q:k(x)\le T\}.
+\]
+Thus $D$ measures a set of numbers being approximated.
+The dimension of the portion of the Lagrange spectrum below $T$
+is a different function, already constant for large $T$.
+Write $A=6/\pi^2$ and $\ell=\log 2$.
+
+\begin{theorem}\label{main}
+There are absolute constants $N_0$ and $c>0$ with the
+following properties.
+\begin{enumerate}
+\item $D$ is absolutely continuous on $[N_0,\infty)$.
+For every integer $N\ge N_0$,
+$D'\in L^{cN}([N,N+1])$. For each fixed $1\le p<\infty$,
+there is $\eta_p>0$ such that
+\begin{equation}\label{slope}
+ \left\|N^2D'(N+\cdot)-A\right\|_{L^p(0,1)}
+ =O_p(N^{-\eta_p}).
+\end{equation}
+\item For $N\le a<b\le N+1$,
+\begin{equation}\label{upper}
+ D(b)-D(a)\ll N^{-2}(b-a)^{D(b)} .
+\end{equation}
+For an integer $M\ge N_0+1$ and $0<h\le1$,
+\begin{equation}\label{lower}
+ D(M+h)-D(M)\asymp D(M)-D(M-h)\asymp M^{-2}h^{D(M)}.
+\end{equation}
+All comparison constants in these two displays are absolute.
+\item On $[N,N+1]$ for $N\ge N_0+1$,
+$D'\notin L^{1/(1-D(N))}$. The exponent here is
+$N/A+O(\log N)$.
+\end{enumerate}
+\end{theorem}
+
+Consequently the optimal uniform H\"older exponent on a high
+integer band is $D(N)$, including its endpoint.
+Theorem~\ref{pointwise} below strengthens the convergence.
+There are absolute $\eta,\delta>0$ and a set of phases of
+dimension at most $1-\delta$ outside which every sufficiently
+high band has a derivative at that phase, with a pointwise
+first-order expansion of error $O_T(|h|^{1+\eta})$.
+Even the supremum of the normalized secant errors over
+\emph{all} intervals containing that phase is
+$O_t(N^{-\eta})$.
+The measure in the derivative formula is the convolution
+square of a constant multiple of Hausdorff measure on
+the explicit set in \eqref{arithmeticboundary}.
+Proposition~\ref{geometry64} also gives positive finite
+critical measure when the ordinary approximation bound
+is imposed at every denominator.
+The theorem leaves a gap between the sufficient and necessary
+constants in the linear integrability bounds.
+
+Theorem~\ref{atomic} gives a sharp refinement of \eqref{slope}.
+It identifies the exact leading $L^p$ error after subtracting
+the derivative of a smooth model. Its proof passes from the
+derivative formula to a finite sum of intervals around
+rationals and controls the entire denominator tail in $L^p$.
+At $p=1$, Theorem~\ref{diffuse} gives a different law by
+stopping the continued fraction at a denominator threshold.
+In the notation of \eqref{zeta}, the two conclusions read
+\[
+ \|D'-s_*'\|_{L^p(N,N+1)}
+ \sim\begin{cases}
+  2A^3 N^{-4}\log^2 N & p=1,\\
+  c_p N^{-3-1/p} & 1<p<\infty,
+ \end{cases}
+\]
+where $c_p$ is given by the profiles in \eqref{rprofiles}.
+For instance, on averaging the derivative error over intervals
+of length $1/N$, only half of the first absolute moment
+survives asymptotically. Theorem~\ref{two} and
+Figure~\ref{figscales} quantify the transition from secants
+to derivatives.
+
+Moreira \cite[Theorem 1]{more} proved continuity and the relation
+with the dimension of truncated spectra. By Hall's ray
+\cite{hall} and Moreira and Silva Villamil
+\cite[Theorem 1.1]{ms}, $D$ is strictly increasing on a terminal
+ray and equals the Hausdorff dimension at the \emph{exact}
+Lagrange value $T$ there. Thus the results apply to the
+exact levels as well. A related but different function is
+the dimension with a bound on every continued fraction digit
+\cite{hen,dfsu}. The leading deficit agrees, as it must by
+sandwiching the conditions between two digit bounds.
+Companion drafts \cite{rt,inc} concern high-order expansions
+and increments in coupled scaling limits. Even a very small
+uniform error in such an expansion can dominate the increment
+as $h\downarrow0$ with $M$ fixed. We use neither draft as an input.
+
+\paragraph{Strategy.}
+At a potential change of threshold the two continued fraction
+tails give a sum on the circle. An upper estimate involves
+a convolution evaluated on an interval whose right endpoint
+also selects the measure. A uniform bound on the individual
+$L^p$ norms would leave this dependence uncontrolled.
+We construct a common majorant by estimating variation before
+passing to infinite words. Comparing two word lengths cancels
+the contribution of the ends. This yields a uniform increment
+formula, Theorem~\ref{increment}, with a higher order error
+at every phase. Proposition~\ref{normalization} expresses
+the derivative using only Hausdorff measures. At integers,
+nearly complementary tails give a lower bound at every scale.
+
+
+\section{Admissible blocks and their reciprocal}
+Throughout $N$ is large, $T\in[N,N+1]$, and the alphabet
+is $\{1,\ldots,N\}$. The maps $V_j(x)=1/(j+x)$ act on
+$[0,1]$. Use $V_{uv}=V_u\circ V_v$, $I_w=V_w([0,1])$,
+$v_w=V_w(0)$ and $q_w$ the continuant. The empty word
+has map the identity and continuant one. Matrix multiplication
+gives, for $t_w=v_{\rev w}$ with $\rev w$ denoting reversal,
+\begin{align}
+ V_w'(x)&=(-1)^{|w|}q_w^{-2}(1+t_w x)^{-2},&
+ q_{uv}&=q_uq_v(1+t_u v_v),\label{mat}\\
+ q_{u j v}&=q_u q_v(j+t_u+v_v).&&\label{join}
+\end{align}
+In particular $q_{\rev w}=q_w$,
+$\frac12 q_w^{-2}\le |I_w|\le q_w^{-2}\ll\rho^{|w|}$
+for some absolute $\rho<1$ by Fibonacci growth.
+Constants in what follows are uniform for all large $N$.
+We may increase $\rho<1$ when necessary.
+
+At a marked position $w=u j v$ consider the interval
+\[
+ J(w,j)=j+I_{\rev u}+I_v .
+\]
+The position is understood when a digit repeats.
+Let $A_T(w)$ be one if at every position the minimum of
+this interval is at most $T$, and zero otherwise. Call such
+a word admissible when the indicator is one. Call it robust
+if every maximum is at most $T$. The empty word satisfies
+both conditions. Admissibility is inherited by factors
+(contiguous subwords), since shortening enlarges the intervals.
+Robustness persists at the original positions on extension.
+Both conditions are reversal invariant.
+A minimal forbidden word is inadmissible but has all proper
+factors admissible.
+
+\begin{lemma}\label{strip}
+For some $\delta>0,\gamma>0$ and all
+$1-\delta\le\sigma\le1+\delta$, the sum of $q_w^{-2\sigma}$
+over minimal forbidden words of length $r$ is
+$\ll N^{-2\sigma} e^{-\gamma r}$.
+For words of length $2l+1$ for which the middle interval contains
+$T$, the same estimate holds with $r=2l+1$.
+\end{lemma}
+\begin{proof}
+A failing mark must have $j\in\{N-1,N\}$. In the second assertion
+one may also include $N-2$ at equality.
+In a minimal forbidden word of length $r\ge2$ fix a failing
+mark and delete the outermost letter of the longer arm.
+The shorter word passes its test. The removed digit changes the
+minimum by at most $C\rho^{(r-1)/2}$, by the diameter of the
+remaining cylinder on that arm. For the other arm use only its
+minimum. Thus, for each fixed shorter arm, the cylinders on the
+longer arm lie in an interval of length $C\rho^{(r-1)/2}$.
+For the middle-interval assertion both diameters are already
+$O(\rho^l)$, so the same reasoning applies.
+
+First take $\sigma=1$ and omit the mark weight.
+At fixed arm lengths the sum of the products of the two
+inverse squared continuants is $O(\rho^{(r-1)/2})$ by disjoint
+interiors and the cylinder length bounds. At $\sigma=3/4$
+it is at most $\zeta(3/2)^{r-1}$ since continuants dominate
+digit products. H\"older interpolation gives exponential
+decay throughout a small left neighborhood of one, and
+monotonicity suffices to the right. Restore the factor
+$j^{-2\sigma}\ll N^{-2\sigma}$ using \eqref{join}, then absorb
+the possible $r$ positions into the exponential. Single letters
+are admissible and the middle estimate for $l=0$ is immediate.
+\end{proof}
+
+Define coefficients $C_T$ by
+\[
+ A_T=(1-C_T)^{-1}
+\]
+as series in noncommuting letters, with constant term zero
+for $C_T$. This is the reciprocal used in the cluster
+method. The coefficient bound is Gessel's theorem \cite{ges}.
+We give the elementary argument to specify the support needed here.
+
+\begin{lemma}\label{clusters}
+We have $C_T(j)=1$ on single letters and $|C_T(w)|\le1$.
+Possibly decreasing $\delta,\gamma$, for $r\ge2$,
+\begin{equation}\label{exp}
+ \sum_{|w|=r}|C_T(w)|q_w^{-2\sigma}
+ \ll N^{-2\sigma}e^{-\gamma r}
+ \qquad(|\sigma-1|\le\delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed word let $S_i$ sum the coefficients of its
+nonempty prefixes of length at most $i$. The identity
+$A_T=1+C_T A_T$ gives $S_i=1$ if the prefix of length
+$i>0$ is admissible. Otherwise let $j$ be the rightmost
+starting position of a minimal forbidden occurrence within
+that prefix, counting positions from one. The admissible
+suffixes are exactly those after cuts at $k\ge j$.
+Hence $0=S_i-S_{j-1}$. Starting with $S_0=0$ proves the
+coefficient assertion by differences.
+
+If any interior cut of $w$ is crossed by no minimal forbidden
+factor, the signed sum for $C_T=1-A_T^{-1}$ over partitions
+into nonempty admissible blocks cancels by toggling that cut.
+Thus for a contributing word the forbidden intervals cover
+all letters. Select disjoint intervals greedily, longest
+remaining first, discarding those they meet. An interval
+of length $l$ removes at most $3l$ letters from the union.
+The selected lengths therefore sum to at least $r/3$.
+
+Here are details on summing all selections. For unrestricted
+gaps of length $m$ the weight sum is at most $B e^{\eps m}$
+for any fixed small $\eps>0$ on shrinking $\delta$, by the
+same interpolation using the bound 2 at one. Use the exponent
+$\gamma_0$ from Lemma~\ref{strip}, and choose
+$0<\eps<\gamma_0/20$. Multiply each selected weight by
+$e^{\gamma_0 l/2}$ and every letter weight by $e^{-2\eps}$.
+Each gap now costs $O_\eps(1)$ summed over lengths, each
+selected interval $O(N^{-2\sigma})$. Concatenation costs
+at most the product by \eqref{mat}. Summing the resulting
+geometric series over at least one selection and removing
+the weights gives \eqref{exp}.
+\end{proof}
+
+
+\section{A uniform simple pole}
+On $C^1([0,1],\C)$ put
+\[
+ L_{s,w}f(x)=|V_w'(x)|^s f(V_w x),\qquad
+ B_T(z,s)=\sum_{w\ne\varnothing} C_T(w) z^{|w|} L_{s,w}.
+\]
+The usual $C^1$ norm gives $\|L_{s,w}\|\ll q_w^{-2\Rea s}$
+for $s$ near one by \eqref{mat}. For small $|z|$,
+\begin{equation}\label{generating}
+ \sum_{n\ge0} z^n P_{T,n}(s)=(I-B_T(z,s))^{-1},
+ \qquad
+ P_{T,n}(s)=\sum_{|w|=n} A_T(w)L_{s,w}.
+\end{equation}
+Indeed the transfer operators compose in reverse order,
+which preserves the geometric series identity.
+The terms of length at least two in $B_T$ have total norm
+$O(N^{-2\Rea s})$ on $|z|\le1+\delta$ after decreasing
+$\delta$, by \eqref{exp}. The omitted digit tail relative
+to $z\Ga_s=z\sum_{j\ge1} L_{s,j}$ has norm
+$O(N^{1-2\Rea s})$.
+
+\begin{proposition}\label{spectral}
+On a fixed complex neighborhood of $1$ in $s$, we have
+\begin{equation}\label{gap}
+ P_{T,n}(s)=\lambda_T(s)^n H_T(s)+O(\theta^n)
+\end{equation}
+in operator norm, for some $\theta<1$. Both functions are
+analytic, uniformly bounded with their first two derivatives
+on a smaller neighborhood and real for real arguments.
+For real $s=1+O(1/N)$,
+\begin{align}
+ \lambda_T(1)&=1-1/(N\ell)+O(N^{-2}),&
+ \lambda_T'(s)&=-1/(A\ell)+O(N^{-1}\log N),\label{coef64}\\
+ H_T(s)f&=\ell^{-1}g\int_0^1 f(x)\,\dd x+O(N^{-1}\|f\|_{C^1}),
+ &g(x)&=(1+x)^{-1}.\label{proj64}
+\end{align}
+At the same $s$, varying $T$ in the band changes
+$\lambda_T(s)$ and $H_T(s)$ by $O(N^{-2})$.
+\end{proposition}
+\begin{proof}
+For completeness, $\Ga_1$ preserves the integral and fixes
+$g$. Conjugate it by $g$ to a Markov operator with weights
+$p_j=(1+x)/((j+x)(j+1+x))$. Its derivative seminorm contracts
+by a factor at most
+\[
+ \frac12+2\sum_{j\ge2}j^{-4}+\sum_{j\ge1}(j+1)^{-3}<0.9 .
+\]
+The first two terms bound the derivatives of the composed
+functions. For the other term sum by parts, using
+$\sum_{j\le k}p_j'=-k/(k+1+x)^2$ and the difference between
+adjacent branches $1/((k+x)(k+1+x))$.
+The invariant probability $g\,\dd x/\ell$ then controls
+the uniform norm of the mean-zero part by its derivative.
+Thus $I-z\Ga_1$ has an inverse on a disk of radius greater
+than one except for a simple pole at one, with principal part
+$H_*/(1-z)$, $H_* f=g\int f/\ell$.
+
+Use the decomposition into the range and kernel of $H_*$.
+On a small fixed disk about $z=1$ the lower right block
+of $I-B_T$ remains invertible with bounded inverse by the
+norm estimates preceding the proposition. Eliminating it
+leaves a scalar analytic function close to $1-z$ in value
+and first derivative. Its unique simple zero $z_T(s)$
+is analytic in $s$ by Rouch\'e's theorem and implicit
+differentiation. Away from this disk, up to $|z|=1+\delta$
+with $\delta$ small, the inverse stays bounded by perturbation.
+Write $\lambda_T=1/z_T$ and $H_T$ for the coefficient of
+$(1-z\lambda_T)^{-1}$ in the pole term. Subtracting this
+term and using Cauchy's estimate proves \eqref{gap}.
+In particular the amplitude need not be an idempotent.
+The zero and coefficient vary Lipschitz continuously in
+the uniform operator perturbation on fixed contours, by
+the scalar equation and the contour integral of the inverse.
+This gives \eqref{proj64} and the assertion about varying $T$.
+
+To first order at $(1,1)$ the change of the reciprocal zero
+from perturbing $z\Ga_1$ is $\ell^{-1}\int (B_T(1,1)-\Ga_1)g$,
+with quadratic error by block elimination. The omitted
+digit contribution is $-\ell^{-1}\int_0^{1/(N+1)}g$.
+For the unrestricted family the derivative at one is
+\[
+ \ell^{-1}\int_0^1 2\log(y)g(y)\,\dd y=-\frac1{A\ell}
+\]
+by changing variables in each branch and summing the
+alternating series. The derivative of the perturbation
+at one is $O(N^{-1}\log N)$ by Cauchy's estimate on the
+$s$-circle of radius $1/\log N$ using the bounds above.
+Taylor's theorem now gives \eqref{coef64}.
+\end{proof}
+
+There is a unique nearby real $d_T$ with $\lambda_T(d_T)=1$,
+and
+\begin{equation}\label{dvalue}
+ d_T=1-A/N+O(N^{-2}\log N),\qquad
+ |d_b-d_a|\ll N^{-2}\quad(N\le a,b\le N+1).
+\end{equation}
+Put
+\[
+ Z_n(T,s)=(P_{T,n}(s)1)(0)=\sum_{|w|=n}A_T(w)q_w^{-2s}.
+\]
+Since these sums are increasing in $T$, taking $n$th roots
+in \eqref{gap} for real $s$ near one shows $d_T$ is
+nondecreasing. At $s=d_T$ we have $Z_n(T,d_T)\asymp1$
+uniformly in $n$, by \eqref{gap} for large $n$ and the
+all-ones word for bounded $n$.
+At the common endpoint $T=N$, the extra digit $N$ in
+the larger alphabet is impossible in words of length at
+least two, since some nonempty arm has positive minimum.
+The two definitions of $d_N$ therefore agree.
+
+
+\section{Measures on the two arms}
+Let $d=d_T$. Define
+\[
+ M_{T,n}=\sum_{|w|=n} A_T(w)q_w^{-2d}\,\delta_{v_w},
+ \qquad M_T(f)=(H_T(d)f)(0).
+\]
+The latter is a positive finite measure by \eqref{gap},
+positivity and density. In the $C^1$ dual norm,
+\begin{equation}\label{dual64}
+ M_{T,n}=M_T+O(\theta^n),\qquad
+ M_T=\ell^{-1}\dd x+O(N^{-1}).
+\end{equation}
+
+\begin{lemma}\label{frost}
+For every interval $I$ in the unit interval,
+\[
+ M_T(I)\ll |I|^{d},\qquad
+ |M_{T,n}(I)-M_T(I)|\ll \rho^n .
+\]
+The second statement remains true if $v_w$ is replaced in
+$M_{T,n}$ by $\min I_w$.
+\end{lemma}
+\begin{proof}
+Lift finite words to infinite sequences by padding arbitrarily
+with digits in the alphabet. A subsequential limit of these
+weighted measures exists by compactness, projects to $M_T$
+by the cylinder diameter estimate, and is supported on sequences
+whose every finite factor is admissible. A prefix $u$ has
+mass $\ll q_u^{-2d}$ by splitting at its end, using
+\eqref{mat} and the uniform bound on $Z_n(T,d)$.
+The projected infinite sequences are irrational, so there
+is no endpoint mass. We may use the same prefix estimate
+relative to $u$, meaning that a further prefix $v$ costs
+at most $Cq_u^{-2d}q_v^{-2d}$ in absolute mass.
+
+For an interval $[0,r]$ in the coordinate after $u$, the
+mass is zero for $r<1/(N+1)$ and otherwise bounded by
+\[
+ C q_u^{-2d}\sum_{j\ge\max(1,1/r-1)} j^{-2d}
+ \ll q_u^{-2d} r^{2d-1}\ll q_u^{-2d}r^d ,
+\]
+since $(N+1)^{1-d}=O(1)$. Near one use $V_1$ and the
+bound near zero, or the whole prefix if $r\ge1/2$.
+For general $I$ take the longest common prefix $u$ of
+all support points in $I$, unless there is at most one.
+In the coordinate after $u$ the clipped interval has length
+$R\le4 q_u^2|I|$ and meets at least two occupied children.
+For whole child cylinders use the prefix estimate and
+$\sum |I_j|^d\le N^{1-d}R^d$. At most two partial children
+remain. In their own coordinates these pieces touch an
+endpoint, so the endpoint estimates give the same bound
+$O(q_u^{-2d}R^d)$ by \eqref{mat}.
+This proves the first assertion. Sandwich an interval
+indicator between smooth ramps of width $\theta^{n/2}$
+in \eqref{dual64} to obtain the second. Moving $v_w$
+within its cylinder changes the $C^1$ dual estimate by
+$O(\rho^n)$, sufficient after increasing $\rho<1$.
+\end{proof}
+
+We will also need to complete either arm without introducing
+a violation on that arm. For any length $n$,
+\begin{equation}\label{robust}
+ \sum_{\substack{|w|=n,\ A_T(w)=1\\w\ {\rm not\ robust}}}
+ q_w^{-2d}\ll N^{-2d}.
+\end{equation}
+Indeed, choose a position that fails robustness and let
+$l$ be its distance in digits from the nearer end. The
+middle interval in the centered subword of length $2l+1$
+contains $T$. There are at most two choices of position
+for each $l$. The remaining piece has bounded weight by
+admissibility. Apply Lemma~\ref{strip} and sum over $l$.
+
+\section{Comparing a change of threshold to a convolution}
+In this section put $N\le a<b\le N+1$, $d=d_b$,
+$\Delta=d_b-d_a$ and $U_n=Z_n(b,d)-Z_n(a,d)$.
+On the circle $\tor=\R/\Z$ let $F_b$ be the periodization
+of $M_b*M_b$, with no normalization of the factors.
+
+\begin{proposition}\label{transfer}
+Writing $J=[a-N,b-N]$ modulo one, we have
+\begin{align}
+ N^2\Delta&\le A\ell^2(1+O(N^{-1}\log N)) F_b(J),\label{trace}\\
+ N^2(d_{N+1}-d_N)&=A+O(N^{-1}\log N).\label{unit}
+\end{align}
+\end{proposition}
+\begin{proof}
+If $\Delta>0$ take $n=\lceil 1/(N\Delta)\rceil$.
+Thus $n\gg N$ and $n\Delta=1/N+O(N^{-2})$.
+By \eqref{gap}--\eqref{proj64}, at the common argument $d$,
+\begin{equation}\label{Zcomparison}
+ U_n=\frac{n\Delta}{A\ell^2}
+ (1+O(N^{-1}\log N))+O(N^{-2}+\theta^n).
+\end{equation}
+Indeed $\lambda_a(d)=1-\Delta((A\ell)^{-1}
++O(N^{-1}\log N))$, and the two amplitudes differ by
+$O(N^{-2})$. The same formula holds for $n=N$ even when
+$\Delta=0$, since then also $n\Delta\ll1/N$.
+
+A word in the difference has a position whose minimum
+belongs to $(a,b]$. Its digit is $N$ or $N-1$. Split there
+and retain only admissibility at $b$ on each arm separately.
+By reversal, the two minima have the product weights in
+Lemma~\ref{frost} at lengths $i,n-1-i$ before multiplying
+by the factor
+\[
+ (j+t_u+v_v)^{-2d}=N^{-2}(1+O(N^{-1}\log N))
+\]
+from \eqref{join}. Summing the two tests on the arm sum
+gives the translates of $(a-N,b-N]$ by zero and one.
+Replacing both minimum measures by $M_b$ costs
+$O(\rho^i+\rho^{n-1-i})$ in this sum, by testing one
+interval at a time. There is no endpoint mass in the limit.
+Hence
+\begin{equation}\label{Uup}
+ U_n\le N^{-2}(1+O(N^{-1}\log N))
+ \left(nF_b(J)+O(1)\right).
+\end{equation}
+The additive errors in \eqref{Zcomparison} and \eqref{Uup}
+are $O(N^{-2})$ against a term comparable to $1/N$.
+Absorbing them gives \eqref{trace}. The case $\Delta=0$
+is immediate.
+
+For the whole band take $n=N$. To reverse \eqref{Uup},
+require both arms to be robust at $b$. The mark passes
+at $b$ and fails at $a$, and the other positions pass
+at $b$ whatever the opposite arm. By \eqref{robust}
+we lose $O(nN^{-4})$ in total weight.
+Two distinct marked positions cost at most $O(N^{-4})$
+by retaining only the two large digits and admissibility
+of the three intervening or exterior pieces. The first
+two terms of inclusion-exclusion now suffice. As
+$F_b(\tor)=(1/\ell+O(1/N))^2$, this gives
+\[
+ U_N=\frac{1}{N\ell^2}+O(N^{-2}\log N).
+\]
+Apply \eqref{Zcomparison} to prove \eqref{unit}.
+\end{proof}
+
+Lemma~\ref{frost} gives $F_b(J)\ll |J|^{d_b}$ and thus
+continuity, with the asserted upper power, for $d_T$.
+We now identify it with $D(T)$. For an infinite continued
+fraction $x=[0;a_1,a_2,\ldots]$, the limsup of
+\[
+ a_i+[0;a_{i-1},\ldots,a_1]+[0;a_{i+1},a_{i+2},\ldots]
+\]
+equals $k(x)$ when the latter exceeds two, by the convergent
+error formula and Legendre's criterion. In particular these
+limsup tests are equivalent at the thresholds used here.
+For a sequence supporting $M_T$, the displayed expression
+is at most $T+O(\rho^{i-1})$ by testing first on arbitrarily
+long prefixes, then using the diameter on the left.
+The mass bound proves $D(T)\ge d_T$.
+Conversely for $k(x)\le T$ a sufficiently late tail has
+all its factors admissible at $T+\eps$, in the alphabet
+of that band, because the actual arms realize values in
+the tested intervals. Its length $n$ cylinders have total
+$s$-cost at most $Z_n(T+\eps,s)$, which tends to zero
+for $s$ just above $d_{T+\eps}$ by \eqref{gap}.
+Allowing countably many initial prefixes preserves the
+upper dimension bound since the branches are Lipschitz.
+Let $\eps\downarrow0$. This proves $D(T)=d_T$ and
+\eqref{upper}.
+
+\section{An arm conditioned at the moving boundary}\label{arm}
+Suppose a center digit $m$ and the real numbers $x,y$
+coded outwards satisfy $m+x+y=T$. When viewed from
+the $x$ arm the incoming value is $1/(m+y)=1/(T-x)$.
+This leads to a second language, with a condition at just
+one end. It will give a formula for the derivative.
+
+For a word $w$ read outwards, let $B_T^o(w)$ be one if
+at every position $w=u j v$ the following test passes,
+and zero otherwise:
+\begin{equation}\label{armtest}
+ P_{T,u,j}(z):=
+ j+z+V_{\rev u}\left(\frac1{T-V_u(V_j(z))}\right)\le T,
+ \qquad z=\min I_v.
+\end{equation}
+Use one on the empty word. The left side is increasing
+in $z$ with derivative at least $1-(T-1)^{-2}$.
+Its derivative in $T$ has absolute value at most
+$(T-1)^{-2}$, since each branch is 1-Lipschitz.
+Thus $B_T^o$ increases in $T$ and is inherited by prefixes.
+It lies between the robust and admissible indicators.
+For the next estimates all word weights are at $d=d_T$.
+
+\begin{lemma}\label{boundary}
+For $n\ge r\ge1$ and $w_{[r]}$ the prefix of length $r$,
+\begin{equation}\label{decayarm}
+ \sum_{|w|=n}q_w^{-2d}
+ \left(A_T(w)B_T^o(w_{[r]})-B_T^o(w)\right)
+ \ll N^{-2d}e^{-\gamma r}
+\end{equation}
+with some absolute $\gamma>0$. Replacing $A_T$ by $B_T^o$
+in $M_{T,n}$ gives measures $M_{T,n}^o$ with a limit
+$M_T^o$ satisfying both estimates \eqref{dual64} and
+Lemma~\ref{frost}, with possibly enlarged exponential bases.
+\end{lemma}
+\begin{proof}
+A failure in \eqref{armtest} requires a digit $j\ge N-1$.
+If its position $i$ is at most $r/2$, the prefix of length
+$r$ passed at that position. Fix the $i-1$ earlier digits
+and $j$. The cylinder of the next $r-i$ digits must contain
+a root of $P_{T,u,j}(z)=T$, since the two minima before
+and after extension lie in the same cylinder. There are
+at most two such cylinders and their total weight is
+$O(\rho^{d(r-i)})$. The earlier and remaining pieces cost
+$O(1)$ each by admissibility.
+If $i>r/2$, fix $j$ and the part $v$ after the position.
+The test failed but $A_T$ passed, so
+$T-j-\min I_v\in I_{\rev u}$. The same cylinder argument
+now gives $O(\rho^{d(i-1)})$ for the varying prefix.
+Summing the two bounds proves \eqref{decayarm}.
+
+For convergence form $Q=B_T^o(1-C_T)$ in the word algebra,
+so $B_T^o=Q A_T$ and $Q(\varnothing)=1$. We claim
+\[
+ \sum_{|w|=n}q_w^{-2d}|Q(w)|\ll N^{-2d}e^{-\gamma' n}
+ \quad(n\ge1).
+\]
+For $n\ge2$ set $r=\lfloor n/2\rfloor$. In computing
+$Q(w)$ subtract $B_T^o(w_{[r]})$ times the coefficient
+of $w$ in $A_T(1-C_T)$, which vanishes. For every split
+$w=u v$ with $|u|\ge r$, the absolute difference in the
+prefix factors is the summand difference of
+\eqref{decayarm} for $u$. Sum against the absolutely
+summable suffix weights of $1-C_T$ by \eqref{exp}.
+For $|u|<r$ the difference is at most $2A_T(u)$ and
+the suffix has length greater than $n/2$, so use
+\eqref{exp} directly. At $n=1$ the only possible
+difference is at a large digit. This proves the claim.
+
+The finite operator for $B_T^o$ at $d$ is
+\[
+ \sum_{k=0}^n P_{T,n-k}(d)
+          \left(\sum_{|u|=k} Q(u)L_{d,u}\right).
+\]
+The inner operators are exponentially summable and their
+sum is $I+O(N^{-2d})$. Use \eqref{gap} and evaluate at
+zero. This proves \eqref{dual64} for the new measures.
+Since $M_T^o\le M_T$, the interval bounds follow as before.
+\end{proof}
+
+\subsection{Which geometric measure occurs?}
+We describe the two limiting measures without any limiting
+choice of word weights. Let $X_T$ be the set coded by the
+infinite sequences all of whose prefixes pass $A_T$.
+Let $Y_T$ be defined in the same way using $B_T^o$, and put
+\[
+ K_T=\{x\in(0,1):q\|qx\|\ge1/T\text{ for every }q\ge1\}.
+\]
+Write $\HH^d$ for Hausdorff measure with cost
+$(\operatorname{diam} U)^d$.
+
+\begin{proposition}\label{geometry64}
+For all sufficiently large $T$,
+\begin{equation}\label{arithmeticboundary}
+ Y_T=\left\{x\in(0,1)\setminus\Q:
+   q^2 |x-p/q|\big(T-(x-p/q)\big)\ge1\
+   \text{for all reduced }p/q\in[0,1]\right\}.
+\end{equation}
+There is a single constant $c_T^*\asymp1$ such that
+\[
+ M_T=c_T^*\,\HH^d|_{X_T},\qquad
+ M_T^o=M_T|_{Y_T}=c_T^*\,\HH^d|_{Y_T}.
+\]
+Both $Y_T$ and $K_T$ have $\HH^d$ measure comparable to
+one, uniformly as $T\to\infty$.
+\end{proposition}
+\begin{proof}
+For the test at a position with preceding word $u$ write
+\[
+ L=j+z+t_u,\quad x=V_u(V_j(z)),\quad
+ \Delta=x-v_u=\frac{(-1)^{|u|}}{q_u^2 L}.
+\]
+The last formula follows from \eqref{mat} by integration.
+The same formula for the reversed branch gives
+\[
+ P_{T,u,j}(z)=L+\frac{(-1)^{|u|}}{q_u^2(T-\Delta)},
+ \qquad
+ (T-P_{T,u,j}(z))(T-\Delta)=T(T-L-\Delta).
+\]
+Thus the test is equivalent to $L+\Delta\le T$.
+In particular its finite entry threshold is rational.
+Passing to full tails is legitimate by monotonicity in $z$
+and shrinking cylinders. For full tails $v_u$ is the
+corresponding convergent, so $L=1/(q_u^2|x-v_u|)$.
+Every violating fraction in \eqref{arithmeticboundary}
+has $|x-p/q|<1/((T-1)q^2)$ and is a convergent
+by Legendre's criterion. Conversely the inequalities at
+convergents force every digit to be at most $\lfloor T\rfloor$,
+since the original test with full tails is at least the digit.
+This proves \eqref{arithmeticboundary}. With the incoming
+value in \eqref{armtest} replaced by zero the same argument
+gives $K_T$, now with test $L\le T$.
+
+The cylinders of length $n$ covering $X_T$ have bounded
+total $d$-cost. Conversely Lemma~\ref{frost} and
+$M_T(X_T)\asymp1$ imply $\HH^d(X_T)\gg1$. Write
+$\nu=\HH^d|_{X_T}$. To identify the measure, we first
+justify the infinite counterpart of the word identity.
+For an infinite word $\omega$ in the alphabet, denote the
+left shift by $\sigma$ and the prefix of length $k$ by
+$u_k$. Then
+\begin{align}
+ \1_{X_T}(\omega)&=\sum_{k\ge1} C_T(u_k)
+                      \1_{X_T}(\sigma^k\omega),\label{infc}\\
+ \1_{Y_T}(\omega)&=\sum_{k\ge0} Q(u_k)
+                      \1_{X_T}(\sigma^k\omega).\label{infq}
+\end{align}
+Here we identify infinite words with their irrational
+values. If minimal forbidden words occur at unbounded
+starting positions, every term vanishes. Otherwise let
+$j$ be the last such starting position, or zero when
+there is none. For $n$ beyond a forbidden occurrence
+starting at $j$ in case $j>0$, the admissible suffixes
+of $u_n$ are exactly those after $k\ge j$ letters.
+The two finite identities $A_T=1+C_T A_T$ and
+$B_T^o=Q A_T$ give the displayed partial sums through $n$.
+Their left sides stabilize because both tests are inherited
+by prefixes.
+
+Integrate these identities with respect to $\HH^d$ against
+a continuous $f$. All terms are supported on the countable
+union of images $V_w(X_T)$, each of finite measure.
+For a prefix $w$ the integral over that image is
+$\nu(L_{d,w} f)$ by the change of variables for Hausdorff
+measure. This formula follows by partitioning into small
+intervals and bounding the Lipschitz constants of the map
+and its inverse by the local extrema of the derivative.
+The series of absolute integrals converge by \eqref{exp}
+and the estimate for $Q$ in Lemma~\ref{boundary}. Thus
+$\nu=\nu B_T(1,d)$. The left nullspace of $I-B_T(1,d)$
+is one-dimensional by the block elimination, and $M_T$
+belongs to it by multiplying \eqref{generating} by
+$I-B_T(z,d)$ on the right and comparing pole terms.
+This gives the first identity with $c_T^*\asymp1$.
+Applying \eqref{infq} and the limiting operator formula
+of Lemma~\ref{boundary} gives the second with the very
+same constant.
+
+The zero incoming value also gives a prefix test between
+robustness and admissibility. Lemma~\ref{boundary} applies
+unchanged since the new left side has derivative one in
+$z$, and the incoming value belongs to $[0,1]$.
+The corresponding limiting measure is $M_T|_{K_T}$
+by the same proof, and its mass is $1/\ell+O(1/N)$.
+This finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{exactmeasure}
+Each nonempty open subinterval of $(0,1)$ has infinite
+$\HH^{D(T)}$ measure in the exact level $\{k=T\}$ for
+all sufficiently large $T$.
+\end{corollary}
+\begin{proof}
+Inside $K_T$ the part with $k<T$ has zero $\HH^{D(T)}$
+measure by a countable union and strict increase on a terminal
+ray \cite{ms}. Prepending a finite word preserves $k$ by
+the limsup formula and exponential decay of the influence
+of previous digits. Fix a cylinder inside the given interval
+and prepend its word followed by every possible word $w$
+of a fixed length $n$ over \emph{all} positive digits.
+The images of $K_T\cap\{k=T\}$ are disjoint and their measures
+are bounded below by a common positive constant times
+$q_w^{-2d}$. The sum of these weights tends to infinity:
+the unrestricted cylinders have total length one and
+their maximum length tends to zero, while $d<1$.
+\end{proof}
+
+
+\section{Fourier cancellation with a variable language}
+Use $e(t)=\exp(2\pi\ii t)$ and the Fourier convention with
+negative sign. Jordan and Sahlsten \cite{js} proved
+power decay for Gauss map Gibbs measures under dimension
+and deviation hypotheses. Here the admissibility constraint
+may have unbounded memory and the arm measures arise from
+a boundary evaluation. We give the uniform estimate directly.
+
+\begin{lemma}\label{fourier}
+For some absolute $\kappa>0$ and all sufficiently large $N$,
+\[
+ |\wt M_T(\xi)|+|\wt M_T^o(\xi)|\ll (1+|\xi|)^{-\kappa}
+ \qquad(\xi\in\R).
+\]
+\end{lemma}
+\begin{proof}
+Set $R=|\xi|\gg1$ and work first at length $n$ tending to
+infinity for fixed $R$. Write a word as $vw$ with
+$|v|=l=\lfloor\alpha\log R\rfloor$. Let
+$m=\lfloor\beta\log R\rfloor$ with $0<\beta<\alpha$.
+The same estimate holds for $M_T|_{K_T}$, as is seen by
+using the zero incoming value in the following proof.
+For the second measure replace $B_T^o(vw)$ by
+$B_T^o(v)A_T(vw)$ with error $O(e^{-\gamma l})$
+by \eqref{decayarm}. Include the factor $B_T^o(v)$ in
+the prefix mask in that case. Require both pieces admissible. Across the join require
+only that the last $m$ letters of $v$ and first $m$ of $w$
+together form an admissible word. The total additional
+weight is at most
+\[
+ C N^{-2d}\sum_{r>m}r e^{-\gamma r},\qquad d=d_T.
+\]
+Indeed an omitted minimal forbidden factor crosses the join
+in at most $r$ ways and the pieces outside it have bounded
+weight. Use Lemma~\ref{strip}.
+
+Discard $q_v>R^{1/10}$ and discard $w$ with first $m$
+letters of continuant greater than $R^u$, where $u>0$ will
+be small. The errors are
+$O(R^{-1/40}B^l+R^{-u/4}B^m)$ by taking a quarter power
+moment, splitting off the tested prefix and bounding the
+unrestricted digit sums by $B=\zeta(3/2)$ per letter.
+There are $O(R^{2u})$ remaining classes of suffixes specified
+by their first $m$ digits, by counting rationals and their
+at most two finite expansions.
+
+Within one such class the last test is now a mask $c_v$
+with values zero or one depending only on the prefix.
+By \eqref{mat}, the absolute contribution is bounded by
+$\int |G(y)|\,\dd M_{T,n-l}(y)$, where
+\[
+ G(y)=\sum_{\substack{|v|=l\\q_v\le R^{1/10}}}
+ A_T(v)c_v q_v^{-2d}(1+t_v y)^{-2d} e(-\xi V_v(y)).
+\]
+Here we have extended the positive measure to all suffixes
+after taking the absolute value. We have
+$\|G\|_\infty\ll1$, $\|G'\|_\infty\ll R$.
+
+For Lebesgue measure we claim
+\begin{equation}\label{osc}
+ \int_0^1 |G|^2\,\dd y\ll \rho^{dl}+R^{-1/4}.
+\end{equation}
+For two words write their denominator lines as $q+q'y$
+and $Q+Q'y$. Equal pairs have bounded multiplicity since
+$q'/q$ specifies the reversed rational. Their total is
+$\ll\max q_v^{-2d}$ over the words of length $l$ by the
+bounded total weight. For distinct pairs the two derivatives
+have the same sign, and their difference in modulus is at least
+\[
+ c R^{-3/10}|q-Q+(q'-Q')y|.
+\]
+This follows from the mean value theorem for $t^{-2}$
+on $[1,2R^{1/10}]$. Where the absolute linear form is
+less than $R^{-1/4}$ the length is $\le2R^{-1/4}$ by
+integrality. Elsewhere the phase derivative has magnitude
+$\gg R^{1-3/10-1/4}$ and is monotone on a bounded number
+of pieces, since its derivative has a bounded degree
+polynomial numerator. The first derivative estimate with
+the uniformly bounded $C^1$ amplitudes proves \eqref{osc}
+after summing the products of the scalar weights.
+
+Partition into intervals of comparable length $R^{-2}$.
+On each, $|G|^2$ varies by $O(R^{-1})$. By
+Lemma~\ref{frost}, once $n$ is large enough,
+\[
+ \int |G|^2\,\dd M_{T,n-l}
+ \ll R^{2(1-d)}\int_0^1|G|^2\,\dd y+R^{-1}.
+\]
+Choose $\alpha$ small so that the first discarded moment
+has a power saving. The exponent saved in \eqref{osc}
+is now bounded below by some fixed $\tau>0$ for $d>9/10$.
+Take $u<\tau/16$, then $\beta$ small enough for a power
+saving in the other moment. Finally take $N$ so large
+that $2(1-d)<\tau/4$. Cauchy--Schwarz and the class count
+give a power saving even after summation. The crossing error
+also saves a fixed power. Pass to the limit by \eqref{dual64}.
+\end{proof}
+
+
+\section{A common bound for the densities}
+Here all measures are viewed modulo one and Lebesgue measure
+on $\tor$ has mass one. Write $d_*=d_N$ and
+$F_T^o=M_T^o*M_T^o$ on $\tor$. Throughout this section
+use the alphabet up to $\lfloor T\rfloor$, which gives
+the same limiting measures at integers as the smaller
+alphabet by the length-two observation after \eqref{dvalue}.
+We establish bounds for both families over the entire tail.
+
+\begin{lemma}\label{variation}
+For fixed length $m$, the curve $T\mapsto M_{T,m}$ has
+length at most $C(1+m)$ in total variation norm on
+$[N,\infty)$. This also holds for $M_{T,m}^o$ and for
+the coefficients of either measure as a vector in
+$\ell^1$ indexed by words. Length means the supremum of sums of distances
+over increasing finite partitions.
+\end{lemma}
+\begin{proof}
+Allowing all positive digits, with zero weights outside the
+current alphabet, each word enters at most once, at which time it adds a nonnegative
+weight, and subsequently its weight decreases. The total
+decreases summed over words are at most
+\[
+ 2\int_N^\infty\sum_{|w|=m}
+     A_T(w)q_w^{-2d_T}\log q_w\,\dd d_T .
+\]
+This is a Stieltjes integral. Continuity and monotonicity of
+$d_T$ suffice by the change of variable for a continuous
+distribution function. There is no assumption of absolute
+continuity. Bound $\log q_w\le\sum_i\log(a_i+1)$, split
+at each $i$, and use the bounded partition sums for the
+two remaining pieces and $\sum j^{-2d_*}\log(j+1)\ll1$.
+This bounds the integrand by $Cm$. Total increases are
+at most total decreases plus the uniformly bounded final mass on any finite subinterval.
+Use nonnegative summation for the countable set of words.
+The argument for $B_T^o$ is identical by its monotonicity.
+\end{proof}
+
+\begin{proposition}\label{envelope}
+There is a single nonnegative measurable $G_N$ on the circle
+such that for every $T\ge N$ one has
+$F_T,F_T^o\le G_N\,\dd x$ as measures. In fact their
+densities differ from $\ell^{-2}$ in absolute value by
+at most $G_N-\ell^{-2}$ almost everywhere. For some absolute $c>0$,
+$G_N\in L^{cN}$. For each fixed finite $p\ge1$,
+\begin{equation}\label{close}
+ \|G_N-\ell^{-2}\|_p\ll_p N^{-\eta_p}
+\end{equation}
+with some $\eta_p>0$.
+\end{proposition}
+\begin{proof}
+Use either family, suppressing the superscript, and take
+all parameter suprema over $T\ge N$.
+Consider a dyadic frequency block $R\le |k|<2R$, $R\ge2$,
+and first replace $M_T$ by $\mu_T=M_{T,m}$ with
+$m=\lceil B\log R\rceil$. Choose $B$ an absolute constant
+large enough that $\rho^m+\theta^m\le R^{-15}$.
+By \eqref{dual64} the uniform error in the trigonometric
+polynomial of the convolution block is $O(R^{-12})$.
+By Lemma~\ref{fourier}, $|\wt\mu_T(k)|\ll R^{-\kappa}$
+on the block, decreasing $\kappa<1/4$ if needed.
+Write
+\[
+ S_T(x)=\sum_{R\le |k|<2R}\wt\mu_T(k)^2 e(kx)
+\]
+locally in this proof.
+
+For $\nu=\mu_T-\mu_S$, or a single $\mu_T$, the Fej\'er
+kernel of order $4R$ majorizes the coefficient weights up
+to a factor two for $|k|\le2R$. Its absolute value at $x$
+is $\ll R(1+R\|x\|)^{-2}$. Integrate against
+$|\nu|\times|\nu|$ on differences. For one integration
+use $|\nu|\le\mu_T+\mu_S$ in the difference case and sum
+dyadic annuli from radius $1/R$, using
+Lemma~\ref{frost} including its finite length error. This gives
+\[
+ \sum_{|k|\le2R}|\wt\nu(k)|^2
+ \ll R^{1-d_*}\|\nu\|_{\Tv}.
+\]
+Factoring the difference of the squares and using Parseval,
+\begin{equation}\label{metric}
+ \|S_T-S_S\|_2^2\ll R^{-2\kappa+1-d_*}
+                 \|\mu_T-\mu_S\|_{\Tv}.
+\end{equation}
+The same bound for one block uses $\nu=\mu_T$.
+
+Label each $T$ by the accumulated variation up to $T$,
+which ranges in $[0,L]$ with $1\le L\ll1+m$ by
+Lemma~\ref{variation}. Distance of labels dominates the
+variation norm of the difference. Repeatedly bisect $[0,L]$
+using a consistent endpoint convention. Choose one parameter
+in each occupied bin and link it to the representative of
+the parent. At level $j$ there are at most $2^j$ links
+with label difference $\le2^{1-j}L$. Thus the $L^2$ norm
+of the pointwise maximum of the absolute increments is
+$\ll\sqrt L\,R^{-\kappa+(1-d_*)/2}$ by summing
+\eqref{metric} over links. There is the same bound at the
+root. Stop at bin length $\le R^{-4}$, after $O(\log R)$
+levels. For every $T$ the remaining error is $O(R^{-3})$
+pointwise by bounding each coefficient difference by a
+constant times the variation distance. The triangle inequality
+gives
+\begin{equation}\label{maximal}
+ \|\sup_T |S_T|\|_2\ll R^{-\kappa/2}
+\end{equation}
+for large $N$. The supremum is measurable, for instance by
+separability in the finite-dimensional space of polynomials.
+The label argument allows jumps of arbitrary size.
+
+For the uniform norm, the frequency projection kernel is
+bounded by $C\min(R,\|x\|^{-1})$. The same dyadic annuli
+bound for $\mu_T*\mu_T$ gives
+$\sup_T\|S_T\|_\infty\ll (1+\log R)R^{1-d_*}$.
+Both bounds pass to the true block $S_T^*$ by the uniform
+approximation. Interpolating, for $2\le p\le cN$,
+\[
+ \|\sup_T|S_T^*|\|_p
+ \ll (1+\log R)R^{-\kappa/p+(1-d_*)(1-2/p)}
+ \ll (1+\log R)R^{-\kappa/(2p)}
+\]
+when $c$ is small enough by \eqref{dvalue}.
+Use \eqref{maximal} for $p<2$.
+
+Choose a dyadic $R_0\asymp N^{1/4}$. Below $R_0$ the
+polynomial of the true convolution differs from $\ell^{-2}$
+by $O(R_0^2/N)$ uniformly by \eqref{dual64}, including the
+zero frequency. Set
+\[
+ G_N=\ell^{-2}+C R_0^2/N+\sum_{R\ge R_0}\sup_T |S_T^*|,
+\]
+where the sum is dyadic and the supremum also includes both
+families (use the sum of the two bounds). This gives the asserted bounds
+by geometric summation. For each fixed $T$ the Fourier
+series grouped in this way converges in $L^1$, and its
+limit has the Fourier coefficients of $F_T$. Uniqueness
+gives the claimed measure domination, with no choice of
+a common exceptional set of parameters required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+By \eqref{trace} every interval in the band satisfies
+\[
+ N^2(D(b)-D(a))\le A\ell^2(1+C N^{-1}\log N)
+                      \int_{a-N}^{b-N} G_N(x)\,\dd x .
+\]
+This proves absolute continuity and the stated integrability.
+The band densities give absolute continuity on the entire
+ray since their integrals sum to a finite number.
+Write $V_N=N^2D'(N+\cdot)$. Its excess $(V_N-A)_+$
+has the bound \eqref{close} in every fixed finite $L^p$,
+possibly reducing the exponent. By \eqref{unit} the
+$L^1$ norm of the shortfall $(A-V_N)_+$ is also polynomially
+small in $N$. Since this shortfall is bounded by $A$, this
+proves \eqref{slope}.
+\end{proof}
+
+
+\section{An increment formula at every phase}\label{increment64}
+Write $d_S=D(S)$ and
+\[
+  H(S)=(H_S(d_S)1)(0),\qquad W(S)=-\lambda_S'(d_S)H(S).
+\]
+In particular $W(S)=(A\ell^2)^{-1}+O(S^{-1}\log S)$.
+At an integer these definitions agree for the two alphabets,
+since \eqref{gap} gives the same eigenvalue and amplitude
+from the identical coefficients at all lengths at least two.
+
+\begin{theorem}\label{increment}
+Let $N\le a\le T\le b\le N+1$, $h=b-a>0$,
+$J=[a-N,b-N]$ and $\Lambda=\log(2N/h)$. Uniformly for
+every such choice,
+\begin{equation}\label{inc64}
+ W(T)(D(b)-D(a))=
+ \int_J(N+x)^{-2D(T)}\,\dd F_T^o(x)
+ +O\!\left(N^{-4}\Lambda^2 h^{2D(T)}\right).
+\end{equation}
+We integrate on the indicated lift to $[0,1]$.
+\end{theorem}
+
+Two details are important. The reference parameter $T$ in
+the measure can be either endpoint or any intervening point.
+Also the error is of strictly higher order than $h$, even
+at phases for which the quotient on the left by $h$ diverges.
+
+\subsection{Finite word estimates}
+All estimates in this section are uniform. Take
+$L=\lceil C\Lambda\rceil$ with $C$ sufficiently large.
+We use $\epsilon=(h/N)^{10}$ as an allowance for exponential
+errors, increasing $C$ so that even polynomial multiples
+of the exponential bounds at $L$ are $O(\epsilon)$.
+Set $d=d_b$, $\Delta=d_b-d_a$. By \eqref{upper},
+$\Delta\ll N^{-2}h^d$. In particular $h^{d_S}\asymp h^d$
+and $N^{-2d_S}\asymp N^{-2}$ throughout the interval.
+
+\begin{lemma}\label{finitechange}
+For $4L\le r\le 50L$, the vectors of weights
+$A_S(w)q_w^{-2d_S}$ at length $r$, indexed by words,
+vary between any two $S\in[a,b]$ by
+$O(N^{-2}\Lambda h^d)$ in $\ell^1$ distance.
+The same is true with $B_S^o$. Moreover
+\begin{equation}\label{wcontinuity}
+ |W(S)-W(b)|\ll N^{-2}\Lambda \log N\,h^d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the same alphabet up to $N$ throughout. A change of
+alphabet at the right endpoint does not affect the words
+in question. For words accepted at $b$, replacing $d_b$
+by $d_S$ costs $O(r\Delta)$ in sum. Indeed the ratio is bounded since
+$q_w\le(N+1)^r$ and $r\log(N+1)\Delta$ is bounded.
+Also $\sum_{|w|=r} A_b(w)q_w^{-2d}\log q_w\ll r$
+by splitting at each digit $j$, using the two bounded
+partition sums and summing $j^{-2d}\log(j+1)$.
+For the indicator $A_S$, split at a position whose test
+changes. Its digit is at least $N-1$. Retain admissibility
+at $b$ on both sides. One arm has length at least $L$.
+Its minimum must lie in an interval of length $h$ given
+the other arm. This costs $O(h^d)$ by Lemma~\ref{frost}.
+
+For $B_S^o$, at a changing position $w=u j v$ with
+$|v|\ge L$, fix $u,j$. By \eqref{armtest} and its derivative
+bounds the possible $\min I_v$ lie in an interval of
+length $O(h)$. If $|v|< L$, fix $v,j$. At equality
+the incoming term lies in $I_{\rev u}$, hence this
+cylinder must meet $[a-j-\min I_v,b-j-\min I_v]$.
+Its length is $O(\rho^L)$. Apply Lemma~\ref{frost}
+to the reversed prefix. In both cases the two subwords
+are admissible at $b$ and $j\ge N-1$. Summing the cost
+$O(N^{-2}h^d)$ over positions gives the claim.
+Finally take $r=4L$. By differentiating \eqref{gap},
+\[
+ W(S)=\frac{\partial_s Z_r(S,d_S)-
+                 \partial_s Z_{2r}(S,d_S)}{r}+O(\epsilon)
+\]
+where $\partial_s$ acts only on the second argument.
+Each coefficient is multiplied by at most $4\log(N+1)$
+in absolute value after division by $r$. This proves
+\eqref{wcontinuity}.
+\end{proof}
+
+\begin{lemma}\label{fixedprefix}
+For any function $f$ of the first $r$ letters with $|f|\le1$,
+the sum over words of length $n\ge r\ge1$
+\[
+  \sum_{|w|=n} f(w_{[r]}) A_b(w) q_w^{-2d}
+\]
+has a limit as $n\to\infty$ with error $O(\rho^{n-r})$
+for an absolute $\rho<1$. The constant is independent
+of $r$ and $f$.
+\end{lemma}
+\begin{proof}
+In the word expansion $A_b=1+C_b+C_b^2+\cdots$ distinguish
+the unique block containing the $r$th letter. Write $u$
+for the preceding word and $v$ for this block, with
+$i=|u|<r\le i+k$ and $k=|v|$. The sum equals
+\[
+ \sum_{\substack{0\le i<r,\ r\le i+k\le n}}
+ \sum_{|u|=i,\,|v|=k}
+ A_b(u)C_b(v) f((uv)_{[r]})
+           (P_{b,n-i-k}(d)L_{d,uv}1)(0).
+\]
+For each $k$ at most $k$ values of $i$ occur.
+After summing in the words for fixed $i,k$, the absolute
+weight before applying the outer operator is $O(e^{-\gamma k})$
+by \eqref{exp} and the partition bound. Replace the outer
+operator by $H_b(d)$ and extend the sum to all $i+k\ge r$.
+For $k\le(n-r)/2$ use \eqref{gap}. For larger $k$
+sum the exponential tail, including the newly added terms.
+This gives the result.
+\end{proof}
+
+
+\subsection{The cost of one interior site}
+Take $n=12L$ or $24L$. Weigh words by $q_w^{-2d}$.
+Let $E_i$ denote words admissible at $b$ whose minimum
+at site $i$ belongs to $(a,b]$. Thus $U_n$ is the weight
+of the union, with the notation of Proposition~\ref{transfer}.
+Call a site interior if it has at least $4L$ letters on
+either side. Define
+\[
+  I(S)=\int_J(N+x)^{-2d_S}\,\dd F_S^o(x).
+\]
+We claim for each interior site
+\begin{equation}\label{costper}
+ {\rm weight}(E_i)=I(b)+O(N^{-4} L h^{2d}).
+\end{equation}
+
+\paragraph{Conditioning the two arms.}
+Fix a center digit $m\in\{N-1,N\}$ and two outward words
+$w,w'$, admissible separately at $b$, satisfying
+\[
+ a<m+\min I_w+\min I_{w'}\le b.
+\]
+Compare the remaining tests in the full word with requiring
+$B_b^o(w)=B_b^o(w')=1$. At an arm position $w=u j v$ put
+$z=\min I_v$, $x_0=V_u(V_j(z))$. The full minimum there is
+\[
+ j+z+\min_{y\in I_{w'}} V_{\rev u}(1/(m+y)).
+\]
+The other test uses $1/(b-x_0)$ in place of $1/(m+y)$.
+Since $x_0\in I_w$, the two denominators differ by at most
+$h+O(\rho^{2L})$ for every $y\in I_{w'}$.
+If there is disagreement, one test fails and thus $j\ge N-1$.
+For $|u|\ge L$, failure of either test, together with
+$A_b(w)=1$, puts $b-j-z$ inside $I_{\rev u}$.
+Fix $v$ and $j$, sum over the at most two such reversed
+prefixes and use $Z_{|v|}(b,d)\ll1$ and the other arm bound.
+Summing over $|u|\ge L$ costs $O(\epsilon)$.
+
+\paragraph{Two nearby sites.}
+For $|u|<L$ disagreement forces the full minimum at the
+second site to be within $O(h)$ of $b$. We give the
+two-site estimate also needed for intersections. Let $m,j$
+be the two large digits in their order from left to right,
+with middle word $u$ and exterior arms of lengths at least
+$L$. Use exterior coordinates $x,y$ given by the two outward
+words evaluated at zero. If both minima are within $O(h)$
+of $b$, then
+\[
+ m+x+V_u(1/(j+y))=b+O(h),\qquad
+ j+y+V_{\rev u}(1/(m+x))=b+O(h).
+\]
+Indeed replacing either exterior value changes the tests by
+$O(\rho^L)$. For fixed middle word each off-diagonal term
+is Lipschitz with constant at most $(N-1)^{-2}<1/2$.
+Subtract the tests for two possible pairs and use the larger
+coordinate difference. Both coordinates are therefore
+confined to intervals of length $O(h)$. For admissible
+exterior pieces Lemma~\ref{frost} gives cost $O(N^{-4}h^{2d})$,
+including the two digit weights and summing over admissible middle words by their bounded
+partition sum. All three pieces are admissible also in the
+disagreement test since the arms are separately admissible.
+This proves an error $O(N^{-4}Lh^{2d})$ for replacing the two
+arm tests, counting both sides.
+
+With the replacement made, the weight correction in
+\eqref{join} is $(m+\min I_w+\min I_{w'})^{-2d}$ with
+error $O(\epsilon)$ since each arm has length at least $4L$.
+Use Lemma~\ref{boundary} for the product of the two minimum
+measures. The finite interval discrepancy also bounds the
+error against an interval indicator times a bounded monotone
+weight, by integration over its levels. Summing the two
+digit choices gives $I(b)+O(\epsilon)$ and proves
+\eqref{costper}.
+
+\subsection{Canceling the boundary contributions}
+Any two sites separated by more than $2L$ have intersection
+cost $O(N^{-4}h^{2d})$. Indeed truncate both arms of each
+mark at $L$ letters, keeping an entire arm if it is shorter.
+The blocks are disjoint and each has at least one full arm
+of length $L$. The truncated minima must lie in
+$[a-C'\rho^L,b+C'\rho^L]$. Split both blocks at their
+marks and use Lemma~\ref{frost} on one full arm in each,
+retaining admissibility on all pieces and intervening gaps.
+For sites at distance at most $2L$ with at least one
+interior, both exterior arms have length at least $L$.
+The two-site argument above gives the same bound.
+
+Group the first $4L$ sites into a single union and the last
+$4L$ into another. The cost of the first union is
+$B+O(\epsilon)$ for a quantity $B$ common to the two
+choices of $n$. In fact, keep the full-word admissibility
+indicator and compute the minima for those sites on the
+first $6L$ letters. For the two tests to differ, a minimum
+must be within $O(\rho^{2L})$ of $a$ or $b$, which
+costs $O(\epsilon)$ in total by testing the long arm in
+Lemma~\ref{frost}. The remaining indicator of a union
+depends on the first $6L$ letters, so Lemma~\ref{fixedprefix}
+applies. By reversal the other group has the same cost.
+No estimate on pairs inside a single group is needed.
+Two-term inclusion-exclusion on the groups and the individual
+interior events now gives
+\[
+ U_n=2B+(n-8L)I(b)+O(N^{-4}L^2 h^{2d}).
+\]
+
+\begin{proof}[Conclusion of Theorem~\ref{increment}]
+Put $n=12L$. At the common argument $d=d_b$ the spectral
+expansion gives
+\begin{align*}
+ U_{2n}-U_n
+ &= (H_a(d)1)(0)\big(\lambda_a(d)^n-\lambda_a(d)^{2n}\big)
+       +O(\epsilon)\\
+ &= n\Delta W(a)+O(n^2\Delta^2+\epsilon).
+\end{align*}
+Here we used $n\Delta\ll1$ and uniform derivative bounds
+from Proposition~\ref{spectral}. Subtracting the two event
+counts and dividing by $n$ gives
+$W(a)\Delta=I(b)+O(N^{-4}L h^{2d})$.
+
+Changing $W(a)$ to $W(T)$ costs
+$O(N^{-4}\Lambda\log N\,h^{2d})$ by \eqref{wcontinuity}.
+
+Finally approximate $I(S)$ at length $4L$ on both arms,
+using $v_w$ as common locations, with $O(\epsilon)$ error
+by the interval bounds. Change one vector at a time.
+The total variation difference costs $O(N^{-2}\Lambda h^d)$
+and for each atom the other vector costs $O(h^d)$ on
+the required interval modulo one. Include the factor
+$O(N^{-2})$ from the integrand. Changing its exponent
+costs $O(N^{-2}\log N\,\Delta h^d)$ in integral.
+This proves \eqref{inc64}.
+\end{proof}
+
+
+\section{Exceptional phases and boundary values}
+For a periodic function $f$ let $\mathcal M f$ be the
+uncentered maximal function of $|f|$ over intervals of length
+at most one. For each dyadic $R$ let $K_R$ be the supremum
+of the absolute values of the true blocks in
+Proposition~\ref{envelope}, including both families and all
+$T\ge N_0$. Write $f_T^o$ for the Fourier series of $F_T^o$
+grouped in the same dyadic order, including $|k|<2$.
+
+\begin{lemma}\label{outside}
+There are absolute $\alpha,\delta>0$ and a set
+$E\subset[0,1]$ of Hausdorff dimension at most $1-\delta$,
+containing the endpoints, with the following properties.
+For each $t\notin E$,
+\begin{equation}\label{typical}
+ \mathcal M K_R(t)\ll_t R^{-\alpha},\qquad
+ \mathcal M (G_N-\ell^{-2})(t)\ll_t N^{-\alpha/4}
+\end{equation}
+where in constructing $G_N$ we use the parameter range
+$[N,\infty)$. For every integer $N\ge N_0$ set $T=N+t$.
+For $a\le T\le b$ in the band, $h=b-a>0$ and
+$J=[a-N,b-N]$,
+\begin{equation}\label{density}
+ F_T^o(J)=h\big(f_T^o(t)+O_T(h^{\alpha/8})\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{maximal}, $\|K_R\|_2^2\ll R^{-\kappa}$.
+Each block has Lipschitz constant $O(R^2)$ by bounding
+each coefficient separately, and so do the supremum and
+its maximal function, by translation of intervals.
+The Hardy--Littlewood maximal inequality gives
+$\|\mathcal M K_R\|_2^2\ll R^{-\kappa}$.
+Take $\alpha=\kappa/8$. Mesh intervals of length comparable
+to $c R^{-2-\alpha}$ meeting $\{\mathcal M K_R>R^{-\alpha}\}$
+lie where the function exceeds $R^{-\alpha}/2$ for small $c$.
+There are $O(R^{2+3\alpha-\kappa})$ of them. The limsup
+over dyadic $R$ has dimension at most
+$(2+3\alpha-\kappa)/(2+\alpha)<1$ by summing powers of
+the lengths. Away from this set the first estimate in
+\eqref{typical} follows, including convergence at $t$
+since $K_R$ is continuous. Summation from $R_0\asymp N^{1/4}$
+gives the second estimate.
+
+Sum to a dyadic cutoff comparable to $h^{-1/8}$.
+Replacing an interval average of the low frequencies
+by the value at $t$ costs $O(h^{3/4})$ by the derivative
+bound. For the tails use the sum of $\mathcal M K_R(t)$
+at and above the cutoff, both for the value and the
+interval average. This proves \eqref{density}.
+\end{proof}
+
+\subsection{An exact derivative formula}
+At \emph{every} sufficiently large $T$, each one-sided
+derivative exists in the extended sense if and only if the
+corresponding one-sided density of $F_T^o$ at $T\bmod 1$
+exists in that sense. More precisely, for $v\to0$, $v\ne0$,
+write $J_v$ for the arc between $T$ and $T+v$ modulo one
+on the indicated side. Then
+\begin{equation}\label{quotient}
+ \frac{D(T+v)-D(T)}v
+  =\frac{T^{-2D(T)}}{W(T)}\frac{F_T^o(J_v)}{|v|}
+    +O_T\big(|v|^{2D(T)-1}\log^2(2/|v|)\big).
+\end{equation}
+This follows from \eqref{inc64} since the variation of
+the integrand costs $O_T(|v|^{1+D(T)})$ in integral by
+Lemma~\ref{frost}. At integers the measures from the two
+bands coincide by the finite word formulas.
+
+\begin{theorem}\label{pointwise}
+With $E$ as in Lemma~\ref{outside}, for all $t\notin E$
+and all integers $N\ge N_0$, the function $D$ is differentiable
+at $T=N+t$, with
+\begin{equation}\label{formula}
+ D'(T)=\frac{T^{-2D(T)}}{W(T)} f_T^o(t).
+\end{equation}
+There is an absolute $\eta>0$ such that
+\begin{align}
+ D(T+v)&=D(T)+vD'(T)+O_T(|v|^{1+\eta}),\label{local}\\
+ \sup_{0\le x\le t\le y\le1,\ x<y}
+ \left|N^2\frac{D(N+y)-D(N+x)}{y-x}-A\right|
+ &\ll_t N^{-\eta}.\label{allslopes}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{density} in \eqref{quotient}. This gives
+\eqref{formula} and \eqref{local} with $\eta=\alpha/8$,
+decreasing $\alpha$ if necessary.
+
+Finally the factor $N^2 T^{-2D(T)}/W(T)$ equals
+$A\ell^2(1+O(N^{-1}\log N))$ uniformly by
+\eqref{coef64}--\eqref{dvalue}. For almost every phase
+$s$, the series defining $f_{N+s}^o(s)$ differs from
+$\ell^{-2}$ by at most $G_N(s)-\ell^{-2}$ directly
+by the simultaneous block bound. This pointwise use
+of the series avoids evaluating arbitrary density versions
+on a diagonal. Apply \eqref{formula} almost everywhere
+and integrate on any interval through $t$ by absolute
+continuity. Equation \eqref{typical} proves \eqref{allslopes}
+with $\eta=\alpha/8$.
+\end{proof}
+
+
+\subsection{Eliminating the spectral normalization}
+Let $\Omega_T\subset X_T^2$ consist of pairs whose two
+outward words join to a bi-infinite sequence all of whose
+finite factors are admissible. Set $\nu_T=\HH^{d_T}|_{X_T}$
+and write $\nu_T^o$ for its restriction to $Y_T$.
+\begin{proposition}\label{normalization}
+With $d=d_T$,
+\begin{align}
+ H(T)&=\int_{\Omega_T}(1+xy)^{-2d}\,\dd M_T(x)\dd M_T(y),
+     \label{pairH}\\
+ W(T)&=\int_{\Omega_T}\frac{2\log(1/y)}{(1+xy)^{2d}}\,
+                 \dd M_T(x)\dd M_T(y).\label{pairW}
+\end{align}
+Consequently \eqref{quotient} and \eqref{formula} use only
+Hausdorff measures if we replace $M_T^o$ by $\nu_T^o$ in
+the numerator and $M_T$ by $\nu_T$ in \eqref{pairW}.
+\end{proposition}
+\begin{proof}
+Split the partition sum $Z_n(T,d)$ after $r$ letters.
+By \eqref{mat} it is an integral of $(1+xy)^{-2d}$ against
+$M_{T,r}\otimes M_{T,n-r}$ with an extra indicator testing
+the concatenation, where the left word is read in reverse.
+For $l\le\min(r,n-r)$ it suffices up to $O(e^{-c l})$
+to check only the $l$ letters on each side of the cut.
+Indeed any missed minimal forbidden word has length $k>l$
+and straddles the cut. For each of its at most $k$ placements
+apply Lemma~\ref{strip} and bound the partition sums on
+both sides. At fixed $l$ let both lengths tend to infinity.
+The indicator of this finite test is constant on cylinder
+rectangles with null boundaries in the limit. The finite
+values may be rational endpoints, but their contribution on
+these finitely many boundaries tends to zero as well.
+Let $l$ tend to infinity by bounded convergence.
+This proves \eqref{pairH}.
+
+For each cut $0\le r<n$ insert $2\log(1/y)$ with $y$ the
+value of the nonempty suffix at zero. This is bounded by
+$2\log(N+1)$ for fixed $T$, and the sum over cuts is
+$2\log q_w$ by telescoping the ratios of the suffix
+continuants. The average of the resulting integrals
+therefore equals $-\partial_s Z_n(T,d)/n$, tending to
+$W(T)$ by \eqref{gap}. The same argument for cuts whose
+two lengths tend to infinity applies to the extra factor.
+The bounded number of cuts within any fixed distance of
+either end has negligible contribution to the average.
+This proves \eqref{pairW}. The two factors of $c_T^*$
+cancel by Proposition~\ref{geometry64}.
+\end{proof}
+
+
+\section{Robust words in denominator intervals}
+To lower-bound an increment at an integer we will match two
+tails down to a prescribed spatial scale. A fixed number of
+digits would in general give the wrong scale.
+
+\begin{lemma}\label{box}
+Let $d=d_T$. For any $x\in\R$ the weight
+$\sum A_T(w)q_w^{-2d}$ over all finite words with
+$\log q_w\in[x,x+1]$ is bounded by an absolute constant.
+There are constants $K,L>0$ such that for every $x\ge K$,
+\begin{equation}\label{robustbox}
+ \sum_{\substack{w\ {\rm robust}\\x\le\log q_w\le x+L}}
+           q_w^{-2d}\asymp1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\nu$ put weight $A_T(w)q_w^{-2d}$ at $\log q_w$
+for each word. Its Laplace transform for small $z$ with
+$\Rea z>0$ is
+\[
+ \sum_{n\ge0} Z_n(T,d+z/2)=\frac{c_T}{z}+H(z),\qquad
+ c_T=\frac{2(H_T(d)1)(0)}{-\lambda'_T(d)}\asymp1 ,
+\]
+where $H$ is uniformly analytic and bounded on a fixed disk
+about zero. Indeed sum \eqref{gap} first on the positive
+real axis and use absolute convergence and analytic
+continuation in the right half disk.
+
+Take a nonnegative Schwartz function $\psi$ with $\psi(0)>0$
+whose Fourier transform is smooth and supported sufficiently
+near zero, by squaring a real band-limited Schwartz function.
+For $\sigma>0$ small, Fourier inversion for
+$\int\psi(x-t)e^{-\sigma t}\,\dd\nu(t)$ uses this transform
+at $\sigma+2\pi\ii\xi$. The pole gives
+$c_T\int_0^\infty\psi(x-t)e^{-\sigma t}\,\dd t$.
+The regular part is uniformly $O((1+|x|)^{-1})$ by one
+integration by parts on the frequency side. Monotone
+convergence as $\sigma\downarrow0$ gives
+\[
+ (\psi*\nu)(x)=c_T\int_{-\infty}^x\psi(y)\,\dd y
+                   +O((1+|x|)^{-1}).
+\]
+Since $\psi$ is bounded below near zero, finitely many
+translates give the unit interval upper bound. For large
+$x$ the smoothed mass is bounded below. By the upper
+bound and rapid decay, the contribution outside a fixed
+wide interval about $x$ is less than half that lower bound.
+Shifting the center gives the required lower bound on
+$[x,x+L]$ for admissible words.
+
+To discard nonrobust words use the same centered subword
+as in \eqref{robust}. At each $l$ and either orientation
+the remaining piece has variable length. Once the central
+word is fixed, \eqref{mat} restricts the logarithm of its
+complementary continuant to a translated interval of length
+$L+\log 2$. The upper bound just proved and
+Lemma~\ref{strip} give a total loss $O_L(N^{-2d})$,
+which proves \eqref{robustbox}.
+\end{proof}
+
+
+\section{A lower bound at every large integer}
+Fix an integer $M$ and $0<h\le1$. For the right increment
+take $a=M,b=M+h,N=M$. For the left take
+$a=M-h,b=M,N=M-1$. Put $d=D(M)$ and
+$J=[a-N,b-N]$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Take all robust $w$ at threshold $M$ in Lemma~\ref{box} with
+$x=K+\frac12\log(1/h)$, increasing the fixed $K$ if needed.
+In particular
+\begin{equation}\label{wsum}
+ q_w^{-2d}\asymp h^d,\qquad
+ \sum_w q_w^{-2d}\asymp1,\qquad
+ \sum_w q_w^{-4d}\asymp h^d .
+\end{equation}
+Prescribe the following two outward arms,
+\[
+     (2,w,D_1),\qquad (1,1,w,D_2),
+       \qquad \{D_1,D_2\}=\{2,4\}.
+\]
+Allow arbitrary further digits in each coordinate for the
+following geometric calculation.
+The two arm values sum to
+\[
+ 1+\frac1{2+z_1}-\frac1{2+z_2},\qquad
+ z_j=V_w(V_{D_j}(y_j)),\quad 0\le y_j\le1.
+\]
+The two closed digit cylinders are disjoint. Since $V_w$
+is monotone with sign fixed by its length, choose the order
+of $D_1,D_2$ so that the difference is positive for the
+right increment and negative for the left. Its modulus is
+at most $q_w^{-2}/4<h$, uniformly over the two closed
+tail intervals. Thus every completion gives a sum
+modulo one in $J$.
+
+Each of these two arm cylinders has $M_M^o$ measure
+$\gg q_w^{-2d}$. Indeed append all robust words of a
+common length. The resulting words are robust, since
+each piece is robust under arbitrary completions and
+a digit at most four is safe. By \eqref{mat},
+\eqref{robust} and the lower bound for $Z_r(M,d)$
+the weight is $\gg q_w^{-2d}$ independently of the
+appended length. Pass to the limit by Lemma~\ref{boundary}.
+The cylinder pairs for distinct $w$ are disjoint up to
+null endpoints since the two sequences after their initial
+strings first disagree at the prescribed post-digits.
+Thus by \eqref{wsum},
+\[
+  F_M^o(J)\gg \sum_w q_w^{-4d}\gg h^d .
+\]
+Apply Theorem~\ref{increment} at $T=M$.
+The relative error is $O(N^{-2}\Lambda^2 h^d)$, uniformly
+small since $\Lambda^2 h^d\ll \log^2(2N)$. This proves
+\eqref{lower} together with \eqref{upper}.
+
+Finally, if $D'\in L^p([N,N+1])$ at $p=1/(1-D(N))$,
+absolute continuity and H\"older's inequality give
+\[
+  D(N+h)-D(N)\le h^{D(N)}
+    \left(\int_N^{N+h}|D'|^p\right)^{1/p}=o(h^{D(N)}).
+\]
+This contradicts \eqref{lower}. The size of $p$ follows
+from \eqref{dvalue}.
+\end{proof}
+
+
+\section{A sharp law for the slope error}
+We now separate a smooth background from the slope.
+For real $T$ large let $s_*(T)$ be the real root near one of
+\begin{equation}\label{zeta}
+ V_T(s)=0,\qquad
+ V_T(s)=\frac{\zeta(2s)}{2\zeta(2s-1)}
+              +\frac{T^{1-2s}}{2s-1},
+\end{equation}
+using the removable value at one. This is the scalar model
+of \cite{rt}. We derive the required comparison here.
+For $q\ge1$ let $R_q$ be the reduced residue fractions with
+denominator $q$ on $\tor$, including $R_1=\{0\}$. Define on
+the real line, for each $r\in\Q/\Z$,
+\begin{align}
+ I_q^*(u)&=\1_{[-1/q^2,1/q^2]}(u),\nonumber\\
+ P_r(u)&=\sum_{q,l\ge1}
+    \#\{(x,y)\in R_q\times R_l:x+y=r\}
+          (I_q^** I_l^*)(u).\label{rprofiles}
+\end{align}
+The star between functions is real convolution. The
+nonnegative sum is interpreted by monotone limits.
+
+\begin{theorem}\label{atomic}
+For every fixed $1<p<\infty$ the following weak convergence
+of finite measures holds on $\tor$ as $N\to\infty$:
+\begin{equation}\label{law64}
+ N^{p+1}\left|N^2\big(D'(N+t)-s_*'(N+t)\big)\right|^p\dd t
+ \ \longrightarrow\
+ A^p\sum_{r\in\Q/\Z}\left(\int_{\R}P_r(u)^p\,\dd u\right)
+ \delta_r .
+\end{equation}
+The total mass on the right is finite and every summand
+has strictly positive mass. In particular
+\[
+ \left\|D'-s_*'\right\|_{L^p(N,N+1)}
+ \sim A\left(\sum_{r\in\Q/\Z}\|P_r\|_p^p\right)^{1/p}
+                  N^{-3-1/p}.
+\]
+\end{theorem}
+
+The aggregation at a common rational in \eqref{rprofiles}
+takes place \emph{before} the $p$th power. In particular,
+summing the separate $p$th moments of individual denominator
+pairs would give a different constant. Both sides of the
+integer contribute at phase zero on the circle. An expansion
+for $D$ up to a uniform remainder does not generally imply
+a corresponding estimate for its derivative.
+
+\subsection{The scalar factor}
+Let $H^o(T)=M_T^o(\tor)$ and $d=D(T)$.
+
+\begin{lemma}\label{scalar}
+Uniformly on $N\le T\le N+1$,
+\[
+ |d-s_*(T)|\ll N^{-2},\qquad
+ N^2T^{-2d}\frac{H^o(T)^2}{W(T)}
+   =N^2s_*'(T)+O(N^{-2}\log N)
+   =A+O(N^{-1}\log N).
+\]
+\end{lemma}
+\begin{proof}
+For an operator $K$ close to $\Ga_1$ use the analytic
+functional
+\[
+ \mathcal U(K)=\left[((I-K)^{-1}1)(0)\right]^{-1}.
+\]
+To see removability, eliminate the mean-zero block as
+in Proposition~\ref{spectral}. Before reciprocation the
+expression is an analytic scalar divided by the scalar
+Schur complement, with numerator nonzero at $\Ga_1$
+since $(H_*1)(0)=1/\ell$. Hence the functional has
+bounded derivative in a smaller neighborhood.
+For $E f=f(0)1$ the rank-one identity
+$\mathcal U(K-rE)=\mathcal U(K)+r$ follows by solving
+the equation with right side one and then by continuation.
+For real $s>1$ close to one,
+\[
+ ((I-\Ga_s)^{-1}1)(0)=2\sum_{q\ge1}\frac{\varphi(q)}{q^{2s}}
+ =\frac{2\zeta(2s-1)}{\zeta(2s)} .
+\]
+Indeed the spectral radius is below one and the series
+counts both finite expansions of every interior rational.
+At denominator one count the empty word and the word $(1)$.
+
+For $|s-1|\le1/\log N$ we have
+\[
+ B_T(1,s)=\Ga_s-\frac{T^{1-2s}}{2s-1} E+O(N^{-2})
+\]
+in operator norm. The cluster error is bounded by
+\eqref{exp}. In the omitted tail replace $f(1/(j+x))$
+by $f(0)$ and $(j+x)^{-2s}$ by $j^{-2s}$, with total
+$C^1$ error $O(N^{-2})\|f\|_{C^1}$ by differentiation.
+Replacing the sum of $j^{-2s}$ for $j>N$ by the integral
+from $T$ gives the same order. It follows that
+$U_T(s)=\mathcal U(B_T(1,s))=V_T(s)+O(N^{-2})$
+and the derivative error on the half disk is
+$O(N^{-2}\log N)$.
+Now $U_T(d)=0$ and $U_T'(d)=W(T)/H(T)^2$ by
+\eqref{generating} and \eqref{gap}. The dependence on $s$
+in the residue is regular at the simple pole.
+Since $V_T'(s)=1/A+O(N^{-1}\log N)$ for $s=1+O(1/N)$
+and $V_T(1)=1/T$, the claimed real root exists uniquely
+there and differs from $d$ by $O(N^{-2})$.
+The second derivative of $V_T$ is bounded on this range.
+Combine $s_*'(T)=T^{-2s_*(T)}/V_T'(s_*(T))$ with
+$H^o(T)=H(T)+O(N^{-2})$ from Lemma~\ref{boundary}
+to conclude.
+\end{proof}
+
+\subsection{Approximation by the occurrence of a large digit}
+Fix $p>1$. Write $R$ for a dyadic number comparable to $N^B$,
+where $B>4$ is sufficiently large in terms of $p$.
+Let $\Pi_R$ be the Fourier multiplier with symbol
+$\phi(k/R)$ for a smooth even real $\phi$ equal to one on
+$[-1,1]$ and zero outside $[-2,2]$. Its convolution kernel
+$K$ has $|K(x)|\ll R(1+R\|x\|)^{-3}$, by summation by parts.
+Let $m=\lceil C\log N\rceil$ with $C$ sufficiently large
+in terms of $B$. For Lebesgue almost every $x$ let $a_i(x)$
+be the digits and define
+\[
+  U(x)=\sum_{i=1}^m\1_{\{a_i(x)>N\}} .
+\]
+From now on convolutions are on $\tor$ unless stated otherwise.
+
+\begin{lemma}\label{holes}
+In $L^p$ of the phase $t$, with $T=N+t$,
+\begin{equation}\label{reduction}
+ \frac{f_T^o(t)}{H^o(T)^2}-1
+     =\Pi_R(U*U)(t)+o_{L^p}(N^{-1-1/p}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum of the suprema of blocks at frequency at least $R$
+has $L^p$ norm $O_p((1+\log R)R^{-\kappa/(2\max(2,p))})$
+by Proposition~\ref{envelope}. The estimates for the first
+block remain valid after multiplication by $1-\phi(k/R)$:
+the $L^2$ estimates on links and the trivial remainder estimate
+are unchanged up to constants, and the projection kernel bound
+follows by summation by parts. Hence the error of this low
+frequency approximation on the diagonal is $O_p(N^{-4})$
+by taking $B$ large.
+
+Use at length $m$ the operator with coefficients $B_T^o$,
+at $s=d$, and integrate its output against Lebesgue measure
+instead of evaluating at zero. Divide by the resulting total
+mass. This probability agrees with $M_T^o/H^o(T)$ in the
+$C^1$ dual up to $O(\theta_1^m)$ for some $\theta_1<1$.
+Indeed the limiting operator in Lemma~\ref{boundary} equals
+$H_T(d)$ times an operator close to the identity.
+It has rank one by the simple scalar pole, and both
+evaluations on the constant function are bounded below by
+\eqref{proj64}. Normalization therefore gives the same
+limit. The total error after convolution and projection
+is $O(R^2\theta_1^m)$, made at most $O(N^{-4})$.
+
+Changing variables on each cylinder, the finite density before
+normalization is
+\[
+ B_T^o(w(x))\, |V_{w(x)}'(y)|^{d-1},\qquad
+ x=V_{w(x)}(y),\quad |w(x)|=m ,
+\]
+where the indicator is zero outside the alphabet.
+On accepted words the power of the derivative is
+$1+O(m\log N/N)$ by \eqref{mat}. If every digit is at
+most $N-2$ the word passes. For $0\le t<1$ any digit
+greater than $N$ excludes the word. With
+\[
+ V(x)=\sum_{i\le m}\1_{\{a_i(x)\in\{N-1,N\}\}}
+        +\sum_{i<j\le m}\1_{\{a_i(x)>N,\ a_j(x)>N\}},
+\]
+we have $|B_T^o(w(x))-(1-U(x))|\le V(x)$.
+For $1\le r<\infty$,
+\begin{equation}\label{norms}
+ \|U\|_r\ll mN^{-1/r},\qquad
+ \|V\|_r\ll m^2 N^{-2/r}.
+\end{equation}
+In fact a fixed digit $j$ costs $O(j^{-2})$ and two fixed
+digits cost at most a constant times the product of these
+bounds by splitting the unrestricted cylinders at those
+sites. Each unrestricted gap has inverse squared continuant
+sum at most two.
+
+Consequently the finite \emph{normalized} density is
+$1-U+e_T$, where
+\[
+ |e_T|\le C'(m\log N/N+V)=:E_N .
+\]
+Indeed the total mass differs from one by $O(m\log N/N)$
+and the density before normalization is uniformly bounded.
+The nonconstant part $-U+e_T$ has integral zero.
+The convolution of the probability with itself minus one
+is the convolution square of that part. Its difference
+from $U*U$ is dominated by
+$2U*E_N+E_N*E_N$, independently of $T$.
+The terms involving a constant in $E_N$ have uniform size
+$O(m^2\log^2 N/N^2)$ by \eqref{norms}. For the remaining
+terms, Young's inequality bounds the $L^p$ norm by
+$O(m^3 N^{-2-1/p}+m^4 N^{-2-2/p})$, using the $L^1$
+norm of $V$ in each case.
+Convolving the majorant with $|K|$ costs a bounded factor.
+These errors are $o(N^{-1-1/p})$ for $p>1$ and the
+bounds hold on the diagonal since the majorant is common.
+\end{proof}
+
+\subsection{Denominator tails}
+Each term of $U$ is a sum of indicators of intervals
+$V_w([0,1/(N+1)])$ with $|w|=i-1$, ignoring endpoints.
+The interval lies on one side of $v_w$ and has length
+\begin{equation}\label{length}
+ (q_w^2(N+1+t_w))^{-1}.
+\end{equation}
+For $q_w>N^D$, with $D$ sufficiently large in terms of
+$C$, these indicators have total integral $O(N^{-6})$
+by bounding
+$\sum_{|w|=i-1} q_w^{-2+1/4}\le\zeta(7/4)^{i-1}$.
+Removing them changes $U*U$ by $O(mN^{-6})$ uniformly
+since $0\le U\le m$ almost everywhere.
+
+For dyadic $Q$ denote by $U_Q$ the remaining sum for
+$Q\le q_w<2Q$. Distinct reduced fractions in the block
+are separated on the circle by at least $1/(4Q^2)$
+and each has at most two words. Thus
+\[
+  \|U_Q\|_\infty\ll1,\qquad \|U_Q\|_1\ll N^{-1}.
+\]
+\begin{lemma}\label{dyadic}
+For any $\eps>0$ and any dyadic $Q,S$ one has
+\[
+ \|U_Q*U_S\|_2\ll_\eps N^{-2}
+           +N^{-3/2}(QS)^{-1/2+\eps}.
+\]
+\end{lemma}
+\begin{proof}
+Dominate $U_Q$ by
+\[
+ Y_Q(x)=2\sum_{Q\le q<2Q}\sum_{a=0}^{q-1}
+ \1_{\{\|x-a/q\|\le1/(NQ^2)\}},
+\]
+retaining all unreduced fractions in this upper bound.
+The mean is $O(1/N)$. For $k\ne0$, summing the characters
+of a complete grid gives
+\[
+ |\wt Y_Q(k)|\ll d_Q(k)\min(1/(NQ),Q/|k|),
+ \quad d_Q(k)=\#\{Q\le q<2Q:q\mid k\}.
+\]
+For $X\ge1$ we have
+\[
+ \sum_{1\le k\le X} d_Q(k)^4
+ \le X\sum_{Q\le q_i<2Q}
+           \frac{1}{\lcm(q_1,q_2,q_3,q_4)}
+ \ll_\eps XQ^\eps .
+\]
+Indeed group by the least common multiple $l\le(2Q)^4$,
+with at most $\tau(l)^4$ quadruples, and apply the elementary
+divisor bound with a smaller exponent. Splitting at $NQ^2$
+and summing dyadically above it gives
+$\sum_{k\ne0}|\wt Y_Q(k)|^4\ll_\eps N^{-3}Q^{-2+\eps}$.
+Parseval and Cauchy--Schwarz give the assertion for
+$Y_Q*Y_S$, hence also for the nonnegative minorant.
+\end{proof}
+
+Let $U_{<J}$ be the restriction to denominators below a fixed
+dyadic $J$. Then
+\begin{equation}\label{tail64}
+ \lim_{J\to\infty}\limsup_{N\to\infty}
+ N^{1+1/p}\|\Pi_R(U*U-U_{<J}*U_{<J})\|_p=0 .
+\end{equation}
+Indeed the projection has bounded $L^1$ kernel.
+Interpolate Lemma~\ref{dyadic} with the $L^1$ bound $O(N^{-2})$
+for $p<2$ or with the $L^\infty$ bound $O(N^{-1})$
+for $p>2$, using the reduced blocks for these last two
+bounds. After the normalization in \eqref{tail64},
+each pair contributes
+$O_p(N^{-\beta_p}+(QS)^{-\beta_p})$
+for some $\beta_p>0$, for instance by taking $\eps=1/4$.
+There are $O_D((\log N)^2)$ pairs up to the large cutoff.
+The second term is summable over dyadic pairs, proving
+\eqref{tail64}. The strict inequality $p>1$ matters here.
+In particular $\|\Pi_R(U*U)\|_p\ll_p N^{-1-1/p}$.
+
+\begin{proof}[Proof of Theorem~\ref{atomic}]
+For fixed $J$ and large $N$, both expansions of every
+reduced fraction in the truncation occur, on opposite
+sides of that fraction, by parity. At zero modulo one use
+the empty word and $(1)$. By \eqref{length} we may replace
+$U_{<J}$ by the sum of symmetric intervals of radii
+$1/(Nq^2)$ about all the reduced fractions with $q<J$.
+The $L^1$ error is $O_J(N^{-2})$, giving the same uniform
+error after convolution with a bounded factor. The resulting
+square is a sum of disjoint profiles
+\begin{equation}\label{finiteprofile}
+ \sum_r N^{-1} P_{r,J}(N(t-r)),
+\end{equation}
+with signed differences taken in $[-1/2,1/2)$ and
+$P_{r,J}$ defined by \eqref{rprofiles} with $q,l<J$.
+Indeed each convolution is supported within $2/N$ of its
+center and the distinct centers for fixed $J$ are separated.
+This sum is Lipschitz with constant $O_J(1)$ by the interval
+convolution formula. Hence projecting it makes a uniform
+error $O_J(R^{-1})$ by the kernel bound.
+
+By \eqref{formula} and Lemmas~\ref{scalar} and \ref{holes},
+\[
+ N^2(D'(N+t)-s_*'(N+t))
+    = A\Pi_R(U*U)(t)+o_{L^p}(N^{-1-1/p}).
+\]
+Here the scalar error $O(N^{-2}\log N)$ is negligible.
+For fixed $J$, substitution on the disjoint arcs in
+\eqref{finiteprofile} gives the claimed weak limit for
+the finite sum with $P_{r,J}$. The normalized $L^p$ norms
+are bounded uniformly in the iterated limit by
+\eqref{tail64}. Thus $\sum_r\|P_r\|_p^p<\infty$
+by monotone convergence. Passing to the full weak limit
+uses \eqref{tail64} and
+\[
+ \||f|^p-|g|^p\|_1
+ \le p(\|f\|_p+\|g\|_p)^{p-1}\|f-g\|_p .
+\]
+Every center occurs already by pairing its reduced
+fraction with zero. Testing by the constant one proves
+the norm asymptotic.
+\end{proof}
+
+\section{At the first moment the limit is diffuse}
+The endpoint excluded in Theorem~\ref{atomic} has a different
+normalization and a different limiting measure. Put
+\[
+ Z_N(t)=\frac{N^4}{(\log N)^2}
+       \big(D'(N+t)-s_*'(N+t)\big).
+\]
+Use $z_+=\max(z,0)$ and $z_-=\max(-z,0)$.
+\begin{theorem}\label{diffuse}
+On the circle,
+\[
+ (Z_N)_+\dd t\ \longrightarrow\ A^3\dd t,\qquad
+ (Z_N)_-\dd t\ \longrightarrow\ A^3\dd t
+\]
+weakly. In fact $Z_N\to -A^3$ in measure and
+$(Z_N)_-\to A^3$ in $L^1$. In particular
+\[
+ \|D'-s_*'\|_{L^1(N,N+1)}
+       \sim 2A^3\,N^{-4}(\log N)^2 .
+\]
+\end{theorem}
+
+We will keep the mean subtraction explicitly. In the rest
+of the proof $\bar f$ denotes the constant $\int_{\tor} f$,
+and $f^\circ=f-\bar f$. Define
+\[
+ \Phi_X(t)=\sum_{1\le q\le X}\sum_{x\in R_q}
+         \1_{\{\|t-x\|\le 1/(Nq^2)\}},\qquad L=\log N .
+\]
+\begin{lemma}\label{stopped}
+Take the projection $\Pi_R$ of Lemma~\ref{holes} with $p=2$
+and $B$ sufficiently large. For a fixed $D>B+4$ and
+$X=N^D$, one has
+\begin{equation}\label{endred}
+ Z_N = A\,\frac{N^2}{L^2}
+       \Pi_R(\Phi_X^\circ*\Phi_X^\circ)+o_{L^1}(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the finite probability from Lemma~\ref{holes}, taking
+$m=C\log N$ rounded up, with $C$ now large in terms of $D$.
+The errors before introducing $U$ there are $O(N^{-4})$
+in $L^2$. We describe the finite probability more precisely.
+
+First replace $B_T^o$ by the alphabet restriction alone.
+The difference of the two \emph{normalized} densities
+is bounded in absolute value by a common nonnegative
+function of integral $O(m/N^2)$. Indeed a discrepancy
+requires a digit $N-1$ or $N$, both unnormalized
+densities are bounded and their masses tend uniformly
+to one. The centered densities themselves are dominated
+in absolute value by a common function of integral
+$O(m/N)$. For the latter bound, exclude digits greater
+than $N$, at total cost $O(m/N)$, and bound the derivative
+weight minus one on the remaining cylinders by
+\[
+ C N^{-1}\sum_{i=1}^m \log(1+a_i(x)).
+\]
+This follows from the uniform $O(m\log N/N)$ bound on the
+exponent, and the sum has integral $O(m)$.
+It follows by convolution and projection that the first
+replacement costs $O(m^2/N^3)$ in $L^1$ on the diagonal.
+Here and below the same positive envelopes dominate for
+all $T$ in the band apart from the immaterial right endpoint.
+
+Stop the unrestricted coding at the first prefix $w$
+with $q_w>X$. Its length $r$ is at most $m/2$ by
+Fibonacci growth and the choice of $C$. Average the
+alphabet-restricted probability on each stopping cylinder.
+The displacement is at most $X^{-2}$. The error in the
+projected convolution is $O(R^2 X^{-2})$ uniformly, by
+the Fourier coefficient bound for displaced probabilities.
+
+We claim the resulting density on a cylinder with all
+prefix digits at most $N$ is
+\begin{equation}\label{stoplaw}
+ 1+\frac{2A\log X}{N}
+ +O_D\left(\frac{1+\log(q_w/X)}{N}\right)
+\end{equation}
+and zero on excluded cylinders.
+To verify this let $K_s=\sum_{j\le N} L_{s,j}$. For the
+finite unnormalized measure of the cylinder, change variables
+to obtain exactly
+\[
+ q_w^{-2d}\int_0^1 K_d^{m-r}
+          \big((1+t_w\,\cdot)^{-2d}\big)(x)\,\dd x .
+\]
+By the proof of Proposition~\ref{spectral} applied with the
+cluster terms omitted, the leading eigenvalue is $1+O(N^{-2})$
+at $d$, since omitting them costs $O(N^{-2})$.
+The projection differs from $H_*$ by $O(N^{-1})$ in
+operator norm and the remainder is exponentially small
+in $m-r$. Thus the integral is
+$(1+t_w)^{-1}+O_D(N^{-1})$, using
+$\int_0^1(1+t_w x)^{-2}\dd x=(1+t_w)^{-1}$.
+The total mass before normalization is $1+O_D(N^{-1})$
+by the same argument. Divide by $|I_w|=q_w^{-2}/(1+t_w)$
+and use \eqref{dvalue} and $q_w\le (N+1)X$ for accepted
+words. This proves \eqref{stoplaw}.
+
+For unrestricted stopping cylinders,
+$\log(q_w/X)$ has bounded Lebesgue integral uniformly in
+$X$. Indeed for $q_w>e^v X$, $v\ge1$, the previous
+continuant $q\le X$ requires a last digit
+$\gg e^v X/q$. There are at most $2q$ preceding words
+of continuant $q$, and the total length for each is
+$\ll q^{-2}e^{-v}q/X$. Sum over $q\le X$.
+Thus the error in \eqref{stoplaw} has a common envelope
+of integral $O_D(1/N)$.
+
+The number of excluded digits up to and including the stop
+is exactly the sum of the one-sided intervals in
+\eqref{length} for \emph{all} preceding words of continuant
+at most $X$. This uses monotonicity of continuants, including
+the possible initial equality. Replacing the count by the
+indicator of exclusion costs $O(m^2/N^2)$ in $L^1$ by the
+double-event bound of Lemma~\ref{holes}. Extending those
+intervals to their nominal lengths $1/(Nq^2)$ costs
+$O_D(L/N^2)$ in $L^1$ by summing \eqref{length}. The two
+opposite expansions then give $\Phi_X$. Finally
+\begin{equation}\label{massphi}
+ \overline{\Phi_X}=\frac2N\sum_{q\le X}\frac{\varphi(q)}{q^2}
+                 =\frac{2A\log X+O(1)}{N}
+\end{equation}
+by the divisor formula for $\varphi(q)/q$ and summation
+of the harmonic series. The product of the constant correction
+in \eqref{stoplaw} with the excluded indicator has integral
+$O_D(L^2/N^2)$. We have shown that the averaged density minus
+one differs from $-\Phi_X^\circ$ by a common envelope
+of integral $O_D(1/N)$. Since $\|\Phi_X^\circ\|_1\ll_D L/N$,
+its convolution square gives an $L^1$ error $O_D(L/N^2)$
+on the diagonal after projection. Use Lemma~\ref{scalar}
+and \eqref{formula} as in Theorem~\ref{atomic}, with
+$\|\Pi_R(\Phi_X^\circ*\Phi_X^\circ)\|_1\ll_D L^2/N^2$.
+This proves \eqref{endred}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{diffuse}]
+Let $\Phi[Q]$ denote the part of $\Phi_X$ in a dyadic
+block $[Q,2Q)$, allowing a truncated block. For $k\ne0$
+we claim
+\begin{equation}\label{fourphi}
+ |\wt{\Phi[Q]}(k)|
+ \ll \tau(|k|)\min(1/(NQ),Q/|k|).
+\end{equation}
+Indeed, by inclusion-exclusion the complete sum over
+$R_q$ has magnitude at most $\sum_{l\mid(q,k)}l$.
+Its sum of absolute values over $q$ in the block is
+therefore at most $2Q\tau(|k|)$. Use the Fourier integral
+of each interval to obtain \eqref{fourphi}.
+
+For $Q\le S\le X$ the centered convolutions satisfy
+\begin{equation}\label{largeblocks}
+ \|\Phi[Q]^\circ*\Phi[S]^\circ\|_2
+       \ll_{\eps,D} N^{-3/2+\eps}/S .
+\end{equation}
+Use the constant term of the minimum in \eqref{fourphi}
+for $S$ and split the squared sum at $NQ^2$ for $Q$.
+The sum of $\tau(|k|)^4\min(1/(NQ),Q/|k|)^2$ over
+nonzero $k$ is $O_{\eps,D}(N^{-1+2\eps})$
+by the divisor bound with sufficiently small exponent
+and $Q\le N^D$. This proves \eqref{largeblocks}.
+
+Fix $0<\sigma<1/4$ and put $Y=N^{1/2-\sigma}$.
+Pairs of blocks with larger scale above $N^{1/2+\sigma}$
+contribute $o_\sigma(L^2/N^2)$ in $L^1$ by
+\eqref{largeblocks} with $\eps<\sigma$. Split blocks at
+the two cutoffs if needed. The intermediate range costs
+$O_D((\sigma L+1)L/N^2)$ in $L^1$ by counting pairs
+and using the $O(1/N)$ mass per block.
+These bounds survive projection. For $q\le Y$ there are
+$O(Y^2)$ intervals in total. Translation by $z$ changes
+$\Phi_Y$ in $L^1$ by $O(Y^2\|z\|)$, so removing the projection
+on the small-block square costs $O(Y^2 L/(NR))$.
+It follows that
+\begin{equation}\label{endpointapprox}
+ \limsup_N\left\|Z_N-A\frac{N^2}{L^2}
+       \big(\Phi_Y*\Phi_Y-\overline{\Phi_Y}^{\,2}\big)
+       \right\|_1\ll_D\sigma .
+\end{equation}
+
+The nonnegative convolution in \eqref{endpointapprox} is
+supported on a set of length $o_\sigma(1)$. Indeed each
+dyadic pair $Q\le S$ contributes at most $O(Q^2 S^2)$
+intervals of lengths $O(1/(NQ^2))$, giving a total bound
+$O(L^2Y^2/N)$. By \eqref{massphi},
+$A N^2\overline{\Phi_Y}^{\,2}/L^2\to A^3(1-2\sigma)^2$.
+Hence the negative part of the approximant converges
+in $L^1$ to this constant. On the other hand,
+$\Phi_Y\,\dd x/\overline{\Phi_Y}$ tends weakly to uniform
+measure. For fixed $k\ne0$, summing \eqref{fourphi} gives
+a coefficient $O_k(1/N)$ before normalization, and the
+claim follows by trigonometric approximation. Consequently
+the positive part of the approximant tends weakly to
+the same constant times Lebesgue measure, by convolution
+and the negligible length of its support. The approximant
+itself converges in measure to the negative constant.
+Now let $\sigma\downarrow0$ in \eqref{endpointapprox},
+using that the two part maps are 1-Lipschitz. This proves
+all assertions.
+\end{proof}
+
+
+\section{Two transitions in the resolution of a slope}
+We give an application that distinguishes differentiating
+from taking a difference at step $1/N$. On the circle put
+\[
+ Z_{N,h}(t)=\frac1h\int_0^h Z_N(t+v)\,\dd v\quad(h>0),
+ \qquad Z_{N,0}=Z_N .
+\]
+This is the normalized error of a secant slope when the
+interval stays in the band, by absolute continuity. We
+average the \emph{derivatives} periodically at the boundary.
+This convention avoids introducing a jump of the primitive.
+Let $w_{N,h}=\log^+|Z_{N,h}|/\log N$, with value zero
+at zeros, and suppose $h=h_N\in[0,1)$ satisfies
+\[
+ \log(1/h_N)/\log N\longrightarrow\theta\in(0,\infty],
+\]
+allowing $\log(1/0)=\infty$.
+For $(x,y)$ in the positive quadrant put
+\[
+ b_\theta(x,y)=\min(1-2\max(x,y),\theta-2x-2y),\qquad
+ \Omega_\theta=\{x,y>0:b_\theta(x,y)>0\}.
+\]
+At $\theta=\infty$ omit the second term.
+Let $\nu_\theta$ be the image of area on $\Omega_\theta$
+by $b_\theta$. Its mass is
+\begin{equation}\label{area}
+ a_\theta=
+ \begin{cases}
+  \theta^2/8& 0<\theta\le1,\\
+  1/4-(2-\theta)^2/8&1\le\theta\le2,\\
+  1/4&2\le\theta\le\infty.
+ \end{cases}
+\end{equation}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \x/\v in {0/0.75,2.85/1.5,5.7/2} {
+  \begin{scope}[shift={(\x,0)}]
+  \fill[ink!4] (0,0) rectangle (2.1,2.1);
+  \begin{scope}
+  \clip (0,0) rectangle (2.1,2.1);
+  \fill[sea!26] (0,0)--({2.1*\v},0)--(0,{2.1*\v})--cycle;
+  \draw[sea,very thick] (0,{2.1*\v})--({2.1*\v},0);
+  \end{scope}
+  \draw[ink!70] (0,0) rectangle (2.1,2.1);
+  \node[below,ink] at (1.05,-.05) {$\theta=\v$};
+  \end{scope}
+}
+\begin{scope}[shift={(9.25,0)},x=1.65cm,y=2.1cm]
+\draw[ink!50,dashed] (0,0.5)--(1,0.5)--(1,0)
+                       (0,1)--(2,1)--(2,0);
+\draw[ink,->] (0,0)--(2.62,0) node[right] {$\theta$};
+\draw[ink,->] (0,0)--(0,1.22) node[above] {$4a_\theta$};
+\draw[sea,very thick,domain=0:1,samples=35] plot (\x,{.5*\x*\x});
+\draw[sea,very thick,domain=1:2,samples=35] plot (\x,{1-.5*(2-\x)^2});
+\draw[sea,very thick] (2,1)--(2.48,1);
+\foreach \x in {0,1,2} \node[below,ink] at (\x,0) {$\x$};
+\node[left,ink] at (0,.5) {$1/2$};
+\node[left,ink] at (0,1) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The shaded regions are $\Omega_\theta$ in the square
+$[0,1/2]^2$ of logarithmic denominator scales. The curve shows
+the fraction of the limiting first absolute moment retained by
+a secant at resolution $h=N^{-\theta}$.}
+\label{figscales}
+\end{figure}
+
+\begin{theorem}\label{two}
+The measures $(Z_{N,h})_\pm\,\dd t$ transported by
+$t\mapsto(t,w_{N,h}(t))$ tend weakly, respectively, to
+\[
+ 4A^3\,\dd t\otimes\nu_\theta,\qquad
+ 4A^3a_\theta\,\dd t\otimes\delta_0.
+\]
+Also $Z_{N,h}\to-4A^3a_\theta$ in measure.
+For each fixed real $\sigma$,
+\begin{equation}\label{crit64}
+ \int_{\tor}|Z_{N,h}|^{1+\sigma/\log N}\,\dd t
+ \longrightarrow
+ 4A^3\left(a_\theta+\int e^{\sigma w}\,\dd\nu_\theta(w)\right).
+\end{equation}
+In particular the limiting first absolute moment at
+$h=1/N$ is half its derivative counterpart.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal A_h$ for the averaging operator above, the
+identity at zero. Use \eqref{endred} and the ordered pairs
+of dyadic blocks $Q,S$ up to $X$. Set $x=\log Q/L$,
+$y=\log S/L$. The estimate \eqref{largeblocks} holds after
+averaging. For finite $\theta$ we have also
+\begin{equation}\label{secondmesh}
+ \|\mathcal A_h(\Phi[Q]^\circ*\Phi[S]^\circ)\|_2
+    \ll_{\eps,\theta,D}\frac{N^\eps}{N^2 QS\sqrt h}.
+\end{equation}
+Indeed use the first bound of \eqref{fourphi} on both factors
+and $\min(1,1/(h|k|))$ for the averaging multiplier, summing
+squares as before with $h^{-1}\le N^{\theta+1}$ eventually.
+
+Fix a small $\xi>0$. By these two bounds, pairs with
+$b_\theta(x,y)<-\xi$ are negligible in normalized $L^1$
+even after summation. Pairs with $|b_\theta(x,y)|\le\xi$
+cost $O_D(\xi+1/L)$, since their number is
+$O_D(\xi L^2+L)$ and each costs $O(1/L^2)$.
+On the remaining pairs the projection can be removed with
+$o(1)$ total error as in the proof of Theorem~\ref{diffuse}.
+For each such pair put
+\[
+ H_{Q,S}=\frac{A N^2}{L^2}
+                   \mathcal A_h(\Phi[Q]*\Phi[S]).
+\]
+Their sum minus its mean approximates $Z_{N,h}$ in
+$L^1$ up to $O_D(\xi)+o(1)$. Two bounds will distinguish
+the heights. Uniformly on the remaining pairs, writing $b=b_\theta(x,y)$,
+\begin{align}
+ |\operatorname{supp} H_{Q,S}|&\ll N^{-b+o(1)},\label{supp64}\\
+ \|H_{Q,S}\|_2^2 &\ll_{\eps,\theta,D}
+                 N^{b+\eps} .\label{energy64}
+\end{align}
+The first follows from $O(Q^2 S^2)$ intervals of length
+$O(h+1/(N\min(Q,S)^2))$. For the second, apply the
+better of \eqref{largeblocks} and \eqref{secondmesh},
+with smaller $\eps$, and add the mean. For infinite
+$\theta$, \eqref{largeblocks} alone suffices.
+In particular the union of the supports has length $o(1)$.
+
+For any fixed polygonal region $P$ of pairs of logarithmic
+scales inside $\{b_\theta>\xi\}$, the sum of $H_{Q,S}\dd t$
+over it converges weakly to $4A^3|P|\,\dd t$.
+For the mass, \eqref{massphi} gives logarithmic equidistribution
+of the block weights. More explicitly the mass of
+$\sum_{N^u\le Q<N^v} \Phi[Q]$, multiplied by $N/L$, tends
+to $2A(v-u)$ for $0\le u<v\le1/2$. Apply this in both
+coordinates and approximate the polygon by rectangles.
+For a fixed nonzero Fourier frequency, \eqref{fourphi}
+bounds the sum of the absolute coefficients over all
+block pairs after normalization by $O_k(L^{-2})$.
+This proves the spatial assertion. Boundary lines can be
+included or excluded by the block count above.
+
+By \eqref{supp64} and the mean computation, the negative
+part converges in $L^1$ to $4A^3a_\theta$ upon letting
+$\xi\downarrow0$, and $Z_{N,h}$ converges in measure
+to its negative. For the positive part fix $s>0$.
+Blocks with $b>s+\xi$ are supported on a union of length
+$O(L^2 N^{-s-\xi+o(1)})$. On this union, the portion where
+$Z_{N,h}\le N^s$ accounts for at most $o(1)$ in the
+integral of their sum, apart from the $L^1$ approximation
+error and the negligible integral of the subtracted mean.
+Conversely the set where $Z_{N,h}>N^s$ has length $O(N^{-s})$
+by the bounded $L^1$ norm. On it the integral of the blocks
+with $\xi<b<s-\xi$ is $o(1)$ by \eqref{energy64} and
+Cauchy--Schwarz, taking $\eps<\xi/2$. The intervening strip
+costs $O_D(\xi+1/L)$. Testing with nonnegative continuous
+functions of $t$ and sending $\xi$ to zero thus gives the
+positive mass above height $s$ with the asserted spatial
+law. The limiting level lines have area zero and total
+masses converge by the preceding mean calculation.
+This proves the two weak limits. Formula \eqref{area}
+is the area of the square of side $1/2$ cut by
+$x+y<\theta/2$.
+
+Finally $\int |Z_{N,h}|^2\ll N$ by Theorem~\ref{atomic}
+and contraction under averaging. For any fixed $K>2$
+the part with $|Z_{N,h}|>N^K$ in \eqref{crit64} is
+$O_\sigma(N^{1-K} e^{K|\sigma|})$. On $|Z_{N,h}|\le1$
+replacing the varying power by the first power incurs
+an error tending uniformly to zero. The two weak limits
+now give \eqref{crit64}.
+\end{proof}
+
+\section{Scope and checks}
+\paragraph{Finite evidence.}
+The accompanying program \texttt{language.py} checks the
+reciprocal recurrence, its support, the disjoint selection
+and the two finite union estimates with rational endpoints.
+The longest-first condition in the selection matters.
+For example at $T=81/26$ and word
+$(3,1,1,1,1,1,1,1,2,1)$ the two minimal forbidden
+occurrences occupy positions $1$--$2$ and $2$--$10$.
+The coefficient is one. Selecting the shorter occurrence
+first would retain only two of the ten positions.
+
+The program \texttt{arms.py} compares the original and the
+conditioned tests on finite words. They can differ. The
+disagreement estimates in \eqref{costper} are therefore
+needed. The module \texttt{LagrangeArms.lean} checks the
+fractional linear formula, determinant, complementary-arm
+identity and post-digit separation. The module
+\texttt{BoundaryKernel.lean} checks the two displacement
+identities, the threshold equivalence and the scalar
+inequalities in the two-site estimate. Neither module
+covers the counting or limiting arguments.
+In the full runs \texttt{language.py} checked
+$5{,}312{,}129$ words and \texttt{boundary.py} tested the
+rational threshold formula and compared the two boundary
+rules on $2{,}077{,}441$ words.
+
+For denominators through 16, \texttt{profiles.py} gives
+$6{,}400$ ordered pairs at $2{,}140$ distinct phases.
+The sum of the integrated squares
+$\sum_r\int P_{r,17}^2$ is approximately $12.65744$,
+compared with $7.40835$ if each individual pair is squared
+before grouping. The program compares exact integration
+of the piecewise linear profiles with a four-interval
+convolution computed by inclusion-exclusion.
+
+\paragraph{Limitations.}
+Neither the scale where these estimates begin nor the
+coefficient of $N$ in the optimal integrability exponent is
+determined here. The integer construction exploits a special
+continued fraction identity. The rational profiles in
+\cite{rt} do not justify extending the cusp assertion to
+arbitrary rational cutoffs at fixed height.
+
+\noindent\textbf{AI disclosure.}
+OpenAI Codex helped develop the arguments, draft the text and
+prepare the computational tests and the Lean checks for selected
+steps. The analytic estimates
+and the status of the results relative to earlier work
+require independent review.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{ges}
+I. M. Gessel, \href{https://arxiv.org/abs/2011.03171}{An application
+of the Goulden--Jackson cluster theorem}, arXiv:2011.03171.
+\bibitem{js}
+T. Jordan and T. Sahlsten,
+\href{https://arxiv.org/abs/1312.3619}{Fourier transforms
+of Gibbs measures for the Gauss map}, arXiv:1312.3619.
+
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/2007.10554}{Hausdorff dimensions
+of perturbations of a conformal iterated function system
+via thermodynamic formalism}, arXiv:2007.10554.
+\bibitem{hall}
+M. Hall, Jr., On the sum and product of continued fractions,
+Ann. of Math. 48 (1947), 966--993.
+\bibitem{hen}
+D. Hensley, Continued fraction Cantor sets, Hausdorff
+dimension, and functional analysis, J. Number Theory 40
+(1992), 336--358.
+
+\bibitem{rt} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.40.0}{Rational transitions in the dimension of badly approximable sets}.
+Companion draft 62, 2026.
+
+\bibitem{inc} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0}{Typical increments and rational spikes in the dimension at large Lagrange values}. Companion draft 63, 2026.
+\bibitem{more}
+C. G. Moreira,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v188-n1-p03-p.pdf}{Geometric properties of the Markov and Lagrange spectra},
+Ann. of Math. 188 (2018).
+\bibitem{ms}
+C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646}{Concentration of
+dimension in extremal points of left-half lines in the
+Lagrange spectrum}, arXiv:2309.14646.
+\end{thebibliography}
+\end{document}
+

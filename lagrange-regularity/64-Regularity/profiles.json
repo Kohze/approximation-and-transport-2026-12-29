@@ -1,0 +1,363 @@
+{
+  "by_denominator": {
+    "1": {
+      "centers": 1,
+      "height": "51741301813/10821610800",
+      "squared_integral": "6584160491019053691023775352063/888748265145840713437824000000"
+    },
+    "10": {
+      "centers": 4,
+      "height": "16/45",
+      "squared_integral": "954529/34171875"
+    },
+    "104": {
+      "centers": 48,
+      "height": "4/169",
+      "squared_integral": "443/28960854"
+    },
+    "105": {
+      "centers": 48,
+      "height": "4/225",
+      "squared_integral": "20032/1674421875"
+    },
+    "11": {
+      "centers": 10,
+      "height": "2/11",
+      "squared_integral": "13744/5314683"
+    },
+    "110": {
+      "centers": 40,
+      "height": "4/121",
+      "squared_integral": "2104/132867075"
+    },
+    "112": {
+      "centers": 48,
+      "height": "1/32",
+      "squared_integral": "89/5505024"
+    },
+    "117": {
+      "centers": 72,
+      "height": "4/169",
+      "squared_integral": "4544/390971529"
+    },
+    "12": {
+      "centers": 4,
+      "height": "17/36",
+      "squared_integral": "9923/279936"
+    },
+    "120": {
+      "centers": 32,
+      "height": "4/225",
+      "squared_integral": "611/68343750"
+    },
+    "126": {
+      "centers": 36,
+      "height": "1/49",
+      "squared_integral": "169/19059138"
+    },
+    "13": {
+      "centers": 12,
+      "height": "2/13",
+      "squared_integral": "19184/14480427"
+    },
+    "130": {
+      "centers": 48,
+      "height": "4/169",
+      "squared_integral": "3256/362010675"
+    },
+    "132": {
+      "centers": 40,
+      "height": "1/36",
+      "squared_integral": "311/33872256"
+    },
+    "14": {
+      "centers": 6,
+      "height": "10/49",
+      "squared_integral": "821/117649"
+    },
+    "143": {
+      "centers": 120,
+      "height": "4/169",
+      "squared_integral": "12352/1752131667"
+    },
+    "144": {
+      "centers": 48,
+      "height": "1/64",
+      "squared_integral": "229/42467328"
+    },
+    "15": {
+      "centers": 8,
+      "height": "71/225",
+      "squared_integral": "78422/6834375"
+    },
+    "154": {
+      "centers": 60,
+      "height": "1/49",
+      "squared_integral": "467/85413174"
+    },
+    "156": {
+      "centers": 48,
+      "height": "4/169",
+      "squared_integral": "242/43441281"
+    },
+    "16": {
+      "centers": 8,
+      "height": "1/8",
+      "squared_integral": "1237/786432"
+    },
+    "165": {
+      "centers": 80,
+      "height": "4/225",
+      "squared_integral": "17728/4134796875"
+    },
+    "176": {
+      "centers": 80,
+      "height": "1/64",
+      "squared_integral": "647/190316544"
+    },
+    "18": {
+      "centers": 6,
+      "height": "4/27",
+      "squared_integral": "3512/1594323"
+    },
+    "182": {
+      "centers": 72,
+      "height": "1/49",
+      "squared_integral": "419/119296086"
+    },
+    "195": {
+      "centers": 96,
+      "height": "4/225",
+      "squared_integral": "16192/5775046875"
+    },
+    "2": {
+      "centers": 1,
+      "height": "352399/176400",
+      "squared_integral": "552524358231334871/263473523712000000"
+    },
+    "20": {
+      "centers": 8,
+      "height": "53/225",
+      "squared_integral": "1163669/273375000"
+    },
+    "208": {
+      "centers": 96,
+      "height": "1/64",
+      "squared_integral": "599/265814016"
+    },
+    "21": {
+      "centers": 12,
+      "height": "5/49",
+      "squared_integral": "1691/1058841"
+    },
+    "210": {
+      "centers": 48,
+      "height": "4/225",
+      "squared_integral": "3832/1674421875"
+    },
+    "22": {
+      "centers": 10,
+      "height": "4/121",
+      "squared_integral": "2872/5314683"
+    },
+    "24": {
+      "centers": 8,
+      "height": "13/72",
+      "squared_integral": "17449/8957952"
+    },
+    "240": {
+      "centers": 64,
+      "height": "1/64",
+      "squared_integral": "181/117964800"
+    },
+    "26": {
+      "centers": 12,
+      "height": "4/169",
+      "squared_integral": "4024/14480427"
+    },
+    "28": {
+      "centers": 12,
+      "height": "5/49",
+      "squared_integral": "3317/2823576"
+    },
+    "3": {
+      "centers": 2,
+      "height": "3163/2700",
+      "squared_integral": "70771375949/132860250000"
+    },
+    "30": {
+      "centers": 8,
+      "height": "6/25",
+      "squared_integral": "115616/34171875"
+    },
+    "33": {
+      "centers": 20,
+      "height": "4/121",
+      "squared_integral": "3776/15944049"
+    },
+    "35": {
+      "centers": 24,
+      "height": "5/49",
+      "squared_integral": "4553/8823675"
+    },
+    "36": {
+      "centers": 12,
+      "height": "17/162",
+      "squared_integral": "24599/51018336"
+    },
+    "39": {
+      "centers": 24,
+      "height": "4/169",
+      "squared_integral": "5312/43441281"
+    },
+    "4": {
+      "centers": 2,
+      "height": "115/144",
+      "squared_integral": "16909909/71663616"
+    },
+    "40": {
+      "centers": 16,
+      "height": "41/400",
+      "squared_integral": "179477/384000000"
+    },
+    "42": {
+      "centers": 12,
+      "height": "5/49",
+      "squared_integral": "1177/2117682"
+    },
+    "44": {
+      "centers": 20,
+      "height": "4/121",
+      "squared_integral": "694/5314683"
+    },
+    "45": {
+      "centers": 24,
+      "height": "172/2025",
+      "squared_integral": "7204288/24911296875"
+    },
+    "48": {
+      "centers": 16,
+      "height": "1/16",
+      "squared_integral": "311/2359296"
+    },
+    "5": {
+      "centers": 4,
+      "height": "53/90",
+      "squared_integral": "1023937/13668750"
+    },
+    "52": {
+      "centers": 24,
+      "height": "4/169",
+      "squared_integral": "982/14480427"
+    },
+    "55": {
+      "centers": 40,
+      "height": "4/121",
+      "squared_integral": "10816/132867075"
+    },
+    "56": {
+      "centers": 24,
+      "height": "65/784",
+      "squared_integral": "577583/2891341824"
+    },
+    "6": {
+      "centers": 2,
+      "height": "739/900",
+      "squared_integral": "146028197/729000000"
+    },
+    "60": {
+      "centers": 16,
+      "height": "41/450",
+      "squared_integral": "302177/1093500000"
+    },
+    "63": {
+      "centers": 36,
+      "height": "4/81",
+      "squared_integral": "6208/78121827"
+    },
+    "65": {
+      "centers": 48,
+      "height": "4/169",
+      "squared_integral": "15424/362010675"
+    },
+    "66": {
+      "centers": 20,
+      "height": "4/121",
+      "squared_integral": "872/15944049"
+    },
+    "7": {
+      "centers": 6,
+      "height": "5/14",
+      "squared_integral": "4297/235298"
+    },
+    "70": {
+      "centers": 24,
+      "height": "74/1225",
+      "squared_integral": "844763/5514796875"
+    },
+    "72": {
+      "centers": 24,
+      "height": "4/81",
+      "squared_integral": "179/3188646"
+    },
+    "77": {
+      "centers": 60,
+      "height": "4/121",
+      "squared_integral": "10048/260419467"
+    },
+    "78": {
+      "centers": 24,
+      "height": "4/169",
+      "squared_integral": "1256/43441281"
+    },
+    "8": {
+      "centers": 4,
+      "height": "5/16",
+      "squared_integral": "961/49152"
+    },
+    "80": {
+      "centers": 32,
+      "height": "1/32",
+      "squared_integral": "647/19660800"
+    },
+    "84": {
+      "centers": 24,
+      "height": "85/1764",
+      "squared_integral": "1582055/32934190464"
+    },
+    "88": {
+      "centers": 40,
+      "height": "4/121",
+      "squared_integral": "299/10629366"
+    },
+    "9": {
+      "centers": 6,
+      "height": "2/9",
+      "squared_integral": "15536/1594323"
+    },
+    "90": {
+      "centers": 24,
+      "height": "1/25",
+      "squared_integral": "73/2531250"
+    },
+    "91": {
+      "centers": 72,
+      "height": "4/169",
+      "squared_integral": "14656/709540923"
+    },
+    "99": {
+      "centers": 60,
+      "height": "4/121",
+      "squared_integral": "3008/143496441"
+    }
+  },
+  "integrals": {
+    "1": "2677162313303957086969/117107260306676640000",
+    "2": "2309852181463819429366463541190361/182489643776612626492566528000000",
+    "3": "14672291434428993287323265090149791794296939/758335449592759290727036438703348121600000"
+  },
+  "limit_inclusive": 16,
+  "ordered_pairs": 6400,
+  "rational_phases": 2140,
+  "sum_before_grouping_p2": "6584160491019053691023775352063/888748265145840713437824000000"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "N": 3,
+    "accepted": 1295,
+    "center_cases": 1664,
+    "cylinder_witnesses": 279,
+    "distinct_tests": 50,
+    "extension_witnesses": 3479,
+    "length": 6,
+    "straddles": 5772,
+    "words": 729
+  },
+  {
+    "N": 4,
+    "accepted": 3823,
+    "center_cases": 1874,
+    "cylinder_witnesses": 462,
+    "distinct_tests": 18,
+    "extension_witnesses": 3319,
+    "length": 5,
+    "straddles": 5732,
+    "words": 1024
+  },
+  {
+    "N": 5,
+    "accepted": 15128,
+    "center_cases": 5272,
+    "cylinder_witnesses": 1069,
+    "distinct_tests": 30,
+    "extension_witnesses": 7688,
+    "length": 5,
+    "straddles": 13520,
+    "words": 3125
+  }
+]

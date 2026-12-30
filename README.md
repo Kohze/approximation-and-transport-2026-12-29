@@ -1,12 +1,22 @@
 # Approximation and transport
 
+## Draft 64 · Absolute continuity and integer cusps of the Lagrange dimension function
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](lagrange-regularity/64-Regularity/Lagrange-Regularity.pdf) · [Proof and verification notes](lagrange-regularity/64-Regularity/README.md) · [Release v1.43.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.43.0) · [Paper index](PAPERS.md)
+
+The paper proposes a uniform increment formula, absolute continuity on a terminal ray, two-sided integer cusps and different limiting laws for the first and higher moments of the slope error. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Revised manuscripts · v1.42.0
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
 
 Correspondence · robin@vaionex.com
 
-[Browse all 63 papers and the supplement](PAPERS.md) · [Download PDFs](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Manuscripts-v1.42.0.zip) · [Download the full source and evidence archive](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Research-v1.42.0.zip) · [Release and checksums](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.42.0)
+[Browse the paper index](PAPERS.md) · [Download PDFs](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Manuscripts-v1.42.0.zip) · [Download the full source and evidence archive](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Research-v1.42.0.zip) · [Release and checksums](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.42.0)
 
 This edition adds bylines, affiliations, contact information and expanded AI disclosures. OpenAI Codex helped develop the arguments, write the drafts and prepare the checks. Each paper describes the scope of its evidence. Independent review of the proofs and priority is pending.
 

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+5e9c6fef17111924316a2fcd55f977239cab6bad0c143a0389b2a3fbbdd78148 BoundaryKernel.lean
+lean -j3 -DwarningAsError=true -o build\BoundaryKernel.olean BoundaryKernel.lean
+
+7.0 seconds
+leanchecker -v --fresh BoundaryKernel
+replaying BoundaryKernel with --fresh
+
+150.7 seconds
+Kernel replay passed.

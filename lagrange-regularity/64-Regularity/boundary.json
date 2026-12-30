@@ -1,0 +1,62 @@
+[
+  {
+    "N": 3,
+    "centers": 211518,
+    "n": 10,
+    "site_disagreements": 912,
+    "strict_disagreement": 462,
+    "strip_witnesses": 478,
+    "tested_critical_values": 260698,
+    "words": 59049
+  },
+  {
+    "N": 4,
+    "centers": 1030272,
+    "n": 9,
+    "site_disagreements": 806,
+    "strict_disagreement": 326,
+    "strip_witnesses": 342,
+    "tested_critical_values": 1315302,
+    "words": 262144
+  },
+  {
+    "N": 5,
+    "centers": 1493900,
+    "n": 8,
+    "site_disagreements": 2678,
+    "strict_disagreement": 1118,
+    "strip_witnesses": 1168,
+    "tested_critical_values": 1983369,
+    "words": 390625
+  },
+  {
+    "N": 6,
+    "centers": 967320,
+    "n": 7,
+    "site_disagreements": 498,
+    "strict_disagreement": 222,
+    "strip_witnesses": 238,
+    "tested_critical_values": 1350503,
+    "words": 279936
+  },
+  {
+    "N": 7,
+    "centers": 3014382,
+    "n": 7,
+    "site_disagreements": 940,
+    "strict_disagreement": 374,
+    "strip_witnesses": 408,
+    "tested_critical_values": 4211794,
+    "words": 823543
+  },
+  {
+    "N": 8,
+    "centers": 799624,
+    "n": 6,
+    "site_disagreements": 1682,
+    "strict_disagreement": 762,
+    "strip_witnesses": 790,
+    "tested_critical_values": 1197775,
+    "words": 262144
+  }
+]
