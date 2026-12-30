@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+d67f2912a48873889cb0e6b0ea50bf015bb15f0a32b94645fb4258122a154c9e ProductOscillations.lean
+lean -j3 -DwarningAsError=true -o build\ProductOscillations.olean ProductOscillations.lean
+
+6.6 seconds
+leanchecker -v --fresh ProductOscillations
+replaying ProductOscillations with --fresh
+
+136.7 seconds
+Kernel replay passed.

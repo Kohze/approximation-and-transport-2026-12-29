@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 62 · Rational transitions in the dimension of badly approximable sets
+
+[PDF](rational-transitions/62-Oscillations/Rational-Transitions.pdf) · [Proof and verification notes](rational-transitions/62-Oscillations/README.md) · [Immutable release v1.40.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.40.0)
+
+A proposed uniform fourth-order dimension expansion for fixed approximation products and exact large Lagrange values. It includes a phase correction with jumps at every rational in the limit, explicit continuous profiles at scale 1/N and a logarithmic cusp in each rational profile.
+
 ## Draft 61 · Arithmetic and summability of the dimension expansion for bounded continued fractions
 
 [PDF](digit-arithmetic/61-DigitArithmetic/Digit-Arithmetic.pdf) · [Proof and verification notes](digit-arithmetic/61-DigitArithmetic/README.md) · [Immutable release v1.39.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.39.0)
