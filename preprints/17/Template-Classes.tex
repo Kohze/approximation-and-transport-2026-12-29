@@ -1,0 +1,811 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\colorlet{ink}{black}
+\colorlet{sea}{black!75}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Dimensions of individual template classes for systems of linear forms}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\ud}{\overline\delta}
+\newcommand{\ld}{\underline\delta}
+\newcommand{\Clo}{\mathcal C}
+\newcommand{\rk}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dH}{\dim_{\mathrm H}}
+\newcommand{\dP}{\dim_{\mathrm P}}
+\DeclareMathOperator{\diam}{diam}
+
+
+\title{\vspace{-32pt}Dimensions of individual template classes\\for systems of linear forms\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/17}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806955}{10.5281/zenodo.25806955}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Given one template in the parametric geometry of numbers, how
+large is the set of matrices it represents to bounded error?
+We give a formula for both Hausdorff and packing dimension for
+arbitrary positive matrix sizes. It reads a single path, deleting
+the cuts at small consecutive gaps before computing contraction.
+A second formula works directly on sampled successive minima.
+The same method gives the dimensions at every nondecreasing
+sublinear tolerance and for certain oscillating tolerances, with different limit orders for
+big and little order errors. For little order a single template
+attains both optima. The main construction preserves both endpoint
+rows and the inequalities at all joins. Applied at linear scale,
+it gives the dimensions from the limiting trajectories alone.
+\end{abstract}
+
+\section{The cost of resolving nearby minima}
+Let $m,n\ge1$, $d=m+n$, and let $A$ be a real $m\times n$ matrix.
+Write $h_{A,i}(t)$ for the logarithms in increasing order of the
+successive minima of
+\[
+  \operatorname{diag}(e^{t/m} I_m,e^{-t/n} I_n)
+    \begin{pmatrix} I_m&A\\0&I_n\end{pmatrix}\Z^d
+\]
+with respect to the unit cube. Set
+\[
+            q=\frac{d}{mn}t,\qquad
+            X_{A,i}(q)=h_{A,i}(t)+\frac{m}{d}q .
+\]
+Thus $X_A$ uses the norm $\max(e^q\norm{u+Av}_\infty,\norm v_\infty)$
+on integer pairs. Its entries are nondecreasing and $1$-Lipschitz.
+
+In the same coordinates a \emph{template} $P$ is a continuous,
+locally piecewise linear ordered row on $[0,\infty)$ with
+\[
+ 0\le P_i'\le1,\qquad \sum_iP_i(q)=mq .
+\]
+For $1\le j<d$ put
+$F_j=\sum_{i\le j}P_i$ and $b_j=P_{j+1}-P_j$.
+On each interval with $b_j>0$, $F_j$ must be convex with
+integer slopes. Put $F_0=0$ and $F_d=mq$. A constant in the
+total sum may be removed by a common translation.
+No sign condition is imposed at zero.
+
+The variational principle of Das, Fishman, Simmons and
+Urbański \cite[Section 4]{dfsu} computes dimensions by optimizing
+over a family of templates. The question preceding their
+Theorem 4.3 concerns an individual template. The rate of a
+particular representative can be strictly too small. We evaluate
+the optimization by examining the gaps of the given representative.
+
+\subsection{The rule}
+At a time of differentiability and a resolution $s\ge0$, retain
+the cuts at $0,d$ and just those $j$ with $b_j(q)>s$. On a block
+$(a,b]$ between successive retained cuts put
+\[
+                 k=b-a,\qquad p=F_b'(q)-F_a'(q).
+\]
+Write $p$ plus signs followed by $k-p$ minus signs in this block.
+Concatenate in increasing index order. Let $D_s(P,q)$ count
+ordered pairs with a plus to the left of a minus. Assign zero
+at the locally finite exceptional times. Then
+\[
+            0\le D_0(P,q)\le D_s(P,q)\le mn .
+\]
+Indeed, deleting a cut between blocks with data $(k,p)$ and
+$(l,r)$ increases the count by $(k-p)r$. The zero-resolution
+quantity is the contraction rate of \cite[Definition 4.5]{dfsu}.
+
+For a positive function $g$ and $c>0$ define
+\begin{equation}\label{averages}
+ R_c(P,g;Q)=\frac1Q\int_1^Q D_{c g(q)}(P,q)\,\dd q,\qquad
+ \rk_c(P,g)=
+   \left(\liminf_{Q\to\infty}R_c,\limsup_{Q\to\infty}R_c\right).
+\end{equation}
+Both entries are nondecreasing in $c$.
+For $*\in\{O,o\}$ put
+\[
+   \Clo_*(P,g)=\{A:\norm{X_A(q)-P(q)}_\infty=*(g(q))\},
+   \quad \dim_{\rm HP} E=(\dH E,\dP E).
+\]
+The implied constant may depend on $A$.
+
+\begin{theorem}[Resolution formula]\label{main}
+Suppose $g\ge1$ is nondecreasing on $[1,\infty)$ and
+$g(2q)\le B g(q)$ for a fixed $B$.
+\begin{align}
+  \dim_{\rm HP}\Clo_O(P,g)&=\lim_{c\to\infty}\rk_c(P,g)
+                    &&\text{if }g(q)=o(q),\label{big}\\
+  \dim_{\rm HP}\Clo_o(P,g)&=\lim_{c\downarrow0}\rk_c(P,g)
+                    &&\text{if }g(q)\to\infty,\ g(q)=O(q).
+                                                         \label{small}
+\end{align}
+In \eqref{small} one template within $o(g)$ of $P$ realizes
+both optimal time averages at resolution zero.
+\end{theorem}
+
+Taking $g=1$ gives the bounded-distance class for every rectangular
+shape. At $g(q)=q$ the second formula describes a whole sublinear
+class. Section~\ref{limits} expresses this case using only the
+set of limiting trajectories. Theorem~\ref{variation} removes
+doubling. Section~\ref{samples} allows
+$X_A$ as input in place of a template.
+
+\begin{example}
+Let $m=n=2$. Starting with a diagonal row, raise the top two
+entries at speed one for time $a$, then the bottom two for
+time $a$, and repeat. The two words are $--{+}{+}$ and
+$\mathord+{+}--$, of costs zero and four. At fixed resolution $s$
+the mean is $2+2\min(s/a,1)$. The bounded-distance class
+therefore has both dimensions four although this representative
+has mean two.
+\end{example}
+
+\paragraph{Relation to other work.}
+Solan \cite[Definitions 5.11, 5.14 and Claim 10.1]{solan}
+uses shifts of height sequences and the increase of contraction
+under deletion of cuts in a more general setting. Section~\ref{shift}
+gives the resulting short lower bound for bounded errors in our
+coordinates. For changing tolerances a time-dependent shift may
+violate the slope constraints. Our local replacement argument
+avoids this issue. The one-row constructions in \cite{trajectory,accuracy}
+use a different exact optimization on each cell. The present
+argument does not require an exact finite-interval optimum.
+We make no claim of bibliographic priority.
+
+\subsection{Input from the variational principle}
+The change of time and common linear term above send each allowed
+prefix slope $L_+/m-L_-/n$, $L_++L_-=j$, to $L_+$.
+Conversely a strict prefix with integer derivative in the new
+coordinates satisfies the two capacity bounds because all speeds
+are in $[0,1]$ and sum to $m$. Balancing the constant sum and the
+linear change of time preserve the corresponding averages.
+By \cite[Theorems 4.2 and 4.3]{dfsu} the two dimensions are the
+respective suprema of
+\[
+     \ld(T)=\liminf_{Q\to\infty}\frac1Q\int_0^Q D_0(T,q)\,\dd q,
+     \qquad
+     \ud(T)=\limsup_{Q\to\infty}\frac1Q\int_0^Q D_0(T,q)\,\dd q
+\]
+over templates $T$ with the corresponding error from $P$.
+Indeed the families including constant offsets are closed under
+bounded perturbations, using divergence of $g$ in \eqref{small}.
+Their conditions are Borel by countable bounds at integers.
+Lipschitz continuity, monotonicity of $g$ and doubling make those
+bounds sufficient. Every matrix has a representative within
+bounded distance, so the template description gives exactly the
+matrix sets used here.
+
+
+\section{Comparison and bounded perturbations}
+A retained cut carries only one relevant integer, the slope
+of its prefix. Closeness of two paths controls how often these
+integers can disagree.
+
+\begin{lemma}[Stability on an interval]\label{compare}
+Let $J$ have length $L$, and let $P,T$ be templates at distance
+at most $E$ in the uniform norm on $J$. If $s>4E$ and $0\le r\le s/2$,
+then
+\begin{equation}\label{comp}
+   \int_J D_r(T,q)\,\dd q
+   \le \int_J D_s(P,q)\,\dd q+C_d E(1+L/s).
+\end{equation}
+The same bound works for a smaller variable resolution on the
+left or a larger one on the right.
+\end{lemma}
+\begin{proof}
+For cut $j$, the gap $b_j$ of $P$ is $1$-Lipschitz. At most
+$1+2L/s$ components of $\{b_j>s/2\}$ in $J$ meet
+$\{b_j>s\}$, by counting crossings of the intervening band.
+On each such component the corresponding gap of $T$ is positive.
+Both prefix derivatives are nondecreasing integers in $[0,m]$.
+Their joint constant pieces number at most $2m+1$.
+On a piece of disagreement the prefix difference has derivative
+of absolute value at least one with constant sign. Its size is at
+most $dE$, so the length of that piece is at most $2dE$.
+Except for these losses over the $d-1$ cuts, each cut retained
+for $P$ at resolution $s$ is retained for $T$ at resolution $r$
+with the same integer. Thus the word for $P$ is obtained by
+sorting adjacent blocks of the word for $T$. The trivial $mn$
+bound on the exceptional part proves \eqref{comp}.
+\end{proof}
+
+\subsection{The upper bounds}
+Take any admissible $T$. On a dyadic shell $[H,2H]$, $H=2^j$,
+suppose $\norm{P-T}_\infty\le K g(q)$ pointwise. Apply
+Lemma~\ref{compare} on the whole or any initial part of the shell
+with $E=KB g(H)$ and $s=cg(H)$, where $c>4KB$. This bounds the
+excess of the integral at resolution zero for $T$ over the integral
+in \eqref{averages} for $P$ by
+\[
+                       O_{d,B}\big(Kg(H)+KH/c\big).
+\]
+For \eqref{big}, $K$ is fixed on the tail and $g(H)=o(H)$.
+Sum the geometric estimates through $Q$, take the lower and upper
+limits and then let $c\to\infty$. For \eqref{small} keep $c$
+fixed, use $g(H)=O(H)$, and take arbitrarily small $K$ on the
+tail before sending $c\downarrow0$. This gives the two upper
+bounds for every comparison template.
+
+\subsection{A shortcut for a single bounded-distance class}\label{shift}
+For $c>0$ form at every time the lower convex hull, in the
+index variable, of the prefix heights
+\[
+                      F_j+cj(d-j),\qquad 0\le j\le d.
+\]
+Write $G_j$ for its heights and $T_i=G_i-G_{i-1}$.
+This is the constant concave shift of \cite[Section 5.1]{solan}.
+Here are the direct checks. Convexity of the original prefix
+polygon gives $F_j\le G_j\le F_j+cj(d-j)$, so $T$ stays a bounded
+distance from $P$. The endpoint heights do not change.
+The hull is locally piecewise linear in time by the finite
+chord formula. At a strict interior vertex $j$,
+\[
+ G_j=F_j+cj(d-j),\qquad
+           0<G_{j+1}-2G_j+G_{j-1}\le b_j-2c .
+\]
+Thus the new strict prefixes inherit convexity and quantized
+slopes. Between consecutive vertices the tied entries have the
+average speed of the corresponding old entries, in $[0,1]$.
+Consequently $T$ is a template and $D_0(T,q)\ge D_{2c}(P,q)$
+almost everywhere. Letting $c\to\infty$ proves the lower bound in
+\eqref{big} for $g=1$. The upper bound above is needed to show that
+this family of shifts exhausts the two suprema.
+
+\section{Repair with both ends fixed}
+We need a replacement that can be used on neighbouring intervals
+independently. At a cut strict at a common endpoint, it suffices to
+increase the new right derivative of the prefix and decrease the
+new left derivative, compared with the original derivatives on
+those sides. At a tie there is no condition across that endpoint.
+
+\subsection{Levelling one block}\label{level}
+Consider $k$ ordered coordinates $U_1,\ldots,U_k$ on $[0,L]$
+with speeds in $[0,1]$ and constant speed sum $p\in\{0,\ldots,k\}$.
+Suppose the internal strict prefix rule holds, and let the width
+$U_k-U_1$ be at most $W$ throughout.
+
+\begin{lemma}\label{oneblock}
+If $L\ge 2kW$, the block can be replaced with unchanged endpoints,
+sum at every time and valid joins. All new entries remain in
+$[U_1(q),U_k(q)]$ at time $q$. If $0<p<k$ they coincide on
+$[kW,L-kW]$. For $p=0,k$ the original block already has
+the same word as one tied block.
+\end{lemma}
+\begin{proof}
+Only $0<p<k$ needs work. From the left endpoint $a$ run
+the following evolution. Locate the maximal group of equal
+coordinates containing position $p$, say $(l,r]$. Give all
+entries before the group speed one, all entries after it
+speed zero and this group common speed $(p-l)/(r-l)$.
+Continue to the next collision and repeat. The groups only
+merge, and if all entries meet they move at speed $p/k$.
+At every strict internal cut $j$ the prefix speed is
+$\min(j,p)$, the largest possible. The path has finitely many
+pieces since each collision reduces the number of groups.
+
+At elapsed time $u$ the row is
+\begin{equation}\label{fill}
+             C_i=\min(a_i+u,\max(a_i,z)),\qquad
+             \sum C_i=\sum a_i+pu .
+\end{equation}
+Indeed $z$ is the current height of the group containing $p$.
+Entries below it have always had speed one, those above it speed
+zero, and the remaining entries are within their individual speed
+bounds. A row of this form is unique at fixed sum, since each
+entry is nondecreasing in $z$. For $u\ge kW$ the mean
+$\bar a+pu/k$ is between $a_k$ and $a_1+u$, so the constant
+row satisfies \eqref{fill}.
+
+The clamped row lies in the range of any row $x$ of the same
+sum with $a_i\le x_i\le a_i+u$. If some $C_i<\min x$, then
+$z<\min x$ and all $C_j\le x_j$, contradicting equality
+of sums. The other end follows by reversal and negation.
+Apply this to the given path.
+
+Run the same rule from the right, reversing time and negating
+and reversing the coordinates. This preserves $p$ and gives
+prefix speeds $\max(0,p+j-k)$ at strict cuts in forward time,
+the smallest possible. Use the forward path on the first half
+and this backward path on the second. They meet at the common
+mean, with no strict internal cut there. Their extreme prefix
+speeds give the desired endpoint inequalities.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.73cm,font=\small]
+\draw[->,ink] (-.25,-.28)--(10.55,-.28) node[right] {$u$};
+\draw[->,ink] (-.25,-.28)--(-.25,8.35);
+\fill[sea!7] (3,-.25) rectangle (7,8.1);
+\draw[sea,very thick] (0,0)--(3,3)--(7,5)--(10,5);
+\draw[ink,thick] (0,1)--(1,2)--(3,3);
+\draw[ink,thick] (0,2)--(1,2);
+\draw[ink,thick] (0,3)--(3,3);
+\draw[ink,thick] (7,5)--(9,6)--(10,6);
+\draw[ink,thick] (9,6)--(10,7);
+\draw[ink,thick] (7,5)--(10,8);
+\foreach \x in {0,3,7,10}{\draw[ink] (\x,-.21)--(\x,-.35) node[below] {$\x$};}
+\node[ink] at (1.7,6.65) {entry};
+\node[sea] at (5,6.65) {common rise};
+\node[ink] at (8.5,2.25) {exit};
+\end{tikzpicture}
+\caption{A block of size four with $p=2$, from $(0,1,2,3)$
+to $(5,6,7,8)$. The exact meeting time is three from either
+end. The sufficient width estimate in Lemma~\ref{oneblock}
+is deliberately conservative.}
+\end{figure}
+
+
+\subsection{Choosing the cut scale}
+\begin{lemma}[Local replacement]\label{repair}
+For any template on a bounded interval $J$ of length $L$, any
+$s>0$ and integer $N\ge1$, there is a replacement $T$ matching
+both endpoint rows with the join inequalities above, satisfying
+\[
+  \sup_J\norm{T-P}_\infty\le C_d 2^N s,\qquad
+  \int_{J'} D_0(T,q)\,\dd q
+   \ge\int_{J'}D_s(P,q)\,\dd q-C_d(L/N+2^Ns)
+\]
+for every subinterval $J'\subseteq J$. The same replacement
+works for all $J'$.
+\end{lemma}
+\begin{proof}
+For $r=2^h s$, $0\le h<N$, sum over the gaps the lengths of
+the time sets $\{r<b_j<2r\}$. The sum over $h$ is at most
+$(d-1)L$. Fix a scale $r$ with sum at most $(d-1)L/N$.
+
+Keep a cut in one of two states. Initially retain it if its gap
+is greater than $r$. Drop a retained cut at the first return to
+$r$, and restore a dropped cut at the first arrival at $2r$.
+Continue this rule. On intervals of constant state a retained
+gap is at least $r$ and a dropped one at most $2r$. Except for
+a possible first change for each cut, every change uses at
+least $r$ units of time in the open band by the Lipschitz bound.
+This counts disjoint times for each particular gap. Hence the
+number of intervals on which the partition is fixed is at most
+\[
+                    d+(d-1)L/(Nr).
+\]
+On each interval subdivide further when a retained prefix
+changes slope. Convexity and quantization multiply the bound
+on the number of pieces by at most $1+(d-1)m$.
+On a resulting piece each block has constant integer total speed
+and width at most $2dr$. The prefix rule inside follows by
+subtracting the affine prefix at its left boundary.
+
+For a piece shorter than $4d^2 r$ keep the original path.
+On every longer piece apply Lemma~\ref{oneblock} simultaneously
+to all blocks. The inward range property preserves all retained
+gaps. Their prefix functions are unchanged. At internal cuts the
+join inequalities follow from the lemma because the external
+prefix speed on that piece is unchanged. At endpoints of pieces
+the original inequalities therefore still hold, even when the
+block partition changes.
+
+The new row differs from the old by at most $2dr$.
+Except for a total length at most $4d^2r$ per piece, the new
+word agrees with the word obtained by sorting within every
+chosen block. Each retained cut in the interior has gap greater
+than $s$ almost everywhere, apart from a possible plateau at
+$r=s$. On reaching $r$ the rule immediately drops the cut,
+so no such plateau is retained. The sorted word therefore
+has score at least $D_s(P,q)$. Multiplying the exceptional
+length by $mn$ and summing over the pieces proves the stated
+bound, also after restriction to $J'$.
+\end{proof}
+
+\begin{example}[A short loss]
+On $[0,2h]$, take two pairs at heights $q/2$ and $h+q/2$
+with $m=n=2$. The word is $+-+-$. Taking $s=r=h$ merges
+the pairs. The two levellings meet at time $h$, leaving no
+time on the diagonal. Their words are $++--$ and $--++$.
+The three integrals (original, replacement and coarsened)
+are $6h,4h,8h$. Hence even the original integral need not be
+preserved on every short piece.
+\end{example}
+
+\subsection{Assembly on dyadic shells}
+\begin{proof}[Completion of Theorem~\ref{main}]
+For \eqref{big} fix $c,N$ and apply Lemma~\ref{repair} on
+each $[H,2H]$, $H=2^j$, with $s=cg(2H)$. Keep the initial path
+on $[0,1]$. The joins give a single template at distance
+$O_{c,N,d,B}(g)$ from $P$. The total loss through $Q$, compared
+with $QR_c(P,g;Q)$, is at most
+\[
+        O_d(Q/N)+O_d\left(2^Nc\sum_{H\le Q}g(2H)\right).
+\]
+The sum is over dyadic $H$ and is $o(Q)$ by sublinearity and
+geometric summation. Take the time limits, then $N\to\infty$
+and $c\to\infty$. This proves both lower bounds.
+
+For \eqref{small} put $c_i=4^{-i}$, $N_i=i$ and
+$(l_i,u_i)=\rk_{c_i}(P,g)$. Choose dyadic epoch starts $H_i$
+increasing to infinity so late that
+\[
+              R_{c_i}(P,g;Q)\ge l_i-1/i\quad(Q\ge H_i).
+\]
+Before choosing $H_{i+1}$, include a time $Q_i\ge H_i$
+satisfying $R_{c_i}(P,g;Q_i)\ge u_i-1/i$ in the current epoch.
+Use the shell construction with $c_i,N_i$ in that epoch,
+beginning the first choice at one. Displacements are at most
+$C_d B2^{-i}g(q)$. The shell loss is $O_{d,g}((1/i+2^{-i})H)$
+since $g(2H)=O(H)$, so the cumulative loss is $o(Q)$,
+including the last incomplete shell. In epoch $i$ the accumulated
+target integrals dominate $QR_{c_i}(P,g;Q)$ because all earlier
+resolutions were at least as large in multiplier. Thus the
+constructed template has lower average at least $\lim l_i$
+and upper average at least $\lim u_i$. The upper bounds prove
+equality for both.
+\end{proof}
+
+
+\section{Using the observed minima without a template}\label{samples}
+The formulas can use a sparse set of rows of the given matrix.
+More generally suppose an ordered observable $X$ is at
+bounded distance $E$ from $P$. On each dyadic shell $[H,2H]$
+set
+\[
+           s=cg(H),\qquad h=\max(1,\lfloor\sqrt{s}\rfloor).
+\]
+Use grid points $a=H+jh$ in the shell. On a complete cell
+$[a,a+h]$ retain exactly the interior cuts with
+$X_{i+1}(a)-X_i(a)>s$ and the two boundary cuts. For each
+retained interior cut use the nearest integer to
+\[
+                \frac1h\sum_{b=1}^i (X_b(a+h)-X_b(a)).
+\]
+At the boundary cuts use $0,m$. Form the block word and use its
+score on the whole cell. If an integer is ambiguous or infeasible
+use score zero. Use zero also on any short cell at the end of the
+shell. Denote the resulting function by $D^{\rm obs}_c(q)$.
+
+\begin{corollary}\label{observed}
+Both formulas of Theorem~\ref{main} hold with
+$D^{\rm obs}_c(q)$ in place of $D_{cg(q)}(P,q)$.
+In particular integer samples of the actual minima suffice.
+\end{corollary}
+\begin{proof}
+For large $s$ depending on $E,d$, $h+2E<s/2$ and $2dE/h<1/2$.
+On a complete cell all selected gaps of $P$ stay above $s/2$,
+and every gap of $P$ above $2s$ at a time in the cell was
+selected. Whenever the selected prefixes have constant slopes
+throughout the cell, rounding recovers those integers exactly.
+Hence on good cells
+\[
+          D_{c g(q)/(2B)}(P,q)
+              \le D^{\rm obs}_c(q)\le D_{2c g(q)}(P,q).
+\]
+For each cut, any cell on which a selected prefix changes slope
+lies in a component of $\{b_i>s/2\}$ meeting $\{b_i>3s/4\}$,
+once $s$ is sufficiently large. There are $O(1+H/s)$ such
+components per shell and at most $m$ slope changes per component.
+The bad and short cells have total length $O_d(h(1+H/s))$.
+For fixed $c$, $h/H\to0$. In the little order case $h/s\to0$
+as well. In the big order case take $c$ sufficiently large and
+use $h/s\le1/\sqrt c$. Summing over shells as before and taking
+the indicated limits gives the assertion.
+\end{proof}
+
+\section{Reading dimension from limiting trajectories}\label{limits}
+Let $Y_P$ consist of the locally uniform limits on $[0,\infty)$
+of the dilations
+\[
+                     B_Q(v)=P(Qv)/Q,\qquad Q\to\infty .
+\]
+Equivalently one can take logarithmic time and translate the
+normalized path $e^{-t}P(e^t)$. The change $v=e^t$ and the
+uniform Lipschitz bound give the correspondence, including
+the extension $B(0)=0$. Write $Y_A$ for the same object obtained
+from $X_A$. The set of limits is compact and nonempty. Every
+$B$ in it has ordered coordinates with speeds in $[0,1]$,
+sum $mv$ and the same convex integer prefix condition on
+each strict gap. The latter follows on compact subintervals
+of a gap by uniform convergence and the bounded number of
+slope changes. No locally finite decomposition of the whole
+limit path is assumed.
+
+Use the word rule at the differentiability times of $B$ and put
+\[
+                      \mathcal I(B)=\int_0^1 D_0(B,v)\,\dd v .
+\]
+At a strict cut the prefix derivative exists and is integral
+almost everywhere by the preceding observation. At ties
+between consecutive entries their derivatives agree at internal
+differentiability times. Thus the rule is well defined.
+
+\begin{theorem}[Limiting trajectories]\label{trajectory}
+For any set of matrices $S$ satisfying
+\[
+        \Clo_o(P,q)\subseteq S\subseteq\{A:Y_A=Y_P\},
+                  \quad\text{where }g(q)=q,
+\]
+one has
+\[
+       \dH S=\inf_{B\in Y_P}\mathcal I(B),\qquad
+       \dP S=\max_{B\in Y_P}\mathcal I(B).
+\]
+This holds without a measurability condition on $S$. A single
+template in the sublinear class attains both rates.
+\end{theorem}
+\begin{proof}
+Suppose paths $B_j$ with the above properties converge locally
+uniformly to $B$. At almost every $v$ all relevant derivatives
+exist. A strict cut of $B$ stays strict near $v$ in $B_j$ for
+large $j$, and the corresponding prefix slopes converge, by
+bounding them between left and right secants of the convex
+prefixes. They eventually agree by integrality. Thus
+\begin{equation}\label{sandwich}
+ \limsup_j D_0(B_j,v)\le D_0(B,v)
+            \le\liminf_j D_{c v}(B_j,v)
+                            \qquad(c>0,\ v>0)
+\end{equation}
+almost everywhere. For the first inequality the limit deletes
+possible extra cuts. For the second, every cut that is a tie in
+the limit is deleted for large $j$. These statements apply also
+to dilations $B_Q$ with an arbitrary bounded initial row of $P$,
+which tends to zero after division. Integration proves upper
+semicontinuity of $\mathcal I$ and attainment of the maximum.
+
+For each fixed $c>0$ the lower limit in \eqref{averages} with
+$g(q)=q$ is at least the infimum of $\mathcal I$, by extracting
+a limit path at times attaining the lower limit and applying
+the right inequality of \eqref{sandwich}. The upper limit is at
+least the maximum by taking times approaching a maximizer.
+The change of variables $q=Qv$ discards only an interval of
+length $1/Q$ in $v$. Theorem~\ref{main} proves the required
+lower bounds and supplies one comparison template.
+
+For the upper bounds consider all templates $T$ with $Y_T=Y_P$.
+This family including constant offsets is closed under bounded
+perturbations. It is Borel in the template space. Indeed the
+dilations at positive integer times have the same limits as
+all dilations by Lipschitz continuity and at most linear growth.
+Equality of cluster sets is tested by convergence of their
+distances to $Y_P$ to zero and infinitely many visits to every
+basic open set meeting $Y_P$, in a metric for local uniform
+convergence. Use here the relative compactness of the dilations
+for each $T$. For any such $T$ take dilations tending to an
+arbitrary $B\in Y_P$. The left inequality of \eqref{sandwich}
+bounds the limsup of the averages on that subsequence by
+$\mathcal I(B)$. This gives the infimum bound for the lower
+average. Extracting from times realizing the upper average gives
+the maximum bound. The variational principle and monotonicity of
+dimension finish the proof.
+\end{proof}
+
+For example, one can retain the complete family of logarithmic
+empirical limits as well. If a pair of paths differs by $o(q)$,
+the translates of their logarithmically normalized paths approach
+one another locally uniformly by comparing corresponding times.
+Their empirical measures therefore have the same cluster set,
+by uniform continuity of continuous test functions on the compact
+closure of the two forward translation orbits. Any restriction
+to these empirical data at fixed $Y_P$ that contains $P$'s
+data lies between the two sets of Theorem~\ref{trajectory}.
+
+
+\section{Full dimension and failure of attainment}\label{full}
+The full-dimensional case admits a test which does not use
+derivatives at all. Put
+\[
+  w(q)=\norm{P(q)-(mq/d)\mathbf1}_2,\qquad
+  B_c(Q)=Q^{-1}\big|\{1\le q\le Q:w(q)>c g(q)\}\big|
+\]
+where the bars on a set of times denote Lebesgue measure.
+Use the same limit in $c$ as in Theorem~\ref{main} for the
+error under consideration.
+
+\begin{theorem}\label{density}
+The Hausdorff dimension is $mn$ exactly when
+$\lim_c\limsup_{Q\to\infty} B_c(Q)=0$.
+The packing dimension is $mn$ exactly when
+$\lim_c\liminf_{Q\to\infty} B_c(Q)=0$.
+In the bounded-distance problem the value $mn$ is attained
+as a lower, respectively upper, average by a single template
+in the class exactly when the corresponding density vanishes
+at some fixed finite $c$ with $g=1$.
+\end{theorem}
+\begin{proof}
+A word has score $mn$ precisely when every retained prefix
+has $F_j'=\min(j,m)$. Denote the event of a smaller score
+at resolution $s$ by $E_s$. At $w>0$,
+\begin{equation}\label{lyap}
+          w w'=\sum_{j=1}^{d-1}b_j(mj/d-F_j')
+\end{equation}
+by summation by parts. Put
+$\lambda=\min_{1\le j<d}(\min(j,m)-mj/d)>0$.
+Outside $E_s$ the right side is at most
+$-\lambda\sum_j b_j+C_d s\le-\lambda w/\sqrt d+C_d s$.
+Thus whenever $w>K_d s$ and the word is full, $w'\le-\gamma_d$
+for suitable $K_d,\gamma_d>0$. Always $|w'|\le\sqrt d$ almost
+everywhere. Conversely $w\le s/2$ implies the word is full
+since no interior cut survives.
+
+For $s=cg(q)$ integrate the derivative of $(w-K_d s)_+$.
+Monotonicity of $s$ implies its increments are bounded above
+by the integral of $\mathbf1_{w>K_ds}w'$. For example, on a
+compact time interval approximate $s$ by nondecreasing step
+functions rounded upwards to multiples of $1/N$. Their jumps
+give only downward changes, and dominated convergence gives
+the assertion including equality times. We obtain
+\[
+ \gamma_d B_{K_dc}(Q)
+ \le w(1)/Q+(\sqrt d+\gamma_d)Q^{-1}
+                  \int_1^Q\mathbf1_{E_{cg(q)}}\,\dd q .
+\]
+The mean deficit from $mn$ bounds this event frequency from
+above and is at most $mn B_{c/2}(Q)+mn/Q$.
+The dimension tests now follow from Theorem~\ref{main}.
+
+Apply the same computation with $s=0$ to any attaining
+balanced representative. The fraction of time it spends off
+the exact diagonal vanishes in the requisite limit. Its bounded
+distance from $P$ gives the necessary fixed cutoff. Conversely
+a fixed cutoff permits a single shift in Section~\ref{shift}
+large enough that the shifted word is full whenever $w\le c$.
+This proves attainment in the indicated sense.
+\end{proof}
+
+\begin{example}[A full supremum never attained]\label{nonattain}
+For every $m,n$ there is a template class of both dimensions $mn$
+in which every representative has upper average strictly below
+$mn$. To see this, start a cycle at a diagonal row and raise
+the last $m$ entries at speed one for time $a$. Write $r=\min(m,n)$.
+On the return let the first $n$ share $r$ units of speed equally
+and the last $m$ share the remaining $m-r$ equally.
+The gap drops at speed $r/n-(m-r)/m=r/\max(m,n)$.
+The sole strict prefix increases its derivative from zero to $r$.
+Thus this is a legal cycle of duration $da/r$ returning to the
+diagonal, with maximum gap $a$.
+
+Use amplitudes $a_j=1+\nu_2(j)$ for successive cycles,
+where $\nu_2$ is the exponent of two in an integer. The time
+proportion of cycles of amplitude $k$ tends to $k2^{-k}/2$.
+Indeed their count among the first $N$ cycles is $N2^{-k}+O(1)$,
+and $k\le1+\log_2N$, so the total amplitude is $2N+o(N)$.
+The last incomplete cycle is negligible. Conditional on $k$
+the gap is uniformly distributed from zero to $k$, and $w$
+is a fixed positive multiple of that gap. Consequently each
+finite cutoff has a strictly positive limiting tail frequency,
+but these frequencies tend to zero. Apply Theorem~\ref{density}.
+\end{example}
+
+
+\section{Irregular tolerances}
+
+There is a useful extension of the two dimension formulas.
+It removes the doubling assumption and allows oscillations.
+The size of the tolerance at a jump may differ by an unbounded
+factor from the tolerance on either side.
+
+\begin{theorem}\label{variation}
+Let $g\ge1$ have locally bounded variation, and set
+$V(Q)=g(1)+\operatorname{Var}_{[1,Q]}g$.
+Formula \eqref{big} holds whenever $V(Q)=o(Q)$.
+Formula \eqref{small}, with simultaneous attainment, holds
+whenever $g\to\infty$ and $V(Q)=O(Q)$.
+In particular the respective formulas hold for every
+nondecreasing sublinear $g$ and every nondecreasing unbounded
+$g=O(q)$ in the indicated cases.
+\end{theorem}
+\begin{proof}
+Both the matrix classes and the right sides in the limiting
+formulas are unchanged on replacing $g$ by a uniformly comparable
+positive function. For Borel measurability in template space one
+can impose the entire tail of pointwise non-strict bounds by a
+closed set, intersecting over every real time in the tail. Then
+take countable tests on the constants and starting times.
+
+On a dyadic shell $[H,2H]$ put $v(q)=\operatorname{Var}_{[H,q]}g$.
+The range of $v$ is bounded, $v$ is nondecreasing and
+$|g(q)-g(t)|\le |v(q)-v(t)|$. Partition the shell as follows.
+On the variation axis start at $u=0$. Let $a$ be a value of $g$
+corresponding to a remaining variation value as close as desired
+to the infimum of those remaining values. Use $a$ as the scale
+on the half-open interval of length $a/2$ starting at this
+infimum, then continue with the as yet uncovered values.
+Choose the representative within $1/4$ of the infimum, so it
+belongs to that interval. Empty gaps in the range of $v$ are
+skipped. The intervals are disjoint, have lengths at least $1/2$,
+and all except the last end within $[0,v(2H)]$. Their preimages
+are intervals, possibly singletons, on which $a/2\le g\le 2a$.
+The sum of their scales is at most
+\[
+                   2v(2H)+\sup_{[H,2H]}g\le3V(2H).
+\]
+Endpoint conventions are harmless. Use the original row at every
+cut and singleton. On open pieces all uniform upper comparison
+bounds extend to the closure by continuity.
+
+For the comparison lemma use resolution $ca/2$ and error $2Ka$
+on each piece. Provided $c>16K$, the excess over the target
+integral on any initial part of a shell is at most
+$O_d(KV(2H)+KH/c)$. The previous upper-bound arguments apply.
+For the local replacement use $s=2ca$ on each piece. This gives
+displacement $O_d(2^N c g)$ and shell loss
+$O_d(H/N+2^N c V(2H))$, again valid through any intermediate
+time. These are precisely the estimates used for the fixed
+choices in \eqref{big} and the epoch choices in \eqref{small}.
+\end{proof}
+
+For instance $g(q)=1+q^\beta(1+\sin(q^\theta))$ has
+$V(Q)=O(Q^{\beta+\theta})$ for $\beta,\theta>0$.
+When $\beta+\theta<1$ we can therefore impose big order
+accuracy even though the tolerance drops repeatedly to one.
+
+\smallskip
+\noindent\textit{Checks.} \texttt{Level.lean} proves the strict-cut alternative
+and inward range bound for the clamped row. Finite tests compare
+the collision and clipping constructions and check joins.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps. The full proof requires independent review.
+
+\enlargethispage{1.5\baselineskip}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435. Numbering follows the arXiv text.
+\bibitem{solan} O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707}{Parametric geometry of numbers with general flow}.
+See Theorem 2.31 and Sections 5.1 and 10.2.
+\bibitem{trajectory}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/12-Dimension/Trajectory-Dimension.pdf}{Hausdorff and packing dimension from limiting trajectories of successive minima}.
+Project manuscript 12, 29 December 2026.
+\bibitem{accuracy}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/14-Accuracy/Accuracy.pdf}{The dimension of directions with successive minima prescribed to a given accuracy}.
+Project manuscript 14, 29 December 2026.
+\end{thebibliography}
+\end{document}

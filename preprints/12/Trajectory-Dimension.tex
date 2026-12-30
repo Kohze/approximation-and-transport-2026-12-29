@@ -1,0 +1,917 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\colorlet{ink}{black}
+\colorlet{sea}{black!75}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Hausdorff and packing dimension from limiting trajectories of successive minima}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Om}{\Omega}
+\newcommand{\clu}{\mathcal C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\J}{\mathcal J}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\rate}{\mathcal R}
+
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\title{\vspace{-32pt}Hausdorff and packing dimension\\from limiting trajectories of successive minima\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{29 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/12}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806926}{10.5281/zenodo.25806926}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We evaluate the variational principle of Das, Fishman, Simmons and
+Urbański for the class of directions whose logarithmic successive
+minima agree with a given one up to sublinear error. An endpoint
+optimization reduces to pairwise overlaps of height intervals.
+A single sequence of substitutions attains both dimensional optima.
+The Hausdorff and packing dimensions are respectively the infimum
+and maximum of one explicit functional on the limiting trajectories.
+They stay unchanged if one retains only this set of trajectories,
+or additionally fixes any compatible family of empirical path
+limits. We also obtain periodic approximation without a loss in
+either dimension and an algorithm for approximating the joint set of classical
+exponents and dimension bounds. In fixed dimension the running time
+is polynomial in the reciprocal precision.
+\end{abstract}
+
+\section{A dimension problem with no preferred representative}
+
+Take $d\ge2$ and $y\in\R^{d-1}$ with $1,y_1,\ldots,y_{d-1}$
+linearly independent over $\Q$. Write $u_y=(1,y)/|(1,y)|$.
+Let $L_y(q)$ be the ordered logarithms of the successive minima
+relative to $\Z^d$ of
+\[
+             \{v\in\R^d:|v|\le1,\quad |v\cdot u_y|\le e^{-q}\}.
+\]
+All directions below satisfy this independence condition. Put
+\[
+ E(y)=\{z:\ \|L_z(q)-L_y(q)\|_\infty=o(q)\}.
+\]
+The usual bounded-error correspondence \cite{roy,dfsu} provides a
+piecewise linear representative. The local contraction rate can
+change substantially with the choice of representative. This is
+already apparent at the diagonal, where a tied rise of all entries
+and a fine sequence of single-coordinate rises carry different
+rates. A priori one has to optimize the two dimensions separately
+over an infinite class of functions.
+
+Use an ordinary proper $d$-system $P$ representing $L_y$ to bounded
+error \cite{roy}. Its entries are ordered, nonnegative, of sum $q$,
+with $P_1\to\infty$. One entry rises at unit speed at a time,
+and the moving value cannot jump up at a switch. Write
+\[
+ f(t)=e^{-t}P(e^t),\quad
+ \Delta=\{0\le x_1\le\cdots\le x_d,\ \sum x_i=1\},
+\]
+\[
+ Y_y=\Acc_{t\to\infty}\theta_t f,\qquad
+                      (\theta_t f)(s)=f(t+s).
+\]
+Here and below piecewise linearity is locally finite. Extend $f$
+constantly to the left when necessary. These curves are $1$-Lipschitz
+for $\tv(x,x')=\frac12\sum_i|x_i-x_i'|$, since $f'=e_i-f$ on a
+moving piece. We take local uniform limits, equivalently limits in
+\[
+                   D(g,h)=\sup_s e^{-|s|}\tv(g(s),h(s)).
+\]
+The space $\X$ of all such Lipschitz curves on $\R$ with values in
+$\Delta$ is compact. $Y_y$ is independent of the representative and
+is compact and translation invariant. For $g\in Y_y$ write
+\[
+ B_g(v)=v g(\log v)\quad(v>0),\qquad B_g(0)=0 .
+\]
+This is a limit of $P(Qv)/Q$ on compact intervals, using a bounded
+continuous extension towards zero. Each coordinate is nondecreasing
+and $1$-Lipschitz and the sum is $v$.
+
+For ordered rows $a\le b$ coordinatewise set
+\begin{equation}\label{overlap}
+ \gain(a,b)=\sum_{i=1}^d(d-i)(b_i-a_i)
+                          +\sum_{i<j}(b_i-a_j)_+.
+\end{equation}
+For an integer $n\ge1$ put
+\[
+ \rate^{(n)}(g)=\sum_{k=1}^n
+       \gain(B_g((k-1)/n),B_g(k/n)),\qquad
+             \rate(g)=\lim_{m\to\infty}\rate^{(2^m)}(g).
+\]
+The limit is decreasing. Equivalently, writing $B=B_g$,
+\begin{equation}\label{rate}
+ \rate(g)=\sum_i(d-i)B_i(1)+
+           \sum_{i<j}\int_0^1 {\bf1}_{B_i(v)=B_j(v)}\,\dd B_j(v).
+\end{equation}
+In particular the extra terms are measured in height, and a
+persistent tie at a constant height contributes nothing.
+
+\begin{theorem}[Dimension formula]\label{main}
+Let $Y=Y_y$. For any set $F$ of independent directions in the chart
+satisfying $E(y)\subseteq F\subseteq\{z:Y_z=Y\}$,
+\[
+                 \dimH F=\inf_{g\in Y}\rate(g),\qquad
+                 \dimP F=\max_{g\in Y}\rate(g).
+\]
+One generalized system in the sublinear class attains both optimal
+average contraction rates. No regularity of the set $F$ is required.
+\end{theorem}
+
+For example, one may impose an exact family of empirical limits
+\[
+ C_y=\Acc_{T\to\infty}\frac1T\int_0^T\delta_{\theta_t f}\,\dd t
+\]
+along with $Y_y$. All of $E(y)$ has these same data, by coupling
+equal times. Thus the formula applies to every realizable pair.
+For an arbitrary nonempty Borel collection of such pairs, take
+the suprema of the respective formulas, as proved below. The
+sublinear result and its proof are independent of the graph
+classification in the companion manuscript \cite{graph}.
+
+\section{From the variational principle to ordered rows}\label{dfsu}
+
+We spell out the normalization because interchanging the one-row
+and one-column problems changes the combinatorics. In the notation
+of \cite[Section 4]{dfsu}, take $m=1$, $n=d-1$, matrix $A=y$ a row,
+and $t=(d-1)q/d$. The logarithms $h_A(t)$ for the lattice
+\[
+      \operatorname{diag}(e^t,e^{-t/(d-1)},\ldots,e^{-t/(d-1)})
+                 \begin{pmatrix}1&A\\0&I_{d-1}\end{pmatrix}\Z^d
+\]
+satisfy $L_y(q)=h_A(t)+(q/d){\bf1}+O_y(1)$.
+Indeed multiplying the norm by $e^{q/d}$ gives the maximum of
+$e^q|p+A r|$ and $\|r\|_\infty$ for an integer column $(p,r)$.
+This is comparable, with constants independent of $q\ge0$, to the
+gauge of the body defining $L_y$.
+
+Transform a balanced template by the same time and coordinate
+change. The resulting generalized system has ordered nondecreasing
+coordinates of sum $q$. On an open linear piece a tied block
+$[i,j]$ moves together at speed $1/(j-i+1)$ per entry. Other
+entries are fixed. The new moving value cannot exceed the previous
+terminal value at a switch. Conversely these rules give a template.
+Indeed the prefix sum up to any strict gap has derivative zero or
+one, by the quantized slope condition in \cite[Definition 4.1]{dfsu}.
+The derivatives increase across the strict gaps in index order
+from zero to one by coordinate monotonicity. Convexity at each
+persisting gap prohibits a move from its left to its right.
+These observations give both directions. The positive index in
+\cite[Definition 4.5]{dfsu} is the first index $i$ of the moving
+block. The contraction rate and its time average are therefore
+\begin{equation}\label{delta}
+            \delta(P,q)=d-i,\qquad
+       A(P,Q)=Q^{-1}\int_0^Q \delta(P,q)\,\dd q .
+\end{equation}
+A constant change of time units has no effect on these averages
+at corresponding endpoints.
+
+A template of nonzero constant sum is balanced by a constant shift.
+If needed, translate the transformed coordinates by a common
+constant $c$ and the argument by $dc$ to arrange nonnegativity.
+This changes the functions by bounded amounts. To join
+a positive starting row from the origin raise all
+entries to the smallest target by a tied rise, then successively
+raise the last $d-1,d-2,\ldots,1$ entries as tied groups to their
+first target. This ends at the maximum. Bounded initial changes do not
+affect \eqref{delta} asymptotically.
+
+We use \cite[Theorems 4.2 and 4.3]{dfsu}. For a Borel family of
+templates closed under bounded perturbations within the template
+space, the Hausdorff and packing dimensions of the matrices
+represented to bounded error by some family member are the
+suprema of the lower and upper average contraction rates.
+Properness of the transformed first coordinate excludes exactly
+the rational dependencies. Indeed a dependency bounds the first
+minimum, and conversely bounded first minima on an unbounded
+sequence give a fixed nonzero integer vector orthogonal to the
+direction by finiteness in bounded balls.
+
+\section{An exact optimization between two rows}\label{repair}
+
+\begin{lemma}[Simultaneous overlaps]\label{optimal}
+Suppose two ordered rows $a\le b$ occur at the ends of a generalized
+system segment of positive duration. Among all segments between them
+the maximum of $\int\delta\,\dd q$ is $\gain(a,b)$. A maximizer with
+at most $2d-1$ linear pieces can replace the old segment without
+changing either neighbour. Consecutive segments may be replaced
+simultaneously.
+\end{lemma}
+
+\begin{proof}
+On a segment $P$ one has the identity
+\begin{equation}\label{decomp}
+ \delta=\sum_i(d-i)P_i'
+              +\sum_{i<j}{\bf1}_{P_i=P_j} P_j'
+              \qquad\text{almost everywhere}.
+\end{equation}
+For a moving block $[s,t]$, the coefficient of $P_j'$ for $s\le
+j\le t$ is $d-j+(j-s)=d-s$. At a tie between $i<j$, the moving
+height belongs to $[a_j,b_i]$ if this interval is nonempty.
+Integrating the second terms with respect to the moving heights
+therefore gives at most $(b_i-a_j)_+$.
+
+Consider the union of the nondegenerate height intervals
+$[a_i,b_i]$. Process its connected components from highest to
+lowest. Within a component sweep the height $r$ from its left
+endpoint to its right endpoint, setting each participating
+coordinate equal to
+\begin{equation}\label{clamp}
+                    \min(b_i,\max(a_i,r)).
+\end{equation}
+Other coordinates stay at their current values. Take the row sum
+as parameter. Ordering follows from the endpoint orders, including
+at fixed entries. At each intermediate height the moving indices
+are consecutive and tied. At a break, the departing and arriving
+moving values agree inside a component, and the moving value drops
+between components. The number of pieces is bounded by the number
+of distinct endpoints minus the number of components. Every pair
+of overlapping intervals is swept jointly over the whole overlap,
+so equality holds.
+
+For the joins, the first moving value of \eqref{clamp} is the
+least height in the highest component, and the last moving value
+is the greatest height in the lowest component. Any legal original
+segment must start in the highest component and end in the lowest.
+Indeed it must traverse every component and can never cross an
+uncovered open gap upwards, since motion is continuous within a
+piece and moving values cannot jump upwards. Thus the replacement
+can only lower the first moving value and raise the last one.
+This proves the assertion even at a join of two replacements.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.66cm,font=\small]
+\foreach \i/\a/\b in {1/0/2,2/1/4,3/2/5,4/6/8}{
+ \draw[thick,ink] (\a,\i)--(\b,\i);
+ \fill[ink] (\a,\i) circle(1.7pt) (\b,\i) circle(1.7pt);
+ \node[anchor=east] at (-.35,\i) {$\i$};
+}
+\draw[line width=2.2pt,black!55] (1,1)--(2,1) (1,2)--(2,2) (2,2)--(4,2) (2,3)--(4,3);
+\draw[gray,dotted] (1,.65)--(1,2.4) (2,.65)--(2,3.35) (4,1.65)--(4,3.35);
+\draw[->,sea,thick] (6,4.7)--(8,4.7) node[midway,above] {first};
+\draw[->,sea,thick] (0,4.7)--(5,4.7) node[midway,above] {second};
+\foreach \j in {0,...,8}\node at (\j,.15) {$\j$};
+\node[anchor=west,text width=4.2cm,align=left] at (9,2.55)
+{The two positive overlaps have lengths $1$ and $2$. The base term is $15$ and the optimum is $18$.};
+\end{tikzpicture}
+\caption{Height intervals for $(0,1,2,6)$ to $(2,4,5,8)$.
+The isolated top interval must go first. Thicker segments mark simultaneous motion.}
+\end{figure}
+
+For $a\le c\le b$, subdivision cannot increase $\gain$,
+either by the lemma or by the scalar inequality
+\[
+  0\le (b_i-a_j)_+-(c_i-a_j)_+-(b_i-c_j)_+\le c_j-c_i
+                     \quad(i<j).
+\]
+Also $0\le\gain(a,b)\le(d-1)\sum_i(b_i-a_i)$ by the sweep.
+In particular $\rate$ is upper semicontinuous on the closed
+subspace of $\X$ for which $B_g$ has nondecreasing coordinates.
+
+\begin{lemma}\label{mesh}
+For such $g$, the sums of $\gain$ along \emph{any} partitions of
+$[0,1]$ of mesh tending to zero converge to \eqref{rate}.
+\end{lemma}
+
+\begin{proof}
+The first term telescopes. On a partition interval $[l,r]$ the
+bonus $(B_i(r)-B_j(l))_+$ is the length of the common height
+interval. It dominates the integral of $\mathbf1_{B_i=B_j}\,\dd B_j$
+there by monotonicity and continuity of $B_j$. If the bonus is
+positive, $B_j(v)-B_i(v)\le 2(r-l)$ throughout that interval
+by the Lipschitz bounds. Thus the sum of bonuses for this pair
+is bounded above by the integral of
+$\mathbf1_{B_j-B_i\le 2\,\mathrm{mesh}}\,\dd B_j$.
+Continuity from above gives the result. The same proof allows
+countable partitions accumulating only at zero, by the bound
+on the omitted initial interval.
+\end{proof}
+
+\section{Upper bounds and a single optimal representative}
+
+\paragraph{Upper bounds.}
+Let $P$ now be any proper generalized representative. Write
+$g_Q(s)=P(Qe^s)/(Qe^s)$ where defined and extend constantly to
+the left when needed. If $g_{Q_k}\to g$ and $Q_k\to\infty$, then
+\begin{equation}\label{limupper}
+                    \limsup_k A(P,Q_k)\le\rate(g).
+\end{equation}
+Indeed, for each fixed partition of $[0,1]$ apply Lemma~\ref{optimal}
+on the corresponding pieces of $[0,Q_k]$, divide by $Q_k$ and
+take limits using homogeneity and continuity. Then refine.
+It follows that the lower average is at most $\inf_Y\rate$
+by considering every $g\in Y$. The upper average is at most
+$\max_Y\rate$ by extracting along a sequence giving its limsup.
+
+\paragraph{A geometric grid.}
+For $h>0$ define the continuous functional
+\begin{equation}\label{geometric}
+ R_h(g)=\sum_{k\ge0}\gain\big(B_g(e^{-(k+1)h}),B_g(e^{-kh})\big).
+\end{equation}
+The tail from $k=N$ is at most $(d-1)e^{-Nh}$. Along dyadic
+$h=2^{-j}$ these functionals decrease to $\rate$ by
+Lemma~\ref{mesh}. Fix an ordinary representative $P$ extended to
+the origin as in Section~\ref{dfsu}. Replace every segment on
+$[e^{kh},e^{(k+1)h}]$, $k\ge0$, by Lemma~\ref{optimal}, leaving
+the initial part $[0,1]$ alone. Call the result $P^h$.
+At grid times $Q=e^{kh}$ we have
+\begin{equation}\label{sample}
+                |A(P^h,Q)-R_h(g_Q)|\le(d-1)/Q .
+\end{equation}
+Here $g_Q$ uses the original $P$. The only possible discrepancy
+comes from $[0,1]$. The normalized forms of $P^h$ and $P$ differ
+in $\tv$ by at most $e^h-1$ throughout the replaced segments,
+because every coordinate stays between its endpoint values and
+the sum of endpoint increments is the length of the cell.
+
+Put $l=\inf_Y\rate$ and $u=\max_Y\rate$. For fixed $h$,
+\begin{align}
+ \liminf_{Q\to\infty} A(P^h,Q)&\ge l-(d-1)h,\label{lb}\\
+ \limsup_{Q\to\infty} A(P^h,Q)&\ge u-(d-1)h.\label{ub}
+\end{align}
+For the first inequality every cluster value at grid times has
+the form $R_h(g)\ge\rate(g)\ge l$ by \eqref{sample}. The average
+changes by at most $(d-1)h$ between adjacent grid times.
+For the second, choose $g$ attaining $u$ and times approaching it.
+Round their logarithms down to the grid. Along a subsequence
+the new limit is $\theta_{-s}g$ with $0\le s\le h$.
+Formula \eqref{rate} gives
+\[
+ \rate(\theta_{-s}g)=e^s\left(
+  \sum_i(d-i)B_i(e^{-s})+
+  \sum_{i<j}\int_0^{e^{-s}}{\bf1}_{B_i=B_j}\,\dd B_j\right).
+\]
+The deleted interval contributes at most $(d-1)(1-e^{-s})$
+by Lemma~\ref{mesh}, so the loss is at most $(d-1)h$.
+
+\paragraph{A changing grid.}
+Choose $h_j=2^{-j}$. Take increasing integer logarithmic cut times
+$N_j$ so late that \eqref{lb} holds with an additional loss $1/j$
+for all $Q\ge e^{N_j}$ for $P^{h_j}$. Before choosing $N_{j+1}$
+require a grid time in the current epoch with average at least
+$u-(d-1)h_j-1/j$ for $P^{h_j}$. This is possible by the grid
+argument for \eqref{ub}. On $[e^{N_j},e^{N_{j+1}}]$ use the
+replacements with mesh $h_j$ and before the first epoch use
+$h_1$. Call the result $\widetilde P$. Integer logarithmic cuts
+belong to all these grids.
+
+At a grid time of epoch $j$, the accumulated contraction of
+$\widetilde P$ dominates that of $P^{h_j}$ from the origin to
+that time. Indeed earlier cells are unions of the current finer
+cells and the coarser optimizer can only gain. This observation
+also controls the very first times of an epoch, where a fresh
+asymptotic estimate on a short segment would fail. Interpolating
+between grid times costs at most $(d-1)h_j$. Thus the lower and
+upper averages reach at least $l$ and $u$, respectively.
+The estimate after \eqref{sample} gives
+$\|\widetilde P(q)-P(q)\|_\infty=o(q)$. Properness follows from
+monotonicity and exact agreement at cell endpoints. Hence the
+trajectory set is unchanged, and \eqref{limupper} proves equality
+for both averages.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The family of templates in the sublinear class of $P$ with proper
+first entry in the transformed coordinates is Borel. Both
+conditions are countable tests on rational times by continuity.
+It is closed under bounded perturbations. Apply the variational
+principle to this family and the constructed $\widetilde P$ for
+the lower bounds on $E(y)$.
+
+For the upper bounds take all proper templates with prescribed
+trajectory set $Y$. This is again a Borel condition. One can
+balance by subtracting the constant mean at zero and use a
+constant shift and translation in the parameter depending
+measurably on the starting row. The cluster set of a continuous
+trajectory in a compact metric space is the Hausdorff limit of
+the closures of its integer tails, computed using only rational
+sampling times. Each tail closure is a Borel compact-set-valued
+map, as is seen by testing intersection with open sets.
+The same reasoning applies to empirical limits by Riemann sums.
+Bounded perturbations preserve both data. Apply the variational
+principle and \eqref{limupper}, then use monotonicity of dimensions.
+\end{proof}
+
+\begin{corollary}\label{Borel}
+For a nonempty realizable Borel selection of pairs $(Y,C)$ the
+Hausdorff dimension of its union of directions is
+$\sup_{(Y,C)}\inf_{g\in Y}\rate(g)$ and its packing dimension is
+$\sup_{(Y,C)}\max_{g\in Y}\rate(g)$, taking only realizable pairs.
+\end{corollary}
+
+\begin{proof}
+Use the same upper-bound argument on the full preimage of the
+selection. Each individual pair supplies its own lower bounds.
+The conclusion for this uncountable union uses the variational
+principle for the upper bounds.
+\end{proof}
+
+\section{Periodic approximation with dimension bounds}
+
+The next results use two inputs from \cite{graph}, stated here
+to isolate the dependence. First, for any realizable $(Y,C)$ and
+$\nu$ in the closed convex hull of $C$, there are positive periodic
+systems in logarithmic time whose full shift orbits approach $Y$
+and whose period laws approach $\nu$. Second, the realizable pair
+space is compact and admits effective finite approximations.
+We use Hausdorff distances for closed sets and the Wasserstein
+distance with cost $D$ for path laws. For the statements about
+periodic approximation without path laws, one only needs the
+first input with the assertion about the laws removed.
+
+\begin{lemma}[Stability at fixed mesh]\label{stab}
+Extend \eqref{geometric} to all of $\X$ by the same formula
+\eqref{overlap}, even for rows not comparable at successive times.
+Then
+\[
+ |R_h(g)-R_h(g')|
+ \le L_h\sqrt{D(g,g')},\qquad
+                  L_h=\frac{2d(d-1)}{1-e^{-h/2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+At $v=e^{-kh}$ each coordinate difference of the two $B$'s
+is at most $\min(v,D(g,g'))\le\sqrt{vD(g,g')}$, also bounding
+the differences at $ve^{-h}$. Apply the Lipschitz bound one
+for the positive part in \eqref{overlap} and sum. Absolute
+convergence for arbitrary curves follows by bounding each term
+by $2d(d-1)e^{-kh}$.
+\end{proof}
+
+\begin{theorem}\label{periodic}
+For any realizable $(Y,C)$, $\nu$ in the closed convex hull of
+$C$ and $\epsilon>0$, there is a positive generalized periodic
+system whose normalized orbit is within $\epsilon$ of $Y$, whose
+period law is within $\epsilon$ of $\nu$, and whose lower and
+upper average rates are at least
+\[
+                \inf_Y\rate-\epsilon,\qquad
+                \max_Y\rate-\epsilon,
+\]
+respectively. The same lower bounds hold for the two dimensions
+of its sublinear class.
+\end{theorem}
+
+\begin{proof}
+Choose $h_0>0$ with $e^{h_0}-1$ and $(d-1)h_0$ below
+$\epsilon/4$. Choose a periodic approximant of period $T$ in
+logarithmic time so close that for all $h\in[h_0/2,h_0]$ the
+minima and maxima of $R_h$ on its orbit differ by at most
+$\epsilon/4$ from the corresponding quantities on $Y$. This is
+possible by Lemma~\ref{stab}. Require both original approximation
+errors to be below $\epsilon/4$. By multiplying the period if
+necessary arrange $T\ge h_0$. Set $h=T/\lceil T/h_0\rceil$.
+Start the grid at a phase attaining the maximum of $R_h$ on the
+approximating orbit. Replace every cell of this geometric grid
+by the sweep. The result is periodic since the mesh divides
+the period and the sweep commutes with scaling.
+
+At grid times the past average, integrating from zero with the
+periodic system continued backwards by dilation, is exactly $R_h$
+of the old phase. This follows by summing the cell integrals.
+Between grid times the cost is at most $(d-1)h$. Since
+$R_h\ge\rate$ on $Y$, this gives the two asserted lower bounds.
+The matching-time normalized error at most $e^h-1$ applies also
+to translates and period laws. A finite initial extension yields
+a template on $[0,\infty)$ representing an independent direction
+by \cite{dfsu}. The variational principle gives the last assertion.
+\end{proof}
+
+\paragraph{Why one must allow a tolerance.}
+For a periodic generalized system the value of \eqref{rate} at a
+phase is precisely the average contraction over its entire past
+in the sum parameter, by \eqref{decomp}. Hence its dimension pair
+is the minimum and maximum of this average on the period. Ordinary
+single-entry approximants to the diagonal can have limiting rates
+only $(d-1)/2$ on average in the limit of vanishing normalized
+oscillation, whereas the diagonal itself has rate $d-1$.
+Indeed in the absence of tied moving blocks the bonus vanishes
+and the base term tends uniformly to $(d-1)/2$. The repair in
+Theorem~\ref{periodic} is needed even near this simple trajectory.
+
+\section{An effective compact set of dimension bounds}\label{effective}
+
+Let $\J$ denote the space of realizable pairs. Define
+\begin{equation}\label{budget}
+ \mathcal K=\{(Y,C,a,b):(Y,C)\in\J,\quad
+          0\le a\le\inf_Y\rate,\quad 0\le b\le\max_Y\rate\}.
+\end{equation}
+These are simultaneous lower bounds on the dimensions of the
+class, not approximations requiring the dimensions to be exactly
+$a,b$. The set is compact by upper semicontinuity of $\rate$.
+For the infimum, approximate any fixed point of a limiting $Y$
+by points of the converging sets. For the maximum, extract a
+subsequence of maximizing points. The resulting inequalities are
+in the same direction.
+
+\begin{theorem}\label{effectiveT}
+In the maximum of the pair and coordinate distances, $\mathcal K$
+admits effective finite nets. More explicitly, suppose a finite
+list of approximating pairs is at Hausdorff distance at most
+$\delta$ from $\J$. Over each listed $(Y',C')$ use the rectangle
+with lower corner zero and upper corner
+\[
+                     (\min_{Y'} R_h,\ \max_{Y'} R_h)
+\]
+clipped coordinatewise to $[0,d-1]$. The union over the list
+is at Hausdorff distance at most
+\[
+       \delta+L_h\sqrt{\delta}+e^h-1+(d-1)h
+\]
+from $\mathcal K$, before numerical discretization of the
+rectangles.
+\end{theorem}
+
+\begin{proof}
+In passing between a listed pair and a realizing pair at distance
+$\delta$, the two bounds involving $R_h$ move by at most
+$L_h\sqrt{\delta}$. The actual rectangle in \eqref{budget} is
+contained in the rectangle for $R_h$ at the same realizing pair.
+This gives one direction.
+
+Conversely, choose the original system $P$ of a realizing pair.
+Among the grid phases $\sigma\in[0,h]$ one can choose one so
+that the translates at times $\sigma+kh$ accumulate on a maximizer
+of $R_h$ in $Y$. Indeed take arbitrary times approaching that
+curve and extract convergent residues modulo $h$. Make the sweep
+replacement on this shifted grid. By \eqref{sample} the lower
+average is at least $\min_Y R_h-(d-1)h$ and the upper average is
+at least $\max_Y R_h$. The new system is proper. Equal-time
+coupling as before places both of its data within $e^h-1$ of the
+old data. Its sublinear class has at least these dimensions, as
+does its new pair class, which proves the other direction.
+
+Choose $h$ small and then $\delta$ small. The nets from \cite{graph}
+use finitely specified sample curves. The geometric series bound
+in Lemma~\ref{stab} makes $R_h$ effectively evaluable there.
+Approximate the two endpoints and discretize the rectangles
+with any further desired error.
+\end{proof}
+
+For example, one can retain from $Y$ just the minima and maxima
+of the first $i$ coordinate sums at time zero. By
+\cite[Proposition 3.1]{best} these are the reciprocals of one
+plus the ordinary and uniform exponents in reverse index order.
+This projection is Lipschitz. Thus one obtains effective finite
+approximations to the corresponding joint exponents and dimension
+bounds. At a fixed tuple, the two separate upper endpoints of
+the projected set give the respective dimensions of the entire
+exponent class by Corollary~\ref{Borel}. This statement does not
+give an algorithm for evaluating an exact fibre by taking a
+finite vertical slice through a net.
+
+\section{Polynomial approximation for classical exponents}\label{fast}
+
+The trajectory space is expensive to approximate. For the classical
+tuple one can eliminate both its long windows and the enumeration of
+all invariant sets. Let $x(Y)$ be the vector of the minima and maxima
+over $g\in Y$ of $S_i(g(0))=\sum_{j\le i}g_j(0)$ for $1\le i<d$.
+Write
+\[
+           K_d=\{(x(Y),a,b):(Y,C,a,b)\in\mathcal K\}.
+\]
+The two bounds refer to the same trajectory class. The following
+algorithm also works for any coordinate projection of $K_d$.
+
+\begin{theorem}\label{poly}
+For fixed $d$, distance in the maximum norm to $K_d$ at a rational
+point is computable to additive error $\epsilon$ in polynomial time
+in $1/\epsilon$ and the binary input length. The same holds for
+the two separate dimension hypographs of the complete exponent
+fibres, treating the other dimension bound as unobserved.
+\end{theorem}
+
+\paragraph{Finite input from the trajectory graph.}
+We recall precisely what is needed from Sections 3--4 of \cite{graph}.
+For a rational ratio $B>1$ and integer $H$ its base graph has at
+most $d\binom{H+d-1}{d-1}$ vertices. A vertex $u$ records a sorted
+list of deficits in $\{0,\ldots,H\}$ containing zero, and an
+arrival marker. It carries a row $v_u\in\Delta$ obtained by
+normalizing the weights $B^{-j}$ of its deficits $j$. Their sum
+is denoted by $Z_u\in[1,d]$. A path from $u$ to $w$ with $A$
+advances has duration
+\[
+                    \log R,\qquad R=B^A Z_w/Z_u.
+\]
+Every edge has duration in $(0,\log B]$. Some edges are marked
+as bottom departures. Every proper ordinary system gives an infinite
+walk with infinitely many such edges. Conversely each closed walk
+with such an edge lifts periodically. In both directions each
+vertex row and the normalized system at the corresponding
+\emph{symbolic} time differ in $\tv$ by at most
+$3(\log B+(d-1)B^{-H})$ on the tail, using a common shift of
+the time origin. For a periodic lift this holds throughout.
+In particular the symbolic division times need not be physical
+switch times.
+
+\paragraph{A second graph.}
+Take $h=1/m\le1/4$, $B=1+h^2$, and the least positive $H$ with
+$(d-1)B^{-H}\le h^2$. Make a transition from $u$ to $w$ for every
+attainable pair of advance count and bottom-edge flag (whether
+the path contains such an edge) subject to
+\begin{equation}\label{length}
+                 1+h\le R\le(1+h)B\le 1+2h.
+\end{equation}
+Include both flags when both are possible. Such paths are found by
+ordinary finite reachability from each vertex, keeping the flag
+and the advance count. One may stop counting once
+$B^A>d(1+2h)$, since advances never decrease along a path. Thus
+only $O_d(h^{-2})$ counts are needed. Any infinite walk can be
+split into such transitions by stopping on first reaching $1+h$.
+
+Add to each vertex a number $z\in[0,d-1]\cap h^2\Z$. For each
+transition attach the deterministic update
+\begin{equation}\label{update}
+          z'=\operatorname{round}_{h^2}
+                   \frac{z+\gain(v_u,Rv_w)}{R}
+\end{equation}
+with any fixed rule at ties. Before normalization the symbolic
+rows along a walk are coordinatewise nondecreasing. Hence
+$v_u\le Rv_w$, so the argument of rounding lies in $[0,d-1]$.
+For each nonempty closed walk of this enlarged graph using a
+positive flag, take the indicated extrema of prefix sums at
+its vertices, together with the whole rectangle of dimension
+bounds from zero up to the minimum and maximum of $z$, respectively.
+Let $K(h)$ be the union of these data.
+
+\begin{lemma}\label{distance}
+The Hausdorff distance between $K(h)$ and $K_d$ is at most
+$40d^2h$.
+\end{lemma}
+
+\begin{proof}
+Consider first $(x(Y),a,b)\in K_d$. Use the optimal generalized
+representative of Theorem~\ref{main} for one direction with these
+data. Project its original ordinary representative to the graph
+and split the walk as in \eqref{length}. Start $z$ anywhere on its
+grid. At late symbolic times the generalized representative
+is within $7h^2$ of the vertex, since its additional normalized
+error tends to zero. Write $Q,Q'=RQ$ for two consecutive sum
+parameters and $s=A(P,Q)$, $s'=A(P,Q')$ for the generalized
+representative. By Lemma~\ref{optimal},
+\[
+         Rs'\le s+\gain(P(Q)/Q,P(Q')/Q).
+\]
+Replacing the endpoints of $\gain$ by the symbolic endpoints costs
+at most $24d(d-1)h^2$. Indeed each individual entry changes by
+at most $12h^2$ since $R\le3/2$, and \eqref{overlap} is
+$2d(d-1)$-Lipschitz in the maximum norm of its two arguments.
+Including rounding gives
+\begin{equation}\label{contract}
+            R(s'-z')\le s-z+30d^2h^2 .
+\end{equation}
+It follows that $\limsup(s-z)\le30d^2h$ by contraction of the
+positive part with factor at most $1/(1+h)$. Between consecutive
+samples the average changes by at most $2(d-1)h$ and the normalized
+row by at most $2h$ in $\tv$. Hence the recurrent vertices give
+the prefix extrema within $2h+7h^2$, and the two upper corners
+of their rectangle are at least the requested bounds minus
+$30d^2h+2(d-1)h$. Join all recurrent vertices and a recurrent
+flagged edge inside the recurrent graph by a closed walk.
+Clipping the requested bounds to its rectangle proves this direction.
+
+Conversely expand a closed walk of the enlarged graph into its
+witness paths and take the periodic lift. At the symbolic times
+replace each intervening segment of the lift by
+Lemma~\ref{optimal}, with the periodic pattern repeated by
+dilation. The vertices at the sample times are unchanged, and
+$Rs'=s+\gain(P(Q)/Q,P(Q')/Q)$ now holds exactly for the repaired
+periodic system continued backwards by dilation. In this direction
+\eqref{contract} holds with absolute values on both differences.
+Thus $|s-z|\le30d^2h$ round the entire period, by taking a maximum
+or iterating backwards. Between samples the preceding bounds
+still apply. Consequently the repaired sublinear class has the
+indicated extrema up to $2h+6h^2$ and has both dimensions at least
+the claimed corners minus $30d^2h+2(d-1)h$. It gives an actual
+pair by the variational correspondence. This proves the reverse
+distance bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{poly}]
+Take $m\ge 80d^2/\epsilon$ of order $1+1/\epsilon$. The graph
+size and the bit sizes of all weights and updates are polynomial
+in $m$ for fixed $d$. To test a box of radius $t$ around a query,
+delete vertices violating the lower side of any minimum or upper
+side of any maximum. For each requested dimension coordinate,
+intersect its query interval with $[0,d-1]$ and reject if empty.
+For the Hausdorff bound also delete vertices with $z$ below the
+lower endpoint of that intersection. Test each remaining strongly
+connected component for an internal flagged edge, the necessary
+opposite contacts for all requested extrema and a vertex with $z$
+at least the lower endpoint for the packing bound if requested.
+These are exactly the conditions for a closed walk meeting the
+query by joining the witnesses. Bisection to within $\epsilon/2$
+and Lemma~\ref{distance} give the result. For a fixed exponent
+tuple the separate suprema over its compact pair fibre are attained
+by upper semicontinuity. Corollary~\ref{Borel} identifies the
+projections dropping one bound with the asserted hypographs.
+\end{proof}
+
+This is an approximation to a closed set in exponent and dimension
+coordinates together. It supplies no modulus of continuity for the
+dimension function on exact exponent fibres.
+
+\section{Fixed exponents with a continuum of dimensions}\label{examples}
+
+Here is an explicit application independent of the graph paper.
+Fix $r>1$ and $1\le c_-\le c_+<\infty$. From a diagonal row of
+height $a$ choose one symbol $c\in\{c_-,c_+\}$ and perform three
+moves.
+\begin{enumerate}
+\item Keep all entries together up to height $ca$.
+\item Raise the last entry to $cra$.
+\item Raise the first $d-1$ entries together to $cra$.
+\end{enumerate}
+Omit the first move if $c=1$. The sum parameter is multiplied by
+$cr$ and the moves have rates $d-1,0,d-1$, respectively. Let
+$Y$ consist of all translates of all two-sided concatenations of
+these normalized blocks. Write
+\[
+ t(c)=1-\frac{r-1}{d(cr-1)},\qquad \kappa=\frac d{d-1+r}.
+\]
+
+\begin{theorem}\label{two}
+For every nonempty compact connected family $C$ of invariant
+probability laws supported on $Y$, there are directions with
+data exactly $(Y,C)$. Their set has dimensions
+\[
+ \boxed{\quad\dimH=(d-1)\kappa t(c_-),\qquad
+                   \dimP=(d-1)t(c_+).\quad}
+\]
+Every such direction has the same full tuple of reciprocal
+exponents
+\[
+        a_i=\frac{i}{d-1+r},\qquad p_i=\frac{i}{d},
+                         \qquad 1\le i<d .
+\]
+\end{theorem}
+
+\begin{proof}
+The normalized blocks form a suspension over the full shift on
+the given symbols, with durations $\log(cr)>0$ and common endpoints.
+For completeness, a periodic word can approximate a given invariant
+law in weak distance while containing every word up to any fixed
+length. Indeed the law is the average, with respect to itself, of
+its orbit segments of length $T$. Approximate that integral by
+an equally weighted finite list of such segments. Complete their
+end symbols and concatenate. For any fixed window the fraction
+spoiled by joins tends to zero as $T\to\infty$, since the symbol
+durations are bounded. Insert the finite list of required words,
+repeating the averaging portion until that extra fraction is
+arbitrarily small. This argument uses only the existence of word
+representations of the finitely many paths.
+
+Choose a sequence in $C$ with cluster set $C$ and successive
+distances tending to zero by touring finite nets along vanishing
+chains. Approximate each term by such a word, with errors tending
+to zero and required word length tending to infinity. Concatenate
+long runs of these periods. If $T_n$ are their periods, take the
+total time through run $n$ at least $n^2$ times the sum of the
+previous total, $1$ and $T_{n+1}$, with at least $n^2$ periods
+in run $n$. The laws at run endpoints approach the chosen terms.
+Between endpoints the law is within $o(1)$ of a mixture of two
+successive terms. Indeed the incomplete period costs at most
+$T_n$ in unnormalized error and each run costs at most $2$ more
+by integration of $e^{-s}$ from its two boundaries. Thus the
+empirical cluster set is exactly $C$. Every finite word recurs
+arbitrarily late and all joins are allowed, giving the trajectory
+set $Y$. The generalized system is proper and gives a direction
+by \cite{dfsu}. Directly along each block, all the indicated prefix
+shares attain their minima at the end of the second move and
+their maxima on the diagonal.
+
+To compute \eqref{rate}, divide by $d-1$ and let $z$ be the
+resulting past average at a block start. Its value just before
+the last entry rises, just after that rise, and at the next
+block start is respectively
+\[
+       w=1-\frac{1-z}{c},\qquad \kappa w,\qquad
+       z'=1-\frac{1-z}{cr}-\frac{r-1}{dr}.
+\]
+This follows either by integration in the sum parameter or by
+\eqref{decomp}. The map $z\mapsto z'$ is increasing, contracting
+by at most $1/r$, and nondecreasing in $c$ on $[0,1]$.
+Its fixed point at constant $c$ is
+$1-c(r-1)/(d(cr-1))$. Iterating from the remote past shows that
+the extreme values of $w$ are the two fixed-word values $t(c_-)$
+and $t(c_+)$. The average increases throughout the last and
+following first moves and decreases through the second.
+Theorem~\ref{main} gives the result.
+\end{proof}
+
+\begin{example}
+Let $d=4$, $r=5$ and use the alphabet $\{1,3\}$. The dimensions
+are $9/8$ and $39/14$. They hold both for a single prescribed
+period law and for the entire segment joining the two constant-word
+laws as empirical cluster set. In either case all finite words
+must recur. In contrast, using only the symbol $3$ gives Hausdorff
+dimension $39/28$ with the same exponents. The infrequent visits
+to long strings of $1$ can decrease the dimension even when
+their limiting frequency is zero.
+\end{example}
+
+\begin{corollary}
+For the full class defined only by the exponent tuple in
+Theorem~\ref{two}, the dimensions are $(d-1)\kappa$ and $d-1$.
+Both are already attained in the subclass whose unique empirical
+path law is the point mass at the constant diagonal curve.
+\end{corollary}
+
+\begin{proof}
+At a phase with the minimum share for $i=d-1$, the last coordinate
+is $r/(d-1+r)$ and the first $d-1$ coordinates sum to
+$(d-1)/(d-1+r)$. In \eqref{rate} each bonus is at most $B_i(1)$.
+Thus
+\[
+ \rate(g)\le 2\sum_{i<d}(d-i)B_i(1)
+      \le d\sum_{i<d} B_i(1)=(d-1)\kappa ,
+\]
+using opposite ordering. Apply Corollary~\ref{Borel} for the upper
+bound. The packing bound is ambient.
+
+For the lower bounds use single successive symbols $c_n\to\infty$
+in the same three-move construction. The last two moves together
+have fixed logarithmic duration $\log r$, and the first move
+has duration tending to infinity. All but a vanishing fraction
+of times therefore have any fixed window entirely diagonal.
+The trajectory set consists exactly of the diagonal curve and
+all translates of one isolated excursion, with diagonal motion
+extended indefinitely on both sides. Indeed the gaps between
+excursions tend to infinity. On the isolated excursion the
+previous normalized average $w$ is one, giving minimum $\kappa$
+and maximum one after division by $d-1$. The stated exponents
+hold as before. Apply Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The Lean module \texttt{Overlap.lean} checks the scalar subdivision
+and perturbation bounds, the overlap identity and its elementary
+cap. A separate integer dynamic program tests the endpoint optimum
+and both joining inequalities for small rows. The continuous
+optimization, application of the variational principle and
+trajectory claims are written proofs. Priority and the arguments require independent assessment.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu} T. Das, L. Fishman, D. Simmons and M. Urbański.
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}. Numbering follows the
+arXiv version, Section 4.
+\bibitem{roy} D. Roy.
+\href{https://annals.math.princeton.edu/2015/182-2/p09}{On Schmidt
+and Summerer parametric geometry of numbers}. Ann. of Math.
+182 (2015), 739--786.
+\bibitem{best} D. Roy.
+\href{https://arxiv.org/abs/1410.1007}{Spectrum of the exponents
+of best rational approximation}. Math. Z. (2016).
+\bibitem{graph} \emph{Recurrence and logarithmic frequencies of
+successive minima}. Companion preprint, 29 December 2026.
+See the graph characterization, periodic approximation and finite
+net construction.
+\end{thebibliography}
+\end{document}

@@ -1,16 +1,16 @@
 # Approximation and transport
 
-## Ten revised preprints on Diophantine approximation
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
 
-[Read the papers and download the sources](preprints/README.md) · [Release v1.52.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.52.0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Correspondence](mailto:robin@vaionex.com) · [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 
-The new versions of papers 34, 53–56, 58–60, 65 and 67 are available on GitHub. The separate DOI index below covers the earlier Zenodo deposits.
+This collection contains 46 preprints and one supplement. The ten newly included papers concern escape of mass, dimensions of badly approximable systems and the Lagrange spectrum. The remaining papers have existing Zenodo identifiers. The supplement to paper 63 shares its DOI.
 
-## Zenodo records and citations
+Each paper describes the authors’ use of OpenAI Codex. The computational checks and Lean modules cover selected steps. The results await independent mathematical review.
 
-[DOI index](DOIS.md) · [BibTeX](citations.bib) · [PDF manifest and checksums](manuscripts.csv) · [Download the collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.51.0/Approximation-and-Transport.zip)
+[Read the papers and download the sources](preprints/README.md) · [Download the complete collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.52.1/Approximation-and-Transport.zip) · [DOI index](DOIS.md) · [BibTeX](citations.bib)
 
-The index links 40 works by Robin Gounder and Samuel Schmidt. The listed PDFs are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supplement to paper 63 shares the main paper’s DOI. See each manuscript for its AI disclosure and verification scope.
+## Release history
 
 ## Draft 67 · Revision 2 · An entropy formula for the dimension cost of congruence restrictions
 

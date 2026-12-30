@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\colorlet{ink}{black}
+\colorlet{sea}{black!75}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Standard dimension of trajectory sets and a conjecture of Solan}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HHN}{\mathsf H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Flag}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\Fup}{\overline F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\orb}{Y_{\Lambda,\Fam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+
+
+\title{\vspace{-32pt}Standard dimension of trajectory sets\\and a conjecture of Solan\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/24}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806871}{10.5281/zenodo.25806871}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We give a counterexample to Conjecture 3.2 of Solan's
+\emph{Parametric Geometry of Numbers with General Flow}
+(arXiv:2106.01707v2). For the weights $(-2,-1,3)$ the proposed
+standard Hausdorff dimension is $7/4$ and the actual value
+is one, for every base lattice. The contradiction uses only
+a single ray and a shortest-vector obstruction. In higher
+dimension the discrepancy is unbounded. For products of
+one- and two-dimensional blocks we give exact formulas and
+exhibit a fixed flow with a continuum of standard dimensions
+at the same expansion dimension. The examples have permanent
+rational flags. They leave open what happens under additional
+irreducibility assumptions.
+\end{abstract}
+
+\section{The conjecture and the example}
+Use the numbering of \cite{solan}. For increasing weights
+$\eta_1<\cdots<\eta_n$ of sum zero let
+\[
+  g_t=\diag(e^{\eta_1t},\ldots,e^{\eta_nt}),\qquad
+  H=\{h:g_{-t}hg_t\to I\}.
+\]
+Thus $H$ is the lower unitriangular group. The standard
+metric $d_H$ is the restriction of a right-invariant
+Riemannian metric on $\mathrm{SL}_n(\R)$. Its Hausdorff
+dimension in a coordinate chart is the ordinary one, by
+local bi-Lipschitz equivalence. There is also an expansion
+semi-metric $d_\varphi$ associated with conjugation by $g_t$.
+
+For a unimodular lattice $\Lambda$ and an equivalence-closed
+family $\Fam$ of $g$-templates write
+\[
+       \orb=\{h\in H:f_{h\Lambda}\in\Fam\},\qquad
+       w(\Fam)=\sup_{f\in\Fam}\Delta_0(f),
+\]
+where $f_{h\Lambda}$ is a matching template on the positive
+half-line and $\Delta_0$ is its lower average score.
+Solan's Theorem 2.31 gives $\dimH(\orb;d_\varphi)=w(\Fam)$.
+We recall just the required conventions below.
+
+List the $N=\binom n2$ positive differences of the weights
+in nondecreasing order with repetitions as
+$\zeta_1,\ldots,\zeta_N$. Define $\Fup$ by linear interpolation
+of the points
+\[
+           \Big(\sum_{i=1}^k\zeta_i,k\Big),\qquad 0\le k\le N .
+\]
+Theorem 4.7 of \cite{solan} gives an upper bound for
+standard dimension. Conjecture 3.2 asks for equality
+\begin{equation}\label{sol}
+                     \dimH(\orb;d_H)=\Fup(w(\Fam)).
+\end{equation}
+We use the conjecture as stated for arbitrary equivalence-closed
+families. The counterexample does not challenge the expansion
+dimension theorem or the comparison inequality.
+
+\begin{theorem}\label{counter}
+Take $n=3$, $\eta=(-2,-1,3)$, and all templates with
+prefix heights at bounded distance from
+\begin{equation}\label{ray}
+                (F_0,F_1,F_2,F_3)=(0,-2t,-t,0).
+\end{equation}
+This family is a single equivalence class. For every
+unimodular lattice,
+\[
+                 \dimH(\orb;d_H)=1,\qquad
+                    w(\Fam)=4,\qquad \Fup(4)=7/4 .
+\]
+\end{theorem}
+
+\subsection{An elementary upper bound suffices for the contradiction}
+The height at rank $j$ of a lattice is the ordinate at $j$
+of the lower convex hull of
+\[
+          (\rk\Gamma,\log\covol\Gamma),
+             \qquad \Gamma\text{ a sublattice}.
+\]
+Denote it by $\HHN_j$. These are the Harder--Narasimhan
+heights of \cite[Sections 2.3--2.4]{solan}. If a template
+matches the orbit, its prefix heights differ from the
+corresponding $\HHN_j(g_th\Lambda)$ by a bounded amount,
+by Definition 2.23 and Theorem 2.28 there. Thus for the
+family of Theorem~\ref{counter},
+\[
+      h\in\orb\quad\Longleftrightarrow\quad
+      \HHN_j(g_th\Lambda)=F_j(t)+O(1)\quad(1\le j<3).
+\]
+Bounded errors are allowed to depend on $h$.
+
+For such an $h$ the rank-one vertex is strict for all large
+$t$ since $\HHN_2-2\HHN_1=3t+O(1)$. Consequently some
+$0\ne v_t\in\Lambda$ satisfies
+$\norm{g_thv_t}\le C e^{-2t}$ for a fixed $C$. Write
+\[
+     h=\begin{pmatrix}1&0&0\\x&1&0\\y&z&1\end{pmatrix}.
+\]
+The three absolute coordinates of $hv_t$ are bounded by
+$C, C e^{-t}, C e^{-5t}$. The vectors $v_t$ lie in a bounded
+part of the fixed lattice. Along a sequence tending to infinity
+one of them, say $v=(p,q,r)$, recurs. We obtain
+\[
+              p\ne0,\qquad x=-q/p,\qquad y=-(zq+r)/p .
+\]
+This places $h$ in a countable union of lines. In particular
+the standard Hausdorff dimension is at most one.
+
+Here are the template conventions needed for the other
+side of \eqref{sol}. At a strict rank $j$ of the convex
+prefix heights $G_0,\ldots,G_n$, that is, where
+$G_{j-1}-2G_j+G_{j+1}>0$, a multiset $E_j$ of $j$ weights
+specifies the slope $G_j'=\sum_{\eta\in E_j}\eta$ at regular
+times. These sets are nested at each time. Along any interval
+of strictness the multisets can only increase in the order
+of their sorted entries. In particular each such prefix
+is convex there. Use $E_0=\varnothing$ and $E_n$ the full
+set. Between successive strict ranks $i<j$ (including
+$0,n$), write $E_j\setminus E_i$ in decreasing order.
+Concatenating gives a word $v_1,\ldots,v_n$. Solan's
+Definition 2.30 is equivalently
+\begin{equation}\label{score}
+ \delta=\sum_{i<j}(v_i-v_j)_+,\qquad
+ \Delta_0=\liminf_{T\to\infty}\frac1T\int_0^T\delta(t)\,\dd t .
+\end{equation}
+Indeed this counts every positive difference from earlier
+blocks and all positive differences within each block.
+Exceptional times of direction changes do not affect the integral.
+
+In \eqref{ray} the only strict internal rank for $t>0$
+is one, with $E_1=\{-2\}$. This is a template, with constant
+direction data and word $(-2,3,-1)$. Its score is $4$.
+The family is closed under equivalence since equivalent
+templates have bounded height differences. With positive
+differences $1,4,5$, the comparison function goes through
+$(1,1)$ and $(5,2)$. Hence the right side of \eqref{sol}
+is at least $1+(4-1)/4=7/4$. This proves the contradiction
+already.
+
+In fact every template in this family has strict first
+rank eventually. Its first prefix is convex there and
+differs boundedly from $-2t$. All available slopes are
+at least $-2$, so the slope must stay $-2$. The remaining
+two letters contribute at most four, proving $w(\Fam)=4$.
+Rank two has bounded gap. These facts also give equivalence
+to the displayed ray in Definition 2.21 of \cite{solan}:
+the first directions agree on the tail, and one may choose
+the comparison constant larger than all second gaps and
+all gaps on the excluded initial interval. Thus even a
+single equivalence class suffices. The exact lower bound
+for standard dimension follows below.
+
+\section{Independent pairs and exact dimensions}
+Keep any strictly increasing weights. Partition their
+indices, in order, into singletons and consecutive pairs.
+For each pair $B=(i,i+1)$ write
+\[
+           \rho_B=\eta_{i+1}-\eta_i,\qquad
+           \mu_B=(\eta_i+\eta_{i+1})/2.
+\]
+Choose $1/2\le u_B\le1$. Partition the time axis into
+consecutive intervals of lengths $j=1,2,\ldots$.
+In the interval of length $j$ use elapsed time $s$ and set
+\[
+    \ell=2(1-u_B)j,\qquad
+    V_B(t)=-\frac{\rho_B}{2}
+                    \max(0,\min(s,\ell-s)).
+\]
+Write down the following ordered row $P(t)$, in block order:
+\[
+  \eta_i t\quad\text{for a singleton }i,\qquad
+    (\mu_Bt+V_B(t),\mu_Bt-V_B(t))\quad\text{for a pair}.
+\]
+It is ordered since each entry stays between the two
+extreme lines of its block. Let $\Fam(P)$ consist of
+templates whose prefix heights differ boundedly from
+$F_j(t)=\sum_{i\le j}P_i(t)$.
+
+\begin{theorem}\label{product}
+For every unimodular $\Lambda$, with $\Fam=\Fam(P)$,
+\[
+   \dimH(\orb;d_H)=\dimP(\orb;d_H)=\sum_B u_B,\qquad
+         w(\Fam)=\dimH(\orb;d_\varphi)=\sum_B\rho_B u_B ,
+\]
+where the sums range over the pairs. The family is a single
+equivalence class.
+\end{theorem}
+
+For Theorem~\ref{counter} use the singleton $1$ and the
+pair $(2,3)$ with $u_B=1$.
+
+\subsection{The template and its score}
+Every boundary between blocks is strict for $t>0$. Use the
+initial segment of the weights at each such rank. Inside a
+pair the lower index receives the smaller weight on the
+descending half of $V_B$, then the larger on the ascending
+half. The switch is increasing, and the return to a tie
+permits a reset. This verifies the template conditions.
+There are no positive differences across blocks. A pair
+contributes zero on its first half-excursion, and $\rho_B$
+on the return and the tie. Each interval of length $j$
+therefore contributes $\rho_B u_B j$ for this pair.
+Unfinished intervals have vanishing relative length.
+
+For any other template with these heights to bounded error,
+each boundary prefix has eventually the least possible
+slope, as in the rank-one argument. Its direction is forced.
+The only remaining possible directions at a strict cut
+inside a pair have slopes differing by $\rho_B$.
+After subtracting the affine reference from the preceding
+blocks and the mean of the pair, the prefix differs boundedly
+from $V_B$. Its gap differs boundedly from $-2V_B$.
+Throughout a descending half-excursion outside fixed
+neighbourhoods of its endpoints, the cut is strict and
+the smaller slope is forced. Indeed, if the error is bounded
+by $C$, a larger slope persisting forward for longer than
+$2C/\rho_B$ contradicts the height bound. It persists by
+convexity as long as the gap stays positive. Use the same
+argument backwards on an ascending half. The total
+exceptional time through the first $J$ intervals is $O(J)$.
+During a reference tie the contribution is at most $\rho_B$.
+This proves the upper bound for $w(\Fam)$.
+
+For clarity, bounded height differences here also give
+equivalence of directions. On an interval of constant
+direction and sufficiently large gap for either template,
+the other cut is strict. The other prefix is convex there.
+Any smaller slope at an interior time persists backwards
+and any larger slope persists forwards, contrary to bounded
+height differences once both margins exceed $2C/\rho_B$.
+Thus the slopes and directions agree on the trimmed interval.
+Boundary ranks already agree on the tail. Enlarging the
+comparison constant handles the initial portion and both
+directions of comparison. This proves the equivalence claim.
+The assertion about $d_\varphi$ now follows from
+\cite[Theorem 2.31]{solan}.
+
+\subsection{A two-dimensional calculation}
+Fix a pair and omit its subscript. For a full lattice $L$
+in $\R^2$ put
+\[
+  D_t=\diag(e^{-\rho t/2},e^{\rho t/2}),\qquad
+  U_z=\begin{pmatrix}1&0\\z&1\end{pmatrix},\qquad
+  Z(L)=\{z:\log\lambda_1(D_tU_zL)=V(t)+O(1)\},
+\]
+where $\lambda_1$ is the Euclidean first minimum. We claim
+\begin{equation}\label{pair}
+                   \dimH Z(L)=\dimP Z(L)=u .
+\end{equation}
+First take $L=\Z^2$. Swap coordinates and use the time
+variable $\rho t/2$ in the one-by-one variational principle
+\cite[Theorems 4.2 and 4.3]{dfsu}. Using a cube in place
+of a Euclidean ball changes logarithms by $O(1)$. The
+second logarithmic minimum is the negative of the first
+up to a bounded error by Minkowski's second theorem.
+The family of templates within bounded distance of
+$(V,-V)$ in the original time variable is Borel and closed
+under bounded perturbations. Its reference template has
+normalized score zero on the descent and one on the return
+and the tied part. Its average tends to $u$. The same
+bounded-error convexity argument as above bounds the upper
+average of every member by $u$. This proves \eqref{pair}
+for $\Z^2$.
+
+Write $L=A\Z^2$ with $A=\left(\begin{smallmatrix}a&b\\c&d
+\end{smallmatrix}\right)$. Outside a possible pole,
+\[
+        U_z A=T_z U_{(az+c)/(bz+d)}
+\]
+for an invertible upper triangular matrix $T_z$, by matching
+the bottom row. Both $D_tT_zD_t^{-1}$ and its inverse are
+bounded for $t\ge0$ at fixed $z$. The fractional linear
+change of parameter is locally bi-Lipschitz and its image
+misses at most one real value. Removing a single point
+cannot reduce either of the positive dimensions in
+\eqref{pair}, proving the claim.
+
+\subsection{Rational flags and the ordinary dimension}
+Write $W_j$ for the span of the first $j$ coordinate vectors
+and $\alpha_j=\sum_{i\le j}\eta_i$. Each boundary rank $j$
+between blocks is a strict vertex for large $t$, with height
+$\alpha_jt+O(1)$. For $h\in\orb$ a rank-$j$ sublattice
+therefore gives a nonzero exterior vector
+$w_t\in\bigwedge^j(h\Lambda)$ with
+\[
+           \norm{(\textstyle\bigwedge^j g_t)w_t}
+                                        \ll e^{\alpha_j t}.
+\]
+All exponents on this exterior power are at least $\alpha_j$,
+and only the first $j$ coordinate indices give equality.
+Thus $w_t$ stays bounded, and all components except this
+one tend to zero. Discreteness gives a recurring vector on
+the first exterior line. Hence $W_j$ is rational for
+$h\Lambda$, meaning it is spanned by lattice vectors.
+
+The possible pullback flags $(h^{-1}W_j)_j$ are countable,
+since their spaces are rational for $\Lambda$. At least one
+such flag exists with an $h\in H$. To see this, approximate
+the coordinate basis by vectors rational in a basis of
+$\Lambda$. The matrix of these vectors as columns admits
+ordinary elimination without pivoting by a lower unitriangular
+matrix $h_0$, since it is close to the identity. Its initial
+spans are carried to the coordinate spaces. For any one
+admissible flag fix such a representative $h_0$. All
+matrices carrying the same flag to the coordinate flag are
+\[
+     h=U h_0,\qquad
+     U=\diag(\ldots,1,\ldots,U_{z_B},\ldots),
+\]
+in the given block order. Indeed a lower unitriangular
+matrix preserving the boundary spaces is block diagonal.
+
+Use a lattice basis of $h_0\Lambda$ adapted to the flag of
+the $W_j$. This exists by extending bases of the successive
+primitive sublattices. Its matrix $M$ is block upper
+triangular. Write $M=TA$ with $A$ its block diagonal part.
+Then $UTU^{-1}$ is block upper triangular with identity
+diagonal blocks, and
+\[
+ g_tUM=(g_tUTU^{-1}g_t^{-1})\,g_tUA .
+\]
+The first factor and its inverse are uniformly bounded in
+$t\ge0$ for fixed $U$, since off-diagonal blocks contract
+under conjugation. Thus the logarithmic minima of the
+lattice in question differ boundedly from those of the
+orthogonal direct sum given by $g_tUA$.
+
+We recall two elementary comparisons. For a lattice with
+successive logarithmic minima $s_i$, one has
+\[
+                  \HHN_j=\sum_{i=1}^j s_i+O_n(1).
+\]
+Indeed independent vectors realizing the first $j$ minima
+give the upper bound. Minkowski's second theorem on each
+rank-$j$ sublattice gives the lower bound for its log
+covolume. Passing to the lower convex hull preserves this
+lower bound since the partial sums of the $s_i$ are
+convex in the index. Also, the minima of an orthogonal
+direct sum are the sorted union of the separate minima:
+projection bounds the dimension of the span of vectors
+in a ball by the sum of the corresponding dimensions,
+and the reverse inequality uses the separate vectors.
+
+In the block diagonal lattice the logarithmic minima of
+each block lie between its smallest and largest weights
+times $t$, up to constants, by the singular values of the
+diagonal map. The blocks are therefore in the prescribed
+order eventually. A singleton has the correct logarithmic
+minimum automatically. For a pair with diagonal lattice
+$L_B$ given by its block of $A$, both minima agree with
+the targets to bounded error exactly when $z_B\in Z(L_B)$,
+using the determinant for the second minimum. This proves
+that within each flag the entire trajectory set is the
+image of $\prod_B Z(L_B)$ under $U\mapsto U h_0$.
+
+The parametrization is locally bi-Lipschitz in the ordinary
+metric. The Hausdorff dimension of this product is bounded
+below by the sum of the separate Hausdorff dimensions and
+its packing dimension is bounded above by the sum of the
+separate packing dimensions, by the standard product
+inequalities \cite{howroyd}. The sets are
+Borel by testing at rational times with integer error
+bounds. Equation~\eqref{pair} makes both dimensions
+$\sum_B u_B$. The countable union over flags has these same
+dimensions. This completes the proof of
+Theorem~\ref{product} and the lower bound in
+Theorem~\ref{counter}.\hfill$\square$
+
+\section{Consequences}
+\begin{corollary}[Unbounded discrepancy]\label{large}
+In dimension $n\ge3$ the right side of \eqref{sol} can
+exceed the left by arbitrarily close to $\binom{n-1}{2}$
+from below, with the left side equal to one.
+\end{corollary}
+\begin{proof}
+Before centering the weights to sum zero take
+$0,1,\ldots,n-2,n-2+R$. Keep the first $n-2$ indices
+as singletons and the last two as one pair with $u=1$.
+Then $w=R$. Let $S$ be the sum of the $\binom{n-1}{2}$
+positive differences among the first $n-1$ weights.
+For $R>S$ these are the smallest differences and the next
+one is $R$. Hence $\Fup(R)=\binom{n-1}{2}+1-S/R$.
+Apply Theorem~\ref{product} and let $R$ tend to infinity.
+\end{proof}
+
+\begin{corollary}[A fixed expansion dimension]\label{same}
+For one flow and every base lattice, a continuum of
+ordinary dimensions occurs among individual classes
+of the same expansion dimension.
+\end{corollary}
+\begin{proof}
+Take weights $0,1,2,4$ before centering, with pairs
+$(1,2)$ and $(3,4)$. Put $u_1=v$, $u_2=1-v/2$ for
+$1/2\le v\le1$. Then $w=2$ throughout and the ordinary
+dimensions are $1+v/2$, filling $[5/4,3/2]$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.35cm,font=\small]
+\draw[ink,->] (0,0)--(4.5,0) node[right] {$w$};
+\draw[ink,->] (0,0)--(0,3.55) node[above] {standard dimension};
+\fill[sea!13] (1.5,1)--(2,1.5)--(3,2)--(2.5,1.5)--cycle;
+\draw[sea,thick] (1.5,1)--(2,1.5)--(3,2)--(2.5,1.5)--cycle;
+\draw[ink,thick] (0,0)--(2,2)--(4,3);
+\draw[ink,dashed] (2,0)--(2,2);
+\draw[ink,very thick] (2,1.25)--(2,1.5);
+\foreach \y in {1.25,1.5} \fill[ink] (2,\y) circle (1.6pt);
+\foreach \x in {1,2,3,4} \node[below] at (\x,0) {$\x$};
+\foreach \y in {1,2,3} \node[left] at (0,\y) {$\y$};
+\node[ink] at (2.65,2.77) {$\Fup(w)$};
+\node[sea,anchor=west] at (3.15,1.6) {pair classes};
+\draw[sea] (3.15,1.6)--(2.63,1.7);
+\end{tikzpicture}
+\caption{The two-pair example. The shaded region is realized
+by Theorem~\ref{product}. The heavy vertical segment shows
+the range at $w=2$. The upper curve is the comparison bound.}
+\end{figure}
+
+\paragraph{Scope.}
+The permanent flag in the example leaves continuous
+parameters with specified expansion speeds. The scalar
+comparison bound allows one to assign the expansion
+dimension to the slowest speeds first. The flag can force
+the available parameters to have faster speeds instead.
+These examples do not give a dimension principle for
+families without a persistent flag.
+
+\paragraph{Verification.}
+The companion file \texttt{ShortestLine.lean} checks the
+finite-witness inference, the resulting coordinate equations
+and the arithmetic discrepancy. The test \texttt{roots.py}
+checks finite instances of the score and comparison
+formulas. Neither check includes the correspondence with
+lattices or the dimension arguments.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps. The full proof requires independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435. Numbering follows the arXiv text.
+\bibitem{howroyd}
+J. D. Howroyd,
+\href{https://doi.org/10.1017/S0305004100074545}{On Hausdorff and
+packing dimension of product spaces}.
+\emph{Math. Proc. Cambridge Philos. Soc.}
+\bibitem{solan}
+O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707v2}{Parametric Geometry
+of Numbers with General Flow}, arXiv:2106.01707v2,
+24 July 2021. See especially Definitions 2.21, 2.23 and 2.30,
+Theorem 2.31, Conjecture 3.2 and Section 4.3.
+\end{thebibliography}
+\end{document}

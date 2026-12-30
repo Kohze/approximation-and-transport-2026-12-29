@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Rational transitions in the dimension of badly approximable sets}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathcal L}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\aset}{\mathscr A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\coef}{\operatorname{coeff}}
+\newcommand{\saw}{S}
+\newcommand{\osc}{\mathcal R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ms}{\mathfrak m}
+
+
+\title{\vspace{-32pt}Rational transitions in the dimension\\of badly approximable sets\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/62}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807097}{10.5281/zenodo.25807097}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We study the dimension of the real numbers with
+$q\|qx\|>1/T$ for all sufficiently large $q$. A single
+zeta equation gives the dimension through order $T^{-3}$.
+At order $T^{-4}$ there is a continuous correction depending
+on $T$ and its fractional part, with a uniform remainder
+$O(T^{-5}\log^3 T)$. At fixed phase the correction converges
+to a function with a jump at every rational and no other
+discontinuities. On the finer scale $1/T$ in the cutoff,
+each jump has an explicit profile given by sums of two
+independent uniform variables. We obtain the same expansion
+for exact large Lagrange values. The proof compares the cost
+of excluding a digit with the cost of excluding it according
+to the continued fractions on both sides.
+\end{abstract}
+
+\section{A dimension with two scales}
+Write $\|y\|=\dist(y,\Z)$,
+$k(x)=\limsup_{q\to\infty}(q\|qx\|)^{-1}$ and
+\[
+ E(T)=\{x\in\R:q\|qx\|>1/T\text{ for all sufficiently large }q\in\N\}.
+\]
+All statements below are as $T\to\infty$. Put $A=1/\zeta(2)$
+and let $s_*(T)$ be the real solution near one of
+\begin{equation}\label{model}
+ -\frac{\zeta(2s)}{2\zeta(2s-1)}
+       =\frac{T^{1-2s}}{2s-1}.
+\end{equation}
+The left side has derivative $-1/A$ at one.
+Writing $s=1-z/T$ gives a regular analytic implicit equation
+in $z,1/T,(\log T)/T$ with $z$ near $A$. In particular
+\[
+ s_*(T)=1-\frac A T-\frac{2A^2}{T^2}
+ \left(\log T+1-\gamma+\frac{\zeta'(2)}{\zeta(2)}\right)
+ +O(T^{-3}\log^2 T).
+\]
+Here $\gamma$ is Euler's constant. Equation \eqref{model}
+also specifies the higher logarithmic polynomials without
+a choice of truncation.
+
+On $\R/\Z$ let $S(y)=1/2-\{y\}$ off zero and $S(0)=0$.
+Let $F_q$ be the set of reduced residues divided by $q$,
+with $F_1=\{0\}$. Take independent $U,V$ uniform on $[-1,1]$.
+For $u\ge0$ define
+\begin{equation}\label{series}
+ \osc_u(t)=4\sum_{q,r\ge1}\frac{1}{q^2 r^2}
+ \sum_{a\in F_q,\,b\in F_r}
+ \E S\left(a+b-t+u\left(\frac U{q^2}+\frac V{r^2}\right)\right).
+\end{equation}
+The sums grouped by $q,r$ converge absolutely and uniformly.
+In fact the sum over $F_q$ of a translate of $S$ is bounded
+by the divisor count $\tau(q)$, by M\"obius inversion of
+$\sum_{j=0}^{d-1}S(y+j/d)=S(dy)$. For $r\le q$ this gives
+a bound $4\tau(q)/(q^2r)$. The tail with $\max(q,r)>Q$
+is $O(Q^{-1}\log^2(2Q))$ by summing $\tau(q)$ in dyadic
+blocks. Each $\osc_u$ with $u>0$ is continuous.
+
+\begin{theorem}\label{main}
+Put $N=\lfloor T\rfloor$, $u=1/N$ and $t=T-N$. For
+$X=E(T),\ \{k\le T\}$ or $\{k=T\}$, and for either
+Hausdorff or packing dimension, we have uniformly
+\begin{equation}\label{result}
+  \dim X=s_*(T)-A u^4\osc_u(t)+O(u^5\log^3 N).
+\end{equation}
+The formula also holds with the convention $0\le t\le1$,
+allowing either choice at integers.
+\end{theorem}
+
+The problem of fixed approximation constants goes back
+in particular to the estimates of Hensley \cite{hen}
+and Simmons \cite{sim}. For comparison, the expansion to
+all orders of Das, Fishman, Simmons and Urba\'nski
+\cite{dfsu} concerns a fixed bound on continued fraction
+digits. The sets differ already in the constant term at
+order two. The companion paper \cite{fixed} treats the
+product bound through order two. We give a separate
+argument here. For exact levels we use the concentration
+theorem of Moreira and Silva Villamil \cite{ms} and the
+classical half-line theorem of Hall \cite{hall}.
+
+
+\section{Jumps and their profiles}
+For a phase $t_0$ let $M_{q,r}(t_0)$ count pairs in
+$F_q\times F_r$ summing to $t_0$ modulo one. Define
+\begin{equation}\label{transition}
+ J_{t_0}(c)=4\sum_{q,r\ge1}\frac{M_{q,r}(t_0)}{q^2r^2}
+ \left(\Pr\left\{U/q^2+V/r^2\le c\right\}-\frac12\right).
+\end{equation}
+This series converges absolutely by $M_{q,r}\le\min(q,r)$.
+For fixed $t_0$ it is continuous, odd and nondecreasing.
+
+\begin{corollary}\label{jumps}
+For the dimension in Theorem~\ref{main} set
+$Y(T)=T^4(\dim X-s_*(T))/A$. Then, locally uniformly in $c$,
+\begin{equation}\label{zoom}
+ \lim_{n\to\infty}Y(n+t_0+c/n)=-\osc_0(t_0)+J_{t_0}(c)
+ \qquad(n\in\N).
+\end{equation}
+The fixed-phase limit $-\osc_0$ is continuous at the
+irrationals and takes midpoint values at rationals.
+Its jump at a reduced fraction of denominator $h$ is
+\begin{equation}\label{jumpeq}
+  4\sum_{q,r}\frac{M_{q,r}(t_0)}{q^2r^2}
+  =4A^2\sum_{h\mid d}\frac{a(d)}{d}>0,\qquad
+  a=\mu_{\rm ar}*\sigma_{-1}^2 ,
+\end{equation}
+where $\mu_{\rm ar}$ is the M\"obius function, $*$ is
+Dirichlet convolution, $\sigma_{-1}(m)=\sum_{d\mid m}1/d$
+and the square is pointwise. In particular there is no
+fourth-order expansion in inverse powers and logarithms
+of $T$ alone with constant coefficients and error $o(T^{-4})$.
+\end{corollary}
+
+\begin{proof}
+For each pair of denominators in \eqref{series}, terms
+away from the jump converge locally uniformly, and at
+coincidence the limit follows from the continuous law in
+\eqref{transition}. This works across zero since
+$n/\lfloor n+t_0+c/n\rfloor\to1$. Uniform tails prove
+\eqref{zoom} and give the jump and midpoint assertions.
+The pair $q=1,r=h$ gives strict positivity.
+
+For the other formula in \eqref{jumpeq} we claim
+\begin{equation}\label{sines}
+     -\osc_0(t)=4A^2\sum_{d\ge1}a(d)S(dt)/d.
+\end{equation}
+Indeed, for each prime power $p^j$, $j\ge1$,
+$a(p^j)=2p^{-j}\sum_{l=0}^{j-1}p^{-l}+p^{-2j}$,
+so the right hand side converges absolutely and uniformly
+by the Euler product. For $m\ne0$ the sum of the exponential
+over $F_q$ is the Ramanujan sum
+$c_q(m)=\sum_{d\mid(q,m)}d\mu_{\rm ar}(q/d)$.
+Hence $\sum_q c_q(m)/q^2=A\sigma_{-1}(|m|)$.
+Both sides have Fourier coefficient
+$4 A^2\sigma_{-1}(|m|)^2/(2\pi\ii m)$ and mean zero.
+Fourier uniqueness gives equality almost everywhere and
+the two one-sided limits give equality at every midpoint.
+This proves \eqref{jumpeq}. Any polynomial in $\log T$
+that is bounded for large $T$ is constant, while the
+fixed-phase limit takes different values.
+\end{proof}
+
+
+\begin{proposition}\label{inner}
+At every reduced fraction $t_0=b/h$ the profile has a
+logarithmic cusp. For $c\to0$,
+\[
+ J_{t_0}(c)=A K_h c\log(1/|c|)+O_h(|c|),
+ \qquad
+ K_h=\E\min\left(1,\frac{\gcd(Z_1,h^2)^2}{h^2}\right)>0 ,
+\]
+where $(Z_1,Z_2)$ is uniform modulo $h^2$ subject to
+$\gcd(Z_1,Z_2,h)=1$. In particular $K_1=1$.
+This describes the limiting profile after $n\to\infty$.
+It does not assert an infinite derivative of the original
+dimension at any finite cutoff.
+\end{proposition}
+
+\begin{proof}
+For each $a/q\in F_q$, the complementary fraction has
+denominator $r=h q/d$, where
+$d=\gcd(hq,bq-ha)$. This divisor divides $h^2$ since it
+divides $h^2q$ and $h^2 a$. Thus $q/h\le r\le h q$.
+The density of $U/q^2+V/r^2$ at zero is
+$\min(q^2,r^2)/2$, and the density is Lipschitz with
+constant at most $q^2 r^2$ by convolution of the two
+interval densities. In \eqref{transition} take $c>0$
+and sum the linear approximation for $q\le X=c^{-1/2}$.
+The error costs $O(c^2 X^2)$ and the tail costs
+$O_h(X^{-2})$. Hence
+\[
+ J_{t_0}(c)=2c\sum_{q\le X}\frac{1}{q^2}
+       \sum_{a/q\in F_q}\min(1,d^2/h^2)+O_h(c).
+\]
+The inner weight depends only on $(q,a)$ modulo $h^2$.
+The matrix taking $(q,a)$ to $(hq,bq-ha)$ has Smith
+invariants $1,h^2$. Unimodular transformations preserve
+the primitive residue condition and the common divisor
+with $h^2$. The average weight over primitive residue
+pairs is therefore $K_h$.
+In the triangle $0\le a<q\le Y$ the primitive lattice
+pairs are uniformly distributed among those classes with
+total count $A Y^2/2+O_h(Y\log(2Y))$ and the same order
+of error per class. Indeed invert the gcd by M\"obius,
+retaining only divisors $l$ coprime to $h$, and count
+in the scaled triangle in one residue class with error
+$O_h(Y/l+1)$. The main term is independent of the class
+and its sum over classes follows by ordinary primitive
+counting. Partial summation gives $A K_h\log X+O_h(1)$
+for the weighted sum. Oddness concludes the proof.
+\end{proof}
+
+At an integer $M_{q,r}(0)=\1_{q=r}\ph(q)$, with $\ph$
+Euler's totient. The jump is $4\zeta(3)/\zeta(4)$.
+For $c>0$ the probability minus $1/2$ in
+\eqref{transition} is $cq^2/2-c^2q^4/8$ for
+$q\le\sqrt{2/c}$ and $1/2$ afterwards.
+
+
+\section{The reference measure}
+Use $s=s_*(T)$, $L=\log N$, $\ell=\log 2$ and $D=3/2-t$
+for the rest of the proof. All estimates are uniform for
+$0\le t\le1$. Write
+\[
+  D_{z,a}f(x)=(a+x)^{-2z} f(1/(a+x)),\quad
+  \Ga_z=\sum_{a\ge1}D_{z,a},\quad
+  B_z=\sum_{a>N}D_{z,a},\quad K_z=\Ga_z-B_z.
+\]
+Use the disk algebra on $|x-1|\le3/2$ with the real
+determination of the logarithm on the real axis. The branch
+images lie in $|x-1|\le1$. Thus the operators are compact
+and analytic for $\Rea z>1/2$. For the full operator at
+one, the right and left eigenvectors are $g(x)=(1+x)^{-1}$
+and Lebesgue measure $\ms$ on $[0,1]$. After conjugation by
+$g$ this is a Markov average. For an eigenvalue of modulus
+at least one, maximizing the modulus on $[0,1]$ forces
+equality of the conjugated eigenfunction on all preimages
+of a maximizer. They accumulate at zero, so it is constant.
+Integration excludes a Jordan chain. The simple eigenvalue
+has derivative
+\[
+    2\ell^{-1}\int_0^1\frac{\log y}{1+y}\,\dd y
+             =-1/(A\ell).
+\]
+The gap persists uniformly for small operator perturbations
+by the resolvent series on fixed circles. Projections and
+the isolated eigenvalue depend analytically on the perturbation,
+with uniform Taylor bounds.
+
+Let $\lambda$ be the leading eigenvalue of $K_s$. We have
+\begin{equation}\label{eig}
+  s=1-Au+O(u^2L),\qquad \lambda=1+D u^2/\ell+O(u^3 L).
+\end{equation}
+We establish the second formula below before relying on
+$\lambda>1$. Initially the operator estimates give
+$\lambda=1+O(u^2L)$ since $B_sg=u+O(u^2L)$ in disk norm.
+There is a positive eigenfunction by continuity on the interval.
+Conjugating by it and dividing by $\lambda$ gives a Markov
+operator on continuous functions. A limit of Ces\`aro averages
+of its dual iterates gives an invariant probability.
+Dividing by the eigenfunction and renormalizing yields
+a probability $\nu$ with $K_s^*\nu=\lambda\nu$.
+On analytic functions it differs from $\ms$ in dual norm
+by $O(u)$. This follows from the rank-one projection and
+normalization. Put
+\[
+  g_N(x)=\int(1+xy)^{-2s}\,\dd\nu(y),\qquad J=\nu(g_N).
+\]
+The kernel is symmetric under transferring a branch from
+one variable to the other, so $K_s g_N=\lambda g_N$ and
+$J=\ell+O(u)$.
+
+For a finite word $w$ of digits let $W(x)$ be its inverse
+branch in continued fraction order. Write
+\begin{equation}\label{word}
+ W(x)=\frac{a+b x}{q+q'x}
+   =v_w+\frac{\epsilon_w x}{q^2(1+t_w x)},\qquad
+ v_w=a/q,\quad t_w=q'/q,\quad\epsilon_w=bq-aq'=(-1)^{|w|}.
+\end{equation}
+Here $t_w$ is the value of the reversed word at zero by
+transposing the digit matrices. For the empty word $q=1$
+and $v_w=t_w=0$. The cylinder length is between $1/(2q^2)$
+and $1/q^2$, hence $O(\alpha^{|w|})$ for some $\alpha<1$.
+
+\subsection{The arithmetic identities used below}
+Set $R_z=(I-\Ga_z)^{-1}$ and $R_{ij}=[x^i]R_z(x^j)$.
+The pole is $A g\otimes\ms/(z-1)$ by the derivative above.
+With $Z=2\zeta(2z-1)/\zeta(2z)$ and $B=\zeta(2z+1)/\zeta(2z)$,
+the needed identities from \cite{digit} are
+\begin{align}
+ R_{00}&=Z,\quad R_{01}=Z/2,\quad R_{02}=(Z+B)/3,\notag\\
+ R_{10}&=-zZ,\qquad R_{20}=z(2z+1)R_{02},
+ \qquad R_{11}=-zR_{01}-z. \label{rows}
+\end{align}
+For completeness, first take real $z>1$ close to one and
+sum $\sum_{j\ge0}\Ga_z^j$ using \eqref{word}. Every interior
+reduced fraction occurs twice at zero, by splitting the last
+digit. The two orientations are opposite and the two
+$t_w$ sum to one since $a q'\equiv-\epsilon_w\bmod q$.
+At denominator one there are just the empty word and digit
+one. The constant row on $1,x$ follows by summing
+$2\ph(q)/q^{2z}$ and reflection. On $x^2-x+1/6$ use
+$\sum_{j=0}^{q-1}((j/q)^2-j/q+1/6)=1/(6q)$ and
+M\"obius inversion. The first column follows by reversing
+words. For $R_{11}$ sum
+$q^{-2z}(-2z t_w v_w+\epsilon_w/q^2)$ over the two
+expansions. The endpoints supply the extra $-z$ relative
+to $-zR_{01}$. Meromorphic continuation gives \eqref{rows}.
+For $e_m(x)=e^{2\pi\ii mx}$, $m\ne0$, the same argument
+and the Ramanujan sum give
+\begin{equation}\label{exps}
+  (R_z e_m)(0)=2\sum_{q\ge1}c_q(m)q^{-2z},
+\end{equation}
+normally convergent near one for each such $m$.
+
+
+\section{Pricing a single digit}
+For bounded real $k$ let $\lambda_k$ be the simple
+eigenvalue of $K_s-k D_{s,N}$. Here $k$ is an auxiliary
+weight unrelated to the function $k(x)$. Write $\rho_k$
+for the normalized left functional on the disk algebra.
+It need not be positive. Uniformly on bounded $k$-intervals,
+\[
+ \rho_k=\ms+O(u),\qquad \lambda_k=1+O(u^2L),\qquad
+ \pd_k\lambda_k=-u^2/\ell+O(u^3 L).
+\]
+The last formula follows from $D_{s,N}g=u^2+O(u^3 L)$.
+Use $G=R_s1/Z(s)$, where $Z(s)$ means $Z$ at $z=s$.
+This is regular, tends to $g$, and satisfies
+\[
+ G(0)=1,\quad G'(0)=-s,\quad
+ [x^2]G=\frac{s(2s+1)}{3}(1+B/Z).
+\]
+In this section $Z,B$ without arguments are at $z=s$.
+The identity
+\begin{equation}\label{balance}
+  (1-\lambda_k)\rho_k G=1/Z+\rho_k(B_s+kD_{s,N})G
+\end{equation}
+will compare the true exclusion to a fractional weight
+on the last digit.
+
+Put $v=u^{2s-1}=u+O(u^2L)$. Euler--Maclaurin on the
+branches gives the following identities in disk norm,
+with $P(x)=1/6+x+x^2+1/2+x+1/3$:
+\begin{align}
+ B_sG/v&=\frac{1}{2s-1}-(1+x)u
+    +s\left(P(x)+\frac{B}{3Z}\right)u^2-(1+x)^3 u^3+O(u^4),
+       \label{tail}\\
+ D_{s,N}G/(uv)&=1-2su(x+1/2)
+    +(3x^2+3x+1)u^2+O(u^3). \label{digit}
+\end{align}
+Indeed expand $G$ at zero through degree three,
+using for each power $a^{-p}$ the sum over $a>N$,
+\[
+ N^{1-p}\left((p-1)^{-1}-u/2+pu^2/12+O(u^4)\right).
+\]
+The errors are uniform since the exponents stay near
+fixed real numbers greater than one, and all Taylor
+remainders are uniform on the disk. In the cubic coefficient
+of \eqref{tail} one may set $s=1$, where
+$B_1 g=1/(N+1+x)$ by telescoping. For the quadratic
+coefficient of \eqref{digit} use the same substitution.
+
+By \eqref{model},
+$1/(vZ)=-(1+tu)^{1-2s}/(2s-1)$. Through order $u$ on
+dividing \eqref{balance} by $v$ the right side is
+$(k-D)u+O(u^2)$. This proves \eqref{eig} at $k=0$.
+There is a unique $k$ near $D$ with $\lambda_k=1$, by
+the derivative estimate and the intermediate value theorem.
+Fix this $k$ and put $\rho=\rho_k$.
+
+To keep the next two terms set
+\[
+ f(x)=x-1/2,\quad h=\lim_{z\to1}R_z f,\quad H=\ms h,\quad
+ B_0=\zeta(3)/\zeta(2).
+\]
+In fact $H=1/8$. For any analytic $F$ odd about $1/2$,
+\[
+                 R_z F=F+D_{z,1}F.
+\]
+To see this, $\Ga_z D_{z,1}F$ cancels the portion of
+$\Ga_z F$ with digits at least two by
+$1/(1+1/(a+x))=1-1/(a+1+x)$ and the product weight.
+Apply $I-\Ga_z$ to the right side. Thus $H$ is the
+integral of $f$ on $[1/2,1]$ after a change of variables.
+For either $\xi=\rho$ or $\nu$ use respectively $b=k$ or $0$.
+For any analytic $F$ of Lebesgue mean zero,
+\[
+   \xi F=(1-\lambda_b)\xi R_s F-\xi(B_s+bD_{s,N})R_s F .
+\]
+By \eqref{rows}, $(R_s f)(0)=0$ and $(R_s f)'(0)=-s$.
+Thus $B_sR_s f=-u^2/2+O(u^3L)$ by summing the first
+derivative term. Also $R_s(x^2-1/3)$ has value $B/3$ at
+zero. We obtain
+\begin{align}
+ \rho f&=u^2/2+O(u^3 L),\qquad
+ m:=\nu f=u^2(1/2-DH/\ell)+O(u^3 L),\label{means}\\
+ \xi(x^2)&=1/3-uB_0/3+O(u^2 L).\notag
+\end{align}
+Now $\ms P=7/3$, $\ms(1+x)^3=15/4$ and $1/Z=-u+O(u^2L)$.
+Inserting these moments into \eqref{balance}, dividing by
+$uv$ and Taylor expanding the model term gives
+\begin{equation}\label{price}
+ k(1-2su+7u^2/2)=D+s(t^2-7/3)u
+        +(-t^3+1/2+2B_0/3+15/4)u^2+O(u^3L).
+\end{equation}
+In particular the two equal contributions involving $B_0$
+come from the second moment and the coefficient of $G$.
+
+
+\section{The distribution on one side of a digit}\label{distribution}
+We need the measure $\eta=u^{-1}(\nu-\ms)$ at intervals
+shorter than the scale of its weak limit. For a finite
+signed measure $\beta$ write $\Delta(\beta)$ for the
+supremum of $|\beta(I)|$ over intervals, including any
+endpoint convention. Use $P=\Ga_1^*$ and
+$C\beta=\beta-\beta(1)\ms$, with $\beta(1)$ denoting mass.
+We will also use these discrepancies on the circle, after
+identifying the endpoints. Write $\|\cdot\|_{\tv}$ for
+total variation.
+
+\begin{lemma}\label{distlem}
+The measure $\eta$ has bounded discrepancy. For a Borel function
+$F(x,y)$ bounded and of uniformly bounded variation in
+each variable separately, integration against
+$\eta\otimes\eta$ is bounded in terms of just these bounds.
+For the sawtooth, uniformly in $t$,
+\begin{equation}\label{disc}
+  \iint S(x+y-t)\,\dd\eta(x)\dd\eta(y)
+                =\osc_u(t)+O(u L^3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, for every $j\ge0$,
+\begin{equation}\label{iterate}
+ \|C P^j\beta\|_{\tv}\ll\|\beta\|_{\tv},\qquad
+ \Delta(C P^j\beta)\ll
+       \min(\Delta(\beta),\alpha_1^j\|\beta\|_{\tv})
+\end{equation}
+with some $\alpha_1<1$. The sum of $q^{-2}$ over words
+of length $j$ is at most two by disjoint cylinder interiors.
+On such a branch the weight $(q+q'x)^{-2}$ is monotone, so
+the first discrepancy estimate follows by integration on
+an interval. For the other, $\Ga_1^j$ applied to an interval
+indicator converges uniformly and exponentially to its
+integral times $g/\ell$. Here are details. The conjugate
+$g^{-1}\Ga_1(g\,\cdot)$ has weights
+$p_a=(1+x)/((a+x)(a+1+x))$. Its Lipschitz contraction
+factor is at most
+\[
+  \frac12+2\sum_{a\ge2}a^{-4}+\sum_{a\ge1}(a+1)^{-3}<0.9 .
+\]
+The first terms bound the branch derivatives after weighting.
+For the last use $\sum_{a\le k}p_a'=-k/(k+1+x)^2$ and
+successive branch differences bounded by the Lipschitz
+constant divided by $(k+x)(k+1+x)$. This proves contraction
+first for smooth inputs and then by approximation.
+Use invariance of $g\,\dd x/\ell$ for the conjugate, and
+sandwich the indicator before conjugation between linear
+ramps of width $0.9^{j/2}$. This gives the claimed exponential
+bound. Subtracting the mass term yields \eqref{iterate}.
+
+Put
+\[
+ b_N=u^{-1}\left((K_s^*-\Ga_1^*)\nu+(1-\lambda)\nu\right).
+\]
+Its variation is $O(1)$ by summing the weight differences
+and omitted tail. Since $(I-P)\eta=b_N$ and $\eta(1)=0$,
+telescoping and \eqref{iterate} give
+\begin{equation}\label{decomp}
+   \eta=\sum_{j\ge0} C P^j b_N
+\end{equation}
+in discrepancy, taking the limit first for fixed $N$.
+This proves $\Delta(\eta)=O(1)$. In the double sum the
+term $j,k$ is $O(\alpha_1^{\max(j,k)})$ by using discrepancy
+on one variable and variation on the other. The bound
+uses the interval form of integration by parts for a
+function of bounded variation, valid also with specified
+point values by decomposing into monotone functions.
+It justifies passing to the double series and proves the
+second assertion.
+
+For $u>0$ let $m_u$ be uniform probability on $[0,u]$,
+let $m_0=\delta_0$ and set $b(u)=-2A\log x\,\dd x-m_u$.
+We claim
+\begin{equation}\label{source}
+           \Delta(b_N-b(u))\ll u L .
+\end{equation}
+In the omitted tail $-B_1^*\nu/u$, replacing $\nu$ by
+$\ms$ costs $O(u)$ in discrepancy by monotonicity on
+each branch and $\Delta(\nu-\ms)=O(u)$. The resulting
+term is $-u^{-1}\1_{[0,1/(N+1)]}\dd x$, within $O(u)$
+of $-m_u$ in variation. In the retained weight difference,
+after division by $u$, the linearized weights are
+$2A\log(a+x)/(a+x)^2$. The sum of the suprema of the
+errors is $O(uL)$ by Taylor expansion and \eqref{eig}.
+The linearized weights have summable suprema and variations,
+so replacing $\nu$ by $\ms$ costs $O(u)$ in discrepancy.
+Changing variables gives the claimed logarithmic density
+except on the omitted interval, of mass $O(uL)$.
+The eigenvalue term is $O(u)$.
+
+Take $j_0=\lceil C_0 L\rceil$ with $C_0$ sufficiently large.
+By \eqref{iterate}--\eqref{source}, $\eta$ is within
+$O(u L^2)$ in discrepancy of $\sum_{j<j_0}CP^j b(u)$.
+We next compare this partial sum, on the circle, to
+\begin{equation}\label{grid}
+ \Gamma_u=-2\sum_{q\ge1}\frac{1}{q^2}
+       \sum_{a\in F_q}\left(\law(a+uU/q^2)-\ms\right).
+\end{equation}
+Here $\law$ denotes probability law. Both at $u=0$ and
+at positive $u$ this series converges in discrepancy,
+since the inner sum has discrepancy $O(\tau(q))$ by
+M\"obius inversion and averaging translates. Series in
+discrepancy are used as functionals on bounded variation
+tests, without assuming the limit has finite variation.
+
+First $\sum_{j\ge0}CP^j b(0)=\Gamma_0$ on the circle.
+To see this, the left side has the Fourier coefficients
+obtained by taking $N\to\infty$ in \eqref{decomp} using
+\eqref{iterate} and \eqref{source}. For fixed $m\ne0$
+the identity preceding \eqref{means} with $F=e_m$ gives
+$\eta(e_m)\to-\lim_{z\to1}(R_z e_m)(0)$.
+By \eqref{exps} this agrees with \eqref{grid}.
+For clarity, equality extends from Fourier modes to
+intervals. A discrepancy limit of zero-mass measures has a
+uniform limit of the periodic primitives, chosen
+right-continuous and of mean zero. Their distributional
+derivatives have the stated Fourier coefficients, so the
+primitives agree almost everywhere by Fourier uniqueness,
+and then everywhere by right continuity. Left limits
+recover atoms. This verifies the identification for all
+interval conventions.
+
+For the difference between $b(u)$ and $b(0)$ only the
+mass at zero moves. On a word $w$, replacing the
+image of $m_u$ with weight $(q+q'x)^{-2}$ by
+\[
+      q^{-2}\law(v_w+\epsilon_w u W_0/q^2),
+           \qquad W_0\text{ uniform on }[0,1],
+\]
+costs $O(u q^{-2})$ in variation. Indeed the weight is
+exactly the absolute derivative and the true interval
+length is $u/(q^2(1+t_w u))$. Summing through $j_0$ costs
+$O(uL)$ including centering. The replacement and the
+original point mass now have equal masses. Completing these
+differences over all words of length at least $j_0$ costs
+$O(u)$ in discrepancy. In fact their denominators are at
+least $1/u$ for our choice of $C_0$ by Fibonacci growth,
+and for each $q$ only a bounded number of grid points
+can move across either endpoint of a test interval.
+This estimate also permits regrouping the differences by
+denominator. The two orientations at each reduced fraction
+combine to give \eqref{grid}, including the two endpoints
+at denominator one.
+
+Consequently $\eta$ and $\Gamma_u$ differ by $O(uL^2)$
+in circle discrepancy. Truncate \eqref{decomp} at $j_0$
+and \eqref{grid} at $q=N$. The truncated measures each
+have variation $O(L)$, so their two sawtooth integrals
+differ by $O(u L^3)$. The double tails are $O(u L^2)$
+by \eqref{iterate} and the tail bound following
+\eqref{series}. Integrating against the centering
+Lebesgue terms gives zero. This proves \eqref{disc}.
+\end{proof}
+
+
+\section{Stationary histories and pressure}
+Code the continued fraction with digits $1,\ldots,N$ in
+both directions. Immediately before a digit, let $x$ be
+the backward fraction and $y$ the forward fraction starting
+at that digit. Give them joint probability
+\[
+            J^{-1}(1+xy)^{-2s}\,\dd\nu(x)\dd\nu(y).
+\]
+The dual equation for $\nu$ splits its mass over the
+inverse branches with weights $\lambda^{-1}(a+y)^{-2s}$.
+In particular $\nu$ is supported on infinite fractions
+with the allowed digits, by iteration and cylinder
+contraction. The transfer across the symmetric kernel
+proves invariance under the shift. More explicitly, the law
+of a specified intervening word $w$, length $j$, together
+with the two exterior fractions $x,y$ is
+\begin{equation}\label{history}
+ \frac{(q+q'y+ax+bxy)^{-2s}}{\lambda^j J}
+                 \,\dd\nu(x)\dd\nu(y).
+\end{equation}
+This follows by substituting $W(y)$ and its weight.
+Reversal preserves the law. In particular word probabilities
+are uniformly comparable to $\lambda^{-j}q^{-2s}$.
+Concatenating two words gives probability within fixed
+factors of the product, since the new continuant lies
+between the product of the old ones and twice that product.
+This also bounds the conditional law of either exterior
+tail by a constant times $\nu$ given the whole other side,
+first on cylinders by \eqref{history}, then by limits.
+
+We record two uniform estimates.
+\begin{enumerate}
+\item Events on opposite sides of a gap of $j$ unspecified
+digits have joint probability equal to the product times
+$1+O(\alpha_2^j)$, for some $\alpha_2<1$.
+Indeed after a specified past word the future density
+relative to $\nu$ is proportional to the integral in $x$
+in \eqref{history}. After normalization this density has
+bounded disk norm, since the ratio of the coefficient of
+$y$ to the constant in $q+ax+(q'+bx)y$ is in $[0,1]$.
+This also holds for mixtures. Across the gap the density
+is acted on by $\lambda^{-j}K_s^j$ by the dual branch
+identity. The spectral gap gives convergence in sup norm
+to $g_N/J$, bounded below uniformly. Approximation by
+cylinders proves the assertion.
+\item For every interval $I$ of length $r\le1$,
+$\nu(I)\ll r^{1/2}$ uniformly. The mass of a word
+interval of length $d$ is at most $C d^s$ since
+$\lambda>1$. Inside a parent interval of length $d$,
+a consecutive block of children of total length $b$
+has mass $\ll d^s(b/d)^{2s-1}$. Indeed the relative
+lengths are comparable to $a^{-2}$. For a block beginning
+at $a_0$ and containing $k\le a_0$ digits,
+$k a_0^{-2s}\le(k a_0^{-2})^{2s-1}$, and for $k>a_0$
+compare both sums with the first $a_0$ digits and the
+infinite tail. At each depth at most two partial parents
+have to be split to cover $I$. Fully contained children
+in each form a block, costing $\ll\min(r,d)^{2s-1}$.
+Exponential decay of $d$ and $2s-1>3/4$ give the bound
+after summing. The two possible residual paths have zero
+mass by the cylinder estimate.
+\end{enumerate}
+
+Call digit $i$ a mark if it is $N$ or $N-1$. A hit $E_i$
+occurs when it is $N-d$, $d=0,1$, and the exterior
+fractions satisfy $x+y\ge t+d$. Write $p=\Pr(E_0)$,
+and $p_0$ for the probability of digit $N$ alone.
+Let $C_j$ and $C_j^0$ denote the covariances of the two
+hit indicators at distance $j\ge1$ and the corresponding
+covariances for digit $N$ alone. The following consequences
+will be useful:
+\begin{equation}\label{uniform}
+  p,p_0\ll u^2,\quad p_0=u^2/\ell+O(u^3 L),\qquad
+ |C_j|+|C_j^0|\ll u^4\alpha_3^j\quad(\alpha_3<1).
+\end{equation}
+Any $r$ prescribed distinct sites are all marks with
+probability at most $(C u^2)^r$, by the concatenation
+bound and summing over intervening words. For the
+covariance truncate each exterior side at $\lfloor j/3\rfloor$
+digits, using extreme values over all completions.
+For large $j$ the relative mixing bound applies across the
+remaining gap. Ambiguity at a single mark has probability
+$\ll u^2\alpha_4^j$ with $\alpha_4<1$ by the interval bound
+and cylinder contraction. In the presence of the other
+mark it costs $\ll u^4\alpha_4^j$, conditioning on the
+side containing both digits and testing the exterior
+fraction on the free side. This proves \eqref{uniform}
+after adjusting constants for small $j$.
+
+\subsection{Pressure of avoiding the hits}
+Use a window of $b=\lceil C_1L\rceil$ digits on each side,
+where $C_1$ is sufficiently large. Forbid a marked window
+in one rule if every completion hits and in the other
+if any completion hits. Here use all real tail endpoints
+in $[0,1]$ after the specified digits. Each rule is a
+finite list of forbidden words. Its pressure at real
+$z$ near one is
+\[
+  P_b(z)=\lim_{n\to\infty}\frac1n
+       \log\sum_{w\text{ allowed},\,|w|=n} q_w^{-2z},
+\]
+where a finite word is allowed if it contains no forbidden
+window. The limit exists by submultiplicativity. At $s$
+formula \eqref{history} gives
+\begin{equation}\label{escape}
+  P_b(s)=\log\lambda+
+  \lim_{n\to\infty} n^{-1}\log\Pr(\text{no forbidden centre in }[1,n]).
+\end{equation}
+Indeed this uses words of length $n+2b$, with $b$ fixed in
+the limit.
+
+We detail the dimension comparison. A violation for large
+$q$ comes from a convergent after reduction, by Legendre's
+criterion since $1/T<1/2$. For irrational $x$ infinitely
+many such violations require unbounded reduced denominators.
+For a convergent, the reciprocal product is the next digit
+plus the forward fraction after it and the finite backward
+fraction before it, by the continued fraction determinant
+identity. Thus digits above $N$ are eventually excluded,
+and among the remaining digits exactly the two marked
+ones require testing. A finite backward beginning is
+included in our endpoint conventions. Avoiding the
+more restrictive list gives a subset of $E(T)$, which
+is contained in the countable union of arbitrary finite
+prefixes followed by sequences avoiding the less
+restrictive list. For the inclusion on the left one
+discards the first $b$ centres. Integer parts can be
+handled by translation.
+
+For either list the root of $P_b$ is both dimensions
+of the coded set. To see the upper bound, if $P_b(z)<0$
+the sum over all allowed words of the $z$-powers of
+lengths is finite. Stopping at first diameter below
+$r$ gives lengths comparable to $r$ for fixed $N$,
+so the upper box dimension is at most $z$.
+For the lower bound encode allowed words by the directed
+graph of overlapping blocks of length $2b$. Reading the
+new digit on each edge changes sums only by fixed factors
+for the initial block. If $P_b(z)>0$, some strongly
+connected component has positive exponential growth of its
+weighted path sums. Otherwise decomposing paths into
+component runs gives at most subexponential growth since
+there are polynomially many length splits and only boundedly
+many transitions. For arbitrarily large lengths some fixed
+endpoints thus carry exponentially large sums. Close these
+paths by a fixed return path, losing only a constant factor
+in the weights. The resulting loops at one state have
+distinct digit words of equal length and the sum of their
+minimum derivative moduli to the power $z$ exceeds one.
+Concatenate them independently with probabilities
+proportional to these powers. Loop cylinders have mass
+at most their lengths to the power $z$ by the chain rule.
+Stopping at the first whole loop below the test radius
+gives the ball estimate by disjoint interiors and a
+positive minimum contraction for this finite collection.
+This proves the lower bound. Prefixing preserves both
+dimensions by bounded distortion and countable stability
+handles the union.
+
+Finally $P_b(z)$ is convex and squeezed between the
+full pressures for digits through $N-2$ and $N$.
+These are the logarithms of the respective leading
+eigenvalues by the distortion formula and positive
+eigenfunctions. At $|z-s|\le 2u$ they differ by $O(u^2)$
+in view of the two omitted branches. The derivative of
+either there is $-1/(A\ell)+O(uL)$ by differentiating
+the tails in operator norm. Taking chord bounds over a
+distance $u$ shows that every slope of $P_b$ on
+$[s-u,s+u]$ is $-1/(A\ell)+O(uL)$. In particular, once
+$P_b(s)=O(u^4)$, the unique root is
+\begin{equation}\label{slope}
+                 s+A\ell P_b(s)+O(u^5 L).
+\end{equation}
+Strict decrease also follows directly from Fibonacci growth.
+
+
+\section{An expansion for avoidance}
+For either finite list we claim
+\begin{equation}\label{avoid}
+  P_b(s)=\log\lambda-p-p^2/2+\sum_{j\ge1} C_j+O(u^6L^2).
+\end{equation}
+We include the conditioning argument because neighbouring
+windows overlap. Temporarily denote the forbidden events
+by $A_i$, their probability by $p'$ and the event of no
+forbidden centre from $1$ to $i$ by $H_i$, with $H_i$
+sure for $i\le0$. Take $l=8b$ and
+$h_i=\Pr(A_i\mid H_{i-1})$. All mixing errors across gaps
+of length at least $b$ below can be taken relatively
+$O(u^{10})$ by enlarging $C_1$.
+
+First $h_i\le C u^2$ uniformly by induction. Condition
+only on $H_{i-l}$ in the numerator, giving at most
+$2p'$ by mixing. The conditional probability of
+$H_{i-1}$ given $H_{i-l}$ is at least
+$(1-Cu^2)^l$ by induction. Take $C$ larger than four
+times a uniform bound for $p'/u^2$. A consequence is
+that any $r\le3$ marks strictly after index $m$ have
+conditional probability $O(u^{2r})$ given $H_m$.
+Indeed drop the last $l$ centres from that condition,
+use mixing on the marks and restore the denominator by
+the same product bound.
+
+Next work conditionally on $H_{i-l}$. The single event
+$A_i$ has probability $p'(1+O(u^{10}))$. Subtracting
+the probability of a simultaneous earlier hit among
+the last $l-1$ sites costs $O(lu^4)$ by the mark bound.
+Dividing by the product denominator gives
+$h_i=p'+O(lu^4)$ for every $i$. For $i>2l$ the product
+denominator is therefore
+$1-(l-1)p'+O(l^2u^4)$. In the numerator use inclusion
+and exclusion through pairs involving $i$. The error
+is $O(l^2u^6)$ by the triple mark estimate. The pair
+$A_{i-j},A_i$ for $1\le j<l$ has conditional probability
+\[
+        \Pr(A_0\cap A_j)+O(lu^6).
+\]
+To see this condition first on $H_{i-2l}$, which leaves
+a mixing gap from the pair. Restoring the intervening
+$l$ exclusions costs $O(lu^6)$ by the triple estimate
+under $H_{i-2l}$, and the denominator changes by a factor
+$1+O(lu^2)$. This proves
+\[
+  h_i=p'-\sum_{j=1}^{l-1}
+         \left(\Pr(A_0\cap A_j)-(p')^2\right)+O(l^2u^6).
+\]
+Sum $\log(1-h_i)$ and divide by the number of sites.
+The initial $2l$ terms disappear. The finite-window
+probabilities can be replaced by the true ones with
+individual error $O(u^{10})$ by the interval estimate,
+and the omitted covariance tail is negligible by
+\eqref{uniform}. This proves \eqref{avoid}.
+
+There is a matching identity for the signed weight:
+\begin{equation}\label{signed}
+     \log\lambda=k p_0+k^2\left(p_0^2/2-
+               \sum_{j\ge1}C_j^0\right)+O(u^6).
+\end{equation}
+Indeed, for complex $b'$ near zero the stationary expectation
+of $\prod_{i=1}^n(1-b'\1_{\{a_i=N\}})$ is
+\[
+  (\lambda^n J)^{-1}
+           \nu\big((K_s-b'D_{s,N})^n g_N\big).
+\]
+The logarithm divided by $n$ tends locally analytically to
+$\log(\lambda_{b'}/\lambda)$ by the spectral projection,
+whose prefactor equals one at zero. The first two Taylor
+coefficients of the finite expression are $-p_0$ and
+$-p_0^2/2+\sum_{j<n}(1-j/n)C_j^0$ by multiplication.
+They converge by \eqref{uniform}. The eigenvalue logarithm
+is bounded and analytic for $|b'|\le c u^{-2}$ with fixed
+small $c$, since $\|D_{s,N}\|\ll u^2$.
+The remaining terms at bounded $k$ cost $O(u^6)$
+by Cauchy's estimate. Using $\lambda_k=1$ gives
+\eqref{signed} even when $k>1$.
+
+
+\section{Cancellation of the smooth terms}\label{cancel}
+Take $x,y$ independent with law $\nu$ for the expectations
+in this paragraph. Write $X=x+y$ and
+$F_j=\sum_{d=0,1}(X-d)^j\1_{\{X>t+d\}}$.
+Equalities have zero probability by the interval bound.
+From \eqref{history},
+\begin{equation}\label{ratio}
+ \frac{p}{p_0}=\frac{\E F_0-2su\E F_1+3u^2\E F_2+O(u^3)}
+                     {1-2su\E X+3u^2\E X^2+O(u^3)} .
+\end{equation}
+Set $R=\iint S(x+y-t)\,\dd\eta(x)\dd\eta(y)$.
+The identity $F_0=X-t+1/2+S(X-t)$ off the cuts gives
+$\E F_0=D+2m+u^2 R$. For $j=1,2$ integrate first in
+Lebesgue $y$. The two intervals for $X-d$ join to
+$[x-1,x+1]$, yielding $((x+1)^{j+1}-t^{j+1})/(j+1)$.
+Expand $\nu=\ms+u\eta$ and apply Lemma~\ref{distlem}
+to the quadratic error. Equations \eqref{means} give
+\begin{align*}
+ \E F_1&=7/6-t^2/2-uB_0/3+O(u^2L),\\
+ \E F_2&=5/4-t^3/3+O(u),\qquad
+ \E X=1+2m,\qquad \E X^2=7/6+O(u).
+\end{align*}
+Subtracting \eqref{price} in \eqref{ratio} proves
+\begin{equation}\label{onediff}
+    p/p_0-k=u^2(R-2DH/\ell+1/2)+O(u^3 L).
+\end{equation}
+
+We now show that the last two constants on the right
+are exactly accounted for by the pair correlations:
+\begin{equation}\label{covdiff}
+ \sum_{j\ge1}(C_j-k^2 C_j^0)
+       =\frac{u^4}{\ell}(-2DH/\ell+1/2)+O(u^5 L^2).
+\end{equation}
+Consider two marks at distance $j$, separated by a word
+$w$ of length $j-1$. The inner fractions on either side
+are $v_w,t_w$ up to $O(u)$, since the argument at the
+opposite mark is at most $1/(N-1)$. For given exterior
+fractions, the denominator in \eqref{history} for the
+whole block is $N^2 q_w(1+O(u))$, by multiplying the two
+end digit matrices. For $1\le j\le C_2 L$ we may replace
+its normalized weight by $u^4 q_w^{-2}/\ell$ with relative
+error $O(u(L+j+\log q_w))$. Indeed $\log q_w=O(jL)$ for
+the allowed words, so the change of exponent can be
+linearized with this bound. The sum of $q_w^{-2}\log q_w$
+over all words of length $j-1$ is $O(j)$.
+To check this, use $\log q_w\le\sum_i\log(a_i+1)$,
+split on a specified digit and sum the two side weights
+using $\sum q^{-2}\le2$ at each length. Likewise the sum
+of $q_w^{-2}$ for words containing any digit above $N$
+is $O(ju)$. Thus one can complete the sum to all words
+of that length in the main term.
+
+Each exterior variable may be integrated against Lebesgue
+measure with additive probability error $O(u)$, including
+the inner endpoint perturbations, by the discrepancy
+estimate. For $0\le v\le1$,
+$\sum_{d=0,1}\int_0^1\1_{\{x+v>t+d\}}\dd x=1+v-t$.
+These estimates apply also to $j=1$, with the empty word.
+Since $p^2-k^2p_0^2=O(u^6)$ and $k=D+O(u)$, we get
+\begin{align}
+ C_j-k^2 C_j^0&=\frac{u^4}{\ell} B_{j-1}+O(u^5(L+j)),\notag\\
+ B_i&=\sum_{|w|=i}q_w^{-2}
+     \left[D(f(v_w)+f(t_w))+f(v_w)f(t_w)\right].\label{pairs}
+\end{align}
+Here the sum in $B_i$ is over all positive digits.
+
+Since $\ms f=0$, the analytic spectral gap gives
+\[
+  \sum_{i\ge0}\Ga_1^i f=h-gH/\ell.
+\]
+Both sides solve the same equation with zero integral.
+The sum of the linear terms in \eqref{pairs} is consequently
+$-2DH/\ell$ by reversal and $h(0)=0$.
+For the product terms, differentiation of \eqref{word}
+gives
+\[
+  (\Ga_1^i f)'(0)+(\Ga_1^i f)(0)=
+       \sum_{|w|=i}q_w^{-2}
+        \left(-2 f(t_w) f(v_w)+\epsilon_w/q_w^2\right).
+\]
+The oriented sum over all lengths vanishes by pairing
+the two expansions including denominator one. It is
+absolutely convergent with exponential tail in length
+by Fibonacci growth and $\sum q_w^{-2}\le2$.
+Thus $B_i$ decays exponentially. Since $g'(0)+g(0)=0$
+and $h'(0)=-1$, the product terms sum to $1/2$.
+Taking $C_2$ large and using \eqref{uniform} for the
+tail gives \eqref{covdiff}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use \eqref{signed} in \eqref{avoid}
+to obtain
+\[
+ P_b(s)=k p_0-p+(k^2p_0^2-p^2)/2+
+                   \sum_{j\ge1}(C_j-k^2 C_j^0)+O(u^6 L^2).
+\]
+Combining \eqref{onediff}, \eqref{covdiff} and
+\eqref{disc} gives
+$P_b(s)=-u^4\osc_u(t)/\ell+O(u^5L^3)$.
+Both finite lists have this same estimate. The dimension
+comparison and \eqref{slope} prove \eqref{result} for $E(T)$.
+
+For the other sets, $E(T)\subset\{k\le T\}\subset E(T+\delta)$
+for every $\delta>0$. Let $\delta\downarrow0$ at fixed $N$
+using continuity of $\osc_u$ and the uniform remainder.
+At an integer one may first use the representation with
+$t=0$. To see that the alternative representation gives
+the same estimate, observe that $\osc_u(0)=\osc_u(1)=0$
+by symmetry and the difference between the error scales
+is bounded by a constant factor. Hall's theorem \cite{hall}
+places all sufficiently large $T$ in the interior of
+the Lagrange spectrum. By \cite[Theorem 1.1]{ms},
+$\dimH\{k=T\}=\dimH\{k\le T\}$ there. The packing
+dimension of the level is bounded below by the former
+and above by the packing dimension of the sublevel.
+This proves all assertions.
+\end{proof}
+
+
+\section{Tests of the cancellation}
+We give two floating point diagnostics at $t=t_0+c/N$.
+For $t_0=0$ and $1/2$, symmetry gives $\osc_0(t_0)=0$.
+The quantity $R$ in Section~\ref{cancel} and the independently
+normalized single-hit expression
+\[
+             Q=N^2(p/p_0-k)+2DH/\ell-1/2
+\]
+should both approach $-J_{t_0}(c)$. The arithmetic prediction
+uses \eqref{jumpeq} and subtracts from half the jump only
+the terms with $q^{-2}+r^{-2}>c$ for $c>0$. This list
+is finite by $r\ge q/h$. For the two positive tests,
+$J_0(1/2)$ and $J_{1/2}(1/4)$ are half the respective
+jumps minus $9/8$ and $3/4$.
+\[
+\begin{array}{ccrrrrr}
+\toprule
+t_0&c&R_{64}&R_{256}&R_{1024}&Q_{1024}&\text{limit}\\
+\midrule
+0&1/2&-1.01501&-1.06175&-1.08252&-1.08946&-1.09625\\
+1/2&1/4&-0.21809&-0.27315&-0.29368&-0.29760&-0.30510\\
+0&0&0.01991&0.00509&0.00128&-0.00339&0\\
+\bottomrule
+\end{array}
+\]
+As a negative control, omitting the pair adjustment in
+$Q$ gives $-0.15819$ instead of $-0.29760$ in the second
+row at $1024$.
+
+The program \texttt{cutoffs.py} interpolates the transfer
+operator at 32 Chebyshev nodes, computes its left
+eigenvector and varies the last branch weight to locate
+the root for $k$. It also solves $(I-\Ga_1)h=f$ with the
+normalization at zero by polynomial collocation, recovering
+$H=1/8$ numerically. To sample $\nu$ it follows the
+continued fraction of each mesh boundary, integrating
+complete sibling intervals with the left eigenvector and
+the Hurwitz zeta difference for the digit sum. The
+orientation reverses on the remaining branch. The mesh
+has $2048N$ bins. Convolving bin masses with themselves
+and assigning half weight on the cuts gives the integrals
+for $p/p_0$ using the exact branch weights at bin centres.
+For $R$ subtract the uniform bin masses before convolution.
+The two tests share the discretized law. They do not use
+the reduced-residue series to sample it. At the six shared
+combinations of positive offset and size, a second run
+with 28 nodes, half as many bins and half the spline
+resolution changed $R$ by less than $0.000004$.
+The program \texttt{profiles.py} checks the two finite
+residue averages in Proposition~\ref{inner} through
+denominator 16 and evaluates the arithmetic predictions.
+
+\paragraph{Scope.}
+These are diagnostics for the measure and the expansion
+of the hit cost. They do not directly compute the dimension
+of the survivor set. The file \texttt{ProductOscillations.lean}
+checks selected polynomial identities in the comparison.
+The estimates, dimension argument and priority require
+independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/2007.10554}{Hausdorff dimensions
+of perturbations of a conformal iterated function system
+via thermodynamic formalism}, arXiv:2007.10554.
+\bibitem{hall}
+M. Hall, Jr., On the sum and product of continued fractions,
+Ann. of Math. 48 (1947), 966--993.
+\bibitem{hen}
+D. Hensley, Continued fraction Cantor sets, Hausdorff
+dimension, and functional analysis, J. Number Theory 40
+(1992), 336--358.
+\bibitem{ms}
+C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646}{Concentration of
+dimension in extremal points of left-half lines in the
+Lagrange spectrum}, arXiv:2309.14646.
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{fixed}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0}{Higher-order dimension asymptotics for badly approximable
+matrices at a fixed constant}. Companion paper 50, 2026.
+\bibitem{digit}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.39.0}{Arithmetic and summability of the dimension expansion
+for bounded continued fractions}. Companion paper 61, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact rational approximation in the Duffin–Schaeffer convergence case}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Jt}{J_n}
+\newcommand{\Lt}{\ell}
+\newcommand{\Ex}{\operatorname{Exact}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\mpsi}{\psi^{\max}}
+\newcommand{\diam}{\operatorname{diam}}
+
+
+\title{\vspace{-32pt}Exact rational approximation\\in the Duffin--Schaeffer convergence case\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/44}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807047}{10.5281/zenodo.25807047}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Let $\psi(q)$ be arbitrary nonnegative radii for approximation
+by reduced fractions. Suppose $\sum_q\varphi(q)\psi(q)<\infty$.
+For any regular Hausdorff gauge strictly between the two
+endpoint powers, the series $\sum_q\varphi(q)g(\psi(q))$
+tests zero versus infinite measure of the exact approximation
+set. The test persists on prescribing the entire accumulation
+set of normalized errors. We obtain the corresponding result
+in all dimensions and a version for unrestricted pairs by
+maximizing over multiples. In the difficult one-dimensional
+case, a weighted gcd estimate of Koukoulopoulos, Maynard and
+Yang controls the total overlap of a small tail, including
+radii larger than half the grid spacing.
+\end{abstract}
+
+\section{Statements}
+In $\R^n$ use the supremum norm. A pair
+$(p,q)\in\Z^n\times\N$ is primitive if
+$\gcd(p_1,\ldots,p_n,q)=1$. Set
+\[
+  \Jt(q)=q^n\prod_{\substack{p\mid q\\p\ {\rm prime}}}(1-p^{-n}),
+           \qquad J_1(q)=\varphi(q).
+\]
+Given $\psi\colon\N\to[0,\infty)$ call a pair successful at
+$x$ when $|x-p/q|<\psi(q)$. The exact approximation set
+$\Ex_{\pr}(\psi)$ requires infinitely many primitive
+successes, but only finitely many at radii $(1-\epsilon)\psi$
+for every $0<\epsilon<1$. Thus the norms of the normalized
+errors $(x-p/q)/\psi(q)$ over primitive successes tend to one.
+Write $\Ex(\psi)$ for the corresponding set using all pairs.
+
+Throughout, $g$ is a continuous increasing gauge with
+$g(0)=0$, positive at positive radii, such that
+\begin{equation}\label{reg}
+       (r/R)^b\ll g(r)/g(R)\ll(r/R)^a,
+           \qquad 0<a\le b<n
+\end{equation}
+for all sufficiently small $0<r\le R$. In particular
+powers $r^s$, $0<s<n$, with logarithmic factors are allowed.
+All conclusions about size hold locally in every nonempty
+open set.
+
+
+\begin{theorem}\label{main}
+Assume the volume convergence condition
+\begin{equation}\label{ds}
+                   \sum_q\Jt(q)\psi(q)^n<\infty.
+\end{equation}
+Then $\Ex_{\pr}(\psi)$ has zero or infinite Hausdorff
+$g$-measure according as
+\begin{equation}\label{sum}
+                   \sum_q\Jt(q)g(\psi(q))
+\end{equation}
+converges or diverges. In the divergent case its packing
+dimension is $n$.
+
+More generally, require infinitely many primitive successes
+and prescribe any nonempty compact subset of $[-1,1]^n$
+as the full accumulation set of their normalized errors.
+The same assertions hold. In particular compact subsets of
+the unit sphere give exact approximation.
+\end{theorem}
+
+\begin{corollary}\label{all}
+Suppose $\psi(q)\to0$ and put
+$\mpsi(q)=\max_{k\ge1}\psi(kq)$. If \eqref{ds} holds with
+$\mpsi$ in place of $\psi$, then $\Ex(\psi)$ obeys the same
+test with $\mpsi$ in \eqref{sum}, with full packing dimension
+in the divergent case. One can prescribe any nonempty compact
+subset of the unit sphere as the full accumulation set
+over all successes.
+\end{corollary}
+\begin{proof}
+For $x\notin\Q^n$ infinitely many unrestricted successes
+are equivalent to infinitely many primitive successes at
+the maximum radii. Indeed each rational point can succeed
+only finitely often and the maxima are attained.
+Apply this also with any constant contraction of the radii.
+For the accumulation statement, each primitive success at
+the maximum radius gives an identical normalized error using
+an attaining multiple. Conversely every success has normalized
+error on the same ray as that obtained by reduction and
+maximization, with norm between the latter norm and one.
+The difference tends to zero on the exact set.
+Countably many rational vectors do not affect the assertions.
+\end{proof}
+
+In particular the Hausdorff dimension is the critical power
+of the corresponding series, with the transition truncated
+to $[0,n]$. When this power is strictly between zero and $n$,
+the actual series at the transition determines the measure.
+No claim at the ambient gauge $r^n$ is needed for the test.
+In fact \eqref{ds} gives Lebesgue measure zero by covering.
+
+
+\subsection{Relation to other work and first reductions}
+The Duffin--Schaeffer theorem \cite{km} treats the complementary
+volume divergence regime for reduced fractions. Maximizing over
+multiples is the familiar reduction in Catlin's formulation.
+For exact approximation under structural hypotheses on centres
+and radii see Tan, Tian, Wang and Wu \cite{ttww}.
+Here the radii may vanish off an arbitrary set, vary without
+monotonicity and need not be smaller than half the grid spacing.
+Our argument uses the quantitative gcd estimates of
+Koukoulopoulos, Maynard and Yang \cite{kmy} and a selection
+theorem from \cite{select}.
+
+Convergence in \eqref{sum} suffices for zero measure by
+covering with primitive cubes, using \eqref{reg} and the
+$O(\Jt(q))$ count on a fixed bounded set. Assume divergence.
+For $n\ge2$ we have $\Jt(q)\asymp q^n$, so $\psi(q)\le1/q$
+eventually and \cite[Corollary 3]{select} applies directly.
+For $n=1$ put $\Lt(q)=1+\log\log(3q)$ and
+$w_q=\varphi(q)\psi(q)$. Since $q/\varphi(q)\ll\Lt(q)$,
+the same corollary applies if $\sum_q\Lt(q)^2 w_q<\infty$.
+Consequently only the following case remains:
+\begin{equation}\label{slow}
+            n=1,\qquad \sum_q w_q<\infty,\qquad
+            \sum_q\Lt(q)^2 w_q=\infty .
+\end{equation}
+We will get full Hausdorff dimension in this case. This gives
+infinite measure for every gauge in \eqref{reg}, since
+$g(r)\gg r^b$ with $b<1$. The argument uses the same
+radii for selection and exclusion. The additional cost
+for unrelated exclusions in \cite[Theorem 2]{select}
+would otherwise be a genuine obstruction.
+
+
+\section{An overlap estimate for a small total mass}
+On the circle $\R/\Z$, write $I_{m,j}$ for the arc of
+radius $r_m$ at $j/m$ for every reduced residue $j$ modulo
+$m$. Assume $0\le r_m<1/8$ and $m\ge2$.
+Put $v_m=\varphi(m)r_m$. We count intersections with
+multiplicity, even within a single denominator.
+
+\begin{lemma}\label{overlap}
+If $S=\sum_m v_m\le1$, then
+\[
+  \sum_{(m,j)\ne(q,z)} |I_{m,j}\cap I_{q,z}|\ll S^{3/2},
+\]
+where $|\cdot|$ here denotes length and the sum runs over
+ordered pairs.
+\end{lemma}
+
+For radii at most half the grid spacing this is closely
+related to the off-diagonal estimate
+\cite[(7.1)]{kmy}. We give a proof for arbitrary radii as
+above using their Proposition 7.2. First we record the
+small sieve bound needed for the individual intersections.
+
+\begin{lemma}\label{sieve}
+For $X\ge1$ and integer $h\ge1$,
+\[
+   \#\{1\le k\le X:\gcd(k,h)=1\}
+           \ll X\prod_{\substack{p\mid h\\p\le X^{1/64}}}(1-1/p),
+\]
+where $p$ runs over primes.
+\end{lemma}
+\begin{proof}
+Here is the elementary upper bound sieve calculation.
+Put $Y=X^{1/8}$ and take the divisor-closed set
+$\D=\{d\mid\rad(h):d\le Y\}$, where $\rad$ is the product
+of distinct prime factors. Let $G=\sum_{d\in\D}1/\varphi(d)$.
+Choose coefficients by inversion from
+\[
+    \sum_{d\in\D:e\mid d}\lambda_d/d
+                =\mu(e)/(\varphi(e)G)\quad(e\in\D),
+\]
+where $\mu$ is the M\"obius function. Then $\lambda_1=1$
+and $|\lambda_d|\le d$. Majorize the indicator by
+$(\sum_{d\in\D:d\mid k}\lambda_d)^2$. Summing gives
+\[
+    X\sum_{d,f\in\D}\lambda_d\lambda_f/[d,f]+O(Y^4)
+          =X/G+O(Y^4),
+\]
+using $1/[d,f]=\sum_{e\mid d,\,e\mid f}\varphi(e)/(df)$,
+where $[d,f]$ is the least common multiple.
+
+For $Z=X^{1/64}$ take independent prime factors $p\mid h$,
+$p\le Z$, with probabilities $1/p$. The expected logarithm
+of their product is at most $2\log Z$, by
+$\sum_{p\le Z}\lfloor Z/p\rfloor\log p\le\log(\lfloor Z\rfloor!)$.
+Hence with probability at least $1/2$ the product is at
+most $Y$. Each outcome $d$ has probability
+$\varphi(d)^{-1}\prod_{p\mid h,\,p\le Z}(1-1/p)$.
+This gives the needed lower bound for $G$. The error is
+absorbed, for example by bounding the product below
+by the product over all integers from $2$ to $\lfloor Z\rfloor$.
+\end{proof}
+
+
+\subsection{The multiplicity calculation}
+Fix $m,q$ and write $d=\gcd(m,q)$, $m=du$, $q=dv$,
+$h=uv$. Define
+\[
+  D=D(m,q)=mq\max(r_m,r_q)/d,\qquad
+  L_t(m,q)=\sum_{\substack{p\mid h\\p>t}}1/p .
+\]
+Distinct centres giving positive intersection require
+$0<|k|\le 2D$ for the least absolute representative
+$k\equiv vj-uz\bmod duv$. We must have $(k,h)=1$.
+For any such $k$ the congruence without primitivity has $d$
+solutions modulo $m,q$, parametrized by adding $(u,v)$
+times a parameter modulo $d$ to any one solution.
+For each prime $p\mid d$ with $p\mid h$, one of the
+primitivity tests is automatic, the other excludes one
+parameter class modulo $p$. For $p\mid d$ with $p\nmid h$,
+two classes are excluded unless $p\mid k$, when only one
+is excluded. Primes outside $d$ dividing $mq$ are
+accounted for by $(k,h)=1$. Thus the number is
+\[
+ d\prod_{p\mid d,\,p\mid h}(1-1/p)
+    \prod_{p\mid d,\,p\nmid h}(1-2/p+\1_{p\mid k}/p).
+\]
+The computation includes $m=q$ and excludes only coincident
+centres in summing over nonzero $k$.
+
+Put $X=2D\ge1$. Expand the second product as
+$\sum_e c_e\1_{e\mid k}$ with nonnegative $c_e$, indexed
+by squarefree products of the primes in that product.
+Then
+\[
+    B=\sum_e c_e/e=\prod_{p\mid d,\,p\nmid h}(1-1/p)^2,\qquad
+    \sum_e c_e/\sqrt e\ll B
+\]
+since the ratio of Euler factors is $1+O(p^{-3/2})$.
+When $e\le\sqrt X$, apply Lemma~\ref{sieve} to $|k|/e$
+with upper bound $X/e$. For larger $e$ use the trivial
+count and $\sum_{e>\sqrt X}c_e/e\ll X^{-1/4} B$.
+Consequently the sum of the second product over the admissible
+$k$ is
+\[
+             \ll X B\prod_{p\mid h,\,p\le X^{1/128}}(1-1/p),
+\]
+since the product is at least $X^{-1/128}$.
+
+Multiplying by the first factors and by the maximum
+intersection length $2\min(r_m,r_q)$, and comparing prime
+by prime with $v_m v_q$, bounds all distinct-centre
+intersections for these denominators in total by
+\begin{equation}\label{ind}
+     \ll \1_{D\ge1/2}\,v_m v_q
+                   \exp(2 L_{(2D)^{1/128}}(m,q)).
+\end{equation}
+Indeed, for each prime dividing $h$ the possible loss is
+one factor $(1-1/p)^{-1}$, removed for small primes by
+the sieve. For primes dividing $d$ but not $h$ both
+factors are already present.
+
+
+\subsection{Summing the loss}
+\begin{proof}[Proof of Lemma~\ref{overlap}]
+Work first with finite support. The part of \eqref{ind}
+with $L_{(2D)^{1/128}}\le 6$ costs $O(S^2)$.
+For the rest group by $2D\in[2^j,2^{j+1})$, $j\ge0$,
+and $L_{(2D)^{1/128}}\in[k,k+1)$, $k\ge6$ integral.
+Put $t=2^{j/128}\exp(k/2)$. The harmonic sum over integers
+between $2^{j/128}$ and $t$, excluding the lower endpoint,
+is at most $1+k/2$, so $L_t>1/2$.
+
+We invoke \cite[Proposition 7.2]{kmy} with its function
+at $m$ equal to $mr_m$, its parameters $\epsilon=1/2$,
+$C=2$, $s=2$, $y=2^{j+1}$ and $t$ as above. The
+proposition is stated for arbitrary nonnegative functions,
+and its weights are precisely $v_m$ with total $\Psi=2S$.
+Its $D$ and $L_t$ agree with ours. It gives
+\[
+           \sum_{D\le 2^{j+1},\, L_t>1/2} v_m v_q
+                        \ll e^{-t}2^{j/2} S^{3/2}.
+\]
+We may equivalently approximate zero entries by small
+positive values on a finite interval, with the strict
+slack in the bound for $D$. Multiply by $\exp(2k+2)$ and
+sum. The series converges since $t=2^{j/128}e^{k/2}$.
+This proves the bound, and monotone passage over finite
+subsets completes the proof.
+\end{proof}
+
+
+\section{Selecting a thick group of small-overlap intervals}
+Set $r_q=\max(\psi(q),q^{-3})$ and
+$S(H)=\sum_{q\ge H}\varphi(q)r_q$. By \eqref{slow} this
+decreases to zero. Write $H_h=2^{128^h}$. For arbitrarily
+large $h$ we have, with $H=H_h$,
+\begin{equation}\label{tails}
+         S(H^{128})\ge (h+1)^{-4},\qquad
+         S(H^{128})\ge S(H)/2.
+\end{equation}
+Indeed, if $S(H_k)<k^{-4}$ eventually, summing over
+$[H_k,H_{k+1})$ and using $\Lt(q)\ll k$ there would
+contradict \eqref{slow}. At every late crossing from below
+to above the threshold $k^{-4}$ the second comparison holds
+as well. If the sequence stays above the threshold eventually,
+permanent halving is impossible.
+
+Fix small constants $\eta,\delta>0$. For a reduced centre
+$j/M$ with $M\ge H^{128}$ and $\psi(M)\ge M^{-3}$, put
+\[
+  E_{M,j}=\sum_{\substack{q\ge H,\ z\bmod q,\ (q,z)=1\\
+                           (q,z)\ne(M,j)}}
+                      |I_{M,j}\cap I_{q,z}|.
+\]
+Call a centre bad if $E_{M,j}>\delta\psi(M)$.
+The important point is that the sum of the radii of bad
+centres is at most
+\[
+         O(\delta^{-1} S(H)^{3/2})=o(S(H^{128}))
+\]
+along \eqref{tails}, by Lemma~\ref{overlap}. The total
+$r_M$-weight counted with multiplicity at $M\ge H^{128}$
+where $\psi(M)<M^{-3}$ is $O(H^{-128})$.
+
+Group the eligible denominators by dyadic $R$ with
+$R/2<\psi(M)\le R$, and write $P_R=\sum_M\varphi(M)$
+over this group. Each group is finite. We have
+$\psi(M)\le M^{-1/2}$ eventually by \eqref{ds}, so
+$R\le 2H^{-64}$, and $M\ge R^{-1/3}$ by eligibility.
+Groups with $P_R<R^{-1+\eta}$ have total weight
+$\ll_\eta H^{-64\eta}$ by geometric summation. Consequently
+for any fixed $\beta>0$ and all sufficiently late choices
+in \eqref{tails}, some group satisfies
+\begin{equation}\label{good}
+       P_R\ge R^{-1+\eta},\qquad
+       \#\{\text{bad centres in the group}\}\le\beta P_R.
+\end{equation}
+Otherwise a positive proportion of the remaining weight
+would be bad. All choices of $\eta,\delta,\beta$ here can
+be made anew before choosing $H$ at each step.
+
+
+\section{Realizing the prescribed errors}
+Take a small closed interval inside $(0,1)$ as root.
+Use integer translation to localize. Choose $v_i\in(-1,1)$
+with the desired accumulation set by successive finite
+nets and inward perturbations. Take $\gamma_i\downarrow0$
+positive with $1-|v_i|>40\gamma_i$. At step $i$ there
+are finitely many parents of the same length $B$. Fix
+$\kappa=1/12$ and $0<\eta_i<\kappa/8$ tending to zero.
+Use \eqref{good} with $\eta=\eta_i$, $\beta=B/100$
+and $\delta=\delta_i>0$ so small that
+\[
+           \delta_i<\gamma_i/10,\qquad
+           \delta_i/\gamma_i\le 2^{-i}.
+\]
+Take $H=H(i)$ arbitrarily large, exceeding the preceding
+group's largest denominator. Write $R=R_i$ for the group
+radius. In each parent use all good reduced centres in its
+middle half. At each such centre put a child of length
+$L_i=\gamma_i R$ centred at $j/M+v_i\psi(M)$.
+
+\paragraph{Counting and spacing.}
+For intervals of length $u\ge R^\kappa$ inside the unit
+interval the total number of centres before removing bad
+ones is $(1+o(1))u P_R$, uniformly. Indeed the count per
+denominator is $u\varphi(M)+O(d(M))$ by inclusion-exclusion,
+where $d$ counts divisors. We have $u\ge M^{-1/4}$
+since $M\ge R^{-1/3}$. Thus the number of retained
+children per parent is $\asymp B P_R$. Their shifts
+are at most $R$, and we can demand $R^\kappa<B/10$.
+Each child lies at distance at least $10L_i$ from both
+endpoints of its defining arc. Two such children at
+distance less than $4L_i$ would force an intersection
+of their defining arcs of length at least $L_i$, contrary
+to the bound on $E_{M,j}$. Thus they are well separated.
+In particular the defining approximation succeeds throughout
+each child and the normalized error differs from $v_i$
+by at most $\gamma_i$.
+
+\paragraph{Mass bounds.}
+Divide mass equally within each parent, giving a probability
+$\mu$ on the intersection. Given a parent, the probability
+of hitting any interval of length $u\ge R^\kappa$ is
+$\ll u/B$ by the count before removal. If
+$L_i\le u<R^\kappa$, the spacing gives instead
+\[
+       \ll \frac{u}{B L_i P_R}
+          \le (B\gamma_i)^{-1}u R^{-\eta_i}
+          \le u^{1-2\eta_i/\kappa},
+\]
+up to a fixed factor, imposing $(B\gamma_i)^{-1}\le
+R^{-\eta_i}$ at the outset by increasing $H$.
+In particular every child has mass $\ll L_i^{1-2\eta_i/\kappa}$.
+
+Fix $s<1$, $s>0$. For $L_i\le u<B$ the test interval
+can meet at most one parent by the gaps. The small-scale
+bound above gives $O(u^s)$ for late $i$. The large-scale
+bound, multiplied by the parent mass $O(B^s)$, gives
+the same estimate. By covering, every full measure subset
+has Hausdorff dimension one.
+
+
+\paragraph{The other successes.}
+Consider denominators $H(i)\le q<H(i+1)$. Given a child
+at step $i$ with defining arc $I_{M,j}$, a different
+primitive arc $I_{q,z}$ meeting the child has intersection
+with $I_{M,j}$ of length at least $\min(r_q,L_i)$ by
+the interior margin. Its conditional probability of being
+hit is $\ll\min(1,r_q/L_i)$, by the next step's large-scale
+count. Indeed
+\[
+        R_{i+1}^\kappa\le 2^\kappa H(i+1)^{-64\kappa}
+                      < H(i+1)^{-3}\le r_q .
+\]
+An arc crossing the origin can be treated by lifting it
+near the fixed root. By summation the probability of any
+such other success in the block is
+\[
+                 \ll E_{M,j}/L_i
+                 \le \delta_i/\gamma_i\le 2^{-i}.
+\]
+This holds uniformly over the children and hence also
+unconditionally. Borel--Cantelli gives only finitely many
+other successes almost surely. The selected denominators
+belong to their respective blocks. We have realized precisely
+the required accumulation set on a set of full dimension.
+This finishes Theorem~\ref{main}.
+
+\section{An example beyond the grid spacing}
+Choose odd or even denominators $M_i$ tending to infinity
+so fast that $\varphi(M_i)/M_i\le i^{-6}$ and $M_i>2^i$,
+using products of sufficiently many primes. Put
+$\psi(M_i)=i/M_i$, with zero elsewhere.
+The sum in \eqref{ds} converges although a single
+interval can span many grid spacings. Theorem~\ref{main}
+gives dimension one for the primitive exact set and
+indeed for the prescription of any compact nonempty
+normalized error set in $[-1,1]$. The series for
+$g(r)=r^s$ diverges for every $0<s<1$ by
+$\varphi(M_i)=M_i^{1+o(1)}$. This example concerns
+primitive pairs. For all pairs the maximum over multiples
+can make the volume series diverge.
+
+
+\paragraph{Verification scope.}
+Finite tests check residue multiplicities for fixed determinant,
+the sieve coefficients and the charge for an arc meeting a
+smaller window. The accompanying \texttt{ExactWindows.lean}
+checks selected scalar steps. The gcd estimate is invoked
+from the literature. The proof, cited dependencies and
+priority need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{km} D. Koukoulopoulos and J. Maynard,
+\href{https://annals.math.princeton.edu/2020/192-1/p05}{On the Duffin--Schaeffer conjecture},
+\emph{Ann. of Math.} \textbf{192} (2020), 251--307.
+\bibitem{kmy} D. Koukoulopoulos, J. Maynard and D. Yang,
+\href{https://arxiv.org/abs/2404.14628}{An almost sharp quantitative version of the Duffin--Schaeffer conjecture},
+arXiv:2404.14628, especially Proposition 7.2.
+\bibitem{ttww} B. Tan, C. Tian, B. Wang and J. Wu,
+\href{https://arxiv.org/abs/2511.02492}{Hausdorff measures of sets in Exact Diophantine approximation},
+arXiv:2511.02492.
+\bibitem{select}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.21.0}{Selective rational approximation and the sharp cost of exclusion}.
+Companion paper 43, 2026.
+\end{thebibliography}
+\end{document}

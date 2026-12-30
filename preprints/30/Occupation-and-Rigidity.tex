@@ -1,0 +1,733 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Cusp occupation and rigidity for weighted matrix trajectories}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\XXb}{\overline{\mathcal X}}
+\newcommand{\HHw}{\dim_{\mathrm H}^{\wt}}
+\newcommand{\PPw}{\dim_{\mathrm P}^{\wt}}
+\newcommand{\emp}{\mathcal E}
+\newcommand{\hst}{\mathfrak h}
+
+
+\title{\vspace{-32pt}Cusp occupation and rigidity\\for weighted matrix trajectories\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/30}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806999}{10.5281/zenodo.25806999}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We prescribe the escaping part of empirical measures on
+the space of unimodular lattices, including an arbitrary
+time-dependent distribution of logarithmic depth exponents.
+The remaining mass follows Haar measure. We give exact
+Hausdorff and packing dimensions in the metric adapted
+to the expansion and also in the ordinary metric if
+either weight list is constant. Conversely, at a fixed
+escaped mass strictly less than one, replacing Haar
+measure on the finite part by any other fixed probability
+measure forces a strict dimension drop below the escape
+bound. The proof combines two time scales in a height
+estimate with uniform equidistribution on compact sets.
+\end{abstract}
+
+\section{Empirical measures at infinity}
+Fix $m,n\ge1$ with $d=m+n\ge3$. Take nonincreasing
+positive lists $a,b$ of
+lengths $m,n$ and sum one each. Let $\XX$ be the space
+of unimodular lattices in $\R^d$, $\mu$ its Haar
+probability, $\XXb=\XX\cup\{\infty\}$ its one-point
+compactification. For any $\Lambda\in\XX$ put
+\[
+  \Delta_t(X)=g_tu_X\Lambda,\quad
+  g_t=\diag(e^{a_it},e^{-b_jt}),\qquad u_X(p,q)=(p+Xq,q).
+\]
+Write $\wt_{ij}=a_i+b_j$, $w=\min\wt_{ij}$,
+$M=\max\wt_{ij}$ and $D=m+n=\sum_{ij}\wt_{ij}$.
+Alongside ordinary dimensions use the metric
+\[
+         d_\wt(X,Y)=\max_{ij}|X_{ij}-Y_{ij}|^{w/\wt_{ij}}
+\]
+with dimensions $\HHw,\PPw$. All dimension assertions
+hold locally in every nonempty open set (upper estimates
+also hold globally).
+
+Let $\lambda$ be Euclidean shortest length, and write
+\[
+ h(\Delta)=\max(0,-\log\lambda(\Delta)),\qquad
+ e_t(\Delta)=\min\left(1,\frac{\log(1+h(\Delta))}{\log(2+t)}\right).
+\]
+We record the distribution of the powers of time at
+which the logarithmic depth grows. Define
+\[
+ \emp_T(X)=\frac1T\int_0^T
+   \delta_{(\Delta_t(X),\,e_t(\Delta_t(X)),\,e_t(\Delta_t(X)^*))}\,\dd t
+\]
+on $\XXb\times[0,1]^2$, where $*$ denotes lattice
+duality. Take any weakly measurable family of positive
+measures $\eta_t$ on $[0,1]$ of masses $p_t\le1$,
+allowing zero. Define
+\[
+ R(T)=\int_0^T p_t\,\dd t,\qquad
+ \al=\liminf_{T\to\infty}R(T)/T,\qquad
+ \beta=\limsup_{T\to\infty}R(T)/T .
+\]
+Let $\mathcal P_\eta$ consist of parameters for which,
+weakly as signed measures,
+\begin{equation}\label{match}
+ \emp_T(X)-
+ \left[\left(1-\frac{R(T)}T\right)\mu\otimes\delta_{(0,0)}
+       +\frac1T\int_0^T\int_{[0,1]}
+                  \delta_{(\infty,y,y)}\,\dd\eta_t(y)\,\dd t\right]
+                     \longrightarrow0.
+\end{equation}
+This compares running averages at every large time.
+It permits arbitrary oscillation of the target.
+
+\begin{theorem}\label{prescribe}
+For all weights,
+\[
+ \HHw\mathcal P_\eta=\frac{D-\beta}{w},
+          \qquad \PPw\mathcal P_\eta=\frac{D-\al}{w}.
+\]
+If $a$ or $b$ is constant, then also
+\[
+ \dimH\mathcal P_\eta=mn-\beta/M,\qquad
+ \dimP\mathcal P_\eta=mn-\al/M .
+\]
+All four equalities in their indicated ranges persist
+on requiring infinitely many visits to a fixed compact
+set chosen in the proof and $h(\Delta_t(X))=o(t)$.
+\end{theorem}
+
+For example, even with full escape in the averages one
+may put equal mass on depths of orders $t^{1/4+o(1)}$
+and $t^{3/4+o(1)}$, as measured by \eqref{match}.
+The value $y=0$ at infinity permits depth tending to
+infinity more slowly than any power. It is distinguished
+from a bounded-depth observation by the first coordinate.
+
+\begin{theorem}\label{rigid}
+Let $0\le p<1$ and let $\nu$ be a probability on $\XX$,
+$\nu\ne\mu$. There is $\xi>0$ such that parameters for
+which
+\begin{equation}\label{target}
+  \frac1T\int_0^T\delta_{\Delta_t(X)}\,\dd t
+             \longrightarrow(1-p)\nu+p\delta_\infty
+\end{equation}
+have dimensions bounded above by
+\[
+           \PPw\le\frac{D-p-\xi}{w},\qquad
+           \dimP\le mn-\frac{p+\xi}{M}.
+\]
+The same bounds hold for the respective Hausdorff
+dimensions if the convergence is required only along
+some unbounded sequence of times depending on $X$.
+\end{theorem}
+Thus the equality case at the escape bound determines
+the finite part of a fixed limit in the adapted metric,
+and in the ordinary metric when either list is constant.
+When both lists vary we do not identify the sharp ordinary
+bound. The gap here may depend on the particular measure.
+
+\paragraph{Inputs.}
+We use the thin slab argument of \cite{slabs}, the
+height estimates of \cite{drift}, and double
+equidistribution of Kleinbock, Shi and Weiss \cite{ksw}.
+For escape proportions in the unweighted case see
+\cite{dfsu}. For joint spectra and moving thresholds
+for weighted vectors see Mirzadeh \cite{mir}. The
+observable in \eqref{match} also records the distribution
+of the lattice itself and the depths of its excursions.
+For a different question about loss of entropy of
+invariant measures in the full homogeneous space see
+Mor \cite{mor}.
+
+\section{Uniform sampling in a compact set}\label{sampling}
+Here and below a test function on $\XX$ is continued
+by zero at infinity when it has compact support.
+Let $Y$ have a fixed smooth compactly supported
+probability density in matrix space. For any compact
+$K\subset\XX$ and $\phi\in C_c^\infty(\XX)$,
+\begin{equation}\label{average}
+  L^{-1}\int_0^L\phi(g_su_Y\Delta)\,\dd s
+        \longrightarrow \mu(\phi)
+ \quad\text{in probability uniformly for }\Delta\in K.
+\end{equation}
+The same holds for uniform measure on a fixed cube
+or ball, by domination with a smooth density.
+To justify \eqref{average}, Theorem 1.2 of \cite{ksw}
+gives convergence of the expected product of two such
+averages to the product of the Haar means, uniformly.
+Indeed the double integral of the error divided by
+$L^2$ tends to zero since it is bounded pointwise by
+a constant times $e^{-c\min(s,t,|s-t|)}$ before
+integration. For the first moment choose a smooth
+compactly supported $0\le\psi\le1$ with mean close
+to one. The second moment of its average tends to
+$\mu(\psi)^2$ and the average dominates its square.
+Multiplying the first average by this second average
+therefore changes its expectation by arbitrarily little.
+This gives the first moment, and hence \eqref{average}.
+
+We will use two kinds of blocks with starting and ending
+lattices in $K=\{\lambda\ge\kappa\}$ for a sufficiently
+small fixed $\kappa$. A block of length $L$ goes from
+$\Delta$ to $g_Lu_Y\Delta$. Matrix choices are bounded
+uniformly and transitions use normalized Lebesgue
+measure on Borel sets depending on the starting lattice.
+
+\paragraph{Ordinary blocks.}
+Use a fixed unit ball in $Y$. By taking $\kappa$ small
+and then $L$ large, at least half the ball ends in
+$K$. Indeed apply Lemma 4 of \cite{slabs} to $g_Lu_Y$.
+For any rank $1\le r<d$, the minors using $\min(r,m)$
+positive rows detect every input coefficient as
+polynomials in $Y$. One retains $(r-m)_+$ negative
+rows and assigns distinct unused positive rows to
+the remaining negative entries of a basis wedge.
+The corresponding monomial in that minor detects that
+wedge alone. Each such minor gains at least
+$e^{\min(a_m,b_n)L}$ under $g_L$. All starting lattice
+wedges have norms bounded below by compactness, so
+the lemma applies at its fixed threshold $1/d$.
+By \eqref{average}, we can also require the averages
+on a growing finite list of tests from a countable
+dense family to be within a tolerance tending to zero
+of their Haar means, keeping at least one quarter of
+the ball. Take the family uniformly dense in
+$C_0(\XX)$ and increase the list sufficiently slowly.
+
+\paragraph{Excursion blocks.}
+For a primitive $v=(p,q)\in\Delta$ with $|q_1|\gg1$,
+$\norm v\ll1$, solve
+\[
+           p_i+Y_iq=e^{-a_iL}Z_i\qquad (1\le i\le m)
+\]
+for the first column. Use a unit ball of variables
+consisting of $Z$ and the remaining columns. Such a
+vector exists by taking a bounded basis over $K$ and
+using the determinant. At least half the ball ends
+in $K$. This is the unrescaled calculation of
+\cite[Lemma 5]{slabs}. To include $m=1$ explicitly,
+in the input basis with $v$ replacing the first negative
+axis write a wedge as $\zeta_0+v\wedge\zeta_1$ with
+both coefficients on the other axes. For rank $r\le m$
+the all-positive minors independent of $Z$ detect
+$\zeta_0$ with gain $\ge e^{ra_m L}$ up to fixed
+constants by the same monomial argument. The coefficients
+of $Z_i$ detect $\zeta_1$ with gain $\ge e^{(r-1)a_m L}$
+because $r-1$ positive rows always leave an unused row.
+For $r=1$ a vector outside the line has $\norm{\zeta_0}$
+bounded below by wedging with $v$. On the line use
+primitivity and the full $Z$ coefficient.
+For $m<r<d$ set $Z=0$ and use $q$ and the last
+$n-1$ axes as negative basis before scaling. The
+maximal-positive minors with and without $q$ detect
+$\zeta_1,\zeta_0$ respectively, with diagonal gain
+at least $e^{b_n L}$ in every such standard minor.
+This proves the assertion by the same nondivergence
+lemma. Choose $\kappa$ once using its dimension-only
+constant before taking the large length threshold.
+
+On the block we have
+\begin{equation}\label{tent}
+ c\min(s,L-s)-C\le h(g_su_Y\Delta)\le C+L
+                       \qquad(0\le s\le L).
+\end{equation}
+The lower bound follows from $v$, the upper from the
+bounded initial data. By transference and Minkowski's
+second theorem the dual depth has these bounds too,
+with changed constants.
+
+\paragraph{Volumes.}
+For intervals of lengths $O(e^{-\wt_{ij}L})$ on any
+subset $I$ of the entries, the conditional probability
+in either construction is
+\begin{equation}\label{rectangle}
+ \ll\exp\left(-L\sum_{(i,j)\in I}\wt_{ij}
+           +\chi L\sum_{i:(i,1)\in I}a_i\right),
+\end{equation}
+where $\chi$ is one on excursion blocks and zero
+otherwise. The excursion volume is $\gg e^{-L}$
+by the Jacobian. In the numerator retain the first
+column widths $O(e^{-a_iL})$ in rows without a
+first-column restriction, proving the bound by Fubini.
+Ordinary blocks have volume bounded below. All choices
+can be made Borel by carrying a basis and enumerating
+integer vectors for the first suitable one.
+
+\section{Realizing an arbitrary distribution}
+For a large starting time $x$ take a window
+$[x,x+W]$, $W=x/\log x$. Repeat consecutively
+with the right endpoint as the next starting time.
+Partition $[0,1]$ into $\lceil\log x\rceil$ bins of
+equal length with representatives $y$. Give each bin
+time equal to its mass in $\int_x^{x+W}\eta_t\,\dd t$.
+Assign the rest to ordinary blocks. Use excursion
+blocks of length
+\[
+     L(y)=\min\left(\frac{x}{(\log x)^4},
+                              \max((\log x)^2,x^y)\right)
+\]
+for that bin, rounding the count down. Fill remaining
+time with ordinary blocks of nominal length $(\log x)^2$,
+again rounding down. Distribute any final remainder by
+increasing the length of one block by at most
+$(\log x)^2$. Uniformly the time error across all bins
+is $O((1+\log x)x/(\log x)^4)=o(W)$. Block lengths
+tend to infinity and are $o(x)$, and the number of
+blocks up to time $T$ is $o(T)$.
+
+Initialize in any prescribed open parameter ball using
+a preliminary ordinary endpoint at a large $x$.
+The same nondivergence proof works for the fixed
+initial lattice in a smaller parameter ball with
+constants depending on that ball. Choose its closure inside the prescribed ball. If $s_k$ are subsequent block start times and
+$Y_k$ the chosen matrices, add to the initial parameter
+the convergent sum of increments $(D_{s_k}Y_k)_{ij}
+=e^{-\wt_{ij}s_k}(Y_k)_{ij}$. Its tail from $s_k$
+is $O(e^{-\wt_{ij}s_k})$ entrywise, so all limits stay
+in the desired set for large $x$.
+
+During a block, using the limiting parameter in place
+of the partial parameter including that block changes
+the lattice by a bounded shear which tends uniformly
+to identity away from the last $o(L)$ units, for
+example the last $\sqrt L$. Compactly supported smooth
+tests change by $o(1)$ in average. The logarithmic
+depths, also for the dual, change by $O(1)$. At
+endpoints the actual orbits thus visit a common compact
+set, and all depths are $o(t)$.
+
+On an excursion block omit the first and last
+$L/\log L$ units. By \eqref{tent}, both depths there
+lie between $c'L/\log L$ and $C'L$ for all large
+blocks. The two exponents differ from the bin
+representative by $o(1)$ uniformly, since
+$\log L/\log x=y+o(1)$, including the truncated
+lengths. The lattices tend uniformly to infinity on
+these central intervals. On ordinary blocks the
+empirical measures converge to $\mu$ on $\XXb$
+by the test condition and preservation of total mass.
+They are therefore tight on $\XX$ in the limit, and
+both exponents tend to zero in time proportion by
+boundedness of both depths on compacta. These facts
+prove \eqref{match} on complete windows by uniform
+continuity of any test on the compact product space,
+with error $o(W)$ before division by time. Summing
+the errors gives $o(T)$, and an unfinished window
+costs $o(T)$ as well.
+
+\begin{proof}[Dimension calculation for Theorem~\ref{prescribe}]
+For the upper bounds, the occupation proportion below
+a fixed small $\delta$ differs from $R(T)/T$ by at
+most $\mu\{\lambda\le2\delta\}+o(1)$ in absolute
+value. Use continuous cutoffs on either side of the
+indicator and \eqref{match}. Hence the lower and
+upper escape proportions are $\al,\beta$. Apply
+\cite[Theorem 1 and Proposition 8]{drift}. For the
+adapted metric, the rectangles there have diameter
+$e^{-wT}$ and their count at occupation $\rho$ is
+$\le\exp((D-\rho+\eps)T)$ for any fixed $\eps>0$,
+with sufficiently small threshold and large $T$
+on a fixed arithmetic time mesh. Infinitely many
+such times give the Hausdorff upper bound for
+$\rho<\beta$, and all sufficiently large times give
+the packing upper bound for $\rho<\al$ by countably
+many upper box estimates. A zero proportion uses
+the ambient bound.
+
+For the lower bounds use the distribution of the
+limiting parameter. The cumulative time of complete
+excursion blocks before $T$ equals $R(T)+o(T)$.
+A ball of radius $e^{-wT}$ in $d_\wt$ requires,
+conditionally on each past, the intervals of
+\eqref{rectangle} for all entries of every block
+ending before $T$. Indeed the ball and the bound
+on the remaining tail imply these restrictions after
+rescaling to that increment. Multiplication gives
+log mass at most
+\[
+                        -DT+R(T)+o(T)
+\]
+uniformly in the center. For an ordinary ball of
+radius $e^{-r}$ use each entry through the last block
+ending by $r/\wt_{ij}$. Its total included length is
+$r/\wt_{ij}+o(r)$. Thus log mass is at most
+\[
+                    -mn r+\sum_i a_i R(r/\wt_{i1})+o(r).
+\]
+If $a$ is constant the sum is $R(r/M)$. If $b$ is
+constant, apply the construction on the switched
+dual with parameter $-X^{\mathsf T}$. This preserves
+both metrics, Haar probability and the point at infinity,
+and interchanges the recorded depth exponents.
+
+The uniform bounds at all scales imply the asserted
+Hausdorff lower bounds by mass distribution. Along
+a sequence with $R(T)/T\to\al$ they imply the packing
+bounds. Indeed any set of positive outer measure
+requires at least the reciprocal maximal ball mass
+times its outer measure in a cover. Its upper box
+dimension has the required lower bound, which suffices
+by the countable-cover characterization of packing
+dimension. This proves the theorem.
+\end{proof}
+
+\paragraph{Moving thresholds.}
+One may omit the two exponent coordinates and require
+instead that occupation times up to $T$ at a prescribed
+measurable threshold $h>\psi(t)$ be $R(T)+o(T)$,
+simultaneously for the primal and dual, where
+$\psi(t)\to\infty$ and $\psi(t)=o(t)$. The same dimension
+formulas apply if the lattice marginal in \eqref{match}
+is retained. In fact put
+$B(x)=1+\sup_{[x,2x]}\psi$, $L=\sqrt{xB(x)}$ and
+$W=\sqrt{x L}$. Round the excursion and ordinary times
+in each window to blocks of length $L$ with remainder
+less than $2L$ added to a block. Since $B(x)=o(L)$,
+\eqref{tent} suffices on all but $o(L)$ of an excursion,
+while tightness suffices on ordinary blocks. All
+mass estimates are unchanged.
+
+\section{Two lengths with a common height}
+We prove Theorem~\ref{rigid}. As in \cite{drift}, we may
+make a fixed initial time shift and invertible diagonal
+change of parameter so there are no horizontal vectors
+of length $\le1$ in the starting lattice or in its
+dual with blocks interchanged. Such vectors expand
+and no new ones can arise. These coordinate changes
+are bi-Lipschitz in either metric. All bounded initial
+time shifts leave the empirical limit unchanged.
+
+We recall the precise estimates needed. For a lattice
+$\Delta$ write $A$ for the largest reciprocal covolume
+of a rational $m$-plane. Write $S$ for the sum of
+$\prod_{i=1}^m\max(|p_i|,\norm q)^{-1}$ over nonzero
+$(p,q)\in\Delta$ of length at most one, plus the same
+sum on its switched dual with $m,n$ exchanged. For
+$Y$ uniform on $[-2,2]^{mn}$ put $G_s=g_su_Y$.
+Lemmas 4 and 6 of \cite{drift} give, with
+$u_s=C(1+s)^d e^{-s}$ and $\gamma=1-1/\max(m,n)<1$,
+\begin{align*}
+ \E S(G_s\Delta)&\le u_s S+e^{Cs}(A+(1+S)^\gamma),\\
+ \E A(G_s\Delta)&\le u_s A+e^{Cs}(1+S)^\gamma .
+\end{align*}
+The right sides use the initial lattice. In particular
+$1+S\ge\lambda(\Delta)^{-m}$.
+
+Fix two large integers $\ell<L$ with $L$ a multiple
+of $\ell$, and a small $\tau>0$. There is one function
+$F=H+B$, $H=S+kA$, $B,k\ge1$, for which both
+$s=\ell,L$ satisfy
+\begin{equation}\label{both}
+       \E H(G_s\Delta)\le 2u_s H(\Delta)+\tau B .
+\end{equation}
+Indeed first take $k$ so large that $e^{Cs}\le k u_s$
+for both lengths. Absorb the remaining sublinear terms
+in $u_s S$ and a constant, then choose $B$ sufficiently
+large. We may suppose $2u_\ell,2u_L,\tau\le1$.
+Three bounds follow.
+\begin{enumerate}
+\item At a short step $\E F(G_\ell\Delta)\le2F(\Delta)$.
+\item On a short step, for an event in $Y$ of conditional
+probability at most $\tau$, if $2u_\ell\le\tau$ then
+$\E[\1_{\mathrm{event}}F(G_\ell\Delta)]\le2\tau F(\Delta)$.
+This uses \eqref{both} for the whole nonnegative $H$
+term and the small probability for the constant.
+\item There exists $\delta_0>0$ such that if
+$\lambda(\Delta)\le\delta_0$, then
+$\E F(G_L\Delta)\le 4u_L F(\Delta)$. Choose $\delta_0$
+so that $(1+\tau)B\le2u_L H(\Delta)$ there.
+\end{enumerate}
+In particular $\ell$ can be chosen for a compact-set
+sampling estimate before $L$ and the threshold
+$\delta_0$ are chosen. This order of choices will
+allow the strict saving to survive the long-step errors.
+
+\section{The strict loss}
+Choose $\phi\in C_c^\infty(\XX)$ with $|\phi|\le1$
+and choose $0<r<1/100$ small enough that
+\[
+           (1-p)|\nu(\phi)-\mu(\phi)|>40r.
+\]
+Choose compact $K$ so the limiting measure gives its
+interior mass $>1-p-r$. For a large observation time
+$T$ as in \eqref{target}, we can demand
+\begin{equation}\label{test}
+ \frac1T\left|\int_0^T\phi(\Delta_s(X))\,\dd s
+                    -(1-p)T\mu(\phi)\right|>36r,\qquad
+ \frac1T|\{s\le T:\Delta_s(X)\in K\}|>1-p-r .
+\end{equation}
+All times here are nonnegative. It suffices to take
+integer $T$ by rounding.
+
+Choose $\tau$ with $r\log(1/\tau)>20$.
+Fix a compact $K'$ containing $g_s K$ for $-1\le s\le0$
+and all images of this set by shears with entries bounded
+by 10. Choose $\ell$ so large that $2u_\ell\le\tau$
+and, uniformly on $K'$, the short-block $\phi$ average
+deviates from $\mu(\phi)$ by $>r$ with probability
+at most $\tau$ by \eqref{average}. Enlarge $\ell$ if
+necessary so the following comparison holds. If two
+parameters at a block start differ by entries at most
+$10e^{-\wt_{ij}\ell}$, their $\phi$ averages over that
+block differ by $<r$. The relative shear at time $s$
+has size $O(e^{-w(\ell-s)})$, and smooth compact
+support bounds the change in $\phi$ by a constant
+times this size. The average error is $O(1/\ell)$.
+Take $\ell$ also large enough that the geometric tails
+of bounded matrix increments used below have entrywise
+factor less than 10.
+
+Now choose $L$ a sufficiently large multiple of $\ell$
+so $4u_L\le e^{-L+L/\ell}$ and choose $F,\delta_0$
+as above. Fix $\delta_1>0$ so small that from
+$\lambda\le\delta_1$ the next $L$ units stay outside
+the support of $\phi$ and outside
+$K_0=\bigcup_{-1\le s\le0}g_s K$. Also require that
+a shear with entries bounded by 10 takes such a start
+to $\lambda\le\delta_0$. Put $\delta_2=e^{-\ell}\delta_1$.
+At the times under consideration require in addition
+\begin{equation}\label{deep}
+             A_{T,\delta_2}(X)>p-1/\ell ,
+\end{equation}
+where $A_{T,\delta}$ denotes the time fraction with
+$\lambda<\delta$. This follows eventually along the
+sequence by the open neighborhood of infinity with
+this bound on shortest length.
+
+\paragraph{Decomposing a witness.}
+Some integer offset $0\le j<\ell$ gives, on the grid
+$j+k\ell$ of complete short intervals inside $[0,T]$,
+at least $(1-p-2r)T/\ell$ starts in $K_0$ for large $T$.
+Indeed each integer unit interval meeting $K$ starts
+in $K_0$. Count those intervals by \eqref{test}, omit
+a bounded number at the end and average over residues.
+From this offset, whenever the shortest length is
+$\le\delta_1$ and a long block fits, take a long block.
+Otherwise take a short block, stopping at a remainder
+shorter than $\ell$. All counted $K_0$ starts are
+retained as short starts since long blocks avoid $K_0$.
+The long blocks have total length $bT$ with
+\[
+           p-1/\ell-O(L/T)\le b\le p+2r.
+\]
+Indeed a visit below $\delta_2$ in a short block
+forces a long block at its start unless within $L$
+of the end. Use \eqref{deep} and the bounded offsets.
+Assume $1/\ell<r$. Short blocks starting outside $K_0$
+thus occupy at most $4rT$ for large $T$.
+
+Mark the short blocks starting in $K_0$ whose averages
+differ from $\mu(\phi)$ by $>2r$. Their combined length
+is at least $rT$. Otherwise all short blocks together
+would differ in integral from their total length times
+$\mu(\phi)$ by at most $(2r+2r+8r)T$, and the difference
+between that length and $(1-p)T$ is at most $3rT$.
+The integral on the long blocks is zero, contradicting
+\eqref{test} after including the $O(\ell)$ remainders.
+
+\paragraph{Counting each schedule.}
+For a fixed offset, shift the initial time by $j$ and
+use the corresponding rescaled parameters. Work on
+bounded parameter sets, covered by finitely many
+translated unit cubes $[-1,1]^{mn}$. Absorb translation
+in the fixed starting lattice. For each fixed schedule
+of lengths and marks, let $T'$ be its total length,
+so $T'=T-O(\ell)$. Tile by rectangles with sides
+$e^{-\wt_{ij}T'}$. Run independent uniform increments
+$Y_i\in[-2,2]^{mn}$ at the block starts $s_i$ in shifted
+time, adding $D_{s_i}Y_i$ to the partial parameter.
+
+The final sum has density at least $4^{-mn}$ throughout
+tiles meeting the witnesses in the cube. This follows
+by conditioning on all increments after the first,
+whose combined size is $O(e^{-w\ell})$.
+When the final sum falls in such a tile, at each
+start $s_i$ the partial parameter before this increment
+and a witness differ by at most $10 e^{-\wt_{kl}s_i}$
+in entry $(k,l)$ by the geometric tail. Hence every
+long start has partial lattice with $\lambda\le\delta_0$,
+and every marked start has partial lattice in $K'$.
+After including the current increment the corresponding
+entrywise error is bounded instead using the next start
+time, or $T'$ at the end. The short average comparison
+therefore forces deviation $>r$ for the current
+increment at every marked short step.
+
+Apply the three bounds after \eqref{both} by backwards
+conditioning, retaining at each step only the necessary
+local events just described. A marked step outside $K'$
+has zero retained probability, as does a long start
+violating its required threshold. Since $F\ge1$ the
+log volume of witness tiles for this schedule is at most
+\[
+ O(1)+(-1+1/\ell)bT+(\log 2)T/\ell
+                          -r\log(1/\tau)T/\ell .
+\]
+The constant may depend on all fixed choices.
+There are at most $3^{1+T/\ell}$ schedules per offset
+by recording a long, ordinary short or marked short
+step. Summing and using the lower bound on $b$ gives
+a volume bound $\ll\exp(-(p+1/\ell)T)$, since
+$2+\log 2+\log 3-20<-1$. In particular the loss
+does not vanish when the depth threshold is decreased
+after fixing $\ell$.
+
+Divide by tile volume $e^{-DT'}$ and for ordinary
+dimension subdivide each tile into
+$O(e^{(mnM-D)T'})$ balls of radius $e^{-MT'}$.
+Return to the original coordinates by fixed maps.
+A convergent sequence of empirical measures yields
+the witness conditions for all large integer $T$,
+so the upper box argument on each eventual set gives
+the packing estimates. A subsequential limit yields
+infinitely many such $T$, giving the Hausdorff
+estimates by summation. Taking, for example,
+$\xi=1/(2\ell)$ proves Theorem~\ref{rigid}.
+
+\section{Prescribing a compact connected set of limits}
+As one application, let $\mathcal C$ be any nonempty
+compact connected set of subprobabilities on $[0,1]$
+in the weak topology. Write
+\[
+  \Theta(\zeta)=(1-\norm{\zeta})\mu\otimes\delta_{(0,0)}
+                 +\int\delta_{(\infty,y,y)}\,\dd\zeta(y),
+\]
+using total mass for $\norm{\zeta}$. The set of parameters
+whose empirical limit set is exactly $\Theta(\mathcal C)$
+has the dimensions of Theorem~\ref{prescribe}, with
+$\al=\min_{\mathcal C}\norm{\zeta}$ and
+$\beta=\max_{\mathcal C}\norm{\zeta}$. No path
+connectedness assumption is necessary.
+
+Indeed metrize weak convergence by the bounded Lipschitz
+distance. Choose a sequence in $\mathcal C$ with limit
+set $\mathcal C$ and consecutive distances tending to
+zero. At stage $j$ visit a finite $1/j$-net by chains
+of steps at most $1/j$, starting at the previous endpoint.
+Such chains exist since each chain component at fixed
+positive tolerance is relatively open and closed.
+Repeat the endpoint if necessary to ensure infinitely
+many terms. Take $\eta_t$ equal to the $k$th term
+on $[T_{k-1},T_k)$ with $T_{k-1}/T_k\to0$. Its
+running average at $T_k$ approaches the $k$th term
+in distance. At intermediate times it is a convex
+combination of the previous average and the current
+term and thus stays at distance tending to zero from
+$\mathcal C$. Theorem~\ref{prescribe} gives the lower
+bounds. Conversely, for any parameter with that limit
+set, the escape proportions are $\al,\beta$ by the
+continuous cutoff argument along convergent subsequences
+and compactness. This proves the upper bounds.
+
+\paragraph{Checks and limitations.}
+The program \texttt{occupation.py} tests finite schedules,
+the rounding error and the detection of marked steps.
+The file \texttt{Occupation.lean} checks selected
+inequalities. Neither verifies the limit arguments or
+the external theorems.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps. The full proof requires independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{ksw}
+D. Kleinbock, R. Shi and B. Weiss,
+\href{https://arxiv.org/abs/1505.06717}{Pointwise
+equidistribution with an error rate and with respect
+to unbounded functions}, arXiv:1505.06717.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{slabs}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0}{Slow divergence and thin slabs for weighted
+singular matrices}, companion paper 28, 30 December 2026.
+\bibitem{drift}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0}{Escape of mass for weighted matrices by a
+middle-rank height estimate}, companion paper 29,
+30 December 2026.
+\bibitem{mor}
+R. Mor, \href{https://arxiv.org/abs/2302.07122}{Bounding
+entropy for one-parameter diagonal flows on
+$\mathrm{SL}_d(\R)/\mathrm{SL}_d(\Z)$ using linear
+functionals}, arXiv:2302.07122.
+\end{thebibliography}
+\end{document}

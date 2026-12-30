@@ -1,0 +1,1039 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Joint Lagrange ratios and approximation in congruence classes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ga}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tv}{\operatorname{TV}}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\wt}{\widehat}
+\newcommand{\Rea}{\operatorname{Re}}
+
+
+\title{\vspace{-32pt}Joint Lagrange ratios and approximation\\in congruence classes\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/66}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807113}{10.5281/zenodo.25807113}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+For a finite family of rational fractional linear maps
+we characterize the possible simultaneous ratios of their
+Lagrange constants to the original constant. The criterion
+uses a finite array of greatest common divisors. Every
+feasible vector occurs on a set of Hausdorff dimension one.
+At each sufficiently high fixed original value, we give the
+exact dimension as a pressure zero and compute its first
+two deficit terms. The underlying result prescribes the
+limsup constants in all primitive projective residue classes
+at once. It extends to upper semicontinuous data on the
+inverse limit of these classes, including infinitely many
+constraints. The dimension of an exact prescription equals
+that of its sublevel set, locally for both Hausdorff and
+packing dimension. The exact sets have infinite measure even for gauges
+smaller than the critical power by any subpower factor.
+The asymptotic formula is uniform in
+the congruence modulus. The proof uses a comparison of
+finite words with words safe under arbitrary extension,
+Hall's sum theorem and expansion in congruence quotients.
+\end{abstract}
+
+\section{Simultaneous ratios}
+For irrational $x$ let
+\[
+ k(x)=\limsup_{q\to\infty}\frac1{q\|qx\|},\qquad
+ \mathrm{Bad}=\{x\in\R\setminus\Q:k(x)<\infty\}.
+\]
+Matrices act by fractional linear transformations. Always
+represent a rational transformation by a nonsingular
+integral matrix $B$ whose entries are relatively prime,
+and put $m_B=|\det B|$. Lagarias and Shallit \cite{ls}
+proved the bounds $1/m_B\le k(Bx)/k(x)\le m_B$ on
+$\mathrm{Bad}$. Erazo and Moreira \cite[Theorem 1.3]{em}
+proved that the entire interval occurs for each fixed $B$.
+They also discuss the dimension-one assertion for a single
+ratio. We ask which ratios can be prescribed for the
+\emph{same} number.
+
+For a positive integer $m$ let $P_m$ be the set of primitive
+columns modulo $m$, up to multiplication by units.
+Here $(p,q)^t$ is primitive when $\gcd(p,q,m)=1$, and $P_1$
+consists of one point. If $m_B\mid m$ and $c\in P_m$ with
+representative $v$, define
+\begin{equation}\label{weights}
+ r_B(c)=\gcd((Bv)_1,(Bv)_2,m_B),\qquad
+ w_B(c)=r_B(c)^2/m_B .
+\end{equation}
+These are well defined. Take $B_0=I,B_1,\ldots,B_s$ and
+$m=\operatorname{lcm}_i m_{B_i}$. For a positive vector
+$v=(1,v_1,\ldots,v_s)$ put
+\[
+ b(c)=\min_{0\le i\le s}\frac{v_i}{w_{B_i}(c)},\qquad
+ \beta=\min_{c\in P_m} b(c).
+\]
+Thus $0<\beta\le b\le1$.
+
+\begin{theorem}\label{joint}
+The equations $k(B_i x)=v_i k(x)$ for $0\le i\le s$
+have a solution $x\in\mathrm{Bad}$ if and only if
+\begin{equation}\label{condition}
+ v_i=\max_{c\in P_m} w_{B_i}(c)b(c)\qquad(0\le i\le s).
+\end{equation}
+When feasible, their solution set has Hausdorff dimension
+one in every open interval. More precisely, for an absolute
+$T_0$ and every $T$ with $T\beta\ge T_0$, the exact set
+\[
+ \{x:k(B_i x)=Tv_i\ \text{for all }i\}
+\]
+and the set with all equalities replaced by $\le$ have
+the same Hausdorff and packing dimensions in every open
+interval. The common value is the pressure zero
+$d_m(Tb)$ in \eqref{pressure} below. Put
+\[
+ A_0=6/\pi^2,\qquad
+ \mu=\frac1{|P_m|}\sum_{c\in P_m}\frac1{b(c)}.
+\]
+Then uniformly for $\beta$ bounded away from zero,
+\begin{equation}\label{asym}
+ d_m(Tb)=1-\frac{A_0\mu}{T}
+   -\frac{2 A_0^2\mu^2\log T}{T^2}+O_\beta(T^{-2}).
+\end{equation}
+The implied bound is independent of the matrices, the
+modulus and the number of conditions.
+\end{theorem}
+
+\begin{example}[A prime and all its directions]\label{prime}
+For a prime $p$ take $p+1$ matrices
+\[
+ B_\infty=\begin{pmatrix}p&0\\0&1\end{pmatrix},\qquad
+ B_a=\begin{pmatrix}1&-a\\0&p\end{pmatrix},
+ \qquad 0\le a<p.
+\]
+Their ratios form exactly the part of $[1/p,p]^{p+1}$
+where \emph{at least one coordinate equals $p$}.
+Indeed their kernels modulo $p$ are the distinct elements
+of $P_p$. Each weight is $p$ on its kernel and $1/p$
+elsewhere. Thus $b(c)$ is the corresponding ratio divided
+by $p$, and the identity equation in \eqref{condition}
+forces the maximum to be $p$. All the other equations
+then hold. In particular all ratios equal to one pass
+every individual bound and fail the simultaneous test.
+\end{example}
+
+For one matrix of determinant magnitude $m_B>1$,
+the weights include both $m_B$ and $1/m_B$ by Smith
+normal form. Thus \eqref{condition} recovers the full
+one-matrix interval. Our proof of this case uses the
+same underlying Hall construction as \cite{em}.
+The simultaneous criterion, the fixed-height dimensions
+and the inverse problem below are the focus here.
+
+
+\section{Approximation in all projective classes}
+The inverse limit $P=\varprojlim P_m$, ordered by divisibility,
+is a compact metrizable space. Equivalently take $m=n!$.
+The reduction maps are onto with equal fiber sizes.
+Indeed the determinant-one matrices act transitively on the
+primitive columns modulo $m$ by elementary shears. To make
+the first coordinate a unit, add a multiple of the second,
+choosing it modulo each prime divisor and using the Chinese
+remainder theorem. Next make the second entry one, then
+the first zero. These operations lift integrally to every
+finer modulus. Write $\pi_m$ for projection and $\nu$ for
+the probability projecting to uniform measure on each $P_m$.
+We use the same notation $w_B$ for the function on $P$.
+
+For $x\in\mathrm{Bad}$ define
+\[
+ L_m(x,c)=\limsup_{\substack{q\to\infty,\ (p,q)=1\\
+                         [p:q]_m=c}}
+                (q^2|x-p/q|)^{-1},\qquad
+ L_x(\xi)=\inf_m L_m(x,\pi_m\xi) .
+\]
+An empty supremum of nonnegative approximation values is
+taken to be zero. Refining a modulus replaces each entry by
+the maximum over its finer classes, by finite partition of
+the limsup. Hence $L_x$ is upper semicontinuous and
+\begin{equation}\label{direction}
+ L_m(x,c)=\max_{\pi_m\xi=c}L_x(\xi),\qquad
+ \max_P L_x=k(x).
+\end{equation}
+For the first equality use nested maximizing cylinders
+along a cofinal chain starting with $m$. For the second,
+allowing all reduced fractions gives the usual constant,
+since reducing improves an approximation and a bounded
+denominator cannot approximate an irrational arbitrarily
+closely.
+
+\begin{proposition}\label{inverse}
+For all $x\in\mathrm{Bad}$,
+\begin{equation}\label{dual}
+ k(Bx)=\max_{\xi\in P}w_B(\xi)L_x(\xi),\qquad
+ L_x(\xi)=\inf_B k(Bx)/w_B(\xi),
+\end{equation}
+where the infimum is over primitive nonsingular integral
+matrices. In fact to recover $L_x(\xi)$ one may take
+matrices $B_n$ with Smith factors $1,n!$ and kernel line
+$\pi_{n!}\xi$ modulo $n!$. Then $k(B_nx)/n!\to L_x(\xi)$.
+\end{proposition}
+\begin{proof}
+Write $B=\left(\begin{smallmatrix}a&b\\ c&e\end{smallmatrix}\right)$.
+For a reduced $p/q$ near $x$ put $P'/Q=B(p/q)$ in reduced
+form. The common divisor of $ap+bq$ and $cp+eq$ divides
+$m_B$ by the adjugate identity. Thus it is exactly $r_B$
+from \eqref{weights}. Subtraction gives
+\[
+ Q^2|Bx-P'/Q|=\frac{m_B}{r_B^2}\,q^2|x-p/q|
+       \frac{|c(p/q)+e|}{|cx+e|}.
+\]
+All approximating fractions near $Bx$ arise in this way,
+and the last factor tends to one. Partition by residue
+classes and use \eqref{direction} to get the first equality.
+This implies one inequality in the second.
+
+Take $B_n=\operatorname{diag}(1,n!)U_n$, where
+$U_n\in\mathrm{SL}_2(\Z)$ takes the given line to the
+second coordinate line modulo $n!$. Then $w_{B_n}(\xi)=n!$.
+Outside any fixed cylinder $\pi_m^{-1}(\pi_m\xi)$,
+$w_{B_n}/n!$ tends uniformly to zero. Indeed at some
+prime power $p^a\Vert m$ the transformed first coordinate
+is nonzero modulo $p^a$, and the quotient is bounded by
+$p^{-2(v_p(n!)-a+1)}$ for $n$ sufficiently large. Inside
+the cylinder it is at most one. Taking the maximum and then
+shrinking the cylinder proves the limit and the formula.
+\end{proof}
+
+\begin{theorem}\label{profinite}
+Let $R:P\to[T_0,\infty)$ be finite and upper semicontinuous.
+It is bounded above. Set
+\[
+ R_m(c)=\max_{\pi_m\xi=c} R(\xi).
+\]
+In each nonempty open interval the two sets
+\[
+ \{x\in\mathrm{Bad}:L_x=R\},\qquad
+ \{x\in\mathrm{Bad}:L_x\le R\}
+\]
+have equal Hausdorff and packing dimensions, all equal to
+\begin{equation}\label{limit}
+ d(R)=\lim_{n\to\infty}d_{n!}(R_{n!})
+     =\inf_m d_m(R_m).
+\end{equation}
+For $R=T b$ with $0<\beta\le b\le1$,
+\eqref{asym} holds for $d(R)$ with
+$\mu=\int_P b^{-1}\,\dd\nu$. In every open interval the exact
+set has infinite Hausdorff measure for every positive
+nondecreasing gauge $f$ tending to zero with
+\begin{equation}\label{gauge}
+ \limsup_{r\downarrow0}\frac{\log f(r)}{\log r}\le d(R).
+\end{equation}
+This includes gauges smaller than the critical power
+by any subpower factor.
+\end{theorem}
+
+\begin{corollary}\label{countable}
+Take any finite or countable family including the identity,
+with target ratios $v_B>0$, $v_I=1$. Suppose
+$\inf_B v_B/m_B>0$. Define
+$b(\xi)=\inf_B v_B/w_B(\xi)$.
+The ratios are jointly attainable if and only if
+$v_B=\max_P w_B b$ for every $B$. The conclusions of
+Theorem~\ref{joint} hold with \eqref{limit} and the integral
+in Theorem~\ref{profinite}. For the family of \emph{all}
+rational transformations, $b$ is then the unique possible
+normalized function $L_x/k(x)$.
+\end{corollary}
+\begin{proof}[Deduction of the ratio statements]
+The function $b$ is upper semicontinuous, bounded by one,
+and bounded below by the assumed positive infimum.
+The first equality in \eqref{dual} forces $L_x/k(x)\le b$
+for any realizing point, hence the maximum criterion by
+the definition of $b$. Conversely for $T\inf b\ge T_0$,
+prescribe $L_x=T b$ by Theorem~\ref{profinite}. Then the
+criterion and \eqref{dual} give all equalities. The set
+of simultaneous upper bounds is exactly $\{L_x\le T b\}$.
+The exact set is sandwiched between this set and the
+prescribed directional set, giving the dimension statement
+and dimension one as $T\to\infty$. Uniqueness follows
+from the second equality in \eqref{dual}. For a finite
+family one uses the common modulus and the finite-level
+theorem below, directly with the prescribed maxima in
+\eqref{direction}.
+\end{proof}
+
+The countable assertion is made under its stated lower
+bound. The inverse formula itself applies without it.
+The distinction is relevant because a point could have
+very small limsup in some directions.
+
+\paragraph{Related work and method.}
+Hall's theorem \cite{hall} supplies intervals of sums of
+bounded-digit tails. For Hall rays at cusps of surfaces
+see Artigiani, Marchese and Ulcigrai \cite{amu}. For
+distribution of convergents modulo integers see Borda
+\cite{bor}. The scalar equality of exact and sublevel
+dimensions on a terminal ray follows from Moreira and Silva
+Villamil \cite{ms}. The first two terms in \eqref{asym}
+specialize to the familiar large-alphabet deficit
+\cite{hen}. Our finite-word argument uses ideas from
+our scalar paper \cite{ac} but needs no conclusion from
+that paper. In particular no passage to a derivative of
+the scalar dimension function is used. Uniformity in the
+modulus comes from the congruence expansion theorem
+\cite[Corollary 2.13]{lub}.
+
+
+\section{Finite congruence data and pressure}
+Fix $m$ and write $R_c$ for arbitrary finite bounds indexed
+by $P_m$. Put $U=\min R_c$, $V=\max R_c$. We assume $U$
+larger than a fixed absolute constant. At the end take
+$T_0$ larger still, to permit small decreases of the bounds.
+Let $P_j^*=\left(\begin{smallmatrix}0&1\\1&j\end{smallmatrix}\right)$,
+$V_j(x)=1/(j+x)$. For a word $w$, use the ordered product
+$P_w^*$ and composition $V_w$, taking identities at the
+empty word. Let $G$ be the group generated by these
+matrices modulo $m$. Words in just $1,2$ give all of $G$.
+Indeed
+$(P_1^*)^{-1}P_2^*$ and $P_2^*(P_1^*)^{-1}$ are the
+unit shears, which generate the determinant-one group
+by the reduction argument above followed by elimination
+of the other column. Every $P_j^*$ is in the generated
+group, and on a finite group inverses are positive powers.
+Thus we can move from any state $g$ to any state $g'$
+by right multiplication by a word of length bounded
+in terms of $m$, using only these digits.
+
+Write $I_w=V_w([0,1])$, $v_w=V_w(0)$,
+$t_w=v_{\rev w}$ with $\rev w$ the reversal, and $q_w$
+for the bottom right entry of the integral matrix.
+Then
+\begin{align}
+ |V_w'(x)|&=q_w^{-2}(1+t_w x)^{-2},&
+ q_{uv}&=q_u q_v(1+t_u v_v),\label{mat}\\
+ \tfrac12 q_w^{-2}&\le |I_w|\le q_w^{-2}\ll\rho^{|w|},&
+ q_{u j v}&=q_u q_v(j+t_u+v_v),\label{size}
+\end{align}
+where $\rho<1$ is absolute by Fibonacci growth.
+Define $c(g)=[g(0,1)^t]\in P_m$. For state $g$ and
+each split $w=u j v$, test
+\begin{equation}\label{test}
+ j+\min I_{\rev u}+\min I_v\le R_{c(gP_u^*)}.
+\end{equation}
+Let $A_g(w)=1$ if all tests pass, and zero otherwise.
+Write $A_g^{\rm r}(w)$ for the same indicator using
+maxima. Words accepted by this latter test are called
+robust. Both tests accept the empty word. All digits of
+accepted words are at most $\lfloor V\rfloor$. Admissibility
+is inherited by factors with the updated starting state.
+Robustness at the tested positions persists under arbitrary
+extensions with the starting state on the original word
+unchanged.
+
+For any real number the integer part gives the initial
+state $\left(\begin{smallmatrix}1&\lfloor x\rfloor\\0&1\end{smallmatrix}\right)$
+modulo $m$. After a prefix $u$ the column determining the
+next test represents the convergent ending at $u$.
+The corresponding reciprocal error is the next digit plus
+the reversed finite prefix evaluated at zero plus the
+infinite following tail. By Legendre's criterion every
+reduced fraction giving reciprocal error greater than two
+is a convergent. These observations identify the eventual
+tests with the restrictions on $L_m$ up to arbitrarily
+small enlargements.
+
+Define
+\[
+ Z_n(s)=\max_{g\in G}\sum_{|w|=n} A_g(w)q_w^{-2s},
+ \qquad Z_n^{\rm r}(s)=
+ \max_{g\in G}\sum_{|w|=n} A_g^{\rm r}(w)q_w^{-2s}.
+\]
+For $s\ge0$, $Z_n(s)$ is submultiplicative by \eqref{mat}
+and inheritance. Define
+\begin{equation}\label{pressure}
+ P_R(s)=\lim_{n\to\infty}\frac1n\log Z_n(s)
+       =\inf_{n\ge1}\frac1n\log Z_n(s),\qquad
+ P_R(d_m(R))=0 .
+\end{equation}
+The zero is unique in $(0,1)$. Indeed $P_R$ is strictly
+decreasing and continuous by the lower exponential growth
+of $q_w$ and the upper bound $(V+1)^n$. All words on
+$1,2$ pass. At $s=1$, the length of the union of cylinders
+over a fixed finite alphabet decays exponentially since
+a fixed relative subinterval is omitted within every
+cylinder. By \eqref{size} this gives negative pressure.
+The zero tends uniformly to one as $U\to\infty$.
+For any $s<1$ near one, the unrestricted length-$n$
+sum of $q_w^{-2s}$ tends to infinity by \eqref{size}
+and total cylinder length one. Take $n$ fixed making it
+larger than $2^{2s}$ and truncate the digits to a finite
+alphabet retaining that inequality. For large $U$ these
+words concatenate freely, losing at most $2^{2s}$ per
+join. This gives positive pressure.
+
+\subsection{The cost of arbitrary extension}
+The following argument avoids a mixing assumption depending
+on the size of the modulus.
+\begin{lemma}\label{robust}
+For $d=d_m(R)$ and $U$ sufficiently large, there is a
+constant $K_m$ depending only on $m$ such that
+\[
+ 1\le Z_n(d)\le K_m\quad(n\ge1).
+\]
+There are arbitrarily large $n$ with $Z_n^{\rm r}(d)$
+bounded below by an absolute positive constant.
+\end{lemma}
+\begin{proof}
+Suppose an admissible word fails robustness. Choose a failing
+position and let $l$ be the number of letters to the nearer
+end. The interval of values for the centered factor
+$u j v$, $|u|=|v|=l$, contains the threshold at this
+position. For every fixed starting state of the centered
+factor the total weight of such factors at $s$ near one
+is
+\begin{equation}\label{middle}
+ \ll U^{-2s}e^{-\gamma l}
+\end{equation}
+with absolute constants. Indeed after fixing $u$ the
+threshold is fixed and there are at most three choices
+for $j$, each at least $U-2$. For fixed $u,j$ the
+possible $I_v$ lie in an interval of length $O(\rho^l)$.
+At $s=1$ the sum of $q_v^{-2}$ is $O(\rho^l)$ by
+disjoint interiors and the unrestricted sum for $u$
+is at most two. At $s=3/4$ use the unrestricted digit
+bound $\zeta(3/2)^{2l}$ for the two arms. Interpolation
+before restoring the mark weight by \eqref{size} proves
+\eqref{middle}.
+
+The centered factor abuts one end. If it is on the right,
+sum first over possibilities for the centered factor
+with the preceding word fixed, so the state is known.
+If on the left, use the maximum over states for the
+remaining suffix. At most two positions have each $l$.
+Consequently, suppressing the argument $d$,
+\begin{equation}\label{loss}
+ Z_n\le Z_n^{\rm r}+
+ C U^{-2d}\sum_{2l+1\le n} e^{-\gamma l} Z_{n-2l-1}.
+\end{equation}
+The sum of the coefficients can be made less than $1/4$.
+
+Robust sums are uniformly bounded in $n$. Indeed take a
+maximizing starting state and restrict to one ending state
+retaining at least $1/|G|$ of the weight. Append a fixed
+word on $1,2$ returning to the starting state. Its positions
+are safe, and the resulting words can be concatenated freely.
+By \eqref{mat}, a sum exceeding a constant depending only
+on $m$ would imply strictly positive pressure by repeating
+the blocks, a contradiction. Equation \eqref{loss} now
+bounds $\max_{j\le n}Z_j$ uniformly. Also $Z_n\ge1$
+by \eqref{pressure}. Taking limsups in \eqref{loss} gives
+$\limsup Z_n^{\rm r}\ge(3/4)\limsup Z_n$, as desired.
+\end{proof}
+
+
+\section{Equality at every finite prescription}
+Let $X_g(R)$ consist of values of infinite words all
+of whose prefixes pass \eqref{test} from state $g$.
+Let $Y_g(R)$ impose instead at each position the maximum
+on the left and the actual infinite value on the right.
+Thus $Y_g(R)\subset X_g(R)$ and any robust word ending
+in state $g$ can be followed by $Y_g(R)$, with the
+resulting infinite word robust to arbitrary incoming
+values at its own start.
+
+\begin{lemma}\label{positive}
+For $d=d_m(R)$ and all $g$,
+\[
+ 0<\HH^d(Y_g(R))\le\HH^d(X_g(R))<\infty .
+\]
+Moreover $X_g(R)$ has upper box dimension at most $d$.
+\end{lemma}
+\begin{proof}
+The upper measure bound follows from length-$n$ cylinders
+and Lemma~\ref{robust}. For the lower bound take the
+subsequence with robust sums bounded below, further fixing
+a maximizing initial state. Give the words weights
+$q_w^{-2d}$, pad arbitrarily in the finite alphabet and
+take a weak limit in the space of sequences. It is
+nonzero and its projection is supported on $Y_g(R)$,
+since the closed conditions at any fixed position pass to
+the limit. Each prefix $u$ has mass $O_m(q_u^{-2d})$
+by splitting and using Lemma~\ref{robust}. Stop at the
+first cylinder of length at most $r$. Its length is
+comparable to $r$ with constants allowed here to depend
+on $V$. Interiors are disjoint, so any interval of length
+$r$ meets only a bounded number of these cylinders.
+The mass bound proves positivity. Prepending a word on
+$1,2$ connecting any other state to this state transfers
+positivity to all states by bounded distortion.
+
+For the upper box bound, for $s>d$ the sum of
+$Z_n(s)$ over all lengths is finite. Thus the number of
+stopped cylinders meeting $X_g(R)$ is $O_{s,m,R}(r^{-s})$.
+Let $s\downarrow d$.
+\end{proof}
+
+\begin{lemma}\label{strict}
+The pressure zero is strictly increasing under a coordinatewise
+increase that changes at least one entry, while all entries
+stay sufficiently large. It is continuous from above.
+\end{lemma}
+\begin{proof}
+For the latter assertion, each finite test at length $n$
+stabilizes as a decreasing sequence of threshold vectors
+approaches its limit, using a common finite alphabet.
+For $s$ above the limiting zero take $n$ such that
+$Z_n(s)<1$ there and use \eqref{pressure}.
+
+For strictness take $R'\le R$, with $R'_c<R_c$.
+At any starting state $g$ there is a robust word for $R$
+that fails \eqref{test} for $R'$. To construct it, take
+a value strictly between $R'_c$ and $R_c$ and express it
+as
+\[
+ j+y+z,\qquad j\in\N,\qquad y,z\in C_4,
+\]
+where $C_4$ denotes continued fractions with digits at
+most four in $(0,1)$. This uses Hall's sum theorem
+\cite{hall}, since $C_4+C_4$ is an interval of length
+greater than one. Prescribe sufficiently long initial
+words of $y,z$ outward on the two sides of $j$, so the
+entire interval of tested values stays strictly between
+the thresholds. Precede the left word by a connector on
+$1,2$ chosen so that the state immediately before $j$
+has class $c$. This is possible by transitivity and
+invertibility of the prescribed left word. All other
+digits are safe.
+
+Suppose the two zeros equal $d$. For any fixed initial
+state $g$, set $X'=X_g(R')$ and $X=X_g(R)$.
+On each cylinder of a robust $R'$ word $w$ starting at
+$g$, the mass $\HH^d(X\cap I_w)$ is $O(q_w^{-2d})$,
+whereas
+\begin{equation}\label{positiveboth}
+ \HH^d(X'\cap I_w)\gg q_w^{-2d},\qquad
+ \HH^d((X\setminus X')\cap I_w)\gg q_w^{-2d}.
+\end{equation}
+All constants may depend on the two systems. The first
+lower bound uses $Y_{gP_w^*}(R')$ as a continuation.
+For the second, insert the robust separating word just
+constructed at the state reached, then use $Y(R)$ at its
+ending state. The failed test remains failed under extension.
+There are only finitely many states, so the costs are
+uniform in $w$ by Lemma~\ref{positive} and \eqref{mat}.
+
+Choose $g$ and infinitely many lengths with robust $R'$
+weight bounded below, by Lemma~\ref{robust}. At each
+such length, \eqref{positiveboth} forces the conditional
+expectation of $\1_{X'}$ on the cylinder partition of
+$X$ to have $L^1(\HH^d|_X)$ distance from $\1_{X'}$
+bounded below. This contradicts convergence of the cylinder
+averages, which follows by approximating the indicator
+by continuous functions. Monotonicity then proves strictness.
+\end{proof}
+
+\begin{theorem}\label{finite}
+For finite $R_c\ge T_0$, the sets given by $L_m(x,c)\le R_c$
+for all $c$ and by $L_m(x,c)=R_c$ for all $c$ have local
+Hausdorff and packing dimension $d_m(R)$ in every open
+interval. The equality set has infinite critical measure
+there. In fact one can require $L_x(\xi)=R_{\pi_m\xi}$
+for every $\xi\in P$.
+\end{theorem}
+\begin{proof}
+For the upper bound take any $\epsilon>0$. Sufficiently
+late in the expansion, every convergent satisfies its
+bound with $\epsilon$ added. Each factor in the remaining
+tail then passes the minimum test from the appropriate
+state. Thus the sublevel set is covered by countably many
+prefix images, including translations, of $X_g(R+\epsilon)$.
+Use Lemma~\ref{positive}, countable stability of packing
+dimension and continuity from above.
+
+Conversely every prefix with its actual state followed
+by $X_g(R)$ at the reached state gives a point in the
+sublevel set. At a late position, let the right arm tend
+to its infinite value in \eqref{test}. The difference
+between the actual left value and the minimum decays
+exponentially with the distance from the start of the
+tail by \eqref{size}. Use Legendre's criterion as before.
+By Lemma~\ref{positive}, every open interval contains
+such pieces of positive critical measure. In fact within
+a cylinder in the interval insert every possible word
+$u$ of length $n$ over \emph{all} positive digits before
+the corresponding $X_g(R)$. The pieces are disjoint and
+have measure $\gg q_u^{-2d}$ with a common constant,
+$d=d_m(R)$. The sum tends to infinity since $d<1$,
+the unrestricted cylinders have total length one and
+their maximum length tends to zero.
+
+Under refinement to a multiple $m'$ of $m$ with the
+same pulled-back thresholds, the sublevel set is unchanged
+by finite partition of the limsup. Thus its dimension,
+already computed, is the same at every refinement.
+If an entry at any such refinement falls strictly short,
+lower its bound by a sufficiently small positive rational
+amount. Lemma~\ref{strict} and the sublevel formula show
+that this removes only a set of zero $\HH^d$ measure.
+There are countably many refinements and decreases.
+On the remaining set the full directional prescription
+holds by \eqref{direction} and the definition of $L_x$.
+\end{proof}
+
+
+\section{Passing to the inverse limit}
+\begin{proof}[Proof of Theorem~\ref{profinite} apart from the expansion]
+The cylinder maxima decrease to $R$ along factorial
+moduli by compactness and upper semicontinuity. By
+\eqref{direction}, the sublevel condition on $P$ is
+equivalent to the collection of all finite sublevel
+conditions at these maxima, and equality is equivalent
+to equality in every factorial partition. Refinement
+can only decrease the finite sublevel sets. This proves
+the limit and infimum agreement in \eqref{limit}, and
+gives the packing upper bound by Theorem~\ref{finite}.
+The assertion for data on one modulus is also covered
+there.
+
+Write $d_\infty$ for the right side of \eqref{limit}
+and fix a gauge $f$
+satisfying \eqref{gauge}. We give the construction for
+the Hausdorff lower bound. Fix any initial cylinder in
+the given interval. At stage $k$ use modulus $k!$ and
+thresholds $R_{k!}+1/k$. By Lemma~\ref{strict} their
+finite pressure zero is strictly larger than $d_\infty$.
+Choose $s_k$ strictly between them. Two types of words will be used.
+
+\paragraph{Free choices.}
+There is a state $g_k$ and a finite collection $\mathcal W_k$
+of robust words of a common positive length $n_k$, each
+returning from $g_k$ to $g_k$, with
+\begin{equation}\label{free}
+ \sum_{w\in\mathcal W_k} q_w^{-2s_k}\ge 2^{2s_k}.
+\end{equation}
+Indeed use Lemma~\ref{robust} at the finite pressure zero,
+restrict to one ending state and append a fixed return
+word. The cost of this restriction and attachment is
+bounded for the fixed stage. Moving the exponent to $s_k$
+multiplies the weights by factors tending to infinity
+by \eqref{size}.
+
+\paragraph{Prescribed positions.}
+From any state at entry to the stage, connect to a word
+which visits every class $c\in P_{k!}$ with a marked
+digit whose entire interval of values lies within $1/k$
+of $R_{k!}(c)$. Use the construction in
+Lemma~\ref{strict} with target $R_{k!}(c)$ itself.
+Connect between these patterns and finally to $g_k$
+by digits $1,2$. Every unmarked digit in this part is
+at most four. The length of this deterministic opening
+is bounded by some $l_k$ uniformly over entry states
+for this stage. Use fixed choices once the entry state
+is known. In particular every digit in the infinite
+construction is bounded by a common $B$ depending only
+on $\max R$ and the initial cylinder.
+
+After the opening repeat the free choices $a_k$ times
+independently. The lengths and opening bounds for all
+stages can be fixed in advance. The repetitions will be chosen large
+enough for the measure estimate below.
+At any fixed earlier modulus, all subsequent stages respect
+the earlier upper bounds with error at most $1/k$ at
+stage $k$. Moreover each earlier class has a finer class
+with the same maximum, so the prescribed positions
+approach each earlier threshold. The prior digits select
+the actual entry state at the new modulus, which is why
+the opening was allowed to depend on that state.
+Using the convergent formula and Legendre's criterion
+again, every point constructed satisfies the exact profile.
+
+\paragraph{A measure at the limiting dimension.}
+Give each free choice at stage $k$ probability proportional
+to $q_w^{-2s_k}$. For a prefix of total length $n$ in
+stage $k$, omit the openings, the initial cylinder and
+the last incomplete block when bounding its probability.
+These omissions have total length at most
+$E_k=n_{\rm init}+\sum_{j\le k}(n_j+l_j)$.
+All completed choices can be read from the prefix since
+the openings are deterministic given the preceding digits,
+and the free lengths are fixed within a stage.
+Put $\epsilon_k=\min_{j\le k}(s_j-d_\infty)>0$.
+The probability is at most the product of
+$(2q_w)^{-2(d_\infty+\epsilon_k)}$ over completed
+choices by \eqref{free}. By \eqref{mat}, the continuant
+$q$ of the prefix is at most the product of $2q_w$ over
+those choices times $(2(B+1))^{E_k}$. Hence
+\[
+ \mathbb P(I_{\rm prefix})\le
+ q^{-2(d_\infty+\epsilon_k)}e^{C_B E_k}.
+\]
+For $k\ge2$ choose $a_{k-1}$ so large that whenever
+$n\ge a_{k-1}n_{k-1}$ we have
+$e^{C_B E_k}\le q^{\epsilon_k}$ for every such prefix,
+by Fibonacci growth. Also require throughout that range
+\[
+ q^{-2d_\infty-\epsilon_k}\le k^{-1}f(r)
+ \quad\text{whenever}\quad \tfrac12 q^{-2}\le r\le C'_B q^{-2}.
+\]
+This is possible by \eqref{gauge} for each fixed $k$,
+using $f(r)\ge r^{d_\infty+\epsilon_k/4}$ eventually.
+All quantities determining the minimum required lengths
+are known before selecting the repetitions.
+Stop at first cylinder length at most $r$. Take $C'_B$
+large enough that the displayed comparison applies at
+the stop by bounded digits. An interval of length $r$
+meets only a bounded number of stopped cylinders and their
+minimum stage tends to infinity as $r\downarrow0$.
+Its probability is therefore $o(f(r))$ uniformly.
+Summing over covers proves infinite $f$-measure and the
+Hausdorff lower bound.
+\end{proof}
+
+
+\section{An estimate independent of the modulus}
+It remains to compute the dimension deficit. At the
+precision of \eqref{asym} a comparison with a simpler
+state-dependent digit bound suffices:
+\begin{equation}\label{sandwich}
+ j\le R_{c(g)}-2\quad\Longrightarrow\quad
+ \text{the test passes at this position}
+ \quad\Longrightarrow\quad j\le R_{c(g)} ,
+\end{equation}
+where $g$ is the state immediately before the digit.
+We prove the expansion for either digit language. Let
+$D_g$ be the integer cutoff, so
+$D_g=T b(c(g))+O(1)$ and $\beta\le b\le1$.
+In this section constants may depend on $\beta$ but are
+independent of $m$ and the thresholds otherwise.
+
+\subsection{The unrestricted operator}
+Use $C^1([0,1],\ell^2(G))$ with normalized counting
+measure on $G$, and let $U_P f(g)=f(gP^{-1})$.
+Thus $U_P U_Q=U_{QP}$. Define
+\[
+ \mathcal L_s f(x)=\sum_{j\ge1}
+    (j+x)^{-2s} U_{P_j^*} f(V_j x).
+\]
+In this ordering an output state records the \emph{end}
+of the word. At $s=1$, put $g_0(x)=1/(1+x)$ and
+$\ell=\log2$. Then $\mathcal L_1$ fixes $g_0\mathbf 1$
+and preserves the functional $\mathcal I$ of integration
+in $x$ and averaging over $G$. On conjugating by $g_0$
+the weights become the probabilities
+\[
+ p_j(x)=\frac{1+x}{(j+x)(j+1+x)} .
+\]
+The conjugated operator $Q$ has $n$th power with weights
+$p_w(x)=|V_w'(x)|g_0(V_w x)/g_0(x)$ and permutations
+$U_{P_w^*}$.
+
+\begin{lemma}\label{gap}
+Apart from a simple eigenvalue one, and a simple eigenvalue
+minus one if the determinant distinguishes two cosets,
+the powers of $\mathcal L_1$ on the complementary invariant
+space decay exponentially with absolute constants. The
+projections have uniformly bounded norm.
+\end{lemma}
+\begin{proof}
+The subspace constant on each right coset of the
+determinant-one subgroup splits as the scalar part and,
+if present, the determinant sign part. Here the operator
+is the scalar Gauss operator and its negative, respectively.
+In the scalar case the derivative seminorm for $Q$ contracts
+by at most
+\[
+ \tfrac12+2\sum_{j\ge2}j^{-4}+\sum_{j\ge1}(j+1)^{-3}<1 .
+\]
+The first two terms bound the derivatives of the composed
+functions, the last follows by summation by parts using
+$\sum_{j\le k}p_j'=-k/(k+1+x)^2$ and the distance between
+adjacent branches. The invariant probability
+$g_0(x)\dd x/\ell$ then controls the uniform norm of a
+mean-zero function by the derivative norm.
+
+On the pointwise orthogonal complement to the coset
+constants, $\|Q^n f\|_\infty\le\|f\|_\infty$ in the
+supremum of the Hilbert norms, and
+\begin{equation}\label{lasota}
+ \|(Q^n f)'\|_\infty\le
+ 4\|f\|_\infty+C\rho^n\|f'\|_\infty .
+\end{equation}
+Indeed $|(\log p_w)'|\le4$ by \eqref{mat}.
+We use the congruence expansion consequence of Selberg's
+theorem \cite[Corollary 2.13]{lub}. For a fixed finite
+generating set of $\mathrm{SL}_2(\Z)$ the sum of squared
+displacements of a vector under the reduced generators
+bounds its squared norm from below by an absolute positive
+multiple on this complement. This holds separately on
+each coset by the uniform graph spectral gap. Inverses
+have the same displacement norm.
+
+In particular for $J=\{11,12,21\}$, denoting words of
+length two, and any such vector $v$,
+\begin{equation}\label{mix}
+ \left\|\frac13\sum_{b\in J} U_{P_b^*}v\right\|_2
+     \le(1-\delta)\|v\|_2
+\end{equation}
+for an absolute $\delta>0$. By the Hilbert variance
+identity it suffices to check that
+$P_{21}^*(P_{11}^*)^{-1}$ and $P_{12}^*(P_{11}^*)^{-1}$
+generate $\mathrm{SL}_2(\Z)$ before reduction. They are
+the lower unit shear $L$ and $P_1^* L(P_1^*)^{-1}$.
+Conjugating both by $L^{-1}$ gives the lower and upper
+unit shears since $L^{-1}P_1^*$ exchanges the coordinates.
+
+Use the equivalent norm
+$\max(\|f\|_\infty,\|f'\|_\infty/16)$. For a unit vector
+in this norm take a fixed long word $u$ consisting of
+ones. In $Q^{|u|+2} f(x)$ the three words $u b$, $b\in J$,
+have probabilities with a common absolute lower bound
+$\epsilon_u>0$. Separate this much mass from each.
+In these portions replace $f(V_{u b}x)$ by $f(V_u 0)$,
+at cost at most $16 |I_u|$ per unit of mass.
+Apply \eqref{mix} to $U_{P_u^*} f(V_u 0)$. For
+$16|I_u|<\delta/2$, the uniform norm contracts by a
+fixed amount. For sufficiently long fixed $u$ the
+derivative part contracts by \eqref{lasota} as well.
+Iteration proves the lemma, since all the decompositions
+by cosets and their signs have bounded projections.
+\end{proof}
+
+
+\subsection{The deleted tail}
+Replace $\mathcal L_s$ by
+\[
+ \mathcal K_s f(x)=\sum_{j\ge1}
+ (j+x)^{-2s} U_{P_j^*}
+    \big(\1_{\{D_{\cdot}\ge j\}} f(V_j x)\big).
+\]
+The multiplication occurs before the permutation, so
+the cutoff is at the starting state of the letter.
+In the $n$th power this is precisely the digit language
+of \eqref{sandwich}, with weights $|V_w'|^s$.
+Near $s=1$, the unrestricted operator is analytic with
+bounded derivatives by summability. On
+$|s-1|\le1/\log T$,
+\begin{equation}\label{tails}
+ \|\mathcal L_s-\mathcal K_s\|\ll_\beta T^{-1}
+\end{equation}
+by summing $O(j^{-2\Rea s})$ for $j\ge\beta T-O(1)$.
+The permutation is unitary and the digit projection is
+contractive. This is the reason the estimate does not
+count congruence states.
+
+We give details relating the simple eigenvalue near one
+to the pressure. By Lemma~\ref{gap}, the resolvent of
+$\mathcal L_1$ is uniformly bounded outside a circle of
+radius less than one and small disks about $1,-1$,
+omitting the latter disk if the sign is absent. Indeed
+use the projections and the power series on their
+complement. Thus for small perturbations, the contour
+projections near the isolated eigenvalues are still of
+rank one with uniformly bounded norm, by the resolvent
+identity and Neumann series. Powers on the remaining
+space decay uniformly exponentially by integration over
+the inner circle. The eigenvalue $\lambda_D(s)$ near
+one is real positive for real $s$ near one. When present
+the other eigenvalue is $-\lambda_D(s)$ since multiplication
+by the determinant sign anticommutes with $\mathcal K_s$.
+
+Evaluate $\mathcal K_s^n\mathbf1$ at zero and average
+over ending states for real $s=1+O_\beta(T^{-1})$. This is
+the average of the length-$n$ digit sums over starting
+states, since every word permutes the states. Its leading
+term is $\lambda_D(s)^n$ times a coefficient bounded above
+and below by positive constants, allowing dependence on
+parity. Indeed at the unperturbed operator the projection
+at one gives $1/\ell$ in this evaluation and the sign
+projection gives zero. The projections vary by
+$O_\beta(T^{-1})$. The maximum over states is between
+the average and $|G|$ times the average. Taking $n$th
+roots at each fixed $m$ therefore gives $\lambda_D(s)$
+as the growth rate.
+
+Write $\lambda(s)$ for the unrestricted eigenvalue near
+one. Its derivative at one is
+\[
+ \lambda'(1)=\ell^{-1}\int_0^1\frac{2\log y}{1+y}\,\dd y
+             =-\frac1{A_0\ell},
+\]
+by changing variables on each branch and using the
+alternating sum of reciprocal squares.
+For $|s-1|\ll_\beta 1/T$, first-order perturbation gives
+\begin{equation}\label{scalar}
+ \lambda_D(s)=\lambda(s)
+ -\ell^{-1}\mathcal I((\mathcal L_s-\mathcal K_s)
+                             g_0\mathbf 1)+O_\beta(T^{-2}).
+\end{equation}
+Indeed, for either operator normalize the leading eigenvector
+to have $\mathcal I$-value $\ell$. It differs from
+$g_0\mathbf1$ by $O_\beta(T^{-1})$ in norm by the contour
+formula. Apply $\mathcal I$ to its eigenvalue equation
+after subtracting $\mathcal L_1$, using invariance and
+the operator bounds. This proves \eqref{scalar}.
+
+The missing integral, by averaging before permutation
+and then changing variables, equals
+\begin{align*}
+ \frac1{|G|}\sum_{g\in G}\int_0^{1/(D_g+1)}
+             \frac{y^{2s-2}}{1+y}\,\dd y
+   &= \frac1{|G|}\sum_g \frac{(T b(c(g)))^{1-2s}}{2s-1}
+         +O_\beta(T^{-2})\\
+   &=\frac{\mu}{T}
+       \big(1-2(s-1)\log T\big)+O_\beta(T^{-2}).
+\end{align*}
+Here $c(g)$ is uniform on $P_m$ by transitivity.
+The terms involving $\log b(c)$ and the change in
+$1/(2s-1)$ are $O_\beta(T^{-2})$.
+
+\begin{proof}[Conclusion of the dimension expansion]
+The scalar formula brackets the digit pressure zero
+between $1-C_\beta/T$ and one for sufficiently large
+$C_\beta$. Writing it as $1-\alpha$, the equation becomes
+\[
+ \alpha=A_0\frac{\mu}{T}(1+2\alpha\log T)+O_\beta(T^{-2}).
+\]
+Substitute the first estimate
+$\alpha=A_0\mu/T+O_\beta(T^{-2}\log T)$ in the second
+term. Both digit cutoffs therefore give \eqref{asym}.
+By \eqref{sandwich} the same holds for the finite
+congruence data. Finally for $R=T b$, its cylinder
+maxima divided by $T$ decrease to $b$ along factorial
+moduli, staying between $\beta$ and one. Their reciprocal
+means tend to $\int b^{-1}\,\dd\nu$ by bounded convergence.
+Uniformity of the error permits passage to \eqref{limit}.
+\end{proof}
+
+
+
+
+\section{Checks and scope}
+The finite tests address implementation and indexing risks.
+For the prime example, \texttt{ratios.py} compares the
+criterion with the upper faces of the box at all
+$538{,}839$ vectors with entries in $\{1/p,1,p\}$ for
+$p=2,3,5,7,11$. The criterion accepts $534{,}399$ of
+these vectors. It also checks the recovery of the largest
+input compatible with given outputs on $1{,}062{,}409$
+input vectors. Separate checks use every modulus through
+$96$ and its divisors.
+
+The full run of \texttt{words.py} considers every word
+of length seven with digits through seven, at ten moduli
+and specified initial states. This gives $8{,}235{,}430$
+cases with rational thresholds. Of $3{,}410{,}334$ splits
+of accepted words, $3{,}324{,}900$ give a different list
+of thresholds on the suffix if the original initial state
+is used instead of the state at the cut. The tests also
+check the reverse operator ordering, the two digit bounds
+and the centered witnesses for failure of robustness.
+They make no inference from these small alphabets to the
+large thresholds in the theorems.
+
+The threshold $T_0$ is not evaluated numerically.
+The inverse formula gives a necessary compatibility test
+for arbitrary countable ratio data. Sufficiency here
+requires the stated positive lower bound.
+
+\paragraph{AI disclosure.}
+OpenAI Codex helped develop the proofs, write this manuscript
+and prepare the checks. The module \texttt{RatioCriterion.lean}
+formalizes the order argument for the largest input, the
+criterion for attained maxima, scaling and the prime example
+once the weights are specified. The Diophantine realization,
+dimension and spectral arguments are not formalized.
+Independent mathematical and bibliographic review is pending.
+\begin{thebibliography}{99}\small
+\bibitem{amu} M. Artigiani, L. Marchese and C. Ulcigrai,
+\href{https://arxiv.org/abs/1710.02042}{Persistent Hall rays for
+Lagrange spectra at cusps of Riemann surfaces}, arXiv:1710.02042.
+\bibitem{bor}
+B. Borda,
+\href{https://arxiv.org/abs/2303.08504}{Equidistribution
+of continued fraction convergents in $\mathrm{SL}(2,\Z_m)$
+with an application to local discrepancy}, arXiv:2303.08504.
+\bibitem{em}
+H. Erazo and C. G. Moreira,
+\href{https://arxiv.org/abs/2606.22229}{The ratio spectrum
+of Lagrange constants under linear fractional transformations},
+arXiv:2606.22229.
+\bibitem{ls}
+J. C. Lagarias and J. O. Shallit,
+\href{https://doi.org/10.5802/jtnb.202}{Linear fractional
+transformations of continued fractions with bounded partial
+quotients}, J. Th\'eor. Nombres Bordeaux 9 (1997), 267--279,
+and \href{https://doi.org/10.5802/jtnb.424}{correction},
+15 (2003), 741--743.
+\bibitem{ac} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.43.0}{Absolute continuity and integer cusps of the Lagrange dimension function},
+preprint 64 (2026).
+\bibitem{hall} M. Hall, Jr., On the sum and product of continued
+fractions, Ann. of Math. 48 (1947), 966--993.
+\bibitem{hen} D. Hensley, Continued fraction Cantor sets,
+Hausdorff dimension, and functional analysis,
+J. Number Theory 40 (1992), 336--358.
+\bibitem{lub} A. Lubotzky,
+\href{https://arxiv.org/abs/1105.2389}{Expander graphs in pure
+and applied mathematics}, arXiv:1105.2389.
+\bibitem{ms} C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646}{Concentration of
+dimension in extremal points of left-half lines in the
+Lagrange spectrum}, arXiv:2309.14646.
+\end{thebibliography}
+\end{document}

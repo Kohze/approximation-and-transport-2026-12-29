@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\colorlet{ink}{black}
+\colorlet{sea}{black!75}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Returning trajectories and the standard dimension conjecture for diagonal flows}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HHN}{\mathsf H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Flag}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\Fup}{\overline F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\orb}{Y_{\Lambda,\Fam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\low}{\underline{\theta}}
+\newcommand{\diam}{\operatorname{diam}}
+
+
+\title{\vspace{-32pt}Returning trajectories and the standard\\dimension conjecture for diagonal flows\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/25}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806963}{10.5281/zenodo.25806963}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We ask for which diagonal flows the upper comparison in
+Solan's Conjecture 3.2 is an equality on every template
+family closed under equivalence. We obtain exactly the
+flows with at most two distinct weights. For every other
+flow and every base lattice, a single class gives strict
+inequality even though its trajectories spend a positive
+lower proportion of time in compact sets. They return
+simultaneously to bounded heights and have no permanently
+open rank gap. When an interior weight is zero the
+counterexamples can be confined to any prescribed divergent
+height bound. The proof uses the fixed shortest line on
+each long excursion and counts its possible pullbacks.
+\end{abstract}
+
+\section{Statement}
+Let $\eta_1\le\cdots\le\eta_n$ be real with zero sum,
+$g_t=\diag(e^{\eta_i t})$, and let $H$ be the expanding
+horospherical subgroup of $\mathrm{SL}_n(\R)$:
+\[
+ H=\{h:g_{-t}hg_t\to I\}
+  =\{I+(h_{ij}): h_{ij}=0\ \text{unless }\eta_i>\eta_j\}.
+\]
+List the positive differences $\eta_i-\eta_j$ with
+multiplicity in increasing order as
+$\zeta_1\le\cdots\le\zeta_N$. Thus $N=\dim H$.
+Put $D=\sum_i\zeta_i$ and let $\Fup$ be the increasing
+piecewise affine function joining
+\[
+            \Big(\sum_{i=1}^k\zeta_i,k\Big),\qquad 0\le k\le N.
+\]
+Write $d_H$ for the standard metric induced by a
+right-invariant Riemannian metric on $\mathrm{SL}_n(\R)$
+and $d_\varphi$ for the expansion semi-metric of
+\cite[Section 4.2]{solan}.
+
+For a family $\Fam$ of $g$-templates closed under equivalence
+and a unimodular lattice $\Lambda$, let $\orb$ denote the
+$h\in H$ whose forward trajectory $g_th\Lambda$ has matching
+template in $\Fam$. By Solan's Theorem 2.31 and comparison
+Theorem 4.7,
+\begin{align}
+  w(\Fam)&:=\sup_{f\in\Fam}\Delta_0(f)=\dimH(\orb;d_\varphi),
+                                                       \label{vp}\\
+          \dimH(\orb;d_H)&\le\Fup(w(\Fam)).              \label{bound}
+\end{align}
+Conjecture 3.2 of \cite{solan} proposes equality in
+\eqref{bound}. The companion note \cite{standard} gives
+a counterexample of standard dimension one for weights
+$(-2,-1,3)$. Its permanent rational line suggests asking
+whether recurrence could restore the formula.
+
+\begin{theorem}\label{dicho}
+Equality in \eqref{bound} for all nonempty equivalence-closed
+families and all base lattices holds if and only if there are
+at most two distinct weights. For three or more distinct
+weights, a single equivalence class $\Fam$, independent of
+$\Lambda$, gives strict inequality for every base lattice.
+Moreover, for every $h\in\orb$ there is a compact set $K_h$
+of lattices such that
+\begin{equation}\label{density}
+    \liminf_{T\to\infty}
+       \frac1T|\{t\in[0,T]:g_th\Lambda\in K_h\}|>0 .
+\end{equation}
+Along intervals of unbounded length all ranks return to
+bounded height. The shortest vector also becomes arbitrarily
+short. If zero is an interior weight, then for any given
+$B(t)\to\infty$ the class can be chosen so that for all
+$h\in\orb$ and all sufficiently large $t$,
+\begin{equation}\label{slow}
+   \max_{1\le i\le n}|\log\lambda_i(g_th\Lambda)|\le B(t).
+\end{equation}
+Here $\lambda_i$ are the successive Euclidean minima, and
+the starting time may depend on $h$.
+\end{theorem}
+
+The compact times in the theorem come from common time
+intervals. The compact set itself need not be common to
+all $h$. No assertion about recurrence to a specified
+neighbourhood of the initial lattice is required.
+
+For two weights with positive difference $u$, the
+expansion acts by a scalar $e^{ut}$ in the entries of
+the vector group $H$. Thus $d_\varphi$ is comparable to
+$\norm{h-h'}^{1/u}$, from its definition by the first
+time the distance after conjugation reaches one.
+The ordinary dimension is $w(\Fam)/u$ by \eqref{vp}, which
+is exactly $\Fup(w(\Fam))$. The one-weight case is trivial
+with $H=\{I\}$ and $\Fup(0)=0$.
+
+\section{A class with long excursions}
+Assume there are at least three distinct weights. Put
+$a=\eta_1$, $c=\eta_n$. First suppose there is a weight $b$
+with $a<b<c$ and $b\le0$. Define
+\begin{equation}\label{parameters}
+  k=\#\{i:\eta_i>b\},\quad
+  \gamma=\min_{\eta_i>b}(\eta_i-b),\quad
+  Q(v)=\sum_{i=1}^n(\eta_i-v)_+,\quad Q=Q(b).
+\end{equation}
+Choose a constant $R>0$, to be taken large. Use start times
+$S_j$ with $S_1\ge1$. At step $j$ choose
+$0<q_j\le\sqrt{S_j}$ tending to infinity. Write $L_j=RS_j$
+and
+\[
+  U_j=S_j+q_j+L_j,\qquad
+  T_j=U_j+(-a q_j-bL_j)/c,\qquad S_{j+1}=2T_j .
+\]
+Define a continuous function $p$ which is zero until $S_1$
+and at each start, with slopes
+\[
+\begin{array}{c|cccc}
+\text{interval}&(S_j,S_j+q_j)&(S_j+q_j,U_j)&
+             (U_j,T_j)&(T_j,S_{j+1})\\ \hline
+p' &a&b&c&0.
+\end{array}
+\]
+It is negative inside the excursion and returns to zero at
+$T_j$. Prescribe the ordered row
+\begin{equation}\label{row}
+                  P=(p,-p/(n-1),\ldots,-p/(n-1)).
+\end{equation}
+Let $\Fam$ consist of all templates whose prefix heights
+are at bounded distance from the partial sums of this row.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.82cm,font=\small]
+\draw[ink,->] (-.45,0)--(9.8,0) node[right] {$t$};
+\draw[thick,sea] (-.45,0)--(0,0)--(1,-1.7)--(5,-2.8)--(6.65,0)--(9.5,0);
+\draw[sea,thick,dashed] (1,-1.7)--(5,-1.7)--(6,0);
+\draw[densely dotted,gray] (1,0)--(1,-1.7);
+\draw[densely dotted,gray] (5,0)--(5,-2.8);
+\node[above] at (0,0) {$S_j$};
+\node[above right] at (.8,0) {$S_j+q_j$};
+\node[above] at (5,0) {$U_j$};
+\node[above] at (6.65,0) {$T_j$};
+\node[above] at (9.2,0) {$S_{j+1}$};
+\node[left] at (.36,-1.18) {$a$};
+\node[below] at (3,-2.3) {$b<0$};
+\node[above] at (3,-1.7) {$b=0$};
+\node[right] at (5.97,-1.55) {$c$};
+\node[below] at (8,0) {compact times};
+\end{tikzpicture}
+\caption{The first height on one cycle, drawn schematically.
+The dashed alternative shows the case of a zero interior
+weight. The same shortest line is forced from the first
+corner through the end of the long middle segment.}
+\end{figure}
+
+\subsection{Heights, directions and a single class}
+For the conventions see \cite[Definitions 2.17, 2.21,
+2.23 and 2.30]{solan}. The prefix heights of a template are
+convex in the rank index. At a strict rank $i$, where their
+second difference is positive, a multiset $E_i$ of $i$
+weights has sum equal to the time derivative of the prefix
+at regular times. The multisets are nested. On an interval
+of strictness the elements of $E_i$ in increasing order
+can only increase with time, so the prefix is convex there. We use the description by increasing
+individual entries in \cite[p.~7]{solan}. The equivalent
+count test uses all real thresholds. The printed restriction
+to positive thresholds alone would not distinguish two
+negative singletons. As in Remark 2.19 there, a strict gap
+continues the direction data across a change of slope.
+Conversely these data, with locally finite linear pieces
+and direction changes and with resets at ties, give the
+templates used here.
+
+Inside the excursion the only strict internal rank in
+\eqref{row} is one. Give it successively the singleton
+directions $\{a\},\{b\},\{c\}$. This is a template since
+the transitions increase, and all gaps vanish at the
+return. Its score, in the notation of \eqref{vp}, is
+\begin{equation}\label{score}
+      \delta(t)=
+       \begin{cases}
+           D-Q(p'(t)),&p(t)<0,\\
+           D,&p(t)=0
+       \end{cases}
+                     \quad\text{a.e.}
+\end{equation}
+Indeed, list the singleton first and the other weights
+in decreasing order. Definition 2.30 sums the positive
+differences from an earlier to a later position of this
+list. The only omitted positive differences are those from
+weights larger than the singleton to that singleton.
+When all entries are tied the full decreasing list is used.
+
+The family $\Fam$ is precisely the equivalence class of
+this template. To check the nontrivial direction let another
+template have heights within a fixed constant of these.
+The gaps then differ boundedly. All gaps except the first
+are bounded. On a time interval with large first gap and
+constant first direction in one template, the other first
+gap is positive. Its prefix is convex with slopes among
+the weights. A smaller slope in the other template would
+persist, or decrease, backwards. A larger one would
+persist, or increase, forwards. Thus the slopes must agree
+after deleting from both ends a length greater than twice
+the height error divided by the smallest positive weight
+difference. Equality of rank-one slopes determines the
+singleton. This argument works in either direction and
+is exactly the trimmed-interval condition for equivalence.
+The converse follows from bounded differences of the gaps,
+since the two endpoint heights are fixed.
+
+By the matching property and existence theorem in
+\cite[Definition 2.23 and Theorem 2.28]{solan},
+$\orb$ is exactly the set for which the
+Harder--Narasimhan heights of $g_t h\Lambda$ differ by
+$O(1)$ from the prescribed prefixes. Equivalently,
+\begin{equation}\label{minima}
+       \log\lambda_i(g_th\Lambda)=P_i(t)+O(1)
+                           \qquad(1\le i\le n).
+\end{equation}
+In fact the height at rank $i$ is the ordinate of the
+lower convex hull of log covolumes against sublattice
+ranks. It differs from the sum of the first $i$ logarithmic
+minima by $O_n(1)$. Independent short vectors give the
+upper bound, and Minkowski's second theorem on each
+sublattice gives the lower bound, preserved by convexity
+of the partial sums in the index. Nonemptiness for every
+$\Lambda$ follows from \cite[Corollary 2.35]{solan}.
+
+\subsection{Expansion dimension and returns}
+Set
+\[
+           \lambda=2(1+R(1-b/c)).
+\]
+Then $S_{j+1}/S_j\to\lambda$. In particular the $S_j$ grow
+at least geometrically. The compact intervals $[T_j,S_{j+1}]$
+give \eqref{density} by Mahler's compactness criterion and
+\eqref{minima}: for $S_j\le t\le S_{j+1}$, the preceding
+compact interval alone has length $S_j/2$ for $j>1$. At
+$U_j$ the first entry tends to $-\infty$. When $b=0$ we
+may choose $q_j\to\infty$ so slowly that
+$|a|q_j\le\frac12\inf_{t\ge S_j}B(t)$ eventually, giving
+\eqref{slow} as well.
+
+\begin{proposition}\label{wvalue}
+The expansion dimension is
+\begin{equation}\label{w}
+       w(\Fam)=D-Q\,\frac{R\lambda}{(1+R)(\lambda-1)}
+                         > D-Q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the displayed template let $A(t)=\int_0^t(D-\delta)$.
+From \eqref{score},
+\[
+           A(S_{j+1})=A(S_j)+Q(a)q_j+QRS_j.
+\]
+Thus $A(S_j)/S_j\to QR/(\lambda-1)$ by dividing
+successive differences, or by the resulting contracting
+recursion. The initial slope-$a$ phase makes only an
+$o(1)$ difference to this ratio. During the middle phase
+the ratio is monotone, and after it the ratio decreases.
+The limit at the ends $U_j$ of the middle phases is
+\[
+                    \frac{QR/(\lambda-1)+QR}{1+R}.
+\]
+It exceeds the limit at starts and is strictly below $Q$
+since $\lambda\ge2(1+R)$. This proves the claimed lower
+average for the template.
+
+For any equivalent template, the first direction agrees on
+all but bounded end portions of each middle phase for
+large $j$, since the gap there is at least $|a|q_j$.
+With that direction no subdivision of the remaining block
+can increase its contribution. Elsewhere the score is at
+most $D$, which only allows additional gain during the short
+initial phases. Through $U_j$ the total additional gain
+is $O(j+\sum_{i\le j}q_i)=o(S_j)$ by geometric growth.
+This proves the upper bound for the supremum in
+\eqref{vp}.
+\end{proof}
+
+\section{Ordinary covers from a persistent shortest line}
+\begin{proposition}\label{ordinary}
+If $\kappa=\gamma R+a>0$, then
+\begin{equation}\label{usual}
+                \dimH(\orb;d_H)\le N-k+\frac{-na}{\kappa}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Work on a bounded coordinate box of $H$ and with a fixed
+upper bound on the errors in \eqref{minima}. Countably many
+choices cover the set. Constants below may depend on the
+box, errors, weights and $\Lambda$. Coordinates of $h$
+and $h^{-1}$ are uniformly bounded. We may use the Euclidean
+metric of the $N$ variable entries.
+
+For $S_j+q_j\le t\le U_j$ the logarithms of the first two
+minima differ by at least $|a|q_j-O(1)$. For all sufficiently
+large $j$ this is positive on the whole interval. It follows
+that one primitive vector $v\in\Lambda$, up to sign, gives
+the shortest vector $g_t h v$ throughout the interval.
+Indeed the shortest line is unique at each such time and
+locally constant when pulled back to $\Lambda$. On a compact
+time neighbourhood only finitely many lattice vectors can
+compete, by boundedness of the inverse transformations there.
+Connectedness now gives the assertion.
+
+At the beginning of the interval,
+\[
+   \norm v\ll e^{-a(S_j+q_j)}e^{a q_j}=e^{-aS_j}.
+\]
+Thus there are $O(e^{-naS_j})$ possible vectors, uniformly
+in $h$, by a lattice point count in a ball. At the end,
+for every $i$ with $\eta_i>b$,
+\begin{align}
+  |(hv)_i|&\ll
+     \exp\big(-\eta_iS_j+(a-\eta_i)q_j
+                           -(\eta_i-b)L_j\big)
+                                          \notag\\
+           &\le \exp(-\kappa S_j).                    \label{small}
+\end{align}
+In particular the error scale tends to zero.
+
+Split $v$ into $v_-$ indexed by $\eta_i\le b$ and $v_+$
+indexed by $\eta_i>b$. Since $h^{-1}$ is bounded on the
+box and nonzero lattice vectors have a positive minimum
+length, $\norm{hv}$ is bounded below. By \eqref{small}
+the first block of $hv$ is then bounded below in norm.
+That block depends only on $v_-$, so some coordinate $v_l$
+with $\eta_l\le b$ has absolute value bounded below.
+The $k$ distinct entries $h_{il}$ with $\eta_i>b$ are free
+coordinates in $H$. Keeping every other entry fixed, we
+can solve $(hv)_i=0$ for all these $i$ by changing each
+$h_{il}$ by at most $O(e^{-\kappa S_j})$. Each equation
+uses just its own one of these variables with coefficient
+$v_l$. Hence for this $v$ the set is in a tube about an
+affine subspace of codimension $k$. The orientation of
+this subspace does not affect the covering estimate.
+
+With $r_j=e^{-\kappa S_j}$ we have a cover by
+$O(e^{-naS_j}r_j^{-(N-k)})$ balls of radius $O(r_j)$.
+Its $s$-cost tends to zero whenever $s>N-k-na/\kappa$.
+This proves \eqref{usual}.
+\end{proof}
+
+\section{The strict comparison}
+\begin{proof}[Proof of Theorem~\ref{dicho}]
+Let $L$ be the sum of the $k$ largest positive differences.
+The $k$ differences used for $Q$ include $c-b$ and
+exclude the particular pair giving $c-a$, since $a<b$.
+They use one fixed occurrence of $b$. Replacing that pair
+by the latter gives
+\[
+                        L-Q\ge b-a>0 .
+\]
+This argument counts pairs of indices, so multiplicities
+cause no problem. We have $\Fup(D-L)=N-k$ and every slope
+of $\Fup$ is at least $1/(c-a)$. Thus
+\begin{equation}\label{strict}
+       \Fup(w(\Fam))\ge \Fup(D-Q)
+                 \ge N-k+\frac{b-a}{c-a}.
+\end{equation}
+Choose $R$ so large that
+\[
+           \gamma R+a>\frac{(-na)(c-a)}{b-a}.
+\]
+Proposition~\ref{ordinary} now gives strict inequality in
+\eqref{bound}.
+
+If there is no nonpositive interior weight, apply the
+construction to the ordered weights
+$\tilde\eta_i=-\eta_{n+1-i}$. For completeness, let $J$
+reverse the coordinates. The map
+\[
+       h\longmapsto Jh^{-{\mathsf T}}J,\qquad
+       \Lambda\longmapsto J\Lambda^*
+\]
+intertwines the original action and the new action by
+duality. It is a smooth isomorphism of the two expanding
+groups with smooth inverse, thus preserves the ordinary
+dimensions. The expansion dimensions are preserved as
+well: the map on the groups conjugates the expanding
+automorphisms, and changing a fixed exit neighbourhood
+in the definition of $d_\varphi$ changes exit times by
+a bounded amount. Indeed in entry coordinates the flow
+expands all variables at positive rates, so one fixed
+time maps either compact neighbourhood to contain the
+other. The multisets of positive differences also agree.
+
+The class for the original flow is obtained by reversing
+and negating the prescribed row. Under lattice duality
+the height at rank $i$ becomes that at rank $n-i$.
+This follows by pairing a primitive sublattice with its
+annihilator in the dual lattice. Their covolumes agree
+for unimodular lattices, by completing a basis and taking
+the dual basis, or by the complementary minors formula.
+Taking the hull gives the height identity. On the template
+side the new strict rank is $n-1$, with direction all
+weights except the negative of the previous singleton.
+These multisets increase in sorted order at the changes
+since the omitted weight decreases. The same convexity
+test for the missing singleton proves that this is again
+a single class. Compactness and the return properties
+are preserved. This completes the proof.
+\end{proof}
+
+\begin{example}[A zero exponent]\label{neutral}
+Take $(-1,0,1)$, $b=0$, $R=13$. Here $D=4$, $Q=k=\gamma=1$,
+$\lambda=28$ and $\kappa=12$. We obtain
+\[
+      w(\Fam)=\frac{82}{27},\qquad
+      \Fup(w(\Fam))=\frac{68}{27},\qquad
+      \dimH(\orb;d_H)\le\frac94.
+\]
+Thus the comparison remains strict even with \eqref{slow}.
+For this symmetric flow the direction with exponent zero
+can maintain a short vector over a long time. It cannot
+create the initial large gap by itself.
+\end{example}
+
+\begin{corollary}[Size of the deficit]
+With the orientation in \eqref{parameters}, for any
+$\epsilon>0$ the difference between the right and left
+sides of \eqref{bound} can be made at least
+\[
+                     \Fup(D-Q)-(N-k)-\epsilon
+\]
+within the returning classes of Theorem~\ref{dicho}.
+\end{corollary}
+\begin{proof}
+Use \eqref{usual} and let $R$ grow. Each individual
+construction uses a fixed finite $R$ so that
+\eqref{density} holds.
+\end{proof}
+
+\section{Scope and checking}
+The counterexamples do not identify the exact standard
+dimension of the returning classes. They show that the
+upper comparison need not be sharp, including for families
+which return to compact sets. The proof uses the expansion
+theorem in \eqref{vp}, and makes no claim to disprove it.
+In particular the strict inequality holds for the
+comparison as written, with the original increasing order
+of the positive differences. For the strict comparison
+alone it is enough to take the equivalence class of the
+constructed template, use its own score as a lower bound
+on the supremum, and use bounded height errors for the
+ordinary cover. The upper estimate for the score of other
+representatives is only needed for the exact value in
+\eqref{w}.
+
+The file \texttt{ReturningFlags.lean} checks the numerical
+gain from exchanging a root, a sufficient choice of $R$,
+the scalar ratio inequality in Proposition~\ref{wvalue}
+and the one-entry repair estimate in the covering proof.
+The script \texttt{returns.py} compares the formulas with
+direct scores, verifies the duality of words, and tests the
+linear correction of the high coordinates. The geometric
+arguments and limiting assertions remain subject to
+independent review. Priority
+has not been established.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{solan}
+O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707v2}{Parametric Geometry
+of Numbers with General Flow}, arXiv:2106.01707v2.
+See Conjecture 3.2 and Sections 2 and 4.
+\bibitem{standard}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.2.0}{Standard dimension of trajectory sets
+and a conjecture of Solan}, companion preprint 24,
+30 December 2026.
+\end{thebibliography}
+\end{document}

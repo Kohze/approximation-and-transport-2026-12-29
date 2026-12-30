@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\colorlet{ink}{black}
+\colorlet{sea}{black!75}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Failure of primitive counts without empty subsequences}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\U}{\mathcal U}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Rc}{R_{\rm c}}
+\newcommand{\Rp}{R_{\rm p}}
+\newcommand{\Xu}{\mathcal X_{\rm u}}
+
+
+\title{\vspace{-32pt}Failure of primitive counts\\without empty subsequences\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/37}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807020}{10.5281/zenodo.25807020}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We prescribe exactly where primitive grid counts fail on a
+compact set of directions, with empty subsequences forbidden
+everywhere on that set. We obtain a dimension formula in terms
+of approximation by spheres with empty interior relative to an
+increasing compact exhaustion of the prescribed set. Smooth
+connected hypersurfaces are possible precisely in hyperplanes
+with a sign vector as normal. On a single prime interval each
+sphere can use two ends of a complementary gap. For a fixed
+ordinary exponential covering base $a>16$ the effective base
+can be any number in $[a,a^2]$. Thus pointwise and uniform
+bounds give different Hausdorff dimensions even for the same
+compact failure set.
+\end{abstract}
+
+\section{The counting problem}
+Write $\B=\{d\in\ell^1(\PP):d_p\ge0,\ |d|\le1\}$, with $\PP$
+the primes and $|\cdot|$ the sum norm. For irrational $x$ put
+$v=n\log 2$ and
+\[
+ P=\prod_p p^{\lfloor d_p v/\log p\rfloor},\quad
+ B_v=(e^v/P)^{1/2},
+\]
+\[
+ H_x(d)=\limsup_{n\to\infty}
+   \frac{-2}{v}\log\min_{(r,j)\in\Z^2\setminus\{0\}}
+       \max\{|r|/B_v,B_v|Prx-j|\}.
+\]
+Fix a profile $H$, and consider $x$ with $H_x=H$.
+At a finitely supported $d$ with $0<H(d)<1-|d|$,
+set $a=(1-|d|-H(d))/2$, $E=e^{-av}$ and $R_v=e^{(1-a)v}/P$.
+These are the critical parameters. For $\gcd(r,j)=1$ consider
+\begin{equation}\label{points}
+                   (r/R_v,(Prx-j)/E).
+\end{equation}
+An empty subsequence avoids every fixed compact set away from
+zero eventually. The full count means that on the whole sequence,
+in any bounded open rectangle $W$ and any class $b\bmod k$
+with $\gcd(b_1,b_2,k)=1$, the count divided by $R_v E$ tends to
+\[
+                \frac{\vol(W)}{k^2\zeta(2)}
+                          \prod_{p\mid k}(1-p^{-2})^{-1}.
+\]
+Let $\U$ be the set of critical directions above and
+$Z_x\subset\U$ the directions admitting an empty subsequence.
+
+
+
+Write $F_x$ for the directions in $\U$ at which the full count
+fails. Thus $Z_x\subset F_x$.
+
+
+Fix a list $S$ of $m\ge1$ primes. Identify $\B_S$, the vectors
+supported there, with the nonnegative unit simplex in $\R^m$.
+Let $K\subset\B_S$ be nonempty compact with $|k|\le1/8$ on
+$K$. Use the profile
+\[
+             H(d)=(1/2-\dist(d,K))_+ .
+\]
+In particular $K\subset\U$. For nonempty compact $F\subset K$
+we study the set
+\[
+ \X(F)=\{x\notin\Q:H_x=H,\quad Z_x\cap K=\varnothing,\quad
+                                    F_x\cap K=F\}.
+\]
+There are no restrictions off $K$ except for the profile.
+When $K$ is a box, including a single interval, we will also
+obtain the conclusions with $Z_x=\varnothing$ and
+$F_x=\{d\in\U:\operatorname{proj}_K d\in F\}$. Here projection
+clips each coordinate to its interval and deletes those outside
+$S$.
+
+
+\section{Geometric rates}
+For a nonempty compact $E\subset K$ let $R(E)$ be the
+supremum of $r>1$ such that for every $\delta>0$ one may cover
+$E$ in finitely many slots $j=1,\ldots,n$ by open balls
+of radii $\delta r^{-j}$ with centres in $E$. Use the sum
+norm throughout. By compactness, changing the prefactor and
+moving slots earlier, this agrees with the cube definition
+in \cite{rates}. All empty suprema of bases mean one.
+
+Define $\Rc(E)$ by the same test using sets
+\begin{equation}\label{shell}
+    \{t\in E: |t-u_j|<\dist(u_j,E)+\delta r^{-j}\},
+ \qquad u_j\in\B_S,\quad \dist(u_j,E)<\delta .
+\end{equation}
+The corresponding open ball of radius $\dist(u_j,E)$ misses
+$E$. Define $R_K(F)$ by covering $F$ with the test
+\eqref{shell} in which both distances are to $K$ and $t$
+ranges over $F$. When $K$ is a box, $R_K(F)=R(F)$. Indeed
+projecting $u_j$ to the box subtracts exactly $\dist(u_j,K)$
+from all distances to $F$. Then recenter on $F$ at cost
+a factor of two. Finally take
+\[
+  \Rp(F)=\sup_{E_n\uparrow F}\inf_n\Rc(E_n),
+\]
+where the $E_n$ are nonempty compact, nested and have union
+equal to $F$. Clearly $\Rp(F)\ge\Rc(F)\ge R(F)$.
+Write $D(r)=1/2-1/(2(r-1))$ with $D(\infty)=1/2$.
+
+For a reduced denominator $q\ge2$ (nearest integer to $qx$
+coprime to $q$), use
+\[
+ L=\log(q/\|qx\|),\qquad u_p(q)=\nu_p(q)\log p/L,\qquad
+ A(q)=2\log q-\log q_S ,
+\]
+where $q_S$ is the part of $q$ supported on $S$, and $\|\cdot\|$
+denotes distance to the nearest integer. On $K$ put
+\[
+            B_q(t)=L/2-A(q)-L|t-u_S(q)|.
+\]
+Define $\Xu(F)$ by adding to $\X(F)$ the uniform bound
+$\sup_q\sup_{t\in K} B_q(t)<\infty$, with $q$ ranging over
+reduced denominators. In $\X(F)$ this bound holds separately
+for each $t$. The distinction is equivalent to whether
+empty subsequences are forbidden even when the directions
+vary in $K$, as explained below.
+
+\begin{theorem}\label{main}
+Use the two rows of the following table.
+\[
+\begin{array}{lll}
+\toprule
+ \text{family}&\text{base }R_*&\text{bound on scores}\\
+\midrule
+ \X(F)&\Rp(F)&\text{pointwise}\\
+ \Xu(F)&R_K(F)&\text{uniform}\\
+\bottomrule
+\end{array}
+\]
+If $R_*<11/5$ the family is empty. Otherwise its Hausdorff
+dimension is at most $D(R_*)$. For $R_*>16$ its Hausdorff
+and packing dimensions are $D(R_*)$ and $1$ in each nonempty
+open interval. The same holds with the extra prescriptions
+for boxes in Section 1.
+\end{theorem}
+
+\begin{theorem}\label{rigid}
+Suppose $m\ge2$ and $F$ lies in the positive orthant, away
+from its boundary. Suppose $F$ is a connected compact $C^1$
+hypersurface with boundary, or the closure of a connected
+positive-dimensional real analytic submanifold in the positive
+orthant. Then $\X(F)$ is nonempty exactly when
+\[
+                 F\subset\{t:\sigma\cdot t=c\}
+        \quad\text{for some }\sigma\in\{-1,1\}^m,\ c\in\R .
+\]
+In this case $\Rp(F)=\infty$ and $\Xu(F)$ is empty if $K$ is a box.
+\end{theorem}
+
+\begin{theorem}\label{axis}
+For $m=1$ and $K$ a nondegenerate interval,
+$R(F)\le\Rp(F)\le R(F)^2$. Given $1<a<\infty$ and
+$a\le b\le a^2$, some perfect compact $F\subset K$ has
+$R(F)=a$ and $\Rp(F)=b$.
+\end{theorem}
+
+
+\section{Pointwise bounds and histories}
+We recall the precise inputs from the companion papers.
+By \cite[Lemma 2]{gauge}, on $K$
+\[
+ t\in Z_x\iff\limsup_q B_q(t)=+\infty,\qquad
+ t\in F_x\iff\limsup_q B_q(t)>-\infty .
+\]
+In fact $H_x(d)=\max(0,\limsup_q S_q(d))$ on $\B$ where
+$S_q(d)=1-\log q/L-|u(q)-d|$. On $\B_S$ this is the score
+$1-A(q)/L-|u_S(q)-d|$ before taking the limit and positive
+part. In particular $B_q(t)=L(S_q(t)-1/2)$.
+
+To see uniformity, consider
+\[
+  W_v(t)=\min_{(r,j)\ne(0,0)}\max(E|r|,R_v|Prx-j|).
+\]
+The lattice of counted points has covolume $1/(R_v E)$
+and shortest length in maximum norm $W_v/(R_v E)$.
+On $K$, $R_v E=\exp(v/2+O_S(1))$. By the planar lattice
+argument in \cite[Lemma 2]{gauge}, emptiness along a
+subsequence is equivalent to $W_v\to0$ there. Indeed the
+first transverse line is at distance comparable to $1/W_v$,
+and when $W_v$ stays bounded away from zero that line contains
+primitive points in a fixed compact annulus since the shortest
+vector tends to zero. This applies also to varying $t$.
+For the least lift of a reduced nearest fraction, the logarithm
+of its contribution is
+\[
+  \log q-av-\sum_{p\in S}\min(t_p v,\nu_p(q)\log p)
+                         +(v-L)_++O_S(1).
+\]
+Its minimum over $v=n\log 2$ is $-B_q(t)/2+O_S(1)$ for
+large $L$, attained up to bounded error by rounding $L$.
+The slopes on either side are bounded away from zero uniformly
+since $a$ and $1-a-|t|$ are. Non-nearest fractions and the
+vertical vector cost at least $R_v/2$, and fixed fractions
+give growth uniformly for irrational $x$. This proves the
+claimed interpretation of the uniform condition.
+
+\subsection{The covering obstruction}
+List in order of increasing $L$ all reduced denominators
+satisfying
+\[
+                  \max_K B_q\ge-\log L
+\]
+at large $L$. For $x\in\X(F)$ every $t\in F$ satisfies the
+displayed threshold individually infinitely often. Since
+$S_q(t)\le1+|t|-2\log q/L$, each listed denominator satisfies
+\[
+       \log q\le (5/16)L+O(\log L),\qquad
+                           A(q)\le L/2+\log L .
+\]
+Distinct reduced fractions have distance at least $1/(qq')$.
+Comparing with $2e^{-L}$ for $L'\ge L$ forces
+$L'\ge(11/5-o(1))L$. Also $S_q(d)\le1/2+o(1)$ uniformly
+on $\B_S$ by compactness, the common Lipschitz bound and
+$H_x=H$. Thus at every hit $|u_S(q)-t|=o(1)$ uniformly,
+by comparing with $S_q(u_S(q))$.
+
+
+Put $E_n=\{t\in F:B_q(t)\le n\text{ for every reduced }q\}$,
+dropping initial empty terms. These compact sets increase
+to $F$. For a hit $t\in E_n$,
+\begin{equation}\label{cap}
+    |t-u_S(q)|-\dist(u_S(q),E_n)\le(n+\log L)/L
+\end{equation}
+by comparing with a nearest point of $E_n$. Under the
+uniform condition instead compare with a nearest point of
+$K$. This gives the same estimate with distance to
+$K$ and $n$ replaced by a global constant.
+
+If $L_i\gg r^i$ on the list, each base strictly below $r$
+is available in the respective definition, since one can take
+an arbitrarily late tail, recenter the slot indices and use
+compactness for a finite subcover. For \eqref{cap} retain
+only slots hitting $E_n$ so that $\dist(u_S(q),E_n)=o(1)$.
+It follows first that $R_*\ge11/5$. Next, for any $r>R_*$
+there must be infinitely many $i$ with
+$\sum_{j<i}L_j\ge L_i/(r-1)$, since otherwise partial sums
+grow at least geometrically at rate $r$ and then so do the
+individual levels.
+
+For completeness, write $n_i=\lfloor L_i\rfloor$. At fixed
+$n_i$ there are polynomially many $q_S$ and, for each such
+choice, spacing at least $\exp(-n_i/2-O(\log n_i))$
+by the common divisor in the determinant. Start after a fixed
+cutoff so $n_i>2n_{i-1}$, taking $n_0=0$ on $[0,1]$.
+As in \cite[Section 2]{rates}, the number of possible
+successors is $\le\exp(n_i/2-n_{i-1}+O(\log n_i))$ because
+each new centre is within $2e^{-n_{i-1}}$ of its predecessor.
+There are at most $\exp(O((\log n_i)^2))$ lists of levels.
+Hence the total number of final intervals of radius $e^{-n_i}$
+with the preceding sum constraint is at most
+\[
+           \exp\left(D(r)n_i+O_r((\log n_i)^2)\right).
+\]
+Covering infinitely often and letting $r\downarrow R_*$
+proves the upper bound. For infinite base just count the
+last level. Translation gives the same result locally.
+
+
+\section{Turning geometric covers into failures}
+Take $16<r<R_*$. For the pointwise case fix an exhaustion
+$E_n$ with $\inf_n\Rc(E_n)>r$.
+We use the direct construction of \cite[Sections 4--6]{peaks}.
+We specify exactly the input. Given $T_i\to\infty$ of successive
+ratios at least $r$, with unbounded ratios on a subsequence,
+use centres $u_i\in\B_S$ with $\dist(u_i,K)\to0$, visiting
+every point of $K$ subsequentially, and heights
+$1/2+\eta_i$ with $\eta_i\to0$. Its threshold is
+\[
+  \min_{k\in K}\min\big((1/2+|k|)/8,(1/2-|k|)/4\big)
+              \ge1/16>1/r .
+\]
+In each open interval there is a family of dimension at
+least $1/2-\tfrac12\limsup_i\sum_{j<i}T_j/T_i\ge D(r)$
+and packing dimension one with profile $H$. On the selected
+denominators the scores $L(S_q(d)-H(d))$ equal
+\begin{equation}\label{signal}
+        T_i(1/2+\eta_i-|d-u_i|-H(d))+O_d(1)
+\end{equation}
+for each fixed $d\in\U$. On all other reduced denominators
+the limsup of $S_q(d)$ is at most zero simultaneously on
+finite supports. The latter bound is uniform up to $o(1)$
+on $K$ by compactness, and the error in \eqref{signal}
+is uniform on $K$ by bounded floors and squarefree free parts
+on the fixed prime list.
+
+At stage $n$ take a finite string in \eqref{shell} for $E_n$,
+with $\delta<1/n$ as small as needed. Put $T_i=A_n r^j$
+on the string, choosing $A_n$ large enough before the cover
+for all ratio requirements, and $\delta<1/A_n$.
+Set $\eta_i=\dist(u_i,E_n)$.
+In the uniform case instead cover $F$ by the rule for $R_K(F)$
+and set $\eta_i=\dist(u_i,K)$. Discard sets hitting no point
+of the target. For a box project centres to $K$ and subtract
+the distance to $K$ from $\eta_i$. This preserves the signal
+on $K$ exactly. Also use a slot per stage with centre in $K$
+and $\eta_i=-1/n$, $T_i\ge n^2$, running through a sequence
+with dense tails. Between stages allow unbounded jumps.
+
+Every $t\in F$ receives signals above $-1$ infinitely often.
+On $E_n$ the pointwise construction has nonpositive signals
+at every subsequent stage. The uniform construction has
+nonpositive signals throughout $K$. For $t\in K\setminus F$
+the signals tend to minus infinity since used centres approach
+$F$ on the covering slots. This gives exactly the desired
+conclusions by the score tests. In the box case the main
+term in \eqref{signal} at $d$ equals that at its projection
+because the distance excess separates coordinatewise. This
+proves the additional assertions. Let $r\uparrow R_*$ to
+finish Theorem~\ref{main}.
+
+
+\section{Rigidity of smooth failure sets}
+In fact whenever $x$ has the specified profile, there exist
+sets $N_\sigma\subset\R$ of Hausdorff dimension zero such that
+\begin{equation}\label{normal}
+       (F_x\setminus Z_x)\cap K\subset
+                \bigcup_{\sigma\in\{-1,1\}^m}
+                     \{t:\sigma\cdot t\in N_\sigma\}.
+\end{equation}
+Use the same list as in Section 3, with nothing to prove
+for a finite list. For each point on the left,
+$|B_q(t)|\le\log L$ infinitely often. Along some subsequence
+a single sign vector gives $|t-u_S(q)|=\sigma\cdot(t-u_S(q))$.
+Thus take the limsup of intervals of radii $(\log L)/L$
+centred at
+$\sigma\cdot u_S(q)+1/2-A(q)/L$.
+Every positive power of their lengths is summable. In
+particular the exceptional difference has Hausdorff dimension
+at most $m-1$, by covering each bounded slab of width $w$
+with $O(w^{1-m})$ cubes of side $w$.
+
+On a positive-dimensional $C^1$ manifold contained in this
+difference, every interior tangent space is annihilated by
+at least one such $\sigma$. Otherwise all these real
+projections are submersions on a common open patch.
+Each inverse image in \eqref{normal} then has measure zero
+in the chart by a local change of coordinates and Fubini.
+For hypersurfaces the continuous normal line must therefore
+be constant on a connected manifold, including its boundary
+by continuity. For a connected real analytic manifold,
+the finitely many closed conditions on tangent spaces cover
+the manifold. One holds on a nonempty open patch by Baire.
+The corresponding linear functional is constant there and
+hence everywhere by the analytic identity theorem.
+
+Conversely, if $\sigma\cdot t=c$ on $F$, at any $t\in F$
+take $u=t+\epsilon\sigma$ with small positive $\epsilon$.
+It belongs to $\B_S$ by positivity and the norm margin.
+The distance from $u$ to $F$ is $m\epsilon$ by duality,
+and every $t'\in F$ with $\|t'-t\|_\infty<\epsilon$
+attains this distance. Finite covers by such patches give
+$\Rc(F)=\infty$ since the allowed thickness can be arbitrarily
+small. Theorem~\ref{main} gives existence. For a box,
+$R_K(F)=R(F)=1$ since $R(F)>1$ would force dimension zero
+by summing any positive powers in the defining covers.
+This proves Theorem~\ref{rigid}.
+
+
+\section{How much two ends of a gap are worth}
+In one dimension \eqref{shell} is the part of $E$ in two
+intervals of radius $\delta r^{-j}$ at the endpoints
+$u_j\pm\dist(u_j,E)$, whose open intervening interval misses
+$E$. Conversely for two points $v,w\in E$ bounding a gap,
+one can use the midpoint and radius $(w-v)/2$. The excess
+distance on either side is the distance to the nearer endpoint.
+Singletons use radius zero. This also handles caps meeting
+only one endpoint neighbourhood.
+
+Splitting slots into two and recentering on $E$ shows
+$\Rc(E)\le R(E)^2$. Further,
+$R(F)\ge\inf_n R(E_n)$ for any compact exhaustion.
+Indeed take a smaller base and cover the $E_n$ successively
+in finite runs, decreasing the prefactor to start each new
+run at the next unused slot. The resulting open cover of
+$F$ has a finite subcover. This proves $\Rp(F)\le R(F)^2$.
+
+\subsection{An ordered Cantor construction}
+Fix $a,b$ as in Theorem~\ref{axis} and set
+$p=\log a/\log b\in[1/2,1]$. Work in $[0,1]$ and then
+scale into $K$. Scaling preserves the bases, using the gap
+description for supports inside an interval. Begin with the
+root labelled $0$ of length one. Process nodes in breadth-first
+order. At a node of label $k$ and length $a^{-k}$ choose
+fresh consecutive labels $N,\ldots,N+M-1$ with $M=8N^2$.
+Take $N$ larger than all previously assigned labels, as
+large as needed so
+\[
+                N>2k+2,\qquad M a^{k-N}<1/N .
+\]
+Divide the node into $M$ equal cells. In each, centre a
+child of length $a^{-l}$ with its assigned label $l$.
+The nested limit $F$ is compact and perfect. We now specify
+the permutation of the children spatially.
+
+Index the labels by $j=1,\ldots,M$ in increasing label order.
+Mark $j$ if $\lceil pj\rceil>\lceil p(j-1)\rceil$.
+The first label is marked and no two consecutive labels are
+unmarked. Form blocks consisting of a mark with its immediately
+following unmarked label if present, and otherwise the
+mark alone. Arrange these blocks in the cells so that
+no two marks among the first $J=M/4$ indices are in
+neighbouring cells. Indeed there are at most $J$ blocks
+starting there and at least $M/2$ blocks altogether.
+Alternate the early blocks with distinct later blocks,
+then append the rest, preserving order inside each block.
+
+The generation covers give $R(F)\ge a$ by using one slot
+per label, since a base strictly below $a$ absorbs every
+fixed prefactor on late generations. For $\Rc(F)$ use one
+slot per block. In a double block the two adjacent children
+bound a gap between the last point of $F$ in the left child
+and the first in the right child. Use that gap, whose length
+is at most the parent length. For a single child take a
+point of $F$ inside it. In both cases the required thickness
+is at most $a^{-l}$ for the first label $l$ of the block.
+Within a generation order the blocks by first label.
+The slot of a block beginning at $l=N+j-1$ is at most
+$p l+O(1)+o(l)$ uniformly on late generations. Indeed a
+complete earlier run of $M'$ labels costs at most $pM'+1$
+slots, and the current prefix costs at most $pj+1$. The
+number of earlier runs is $o(l)$ since starting labels
+more than double. As $b^p=a$, every base below $b$ works
+on late generations. Hence $\Rc(F)\ge b$.
+
+
+\subsection{No better rate, even after exhaustion}
+For any compact exhaustion of $F$, Baire gives a member
+$E$ containing the part of $F$ in some whole node.
+Take $r>b$ and write $\theta=\log a/\log r<p$.
+At each descendant consider only the protected children,
+those with marked indices through $J$. Their number is
+$\lceil pJ\rceil$.
+
+A slot \eqref{shell} for $E$ of thickness $u$ meets at most
+\[
+                        1+C M u a^k
+\]
+protected children in points of $F$, with an absolute constant
+$C$. Indeed for $u$ below one eighth of a cell width, one
+endpoint neighbourhood cannot reach two different children.
+If both neighbourhoods contribute at different protected
+children, there is an intervening cell with a point of $F$
+in its central child. This point belongs to $E$ and lies
+strictly between the two endpoints, which is impossible.
+For larger $u$ count cells in two intervals of length $2u$
+and absorb the additive constant.
+
+Start at a sufficiently late descendant of label $k_0$.
+Maintain at label $k$ disjointness of its part of $F$ from
+all slots $i\le\theta(k-k_0)$. For thicknesses $\delta r^{-i}$
+the remaining sum of thicknesses is at most
+$C_r\delta a^{k_0-k}$. Avoid the new slots through index
+$\theta(N+J-1-k_0)$. The number of protected children lost
+is at most
+\[
+            \theta(N+J)+C'_r M\delta a^{k_0}<pJ
+\]
+by starting late and then taking $\delta$ small, since
+$J=M/4$ and $N=o(M)$. A surviving child keeps the invariant.
+The infinite path avoids every slot. Hence $\Rc(E)\le b$
+and $\Rp(F)\le b$.
+
+For $R(F)\le a$, take $r>a$, so $\theta<1$. Use all $M$
+children, replacing $J$ by $M$ and $p$ by one. A single ball
+of radius $u$ meets at most $1+C M u a^k$ children by spacing
+alone. The same induction works. This completes
+Theorem~\ref{axis}.
+
+\paragraph{Example.}
+Take $a=32$ and $b=1024$. In every open interval the pointwise
+family then has dimension $511/1023$ and the uniform family
+has dimension $15/31$. The two dimension formulas depend
+on the same $F$. Rearranging the children to use $p=1$
+instead keeps the ordinary base and removes the difference.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.99cm,y=0.85cm,font=\small]
+\draw[ink!60] (-.45,0)--(11.45,0);
+\foreach \x/\lab in {0/1,1/7,2/2,3/3,4/8,5/9,6/4,7/10,8/5,9/6,10/11,11/12}{
+  \draw[ink!35] (\x-.45,-.08)--(\x-.45,.08);
+  \fill[ink!45] (\x-.16,-.05) rectangle (\x+.16,.05);
+  \node[below=4pt] at (\x,0){\lab};
+}
+\foreach \x in {0,2,6,8}{
+  \fill[sea] (\x-.16,-.09) rectangle (\x+.16,.09);
+  \fill[sea] (\x,-.75) circle (1.7pt);
+}
+\foreach \x in {2,4,8,10}{
+  \draw[sea,thick] (\x+.16,.1) to[bend left=65] (\x+.84,.1);
+}
+\node[above,ink] at (5.5,.57){Order of the first eight blocks};
+\end{tikzpicture}
+\caption{An illustration for $p=2/3$. An arc joins children
+served by the two ends of one gap. Dots identify the protected
+marks among indices $1,\ldots,6$. Later blocks separate
+successive protected marks. The horizontal widths are schematic.}
+\end{figure}
+
+\paragraph{Verification scope.}
+The accompanying \texttt{Shells.lean} checks selected contact,
+endpoint and frequency inequalities. The finite tests concern
+the block construction and projections. The proofs, including
+the arithmetic inputs and the priority of the results, need
+independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{peaks} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.14.0}{A variational principle for critical counts on prime-divisible grids}.
+Companion paper 36, 2026.
+\bibitem{rates} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.13.0}{Exponential covers and the dimension of exact prescriptions on prime grids}.
+Companion paper 35, 2026.
+\bibitem{gauge} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.1.0}{A zero--infinity law for simultaneous failures of primitive lattice counts}.
+Companion paper 15, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Selective rational approximation and the sharp cost of exclusion}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Jt}{J_n}
+\newcommand{\Lt}{\ell_n}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Ball}{\mathcal B}
+\newcommand{\diam}{\operatorname{diam}}
+
+
+\title{\vspace{-32pt}Selective rational approximation\\and the sharp cost of exclusion\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/43}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807042}{10.5281/zenodo.25807042}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We prescribe countably many systems of simultaneous rational
+approximations and exclude countably many others outside
+the chosen pairs. For each prescription an independent
+Jordan totient series tests divergence at the desired Hausdorff
+gauge. No monotonicity of the radii or joint density of the
+denominator sets is needed. The excluded systems may have
+finite total volume in dimensions at least two. In dimension
+one weighting the volumes by $\log\log q$ suffices, and
+any little-oh replacement fails in general. Applications
+include a measure law for exact approximation with primitive
+pairs and simultaneous attainment of restricted orders at
+fixed ordinary order.
+\end{abstract}
+
+\section{The selection theorem}
+Use the supremum norm on $\R^n$. Approximation pairs
+$(p,q)\in\Z^n\times\N$ are called primitive if
+$\gcd(p_1,\ldots,p_n,q)=1$. Set
+\[
+   \Jt(q)=q^n\prod_{\substack{p\mid q\\p\ {\rm prime}}}(1-p^{-n}),
+   \qquad
+   \Lt(q)=\begin{cases}
+     1+\log\log(3q),& n=1,\\
+     1,& n\ge2.
+   \end{cases}
+\]
+Let $g$ be a continuous increasing gauge, positive away from
+$g(0)=0$, satisfying, for all sufficiently small $0<r\le R$,
+\begin{equation}\label{reg}
+             (r/R)^b\ll g(r)/g(R)\ll(r/R)^a,
+                    \qquad 0<a\le b<n .
+\end{equation}
+This includes $g(r)=r^s$ for $0<s<n$, also with arbitrary
+fixed powers of the logarithm.
+
+A request consists of radii $0\le\psi(q)\le1/q$ and
+a nonempty open subset $V$ of the open unit cube
+$\{v:|v|<1\}$. It asks for a primitive pair with
+\[
+             \psi(q)>0,\qquad
+             (x-p/q)/\psi(q)\in V .
+\]
+An exclusion is a sequence $\rho(q)\ge0$. It detects pairs
+with $|x-p/q|<\rho(q)$. The requests and exclusions can
+involve the same denominators.
+
+
+\begin{theorem}\label{main}
+Fix a sequence of requests $(\psi_j,V_j)_{j\ge1}$ and
+countably many exclusions $\rho_l$. Suppose
+\begin{align}
+  &\sum_q \Jt(q)g(\psi_j(q))=\infty &&\text{for each }j,
+                                                    \label{want}\\
+  &\sum_q \Lt(q)(q\rho_l(q))^n<\infty &&\text{for each }l .
+                                                    \label{avoid}
+\end{align}
+In every nonempty open set the following vectors have infinite
+Hausdorff $g$-measure and packing dimension $n$. There is
+a sequence of selected primitive pairs, one meeting each
+request in order, at strictly increasing denominators $M_j$,
+such that for each $l$ all but finitely many primitive pairs
+detected by $\rho_l$ belong to the sequence. We can impose
+$M_{j+1}>F_j(M_j)$ for any given functions $F_j\colon\N\to\N$.
+For unrestricted detected pairs the conclusion is coincidence
+of the rational point with a selected one.
+\end{theorem}
+
+A countable family of requests to be met infinitely often
+is handled by scheduling each repeatedly. In this case
+\eqref{want} is also necessary for positive $g$-measure,
+by the primitive covering sum in a bounded cube. The last
+assertion about unrestricted detections permits a multiple
+of a selected pair. No theorem could generally forbid these
+multiples under \eqref{avoid} alone.
+
+\begin{theorem}\label{sharp}
+For every nonnegative $h(q)=o(\Lt(q))$ the conclusion
+can fail if $\Lt$ in \eqref{avoid} is replaced by $h$.
+One repeated request, a power gauge and one exclusion
+suffice, with disjoint supports for the request and exclusion.
+In dimension one the required set can even be empty.
+\end{theorem}
+
+\paragraph{Context.}
+Mass transference \cite{bv} gives a powerful route from
+Lebesgue limsup statements to Hausdorff measure. Removing
+a second limsup set can erase the whole first one even
+when the second has Lebesgue measure zero. For exact
+approximation compare \cite{ttww}, which treats general
+metric spaces under hypotheses on the resonant system and
+scales. Here the arithmetic of primitive rational points
+allows unrelated, nonmonotone systems. We develop the
+conditioning argument of \cite{liminf}, grouping denominators
+by requested radius, truncating each group and changing
+the lower cutoff to pay for entire tails of \eqref{avoid}.
+Section~\ref{examples} explains some consequences.
+
+
+\section{Preparing a single request}
+We recall two elementary counts, giving details for clarity.
+Use $[0,1)^n$ for the primitive rational centres. For a cube
+of side $u\ge M^{-1/2}$ inside it their number at denominator
+$M$ is
+\begin{equation}\label{local}
+     u^n\Jt(M)+O_n\big(d(M)(1+uM)^{n-1}\big)
+                         \asymp u^n\Jt(M)
+\end{equation}
+for large $M$. Indeed invert common factors by M\"obius
+inversion, with $uM/e+O(1)$ choices per coordinate
+divisible by $e\mid M$. Use the divisor bound $d(M)=M^{o(1)}$
+and
+\[
+           M^n/\Lt(M)\ll \Jt(M)\le M^n .
+\]
+The lower bound follows from the Euler product for
+$\zeta(n)$ if $n\ge2$. For $n=1$ the factors with primes
+at most $\log M$ cost $O(\log\log M)$ by Mertens' product
+theorem, and there are at most $\log M/\log 2$ other
+factors each costing at most $(1-1/\log M)^{-1}$.
+For cubes meeting the boundary we use just the upper bound.
+
+For fixed denominators $M,q$ and $H>0$ the number of pairs
+$j/M\in[0,1)^n$, $z/q\in\R^n$, with integer numerators
+and
+\begin{equation}\label{det}
+                      0<|qj-Mz|\le H
+\end{equation}
+is at most $(3H)^n$. Indeed $d=\gcd(M,q)\le H$ if
+any pair occurs. Each coordinate determinant has at most
+$1+2\lfloor H/d\rfloor$ possible values since it is a
+multiple of $d$. It fixes $j$ in that coordinate modulo
+$M/d$, leaving $d$ choices and determining $z$. This
+allows individual coordinate determinants to vanish.
+
+\subsection{Groups of comparable radii}
+Fix $C>2$ so that $Ca>n+1$, and put $\kappa=1/(3C)$.
+Choose $c>0$ small and $b'$ with
+\[
+       b(1+c)<n,\qquad \max(b,n/(1+c))<b'<n .
+\]
+At step $i$ write $\psi=\psi_i$ and take $v_i\in V_i$.
+Fix $0<\gamma_i<1/100$ small enough that the closed
+cube of radius $2\gamma_i$ around $v_i$ is contained in $V_i$.
+We use two cases.
+
+\begin{enumerate}
+\item If $\psi(M)>M^{-1-c}$ infinitely often, use just
+one arbitrarily late such denominator, as the sole member
+of a single group. Take dyadic $R$ with $R/2<\psi(M)\le R$.
+Put $P_R=\Jt(M)$. Then $P_R g(\gamma_i R)$ is arbitrarily
+large by $b(1+c)<n$.
+\item Otherwise discard the finitely many exceptions, and
+discard $\psi(M)<M^{-C}$ at finite cost in \eqref{want}
+since $g(r)\ll r^a$. Group the remaining denominators by
+$R/2<\psi(M)\le R$ with $R$ dyadic. In each nonempty group
+take the denominators successively until their $\Jt$-sum
+$P_R$ first reaches $R^{-b'}/2$, or until exhausted.
+For small $R$, $M^n\le (2/R)^{n/(1+c)}=o(R^{-b'})$,
+so $P_R\le R^{-b'}$. The retained series
+$\sum_R P_R g(\gamma_i R)$ diverges. Indeed each group
+reaching the threshold contributes $\gg_i R^{b-b'}$,
+and if only finitely many do so the remaining tail is
+unchanged up to factors depending on $i$.
+\end{enumerate}
+In either case $R^{-1/C}\le M\le 2/R$ for all late
+groups. We can start below any $R_*$, then take finitely many
+groups with arbitrarily large total weight. We write
+$\mathcal M_R$ for the retained denominators in a group.
+
+
+\section{Selection and measure estimates}
+Begin in a small closed cube inside $(0,1)^n$, using
+integer translation as necessary. At step $i$ there are
+finitely many parents, with side $B$ and minimum side $B_*$.
+Use the preceding groups with $R\le R_*$, making $R_*$
+sufficiently small in terms of earlier choices and the
+current request. In particular take $R_*^\kappa<B_*$,
+make radii strictly decrease from step to step, and impose
+all denominator growth conditions.
+
+At $M\in\mathcal M_R$ use primitive $j/M$ in the middle
+half of each parent. The children have centres
+$j/M+v_i\psi(M)$ and sides $L_R=\gamma_i R$.
+They meet the request throughout and are interior to the
+parent. By \eqref{local} there are $\asymp B^n P_R$
+candidates for this group. In the first case above the centres
+are already separated by $1/M\ge R/2$ and we use them all.
+
+For both cases choose $\eta>0$ with
+$n\eta<n-b'$ and $2n\eta/\kappa<n-b$. In the second case discard any
+candidate whose rational point is within $20T$ of one
+from a larger group radius $T>R$. If $T\ge R^\kappa$,
+apply \eqref{local} to the group at $R$ in each exclusion
+cube. This costs, over all parents,
+\[
+                 \ll P_R\sum_{T\le R_*} T^{n-b'}
+                       \ll P_R R_*^{n-b'} .
+\]
+Here and below sums over radii are dyadic.
+If $R<T<R^\kappa$, the primitive points are distinct.
+For each denominator pair $M,N$ apply \eqref{det} with
+$H=20MNT$. The total loss is
+\[
+  \ll P_R R^{-o(1)}\sum_{R<T<R^\kappa} T^{n-b'}
+                       =o(P_R),
+\]
+since $\sum_{M\in\mathcal M_R}M^n\ll P_R\Lt(\lceil2/R\rceil)$
+and the same factor suffices at $T$.
+
+Within the group discard both points of any distinct pair
+within $\Delta_R=P_R^{-1/n}R^\eta$. By \eqref{det} this costs
+$\ll P_R^2 R^{-o(1)}\Delta_R^n=o(P_R)$. Also
+$\Delta_R/R\to\infty$ by the choice of $\eta$. Taking
+$R_*$ small enough makes the total loss negligible relative
+to $B_*^n P_R$, uniformly for every finite choice of groups.
+Thus the retained counts are still $\asymp B^n P_R$ per parent.
+The distance between any two siblings is at least four times
+their larger side, including after the shift.
+
+
+\subsection{The common distribution on groups}
+Choose the groups to have
+\[
+             W_i=\sum_R P_R g(L_R)\ge i^2 B_*^{-n}.
+\]
+In each parent choose $R$ with probability $P_R g(L_R)/W_i$,
+then a retained child at $R$ uniformly. This defines a
+probability $\mu$ on the intersection. Each child has mass
+$\ll B^{-n}g(L_R)/W_i\le i^{-2}g(L_R)$ up to a constant.
+
+Given a parent and $R$, the probability of hitting a cube
+of side $u\ge L_R$ is bounded as follows, uniformly in
+future refinements. If $u\ge R^\kappa$ it is
+\begin{equation}\label{large}
+                        \ll B^{-n}u^n
+\end{equation}
+by \eqref{local} in a slightly enlarged cube. For
+$u<R^\kappa$ it is
+\begin{equation}\label{small}
+              \ll B^{-n}\big(P_R^{-1}+u^{n-2n\eta/\kappa}\big).
+\end{equation}
+Indeed, for the second case the shifted centres have spacing
+$\ge\Delta_R/2$, giving $O(1+u^n P_R R^{-n\eta})$
+meeting children. In the first case spacing gives
+$O(1+u^n M^n)$, and $M^n/P_R\ll R^{-n\eta}$. In both
+cases $R^{-n\eta}\le u^{-n\eta/\kappa}$.
+
+Descend to the last parent where a cube of side $u$ meeting
+the support follows a unique path through children of side
+at least $u$. Specifically, descend whenever such a child
+meets the cube, since the gaps then exclude every sibling.
+At stopping $B\ge u$, all meeting children have $L_R<u$,
+and $i\to\infty$ uniformly as $u\to0$. Averaging
+\eqref{large} costs at most a constant times
+\[
+     \mu(\text{parent})(u/B)^n\ll(i-1)^{-2}g(u)
+\]
+by \eqref{reg}. The first term in \eqref{small} costs
+$\ll B_*^{-n} W_i^{-1}\sum_{L_R<u}g(L_R)\ll i^{-2}g(u)$
+by geometric decay. For the other term we require
+$B_*^{-n}u^{n-2n\eta/\kappa}\le i^{-2}g(u)$ for
+$u\le R_*^\kappa$, possible by the choice of $\eta$.
+Consequently the mass is uniformly $o(g(u))$.
+
+At $u_i=R_*^\kappa$ only one parent can meet a cube of
+this side and \eqref{large} holds throughout. Impose also
+$B_*^{-n}\le u_i^{-1/i}$. Then the mass is $O(u_i^{n-1/i})$.
+Every positive outer mass subset therefore has infinite
+Hausdorff $g$-measure by covering, and upper box dimension
+$n$. Every countable cover of a full measure subset includes
+such a member, giving packing dimension $n$.
+
+
+\section{Paying for all exclusions}
+Increase each $\rho_l(q)$ to at least $q^{-3}$, preserving
+\eqref{avoid}. Fix an integer $A$ with $A\kappa>3$.
+Before choosing the finite groups at step $i$ shrink the
+cutoff $R_*$ further so that
+\begin{equation}\label{tails}
+  (B_*\gamma_i)^{-n}\sum_{q\ge R_*^{-1/A}}
+                  \Lt(q)(q\rho_l(q))^n\le 2^{-i}
+                         \quad (l\le i).
+\end{equation}
+This only affects how late we start.
+
+Sample the independent group radii $(R_i)$ first, then
+the uniform children on the resulting tree. This has the
+specified law since the group distribution is independent
+of the parent. Fix any such radius sequence. Assign each
+large $q$ to the unique $i$ with
+\[
+                       R_i^{-1}\le q^A<R_{i+1}^{-1}.
+\]
+Write $R=R_i$, $\rho=\rho_l(q)$. A detected $z/q$
+distinct as a point from the selected $j/M$ at step $i$
+requires
+\[
+             0<|qj-Mz|\ll qM(R+\rho).
+\]
+Each $j/M$ occurs in at most one parent. By \eqref{det},
+the number of possible child and numerator pairs over the
+whole step is
+\[
+            \ll q^n(R+\rho)^n\sum_{M\in\mathcal M_R}M^n
+            \ll_A q^n(R+\rho)^n P_R\Lt(q)
+\]
+since $M\le2/R\le2q^A$. Each child has probability
+$\ll B_*^{-n}/P_R$ on the fixed tree. Within it the
+probability of detection is
+$\ll\min(1,\rho/L_R)^n$ by \eqref{large} at step $i+1$,
+since $R_{i+1}^\kappa<q^{-3}\le\rho$.
+Thus the total probability for $q$ is
+\[
+             \ll_A (B_*\gamma_i)^{-n}\Lt(q)(q\rho)^n,
+\]
+using $(R+\rho)\min(1,\rho/(\gamma_i R))\le2\rho/\gamma_i$.
+By \eqref{tails} this is summable for each fixed $l$,
+as $q\ge R_*^{-1/A}$ in its assigned step and only finitely
+many $q$ are assigned before step $l$. Borel--Cantelli
+and integration over the group choices prove the conclusion
+simultaneously for all $l$. The events depend measurably
+on the selected finite prefixes and the limiting point.
+Coincidence for primitive pairs implies equality. This
+proves Theorem~\ref{main}.
+
+
+\section{Why the weight is sharp}
+We prove Theorem~\ref{sharp}. In all cases take the
+entire open unit cube of normalized errors as the window.
+
+\subsection{One dimension}
+Take $M_i$ rapidly increasing primorials, the product of
+the primes up to $X_i$. Use the repeated request supported
+on these $M_i$ with $\psi(M_i)=M_i^{-3}$, $g(r)=r^{1/4}$.
+Condition \eqref{want} follows from
+$\varphi(M_i)=M_i^{1+o(1)}$. At each $M=M_i$ put
+\[
+ \rho(q)=\frac{3}{Mq}\qquad
+          (M<q<2M,\ \gcd(q,M)=1)
+\]
+with zero elsewhere and the blocks disjoint, avoiding the
+request support. For every primitive $j/M$ there is exactly
+one such $q$ with $qj\equiv1\bmod M$. Thus for
+$z=(qj-1)/M$ the pair $(z,q)$ is primitive and
+\[
+      |x-j/M|<M^{-3}
+       \quad\Longrightarrow\quad
+      |x-z/q|<M^{-3}+1/(Mq)<\rho(q).
+\]
+Every requested success forces a prohibited one.
+But $\varphi(M)/M\le1/\sum_{m\le X_i}m^{-1}$ by expanding
+the reciprocal Euler product, and $\log M\le X_i\log X_i$.
+It follows that
+\[
+   \sum_{M<q<2M}h(q)q\rho(q)
+      \le 3\frac{\varphi(M)}M\sup_{M<q<2M}h(q)=o(1).
+\]
+Pass to a sequence making these costs summable.
+
+\subsection{Dimensions at least two}
+Suppose $h(q)\to0$. Choose integers $H_i$ arbitrarily
+large with $\sup_{q\ge H_i}h(q)\le2^{-i}$. Take integers
+$K_i>H_i^{i+2}$ and set
+\[
+         \rho(q)=1/(q K_i)\qquad (H_i\le q\le K_i^n),
+\]
+zero elsewhere. Leave a gap with a denominator $M_i$
+between this block and the next. Use the same repeated request
+$\psi(M_i)=M_i^{-3}$ supported on these denominators,
+now with $g(r)=r^{n/4}$. Again \eqref{want} holds and
+the modified cost per block is at most $2^{-i}$.
+
+Every $x\notin\Q^n$ of finite ordinary order has a constant
+$D$ with $|qx-p|\ge q^{-D}$ for all sufficiently large $q$
+and every $p$. By the pigeonhole principle there is a
+$q\le K_i^n$ with $|qx-p|<1/K_i$. Divide by any common
+factor to obtain a primitive solution to the same inequality.
+Its denominator must be at least $H_i$ for all large $i$,
+by the finite order bound and the positive minimum at
+bounded denominators. Thus it is detected in each late
+block. The remaining vectors lie in a set of Hausdorff
+dimension zero, by covering the infinite-order set by
+rational cubes of arbitrarily high fixed exponent and
+adding $\Q^n$. This proves the claimed failure.
+
+
+\section{Consequences}\label{examples}
+All statements are local in nonempty open sets.
+
+\begin{corollary}\label{exact}
+Let $0\le\psi(q)\le1/q$ satisfy \eqref{avoid} in place of
+$\rho_l$. Among vectors with infinitely many primitive
+successes $|x-p/q|<\psi(q)$ prescribe any nonempty compact
+subset of $[-1,1]^n$ as the exact accumulation set of
+$(x-p/q)/\psi(q)$ over those successes. Hausdorff $g$-measure
+is infinite or zero according as \eqref{want} diverges or
+converges. In the divergent case packing dimension is $n$.
+\end{corollary}
+\begin{proof}
+Use $\psi$ as the exclusion and in every request. Choose
+open windows shrinking to a sequence with the desired limit
+set, approaching boundary points from inside. Then every
+late primitive success is a selected one. The converse is
+the primitive cover.
+\end{proof}
+A singleton on the unit sphere gives exact approximation,
+where every contraction by a fixed factor less than one
+leaves only finitely many primitive successes. If $\psi$
+is nonincreasing the same singleton conclusion holds for
+all pairs, since reducing a successful pair gives a primitive
+success, with the normalized error vector on the same ray
+and of smaller or equal norm. The primitive norms tend to
+one and the unreduced norms are at most one. Here we may discard rational
+vectors and bounded reduced denominators. Indeed the errors of approximations to any fixed rational
+point cannot tend to zero at an irrational vector.
+
+\begin{corollary}\label{order}
+Fix $t\ge1+1/n$ and countably many infinite sets of
+denominators $\D_j$. Consider vectors of exact ordinary
+error exponent $t$, meaning the supremum of $v$ with
+$|x-p/q|<q^{-v}$ infinitely often is $t$. Require
+infinitely many primitive successes at $t$ in each $\D_j$.
+The Hausdorff $g$-measure is infinite if
+\[
+             \sum_{q\in\D_j}\Jt(q)g(q^{-t})=\infty
+                              \quad\text{for every }j
+\]
+and zero otherwise. The Hausdorff dimension is
+$\inf_j(n+\nu(\D_j))/t$ and packing dimension is $n$,
+where $\nu$ denotes exponent of convergence.
+\end{corollary}
+\begin{proof}
+Schedule each request repeatedly with
+$1/2<|v|<1$ as window. Exclude all $q^{-t-1/l}$ for
+$l\in\N$. These satisfy \eqref{avoid}. Every selected pair
+eventually misses each exclusion. For unrestricted pairs
+reduce first, since $q^{-t-1/l}$ decreases and the selected
+centres are distinct. A rational vector cannot meet
+infinitely many primitive requests at $t>1$. This gives
+the lower assertion. Use the primitive cover for convergence
+and $\Jt(q)=q^{n+o(1)}$ for the dimension statement, taking
+smaller positive powers for the packing assertion.
+\end{proof}
+
+For instance, on denominators $3^k$ in dimension one this
+gives infinite Hausdorff $1/t$-measure even at $t=2$,
+a case of the question in \cite{mo}. At that endpoint
+we exclude only strictly higher orders.
+
+\paragraph{Verification scope.}
+Finite checks concern the primorial obstruction, determinant
+counts and radius truncation. The accompanying
+\texttt{Selective.lean} checks selected scalar implications.
+The proof and novelty need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{bv} V. Beresnevich and S. Velani,
+\href{https://annals.math.princeton.edu/2006/164-3/p06}{A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures},
+\emph{Ann. of Math.} \textbf{164} (2006), 971--992.
+\bibitem{ttww} B. Tan, C. Tian, B. Wang and J. Wu,
+\href{https://arxiv.org/abs/2511.02492}{Hausdorff measures of sets in Exact Diophantine approximation},
+arXiv:2511.02492.
+\bibitem{liminf}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.20.0}{Liminf sets in simultaneous approximation above the Dirichlet threshold}.
+Companion paper 42, 2026.
+\bibitem{mo} D. Eceizabarrena,
+\href{https://mathoverflow.net/questions/448890/diophantine-approximation-with-restricted-denominators-and-prescribed-irrational}{Diophantine approximation with restricted denominators and prescribed irrationality measure},
+MathOverflow question 448890 (2023).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Arithmetic and summability of the dimension expansion for bounded continued fractions}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathcal L}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\aset}{\mathscr A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\coef}{\operatorname{coeff}}
+
+
+\title{\vspace{-32pt}Arithmetic and summability of the dimension\\expansion for bounded continued fractions\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/61}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807093}{10.5281/zenodo.25807093}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Let $s_N$ be the Hausdorff dimension for regular continued
+fractions with digits at most $N$. Das, Fishman, Simmons
+and Urba\'nski proved an expansion to all orders. We give
+an arithmetic formula for its coefficients, using reduced
+residues paired with their inverses. The first five logarithmic
+diagonals require only zeta data. The sixth involves one
+additional constant, for which we give two formulas and
+an interval computation. We also obtain a factorial remainder
+estimate. After regrouping along the diagonals the series is
+Borel summable to the dimension, and truncation of the original
+expansion at a suitable multiple of $N$ has exponentially
+small error.
+\end{abstract}
+
+\section{Results}
+Write $s_N=\dimH\{[0;a_1,a_2,\ldots]:1\le a_i\le N\}$,
+and put $A=1/\zeta(2)$. We use the sign convention for
+the dimension itself,
+\begin{equation}\label{old}
+ s_N\sim 1+\sum_{n\ge1}N^{-n}\sum_{j=0}^{n-1} c_{n,j}\log^j N .
+\end{equation}
+Hensley \cite{hen} obtained $c_{1,0}=-A$ and $c_{2,1}=-2A^2$.
+Das, Fishman, Simmons and Urba\'nski
+\cite[Theorem 1.1 and Appendix A]{dfsu} proved
+\eqref{old}, gave effective formulas and evaluated the full
+leading diagonal. Their computation of $c_{2,0}$ involves a
+reduced resolvent. We evaluate the relevant entries by
+summing finite words \emph{before} removing the pole.
+For $r\ge1$ call $(c_{n,n-r})_{n\ge r}$ diagonal $r$.
+By zeta data we mean the field generated over $\Q$
+by the Laurent coefficients of $\zeta$ at the positive integers.
+
+\begin{theorem}\label{arith}
+Every coefficient in \eqref{old} is given by the finite
+prescription in Sections~\ref{sec:words}--\ref{sec:diagonal}
+using zeta data and absolutely convergent series indexed by
+denominator. All coefficients on diagonals $1$ to $5$
+are given by zeta data alone. In particular
+\begin{equation}\label{c20}
+ c_{2,0}=\frac{3A}{2}
+ -2A^2\left(1-\gamma+\frac{\zeta'(2)}{\zeta(2)}\right)
+ =1.02067638585\ldots ,
+\end{equation}
+where $\gamma$ is Euler's constant.
+On diagonal $6$ the formula has the form
+\begin{equation}\label{c6}
+ c_{n,n-6}=b_n+
+ \frac{A}{3}\frac{(2(n-4)A)^{n-6}}{(n-6)!}\,M,\qquad n\ge6,
+\end{equation}
+where $b_n$ uses only zeta data and $M$ is given in
+\eqref{moment}. We make no assertion about independence
+of constants.
+\end{theorem}
+
+Put $u=1/N$ and $w=u\log N$. The following result uses
+$w$ as an independent variable until the last substitution.
+
+
+\begin{theorem}\label{summ}
+Put $w_*=1/(2eA)$. For every $r\ge0$ the series
+\[
+ Z_r(w)=-\sum_{j\ge0}c_{r+j+1,j}\,w^j
+\]
+is holomorphic for $|w|<w_*$. In every closed subdisk
+centred at zero,
+$\sum_{r\ge0}Z_r(w)u^r$ is uniformly Borel summable
+in the positive direction to a function $Z(u,w)$.
+For all sufficiently large integers $N$,
+\begin{equation}\label{exact}
+             s_N=1-u Z(u,u\log N).
+\end{equation}
+There is a constant $C$ such that for every $p\ge1$
+and all sufficiently large $N$,
+\begin{equation}\label{gev}
+ \left|s_N-1-\sum_{n=1}^{p}N^{-n}\sum_{j=0}^{n-1}
+            c_{n,j}\log^j N\right|
+ \le C^{p+1} N^{-p-1}\big(p!+\log^p N\big).
+\end{equation}
+In particular taking $p=\lfloor cN\rfloor$ with small
+fixed $c>0$ gives error $O(e^{-c'N})$ for some $c'>0$.
+\end{theorem}
+We use the Borel transform with coefficients $Z_r(w)/r!$
+and the Laplace integral in \eqref{borel}. The regrouping
+is part of the statement. We make no assumption that the
+original series converges. Our argument uses a sectorial
+extension of the removed digit tail. We include the scalar
+implicit argument and the inversion contour to specify the
+uniformity needed here. For general results on implicit
+functions with Gevrey expansions see Nikolaev \cite{nik}.
+
+\section{The simple eigenvalue}
+On the disk algebra of $|x-1|\le3/2$, with supremum norm, put
+\[
+ \Ga_s f(x)=\sum_{a\ge1}(a+x)^{-2s} f(1/(a+x)),\qquad
+ T_{s,N} f(x)=\sum_{a>N}(a+x)^{-2s} f(1/(a+x)).
+\]
+Use the logarithm real on positive reals. Each branch maps the
+disk into $|x-1|\le1$ since $\Rea(a+x)\ge1/2$. Both operators
+are compact and analytic for $\Rea s>1/2$ by normal convergence
+and compact restriction. At $s=1$, $g(x)=(1+x)^{-1}$
+is a fixed function and integration over $[0,1]$ is invariant.
+After division by $g$ the real-interval operator is a Markov
+average. For an eigenvalue of modulus at least one, at a
+point maximizing the modulus of the eigenfunction divided
+by $g$, equality forces all preimage values of this quotient
+to coincide. They accumulate at zero, so the quotient is
+constant. Integration excludes a Jordan chain. The eigenvalue
+is simple and the rest of the spectrum is in a strictly
+smaller disk.
+
+Write $\lambda(s,U)$ for the simple eigenvalue near one
+of $\Ga_s-U$ with $U$ small in operator norm. It is
+holomorphic in both variables by the resolvent series
+on a fixed circle and its rank-one projection.
+The derivative formulas are
+\[
+ \pd_s\lambda(1,0)=
+ \frac{2\int_0^1\log y\,g(y)\,\dd y}{\log 2}
+ =-\frac{1}{A\log 2},\qquad
+ \pd_U\lambda(1,0)[U]=-\frac{\int_0^1 Ug\,\dd x}{\log 2}.
+\]
+The first follows by substitution on the branches and
+integration of the geometric series.
+
+
+For large $N$ the equation
+$\lambda(s,T_{s,N})=1$ has a unique real root near one,
+by uniform convergence with first derivatives. This root
+equals $s_N$. Here are details of the dimension criterion
+we also use in the computations. For fixed real $s$ near
+one the eigenfunction can be taken strictly positive on
+$[0,1]$ by continuity. The length of a cylinder for a word
+of length $k$ is comparable to the derivative modulus
+anywhere on the interval with distortion at most four,
+by the continuant formula. Diameters decrease exponentially
+by the Fibonacci lower bound on denominators.
+Thus the sum of the $s$-powers of lengths is comparable to
+$\lambda(s,T_{s,N})^k$ by iteration. At the root these sums
+are bounded above and below. For the lower dimension bound
+take word probabilities proportional to these powers and
+pass to a limit on infinite sequences, extending each
+finite word arbitrarily. The mass of a fixed prefix is
+bounded by a constant times its length to the power $s$,
+by distortion and the same sum bound for the remaining depth.
+Stop at first diameter below a test radius. The stopped
+intervals have disjoint interiors and length comparable
+to the radius, with constants allowed to depend on $N$.
+This gives the mass bound for balls. The upper bound
+follows by the cylinders themselves. More generally strict
+pointwise inequalities of the truncated transfer operator
+against a continuous positive function imply a strict
+inequality for the growth factor by compactness and iteration.
+
+Set $R_s=(I-\Ga_s)^{-1}$. The projection onto $g$ and the
+derivative formula give the Laurent expansion
+\begin{equation}\label{simple}
+             R_s f=\frac{A}{s-1}g\int_0^1 f(x)\,\dd x+O(1)
+\end{equation}
+in operator norm. Write
+$R_{ij}=[x^i]R_s(x^j)$, for $i,j\ge0$, with input variable
+renamed inside the operator when needed.
+
+\section{Words and reduced residues}\label{sec:words}
+For clarity we use $\mathcal Z$ for the scalar $R_{00}$,
+distinct from the summed function $Z$ of Theorem~\ref{summ}.
+Define
+\[
+  \mathcal Z=\frac{2\zeta(2s-1)}{\zeta(2s)},\qquad
+  B=\frac{\zeta(2s+1)}{\zeta(2s)},\qquad
+  h_i=(-1)^i(2s)_i/i!,
+\]
+where the parenthesis denotes the rising factorial.
+We will prove
+\begin{align}
+ R_{00}&=\mathcal Z,\quad R_{01}=\mathcal Z/2,\quad
+ R_{02}=(\mathcal Z+B)/3,\quad R_{03}=\mathcal Z/4+B/2,
+       \label{first}\\
+ R_{1j}&=-sR_{0j}-s-j+\mathbf 1_{j=1}\quad(j\ge1),
+ \qquad R_{ij}/h_i=R_{ji}/h_j .\label{second}
+\end{align}
+
+For real $s>1$ close to one the series in powers of
+$\Ga_s$ converges in norm by the spectral gap and the
+derivative. Each finite word acts by
+\[
+ x\longmapsto \frac{a+b x}{q+q'x}
+      =v+\frac{\epsilon x}{q^2(1+t x)},\qquad
+ v=a/q,\quad t=q'/q,\quad\epsilon=bq-aq'=\pm1 ,
+\]
+with weight $q^{-2s}(1+t x)^{-2s}$. Include the empty
+word. The words of denominator one are the identity and
+$1/(1+x)$. For $q\ge2$ every reduced $0<a<q$ has two
+expansions by the Euclidean algorithm, splitting the last
+digit for the second. They have opposite signs of determinant
+and $0<q'<q$. With $z=\bar a/q$ for the least positive
+inverse residue, the pairs $(t,\epsilon)$ are
+$(z,-1),(1-z,1)$, including the coincident $t$ at $q=2$.
+
+
+Summing the constant inputs at zero gives
+$2\sum_{q\ge1}\ph(q)q^{-2s}=\mathcal Z$ with $\ph$
+Euler's totient. For any polynomial $P$, the row of order
+zero on $P$ is the sum with the two endpoints counted once.
+The polynomial $x-1/2$ and odd Bernoulli polynomials cancel
+by reflection. For even $k\ge2$ the Bernoulli polynomial
+$B_k(x)$ gives
+\[
+  2 B_k(0)\,\zeta(2s+k-1)/\zeta(2s).
+\]
+Indeed the complete grid sum is $q^{1-k}B_k(0)$,
+and M\"obius inversion keeps the reduced fractions.
+This proves \eqref{first} and evaluates all $R_{0j}$.
+In the first derivative the two $\epsilon$ terms cancel for
+$q\ge2$ and the two values of $t$ sum to one.
+The identity and $1/(1+x)$ contribute
+$\mathbf 1_{j=1}-2s-j$ for $j\ge1$, proving the first
+formula in \eqref{second}. For symmetry expand
+$R_s((1+xy)^{-2s})$ in the two variables, with $R_s$
+acting in $x$. Its individual terms have denominator
+$(q+q'x+ay+bxy)^{2s}$. Reversing the word transposes its
+matrix since each digit matrix is symmetric, interchanging
+$a,q'$. This proves the claimed symmetry, including the
+empty word. The identities continue meromorphically.
+
+\subsection{Absolute convergence after grouping by denominator}
+Put $p_{ij}=(-1)^i/(j+1)$. For $q\ge2$ let $C_{ij}(q,s)$
+be the sum over reduced $a$ and its two branches of
+\begin{equation}\label{coeff}
+ [x^i](1+t x)^{-2s}
+            \left(v+\frac{\epsilon x}{q^2(1+t x)}\right)^j .
+\end{equation}
+For $q=1$ use the two words above.
+Let $a_{ij}(s)=h_i/((i+1)(j+1))$. Then
+\begin{equation}\label{all}
+ R_{ij}=a_{ij}(s)\mathcal Z+
+ \sum_{q\ge1}q^{-2s}\big(C_{ij}(q,s)-2\ph(q)a_{ij}(s)\big).
+\end{equation}
+For fixed indices the series converges normally for
+$\Rea s>3/4$. In fact, for $q\ge2$ all terms involving
+$\epsilon/q^2$ contribute $O(q^{-1})$ in total before
+the factor $q^{-2s}$, uniformly on compact sets of $s$.
+The remaining summand over $a$ is
+$h_i v^j(z^i+(1-z)^i)$. In any axis-parallel rectangle
+of the unit square the number of these pairs $(v,z)$ is
+$\ph(q)$ times area with error $O_\delta(q^{1/2+\delta})$
+for every $\delta>0$ by the modular hyperbola estimate
+\cite[Theorem 13]{shp} applied to rectangles.
+Rounding interval endpoints costs $O(1)$. Integrating
+the rectangle estimate against the two one-variable
+derivatives, with the corresponding boundary terms, gives
+the same error for the polynomial. Its integral is
+$2a_{ij}(s)$. This proves the claim and permits all
+fixed derivatives at one. Thus \eqref{all} continues
+the word formula near one without any transfer-operator
+constants. In particular
+$R_{ij}-p_{ij}\mathcal Z$ is regular there.
+
+
+At $(i,j)=(2,2)$ this gives the constant of Theorem~\ref{arith},
+\begin{align}
+ M&=\lim_{s\to1}(R_{22}-\mathcal Z/3)
+   =\frac{5A}{9}+11-\frac23+
+   \sum_{q\ge2}\frac{C_{22}(q,1)-2\ph(q)/3}{q^2},
+   \label{moment}\\
+ C_{22}(q,1)&=\sum_{a\bmod q}^{*}
+ \left(3v^2(z^2+(1-z)^2)-\frac{6v(1-2z)}{q^2}
+                      +\frac{2}{q^4}\right).\notag
+\end{align}
+Here the star means reduced residues. The term $5A/9$
+comes from differentiating $s(2s+1)/9$, and the $11$
+is the sum of the two endpoint contributions. The paired
+quadratic moments of $v$ and $z$ are the feature absent
+from \eqref{first}--\eqref{second}.
+
+\section{A finite determinant at each order}\label{sec:det}
+Use $d=1-s$ and two formal variables $u,v$,
+now with the intended values
+\[
+             u=N^{-1},\qquad v=u\exp(2d\log N).
+\]
+The following formal tail matrix has row index for the
+output power and column index for the input monomial.
+For $a=2s+i+j$ set
+\begin{align}
+ T_{ij}&=\frac{(-1)^i(2s+j)_i}{i!}\,v u^{i+j}
+ \left(\frac1{a-1}-\frac u2+
+ \sum_{k\ge2}\frac{B_k(0)}{k!}(a)_{k-1}u^k\right).
+ \label{tail}
+\end{align}
+This is the Euler--Maclaurin expansion of
+$(-1)^i(2s+j)_i\,\zeta(a,N+1)/i!$ using the Hurwitz
+zeta function. An operator norm justification is given
+in Section~\ref{sec:sector}.
+
+For two strictly increasing lists $I,J$ of nonnegative
+indices of equal length $k$, use subscripts $I,J$ for
+submatrices and write $\Sigma I$ for the sum of indices.
+Define the formal expression
+\begin{equation}\label{det}
+ D(d,u,v)=\mathcal Z^{-1}+
+    \sum_{k\ge1}\ \sum_{|I|=|J|=k}
+    \frac{\det R_{I,J}}{\mathcal Z}\det T_{J,I}.
+\end{equation}
+All coefficients are regular in $d$ at zero. Indeed
+$(p_{ij})$ has rank one, so only one column in a
+nonzero determinant term can come from its pole part.
+At total degree $m$ retain only lists with
+$k+\Sigma I+\Sigma J\le m$, in particular $k^2\le m$.
+The transposed placement of the lists in \eqref{det}
+is important. The linear part of $D$ is $-d/A+v$.
+Let $H(u,v)$ be the unique formal solution of $D=0$
+for $d$ with zero constant term. It is divisible by $v$.
+
+
+\begin{lemma}\label{root}
+Truncate \eqref{tail} at total degree $m$ in $u,v$,
+keeping its dependence on $s$ exact. Treat the result
+as a finite rank operator $T^{[m]}$ by taking Taylor
+coefficients of the input at zero. The solution for $d$
+near zero of
+$\lambda(1-d,T^{[m]})=1$
+agrees with $H$ through degree $m$.
+\end{lemma}
+\begin{proof}
+For $d\ne0$ small, factor $I-\Ga_s+T^{[m]}$
+as $(I-\Ga_s)(I+R_s T^{[m]})$. Invertibility of the
+last factor is equivalent to that of its finite matrix
+on the Taylor coordinates. Indeed for maps $U,V$ the
+inverse of $I+UV$ is $I-U(I+VU)^{-1}V$ when the latter
+inverse exists, and conversely. The finite determinant
+divided by $\mathcal Z$ is \eqref{det} with the truncated
+tail by expansion into principal minors and Cauchy--Binet.
+The singularities at $d=0$ are removable as above.
+The solution from the simple eigenvalue is analytic,
+with derivative $A$ in $v$ at zero by the derivative
+formulas, since the first operator is $f\mapsto f(0)\1$.
+It annihilates this normalized determinant wherever
+$d\ne0$, hence everywhere by continuity. The implicit
+solution is unique and the two determinant expressions
+agree through order $m$.
+\end{proof}
+
+\section{Extraction of the diagonals}\label{sec:diagonal}
+Write $L=\log N$ formally. Solving
+$d=H(u,u e^{2Ld})$ gives
+\begin{equation}\label{lag}
+ c_{n,j}=-\sum_{k=1}^n
+     \frac{(2k)^j}{(j+1)!}
+       [u^{n-k}v^k]H(u,v)^{j+1}.
+\end{equation}
+Indeed first set $v=x e^{2LH(u,v)}$. The coefficient
+of $x^k$ in $H(u,v(x))$ is
+$[v^{k-1}]H_v e^{2kLH}/k$ by Lagrange inversion.
+Then take $x=u$ and change sign for dimension.
+The asymptotic interpretation follows in Section~\ref{sec:implicit}.
+Only degrees up to $n-j$ of $H$ occur here.
+For example $H_1=Av$ gives the leading diagonal from
+\cite{dfsu}, with $H_i$ denoting total homogeneous parts.
+
+
+Put $G=\gamma-\zeta'(2)/\zeta(2)$. Up to terms of degree
+at least three,
+\[
+ \mathcal Z^{-1}=-d/A-2Gd^2/A,\qquad
+ D=\mathcal Z^{-1}+v(1+2d-3u/2).
+\]
+Here the coefficient of $uv$ has three equal contributions
+from the constant tail term of order two and the two
+off-diagonal entries of lowest order. Thus
+\[
+           H_2=2A^2(1-G)v^2-\tfrac32 Auv ,
+\]
+which proves \eqref{c20} by \eqref{lag}.
+
+For total degree through five use the entries
+\eqref{first}--\eqref{second} with $i+j\le3$.
+For $i+j=4$ one needs only $p_{ij}$ in a one-row term.
+In a two-row term already $\Sigma I+\Sigma J\le3$,
+and larger determinants start at degree nine.
+This proves the claim for five diagonals. At degree six
+the new entries with $i+j=5$ still use only $p_{ij}$.
+For $i+j=4$ the only additional datum beyond the evaluated
+rows and their transposes is $M$. Its contribution in a
+one-row term is $-2 M d v u^4/A$, since
+$T_{22}=2vu^4+\cdots$. In a two-row term the only possible
+lists containing this entry are $I=J=(0,2)$, where the
+coefficient of $M$ in $\det R_{I,J}/\mathcal Z$ is one
+at zero. The leading tail minor contributes
+$(2-1/3)v^2 u^4$. Substituting $d=Av$ in these terms,
+the change in $H_6$ from setting $M=0$ to its true value is
+\[
+                          -AM v^2 u^4/3 .
+\]
+In \eqref{lag} with $j=n-6$ this can be used once, with
+every other factor equal to $Av$. Thus $k=n-4$, giving
+\eqref{c6} and specifying $b_n$ by the rule $M=0$.
+This completes the formal calculation for Theorem~\ref{arith}.
+
+
+\section{A sectorial continuation of the tail}\label{sec:sector}
+For $f(x)=\sum f_j x^j$ near zero put
+\[
+ K_s(t)f(x)=\frac{t e^{-tx}}{e^t-1}
+            \sum_{j\ge0}\frac{f_j t^j}{\Gamma(2s+j)},\qquad
+ Q_s(u)=\int_0^\infty e^{-t/u}
+             (t/u)^{2s-2}K_s(t)\,\frac{\dd t}{u}.
+\]
+Initially $u>0$ and $s$ lies in a fixed small complex
+neighbourhood of one. If $u=1/N$ then
+\begin{equation}\label{lap}
+       T_{s,N}=u^{2s-1}Q_s(u).
+\end{equation}
+This follows by expanding $(e^t-1)^{-1}$ as
+$\sum_{a\ge1}e^{-at}$ and integrating the gamma integrals.
+Indeed $|f_j|\le 2^j\norm f$ by Cauchy's estimate.
+The kernel is analytic as a bounded operator for $|t|<2\pi$
+and on $|\arg t|\le\pi/3$ has norm bounded by $C e^{C|t|}$,
+by the gamma recurrence. The same majorant on the positive
+axis with absolute values inside the sum justifies the
+interchanges for large $N$.
+
+Continue $Q_s(u)$ to the sector $0<|u|<u_0$,
+$|\arg u|\le 2\pi/3$ by using rays of angle $\theta$
+with $|\theta|\le\pi/3$ and
+$|\theta-\arg u|\le\pi/3$. Take the power on the branch
+so specified. The ray can be held fixed locally with
+slightly relaxed inequalities. Deformation in the
+overlap is valid by exponential decay at infinity and
+integrability at zero. Thus $Q$ is holomorphic there
+with uniform bounds, after reducing $u_0$.
+
+Write $K_{s,k}=[t^k]K_s(t)$ and
+$Q_{s,k}=\Gamma(2s-1+k)K_{s,k}$. Then
+\begin{equation}\label{strong}
+ \left\|Q_s(u)-\sum_{k<m}u^k Q_{s,k}\right\|
+             \le C^{m+1}m!|u|^m
+              \quad (m\ge1).
+\end{equation}
+In fact the order $m$ Taylor remainder for the kernel
+on these rays is bounded by
+$C^{m+1}|t|^m e^{C|t|}$ by Cauchy on a fixed disk for
+$|t|\le1$ and the kernel bound and finite sum elsewhere.
+Integrate with $|e^{-t/u}|\le e^{-|t/u|/2}$ and use
+the gamma estimate, enlarging $C$ to absorb polynomial
+factors. Polynomial integrals can be rotated back in
+$t/u$. This proves \eqref{strong}, also with
+$\norm{Q_{s,k}}\le C^{k+1}k!$. Multiplying the expansions
+of $t/(e^t-1)$ and $e^{-tx}$ shows that
+$v\sum u^k Q_{s,k}$ has exactly the matrix \eqref{tail}.
+In particular $Q_{s,0}f=f(0)\1/(2s-1)$.
+
+
+\section{Uniform implicit solution}\label{sec:implicit}
+Use $d=uz$, $v=u e^{2wz}$, with $w$ independent, and
+\[
+  F(u,w,z)=\frac{\log 2}{u}
+     \left(1-\lambda(1-uz, u e^{2wz} Q_{1-uz}(u))\right).
+\]
+On bounded sets of $w,z$ in the preceding sector,
+\[
+              F(u,w,z)=e^{2wz}-z/A+O(|u|).
+\]
+Write $F_0$ for the leading function. Its zero near $A$
+is $z_0(w)=A e^{2wz_0(w)}$. By Lagrange inversion
+\[
+ z_0(w)=A\sum_{k\ge0}\frac{(k+1)^k}{(k+1)!}(2Aw)^k .
+\]
+This has radius $w_*$ by Stirling's formula and the root
+stays simple inside it. A multiple root would require
+$2wz_0=1$, hence $z_0=eA$ and $w=w_*$.
+
+Fix a closed disk $|w|\le r_0<w_*$. In sufficiently small
+disks about $z_0(w)$ the derivative in $z$ of $F_0$
+is uniformly close to its nonzero value at the centre,
+with error less than a quarter of its modulus. The same
+holds with half in place of a quarter for $F$ by Cauchy
+estimates. Rouch\'e's theorem on these disks gives a unique
+root $Z(u,w)$ there, holomorphic in both variables.
+The bounds are uniform on the closed $w$-disk and a
+neighbourhood. On taking $w=u\log N$, \eqref{lap} gives
+\eqref{exact} by reality, uniqueness and the dimension
+criterion.
+
+\subsection{Remainders for the root}
+Replace $Q_s(u)$ by its sum through $k=m-1$ and denote
+the new equation by $F^{[m]}$. This is holomorphic
+including at $u=0$ on $|u|\le a/m$ for small fixed $a>0$.
+Indeed the coefficient bound after \eqref{strong}
+makes the polynomial uniformly $Q_{s,0}+O(|u|)$ there
+by geometric summation. The division by $u$ is removable.
+The same root argument now gives a bounded holomorphic
+$Z^{[m]}$ throughout that disk. Its coefficients of degrees
+less than $m$ are stable as $m$ increases. Denote them
+by $Z_k(w)$. By Lemma~\ref{root} these are the formal
+solution of
+\[
+                 z=u^{-1}H(u,u e^{2wz}).
+\]
+This identity is formal in $u$ with holomorphic coefficients
+near $w=0$, since the leading equation has simple root.
+Replacing $w$ by $uL$ justifies the identification of
+$Z_k$ with the diagonal series from \eqref{lag}.
+
+For $|u|\le a/(2m)$ in the sector,
+\eqref{strong} gives
+$|Z-Z^{[m]}|\le C^{m+1}m!|u|^m$.
+Indeed the factor $u$ in the operator perturbation
+cancels the division by $u$ in $F$, and integration of
+the derivative on the segment between roots gives a
+uniform inverse bound by the derivative control above.
+The Taylor error for $Z^{[m]}$ is $O((m|u|/a)^m)$, which
+has the same factorial bound. Thus
+\begin{equation}\label{rooterr}
+       \left|Z-\sum_{k<m}Z_k(w)u^k\right|
+                  \le C^{m+1}m!|u|^m .
+\end{equation}
+For $|u|>a/(2m)$ inside the small sector this follows
+by a larger constant. Indeed Cauchy applied to
+$Z^{[k+1]}$ gives $|Z_k|\le C^{k+1}k!$, and
+$k! |u|^k$ for $0\le k\le m$ is bounded by the larger
+endpoint by log convexity. Also $m!|u|^m\ge(a/(2e))^m$.
+
+
+Take $m=p$ and expand each $Z_k(w)$ through degree $p-k-1$
+in $w$. Cauchy's estimate on a fixed positive-radius
+$w$-disk bounds the resulting additional error in the
+dimension by
+\[
+           C^{p+1}u^{p+1}\sum_{k<p} k!\log^{p-k}N .
+\]
+Again log convexity bounds every term by the larger
+endpoint including $k=p$. Absorb $p$ in the constant.
+This proves \eqref{gev}, and $p!\le p^p$ gives the
+exponential error. In particular these are asymptotic
+coefficients of the actual dimension. Their uniqueness
+identifies them with \eqref{old}, proving Theorem~\ref{arith}.
+
+\subsection{Borel inversion}
+Choose $\pi/2<\theta<2\pi/3$. In the inverse variable $y$
+let $\Gamma_R$ go from infinity on the ray $-\theta$ to
+radius $R$, counterclockwise on the circle to angle
+$\theta$, and out on the upper ray. For large $R$ define
+\[
+       B(\xi,w)=\frac{1}{2\pi\ii}
+             \int_{\Gamma_R}e^{\xi y}Z(1/y,w)\,\frac{\dd y}{y}.
+\]
+It is independent of $R$ and holomorphic for
+$|\arg\xi|<\theta-\pi/2$. Integrating $y^{-k}$ in
+place of $Z$ gives $\xi^k/k!$ by closing on the left.
+After subtracting $m$ such terms, use \eqref{rooterr}
+with $R=m/|\xi|$ for small $|\xi|$. On the circle the
+exponential is bounded by $e^m$ and on the rays by one.
+The remainder is bounded by
+$C^{m+1}m! e^m (|\xi|/m)^m$.
+Thus $B$ extends across zero with Taylor series
+$\sum Z_k(w)\xi^k/k!$. A fixed $R$ gives an exponential
+bound outside the unit disk on every smaller sector,
+uniformly in $w$.
+For small positive $u$,
+\begin{equation}\label{borel}
+          Z(u,w)=\frac1u\int_0^\infty e^{-\xi/u}B(\xi,w)\,\dd\xi .
+\end{equation}
+Indeed after interchange the contour integrand becomes
+$Z(1/y,w)/(y(1-uy))$ with factor $1/(2\pi\ii)$.
+Absolute convergence follows by integrating the exponential
+on the rays first, giving decay of order $|y|^{-2}$.
+Close to the right in the sector, clockwise. The only pole
+inside is $1/u$ with residue $-Z(u,w)$, proving the formula
+and Theorem~\ref{summ}.
+
+
+\section{An independent equation for the inverse-residue constant}
+There is a rapidly testable alternative to the slow series
+in \eqref{moment}. Set
+\[
+ h=\lim_{s\to1}R_s(x^2-1/3),\qquad B_0=\zeta(3)/\zeta(2).
+\]
+The limit exists by \eqref{simple}. Equations
+\eqref{first}--\eqref{second} give
+\begin{equation}\label{ind}
+ (I-\Ga_1)h=x^2-1/3,\quad h(0)=B_0/3,\quad
+ M=[x^2]h+5A/9+B_0/3 .
+\end{equation}
+In fact $R_{20}=s(2s+1)R_{02}$. The final correction
+is the regular value of $(R_{20}-\mathcal Z)/3$.
+The data at zero fix the freedom to add a multiple of $g$.
+
+Here is an error bound for polynomial computation. Write
+$Pf=g^{-1}\Ga_1(gf)$, with branches $x_a=1/(a+x)$
+and weights $p_a=(1+x)/((a+x)(a+1+x))$. Supremum norms
+in this paragraph are over $[0,1]$. Then
+\[
+ \norm{(Pf)'}\le0.9\norm{f'},\qquad
+ \norm{(Pf)''}\le20\norm{f'}+0.7\norm{f''}.
+\]
+Indeed $\sum p_a x_a^2\le 1/2+2\sum_{a\ge2}a^{-4}<0.68$.
+For the differentiated weights, summation by parts uses
+$\sum_{a\le k}p_a'=-k/(k+1+x)^2$ and the differences
+between consecutive branch values, giving a coefficient
+at most $\sum_{k\ge1}(k+1)^{-3}<0.21$.
+Both numerical bounds follow by summing through four and
+integrating the tail. For the second derivative use
+$|p_a'|\le3p_a$, $|p_a''|\le10p_a$, $|x_a''|\le2$ and
+subtract $f(0)$ in the sum with $p_a''$.
+
+Suppose a polynomial $b$ has residual
+$(I-\Ga_1)b-(x^2-1/3)$ bounded by $\epsilon$ together
+with its first two derivatives. Then $H=(1+x)(h-b)$
+has $\norm{H'}\le30\epsilon$,
+$\norm{H''}\le(4+600)\epsilon/0.3$ by the two bounds.
+Consequently
+\[
+      |[x^2](h-b)|\le |B_0/3-b(0)|+1100\epsilon .
+\]
+The script \texttt{moment.py} gives, with a degree
+$209$ polynomial and interval arithmetic,
+\[
+   |M-10.586804853366342245884243394068012|<4\cdot10^{-36}.
+\]
+
+
+\subsection{How to check the computations}
+Write $y=1-2x$ and $b=\sum_{i<K} b_i y^i$.
+The programs solve a finite system to choose a polynomial,
+then recheck using exact dyadic midpoints for the coefficients.
+The coefficient of $y^i$ of the transfer applied to
+$x^j$ is
+\[
+  \frac{(2s+j)_i}{2^i i!}
+        \sum_{a=1}^N(a+1/2)^{-2s-j-i},
+\]
+also used for $N=\infty$. Change input coordinates by
+the binomial theorem and compute the power sums by
+Hurwitz zeta differences. On $|y|=2$, for $3/4<s\le1$,
+we have $|1-2/(a+x)|\le3$ and
+$\sum |a+x|^{-2s}\le8$. The first inequality follows
+from the image of $|x-1/2|\le1$ under the fractional
+linear map, or squaring the inequality on its boundary.
+For the second, treat $a=1$ separately and bound the
+rest by an integral and its first term.
+Thus the omitted Taylor tail in the $x$ derivatives of
+orders zero to two on the real interval is bounded by
+\[
+        8\left(\sum|b_i|3^i\right)
+           \sum_{i\ge K}4i^2 2^{-i}.
+\]
+This proves the residual bound used in \texttt{moment.py}.
+For the positive test functions of \texttt{digits.py}
+only the zeroth derivative is needed, so $4i^2$ can
+be replaced by one. The script checks positivity by
+constant dominance and opposite signs of the two residuals
+at the endpoints of each interval. For example, at
+$N=10^9$ the interval has width $5\cdot10^{-63}$.
+
+For a separate diagnostic keep the terms in \eqref{det}
+of index cost $k+\Sigma I+\Sigma J\le5$. Use the actual
+Hurwitz tails and replace $R_{ij}$ by $p_{ij}\mathcal Z$
+for $i+j=4$. Evaluating at the independent midpoint
+estimates for $s_N$ and multiplying by $N^6$ gives
+\[
+\begin{array}{c|rrrr}
+ N&10^3&10^5&10^8&10^9\\\hline
+ \text{scaled residual}&14.469636&14.366052&14.363574&14.363570
+\end{array}
+\]
+Omitting the two-row terms gives a residual of magnitude
+above $10^{17}$ at $10^9$. The scripts \texttt{negative.py}
+and \texttt{sixth.py} test deliberate changes and compare
+the residual with a direct truncation of \eqref{moment}.
+These last comparisons are floating point diagnostics.
+
+\paragraph{Scope.}
+The results concern a bound on individual digits. A
+bound on approximation products also sees two neighbouring
+continued fraction tails. The two dimension functions
+must be distinguished even at second order.
+\texttt{DigitArithmetic.lean} checks selected algebraic
+identities. The analytic proofs, interval procedures and
+priority need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/2007.10554}{Hausdorff dimensions
+of perturbations of a conformal iterated function system
+via thermodynamic formalism}, arXiv:2007.10554.
+\bibitem{hen}
+D. Hensley, Continued fraction Cantor sets, Hausdorff
+dimension, and functional analysis, J. Number Theory 40
+(1992), 336--358.
+\bibitem{nik}
+N. Nikolaev, \href{https://arxiv.org/abs/2112.08792}{Gevrey
+asymptotic implicit function theorem}, Enseign. Math. 70
+(2024), 251--282.
+\bibitem{shp}
+I. E. Shparlinski,
+\href{https://arxiv.org/abs/1103.2879}{Modular hyperbolas}.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,61 @@
 
 Correspondence · robin@vaionex.com
 
-The first page of each paper lists the authors and their affiliations. The final column gives the PDF page of the AI disclosure. All manuscripts remain research drafts.
+[Current collection and verification guides](preprints/README.md) · [DOI index](DOIS.md)
+
+The final column links to the AI disclosure.
+
+| No. | Paper | Source | Pages | AI disclosure |
+|---|---|---|---:|---:|
+| 1 | [Exact ordinary and mixed approximation at all primes](preprints/1/Exact-Mixed.pdf) | [LaTeX](preprints/1/Exact-Mixed.tex) | 11 | [p. 10](preprints/1/Exact-Mixed.pdf#page=10) |
+| 5 | [Least dilations on the Dirichlet fibre of the intermediate spectrum](preprints/5/Open-Dilation.pdf) | [LaTeX](preprints/5/Open-Dilation.tex) | 22 | [p. 21](preprints/5/Open-Dilation.pdf#page=21) |
+| 7 | [Recovering lattice orbits from two transport costs in the central limit theorem](preprints/7/Transport-Orbits.pdf) | [LaTeX](preprints/7/Transport-Orbits.tex) | 26 | [p. 25](preprints/7/Transport-Orbits.pdf#page=25) |
+| 8 | [Rare perturbations of quadratic transport recover the law of a summand](preprints/8/Rare-Shifts.pdf) | [LaTeX](preprints/8/Rare-Shifts.tex) | 14 | [p. 14](preprints/8/Rare-Shifts.pdf#page=14) |
+| 9 | [Counting rational approximations on prime-divisible grids](preprints/9/Prime-Grids.pdf) | [LaTeX](preprints/9/Prime-Grids.tex) | 17 | [p. 16](preprints/9/Prime-Grids.pdf#page=16) |
+| 11 | [Recurrence and logarithmic frequencies of successive minima](preprints/11/Recurrence.pdf) | [LaTeX](preprints/11/Recurrence.tex) | 11 | [p. 11](preprints/11/Recurrence.pdf#page=11) |
+| 12 | [Hausdorff and packing dimension from limiting trajectories of successive minima](preprints/12/Trajectory-Dimension.pdf) | [LaTeX](preprints/12/Trajectory-Dimension.tex) | 11 | [p. 11](preprints/12/Trajectory-Dimension.pdf#page=11) |
+| 14 | [The dimension of directions with successive minima prescribed to a given accuracy](preprints/14/Accuracy.pdf) | [LaTeX](preprints/14/Accuracy.tex) | 9 | [p. 8](preprints/14/Accuracy.pdf#page=8) |
+| 16 | [Which critical directions can have empty subsequences of primitive points?](preprints/16/Critical-Directions.pdf) | [LaTeX](preprints/16/Critical-Directions.tex) | 13 | [p. 13](preprints/16/Critical-Directions.pdf#page=13) |
+| 17 | [Dimensions of individual template classes for systems of linear forms](preprints/17/Template-Classes.pdf) | [LaTeX](preprints/17/Template-Classes.tex) | 10 | [p. 10](preprints/17/Template-Classes.pdf#page=10) |
+| 24 | [Standard dimension of trajectory sets and a conjecture of Solan](preprints/24/Standard-Dimension.pdf) | [LaTeX](preprints/24/Standard-Dimension.tex) | 6 | [p. 6](preprints/24/Standard-Dimension.pdf#page=6) |
+| 25 | [Returning trajectories and the standard dimension conjecture for diagonal flows](preprints/25/Returning-Classes.pdf) | [LaTeX](preprints/25/Returning-Classes.tex) | 6 | [p. 6](preprints/25/Returning-Classes.pdf#page=6) |
+| 26 | [What do the heights determine for a diagonal flow?](preprints/26/Directions-and-Heights.pdf) | [LaTeX](preprints/26/Directions-and-Heights.tex) | 10 | [p. 10](preprints/26/Directions-and-Heights.pdf#page=10) |
+| 29 | [Escape of mass for weighted matrices by a middle-rank height estimate](preprints/29/Middle-Rank.pdf) | [LaTeX](preprints/29/Middle-Rank.tex) | 6 | [p. 6](preprints/29/Middle-Rank.pdf#page=6) |
+| 30 | [Cusp occupation and rigidity for weighted matrix trajectories](preprints/30/Occupation-and-Rigidity.pdf) | [LaTeX](preprints/30/Occupation-and-Rigidity.tex) | 8 | [p. 8](preprints/30/Occupation-and-Rigidity.pdf#page=8) |
+| 33 | [The Hausdorff and packing dimensions of weighted singular matrices](preprints/33/All-Weights.pdf) | [LaTeX](preprints/33/All-Weights.tex) | 14 | [p. 9](preprints/33/All-Weights.pdf#page=9) |
+| 34 | [Escape spectra of weighted matrices and the distribution of depth](preprints/34/Escape-Spectrum.pdf) | [LaTeX](preprints/34/Escape-Spectrum.tex) | 10 | [p. 9](preprints/34/Escape-Spectrum.pdf#page=9) |
+| 36 | [A variational principle for critical counts on prime-divisible grids](preprints/36/Peak-Schedules.pdf) | [LaTeX](preprints/36/Peak-Schedules.tex) | 10 | [p. 9](preprints/36/Peak-Schedules.pdf#page=9) |
+| 37 | [Failure of primitive counts without empty subsequences](preprints/37/Contact-Sets.pdf) | [LaTeX](preprints/37/Contact-Sets.tex) | 7 | [p. 7](preprints/37/Contact-Sets.pdf#page=7) |
+| 38 | [Sparse prime sets determine almost every real number up to rational affine maps](preprints/38/Sparse-Primes.pdf) | [LaTeX](preprints/38/Sparse-Primes.tex) | 7 | [p. 6](preprints/38/Sparse-Primes.pdf#page=6) |
+| 39 | [Mixed exponents on the full prime weight cube and the largest extension of a profile](preprints/39/Maximal-Profiles.pdf) | [LaTeX](preprints/39/Maximal-Profiles.tex) | 5 | [p. 5](preprints/39/Maximal-Profiles.pdf#page=5) |
+| 40 | [Sharp dimension bounds for fibres of mixed approximation profiles](preprints/40/Mixed-Fibers.pdf) | [LaTeX](preprints/40/Mixed-Fibers.tex) | 6 | [p. 6](preprints/40/Mixed-Fibers.pdf#page=6) |
+| 41 | [How much do prime-subset tests determine? Sharp dimension bounds at every finite order](preprints/41/Indicator-Rigidity.pdf) | [LaTeX](preprints/41/Indicator-Rigidity.tex) | 5 | [p. 5](preprints/41/Indicator-Rigidity.pdf#page=5) |
+| 43 | [Selective rational approximation and the sharp cost of exclusion](preprints/43/Selective-Approximation.pdf) | [LaTeX](preprints/43/Selective-Approximation.tex) | 6 | [p. 6](preprints/43/Selective-Approximation.pdf#page=6) |
+| 44 | [Exact rational approximation in the Duffin–Schaeffer convergence case](preprints/44/Exact-Windows.pdf) | [LaTeX](preprints/44/Exact-Windows.tex) | 6 | [p. 6](preprints/44/Exact-Windows.pdf#page=6) |
+| 45 | [The critical gauge for rational avoidance and exact approximation](preprints/45/Survival.pdf) | [LaTeX](preprints/45/Survival.tex) | 7 | [p. 6](preprints/45/Survival.pdf#page=6) |
+| 46 | [Critical Hausdorff gauges for avoidance in systems of linear forms](preprints/46/Matrix-Gauge.pdf) | [LaTeX](preprints/46/Matrix-Gauge.tex) | 8 | [p. 7](preprints/46/Matrix-Gauge.pdf#page=7) |
+| 47 | [A local test at the critical Hausdorff gauge for systems of linear forms](preprints/47/Recent-History.pdf) | [LaTeX](preprints/47/Recent-History.tex) | 9 | [p. 8](preprints/47/Recent-History.pdf#page=8) |
+| 49 | [Rank corrections to the Hausdorff gauge for rational avoidance](preprints/49/Rank-Volumes.pdf) | [LaTeX](preprints/49/Rank-Volumes.tex) | 7 | [p. 7](preprints/49/Rank-Volumes.pdf#page=7) |
+| 50 | [Higher-order dimension asymptotics for badly approximable matrices at a fixed constant](preprints/50/Fixed-Constant.pdf) | [LaTeX](preprints/50/Fixed-Constant.tex) | 8 | [p. 8](preprints/50/Fixed-Constant.pdf#page=8) |
+| 51 | [Fine variation of the dimension of badly approximable sets near zero](preprints/51/Resolution.pdf) | [LaTeX](preprints/51/Resolution.tex) | 6 | [p. 6](preprints/51/Resolution.pdf#page=6) |
+| 52 | [Compact connections for diagonal flows on the space of lattices](preprints/52/Compact-Connections.pdf) | [LaTeX](preprints/52/Compact-Connections.tex) | 8 | [p. 7](preprints/52/Compact-Connections.pdf#page=7) |
+| 53 | [Continuity of badly approximable dimensions at small positive constants](preprints/53/Continuity.pdf) | [LaTeX](preprints/53/Continuity.tex) | 7 | [p. 7](preprints/53/Continuity.pdf#page=7) |
+| 54 | [Exact levels and directions in matrix Lagrange spectra](preprints/54/Exact-Levels.pdf) | [LaTeX](preprints/54/Exact-Levels.tex) | 12 | [p. 11](preprints/54/Exact-Levels.pdf#page=11) |
+| 55 | [Joint Lagrange spectra across norms and directional lower bounds](preprints/55/Norm-Profiles.pdf) | [LaTeX](preprints/55/Norm-Profiles.tex) | 7 | [p. 7](preprints/55/Norm-Profiles.pdf#page=7) |
+| 56 | [Strict decrease of badly approximable dimensions and a local power bound](preprints/56/Strict-Decrease.pdf) | [LaTeX](preprints/56/Strict-Decrease.tex) | 7 | [p. 7](preprints/56/Strict-Decrease.pdf#page=7) |
+| 58 | [Power bounds for badly approximable dimensions from compact connections](preprints/58/Power-Bounds.pdf) | [LaTeX](preprints/58/Power-Bounds.tex) | 12 | [p. 12](preprints/58/Power-Bounds.pdf#page=12) |
+| 59 | [Dimension loss under directional changes of an approximation threshold](preprints/59/Directional-Changes.pdf) | [LaTeX](preprints/59/Directional-Changes.tex) | 11 | [p. 11](preprints/59/Directional-Changes.pdf#page=11) |
+| 60 | [Equilibrium states and the K-property for badly approximable systems](preprints/60/Equilibrium-States.pdf) | [LaTeX](preprints/60/Equilibrium-States.tex) | 14 | [p. 13](preprints/60/Equilibrium-States.pdf#page=13) |
+| 61 | [Arithmetic and summability of the dimension expansion for bounded continued fractions](preprints/61/Digit-Arithmetic.pdf) | [LaTeX](preprints/61/Digit-Arithmetic.tex) | 9 | [p. 9](preprints/61/Digit-Arithmetic.pdf#page=9) |
+| 62 | [Rational transitions in the dimension of badly approximable sets](preprints/62/Rational-Transitions.pdf) | [LaTeX](preprints/62/Rational-Transitions.tex) | 13 | [p. 12](preprints/62/Rational-Transitions.pdf#page=12) |
+| 63 | [Typical increments and rational spikes in the dimension at large Lagrange values](preprints/63/Dimension-Increments.pdf) | [LaTeX](preprints/63/Dimension-Increments.tex) | 17 | [p. 17](preprints/63/Dimension-Increments.pdf#page=17) |
+| 63 supplement | [A disjoint-arc approximation for positive dimension increments](preprints/63s/Disjoint-Arcs.pdf) | [LaTeX](preprints/63s/Disjoint-Arcs.tex) | 3 | [p. 3](preprints/63s/Disjoint-Arcs.pdf#page=3) |
+| 64 | [Absolute continuity and integer cusps of the Lagrange dimension function](preprints/64/Lagrange-Regularity.pdf) | [LaTeX](preprints/64/Lagrange-Regularity.tex) | 27 | [p. 26](preprints/64/Lagrange-Regularity.pdf#page=26) |
+| 65 | [Analytic rigidity and exact cusps at large Lagrange values](preprints/65/Cusp-Limits.pdf) | [LaTeX](preprints/65/Cusp-Limits.tex) | 31 | [p. 30](preprints/65/Cusp-Limits.pdf#page=30) |
+| 66 | [Joint Lagrange ratios and approximation in congruence classes](preprints/66/Joint-Ratios.pdf) | [LaTeX](preprints/66/Joint-Ratios.tex) | 11 | [p. 11](preprints/66/Joint-Ratios.pdf#page=11) |
+| 67 | [An entropy formula for the dimension cost of congruence restrictions](preprints/67/Entropy-and-Congruences.pdf) | [LaTeX](preprints/67/Entropy-and-Congruences.tex) | 31 | [p. 30](preprints/67/Entropy-and-Congruences.pdf#page=30) |
+
+## Historical index
 
 [Research guide for 01–14](00-Guide/Research-Guide.pdf) · [Collected reader for 01–14](Collected-Drafts.pdf) · [Review notes and release history](README.md)
 
@@ -82,13 +136,3 @@ The first page of each paper lists the authors and their affiliations. The final
 | 66 | [Joint Lagrange ratios and approximation in congruence classes](joint-ratios/66-JointRatios/Joint-Ratios.pdf) | [LaTeX](joint-ratios/66-JointRatios/Joint-Ratios.tex) | 12 | [p. 12](joint-ratios/66-JointRatios/Joint-Ratios.pdf#page=12) |
 | 67 | [An entropy formula for the dimension cost of congruence restrictions](congruence-entropy/67-Entropy/Entropy-and-Congruences.pdf) | [LaTeX](congruence-entropy/67-Entropy/Entropy-and-Congruences.tex) | 20 | [p. 19](congruence-entropy/67-Entropy/Entropy-and-Congruences.pdf#page=19) |
 | 67 rev. 2 | [An entropy formula for the dimension cost of congruence restrictions](congruence-entropy-r2/67-Entropy-R2/Entropy-and-Congruences.pdf) | [LaTeX](congruence-entropy-r2/67-Entropy-R2/Entropy-and-Congruences.tex) | 23 | [p. 22](congruence-entropy-r2/67-Entropy-R2/Entropy-and-Congruences.pdf#page=22) |
-| 34 rev. 2 | [Escape spectra of weighted matrices and the distribution of depth](preprints/34/Escape-Spectrum.pdf) | [LaTeX](preprints/34/Escape-Spectrum.tex) | 10 | [p. 9](preprints/34/Escape-Spectrum.pdf#page=9) |
-| 53 rev. 2 | [Continuity of badly approximable dimensions at small positive constants](preprints/53/Continuity.pdf) | [LaTeX](preprints/53/Continuity.tex) | 7 | [p. 7](preprints/53/Continuity.pdf#page=7) |
-| 54 rev. 2 | [Exact levels and directions in matrix Lagrange spectra](preprints/54/Exact-Levels.pdf) | [LaTeX](preprints/54/Exact-Levels.tex) | 12 | [p. 11](preprints/54/Exact-Levels.pdf#page=11) |
-| 55 rev. 2 | [Joint Lagrange spectra across norms and directional lower bounds](preprints/55/Norm-Profiles.pdf) | [LaTeX](preprints/55/Norm-Profiles.tex) | 7 | [p. 7](preprints/55/Norm-Profiles.pdf#page=7) |
-| 56 rev. 2 | [Strict decrease of badly approximable dimensions and a local power bound](preprints/56/Strict-Decrease.pdf) | [LaTeX](preprints/56/Strict-Decrease.tex) | 7 | [p. 7](preprints/56/Strict-Decrease.pdf#page=7) |
-| 58 rev. 2 | [Power bounds for badly approximable dimensions from compact connections](preprints/58/Power-Bounds.pdf) | [LaTeX](preprints/58/Power-Bounds.tex) | 12 | [p. 12](preprints/58/Power-Bounds.pdf#page=12) |
-| 59 rev. 2 | [Dimension loss under directional changes of an approximation threshold](preprints/59/Directional-Changes.pdf) | [LaTeX](preprints/59/Directional-Changes.tex) | 11 | [p. 11](preprints/59/Directional-Changes.pdf#page=11) |
-| 60 rev. 2 | [Equilibrium states and the K-property for badly approximable systems](preprints/60/Equilibrium-States.pdf) | [LaTeX](preprints/60/Equilibrium-States.tex) | 14 | [p. 13](preprints/60/Equilibrium-States.pdf#page=13) |
-| 65 rev. 2 | [Analytic rigidity and exact cusps at large Lagrange values](preprints/65/Cusp-Limits.pdf) | [LaTeX](preprints/65/Cusp-Limits.tex) | 31 | [p. 30](preprints/65/Cusp-Limits.pdf#page=30) |
-| 67 rev. 3 | [An entropy formula for the dimension cost of congruence restrictions](preprints/67/Entropy-and-Congruences.pdf) | [LaTeX](preprints/67/Entropy-and-Congruences.tex) | 31 | [p. 30](preprints/67/Entropy-and-Congruences.pdf#page=30) |

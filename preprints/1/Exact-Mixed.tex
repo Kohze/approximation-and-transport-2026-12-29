@@ -1,0 +1,840 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact ordinary and mixed approximation at all primes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+
+\title{\vspace{-32pt}Exact ordinary and mixed\\approximation at all primes\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{29 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/1}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25806851}{10.5281/zenodo.25806851}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We prescribe the ordinary approximation exponent $t$ and a mixed
+exponent $t+\delta_p$ at each prime $p$. For $1\le t<\infty$ and
+$0\le\delta_p\le1$, the Hausdorff dimension is
+$(2-\sup_p\delta_p)/(1+t)$. Every interval has infinite measure in
+this dimension when it is below one. The packing dimension is always
+one. More generally, we characterize the functions obtained by varying
+the prime weights and compute the dimensions of their level sets.
+For products of $r$ prime norms the largest gain invisible on every
+proper subset is $1/r$.
+The construction prescribes the exceptional accumulation points of
+reduced rational approximations. A determinant count controls unwanted
+approximations at all intermediate denominators.
+\end{abstract}
+
+\section{Exact orders}
+
+Write $\PP$ for the primes and $\norm{y}$ for distance to the nearest
+integer. For irrational $x$ and integers $q\ge2$ put
+\[
+ A_q(x)=\frac{-\log\norm{qx}}{\log q},\qquad
+ b_p(q)=\frac{\nu_p(q)\log p}{\log q}.
+\]
+Thus $\sum_p b_p(q)=1$. The ordinary exponent is
+$\tau(x)=\limsup_q A_q(x)$ and the mixed exponent is
+$\tau_p(x)=\limsup_q(A_q(x)+b_p(q))$. The latter is the supremum of
+$v$ for which $|q|_p\norm{qx}\le q^{-v}$ infinitely often.
+Dirichlet's theorem and the bounds on $b_p$ give
+\[
+ 1\le \tau(x)\le \tau_p(x)\le\tau(x)+1.
+\]
+There are no further restrictions on the simultaneous finite values.
+
+\begin{theorem}[All primes]\label{all}
+Let $1\le t<\infty$, choose $\delta_p\in[0,1]$ independently for
+all primes, and put $\Delta=\sup_p\delta_p$. For every nonempty open
+interval $I$ the set
+\[
+ E= \{x\in I\setminus\mathbb Q:\ \tau(x)=t,\quad
+              \tau_p(x)=t+\delta_p\text{ for every }p\}
+\]
+satisfies
+\[
+ \boxed{\quad\dimH E=\frac{2-\Delta}{1+t}=:s,\qquad \dimP E=1.\quad}
+\]
+If $s<1$, then $\HH^s(E)=\infty$. If $s=1$, then $E$ has full
+Lebesgue measure in $I$. The same formulas hold when the mixed orders
+are specified on a nonempty subset of the primes, taking the supremum
+there.
+\end{theorem}
+
+Bugeaud, Haynes and Velani \cite[\S4.2]{BHV} asked about strict
+inequality at one prime. They gave the diagonal measure statement,
+and discussed the construction of prescribed gaps for sufficiently
+large ordinary order. Their marginal dimension $2/(1+\tau_p)$ treats
+one exponent at a time. For $0<\delta\le1$ the difference between
+the marginal and joint dimensions at $t+\delta$ is
+\[
+ \frac{2}{1+t+\delta}-\frac{2-\delta}{1+t}
+ =\frac{\delta(t+\delta-1)}{(1+t)(1+t+\delta)}.
+\]
+In particular the marginal formula loses information even at $t=1$.
+The earlier direct argument \cite{direct} establishes full dimension
+for strict inequality at each fixed prime. Here the prime powers form
+only part of the denominator, and reduced fractions allow us to
+discard the zero determinant in the error estimate.
+
+\begin{corollary}[Uniform gaps]\label{gaps}
+For $0<\delta\le1$, imposing $\tau_p-\tau\ge\delta$ at every prime,
+with $\tau$ finite, gives Hausdorff dimension $1-\delta/2$, locally
+with infinite measure in that dimension. The same holds at just one
+prime. Requiring $\tau=1$ and $\inf_p(\tau_p-1)>0$ gives dimension
+one and Lebesgue measure zero.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{all} with $t=1$ and every $\delta_p=\delta$ gives the lower
+bounds. For the upper bound we allow $t=\tau(x)$ to vary. As shown
+in the proof of Theorem~\ref{all} in Section~\ref{ordinary}, if
+$\tau_p(x)\ge t+\delta$ at even one specified prime then some
+exceptional limit $(a,b)$ satisfies
+\[
+           \cost(a,b)\le(2-\delta)/(1+t)\le1-\delta/2.
+\]
+Lemma~\ref{variable} bounds the entire set of such $x$, including
+when the exceptional limit and $t$ both vary. For the last assertion
+take a sequence of positive gaps tending to zero, and use the full
+measure case of Theorem~\ref{all}.
+\end{proof}
+
+\paragraph{Example.}
+Set $t=1$ and $\delta_p=1-1/p$. No prime attains the largest gap
+in the sense of a maximum. The dimension is $1/2$, and the critical
+measure is infinite in every interval. Fixing only finitely many of
+these values would give a strictly larger dimension.
+
+\section{What can be prescribed along reduced fractions?}\label{data}
+
+For an irrational $x$ call $q\ge2$ reduced if its nearest numerator
+$z$ to $qx$ satisfies $\gcd(z,q)=1$. Write
+\[
+ \mathcal B=\{b\in[0,1]^\PP:B(b):=\textstyle\sum_p b_p\le1\},\qquad
+ \D=\{(a,b)\in[0,\infty)\times\mathcal B:a+B(b)>1\}.
+\]
+Use the product topology throughout. Mass in the prime coordinates
+can escape to infinity, so $B$ is lower semicontinuous. In particular
+$\mathcal B$ is compact and $\D$ is relatively open. Define
+$\E(x)$ to be the set of limits in $\D$ of
+$(A_q(x),b(q))$ along reduced $q\to\infty$.
+For $(a,b)\in\D$ set
+\[
+                  \cost(a,b)=\frac{2-B(b)}{1+a}.
+\]
+The condition defining $\D$ is exactly $\cost<1$. It selects
+approximations improving the elementary counting threshold for some
+finite set of primes. Although $B(b(q))=1$, it is the mass of the
+\emph{limit} that enters this threshold.
+
+\begin{theorem}[Exceptional limits]\label{cluster}
+Let $K$ be relatively closed in $\D$, with bounded first coordinate,
+and set $s_K=\inf_{(a,b)\in K}\cost(a,b)$, with $s_\varnothing=1$.
+In any nonempty open interval the set of irrationals with
+$\tau(x)<\infty$ and $\E(x)=K$ has Hausdorff dimension $s_K$ and
+packing dimension one. It has locally infinite $\HH^{s_K}$ measure
+if $K$ is nonempty, and full Lebesgue measure if $K$ is empty.
+\end{theorem}
+
+The boundedness condition corresponds to restricting attention to
+finite ordinary order. The proof will give a measure for which every
+sufficiently strong reduced approximation, with strength tested at
+any fixed finite list of primes, is one of the chosen centers.
+
+\subsection{The covering bound and the empty case}
+
+For a finite set $S\subset\PP$ write
+$q_S=\prod_{p\in S}p^{\nu_p(q)}$ and $B_S(b)=\sum_{p\in S}b_p$.
+If a given $(a,b)\in\D$ occurs as a limit, there are infinitely many
+$q$ with $A_q>a-\eta$ and $b_p(q)\ge b_p-\eta$ for $p\in S$.
+In a dyadic block $[Q,2Q)$ these denominators are divisible by
+\[
+ \prod_{p\in S}p^{\lceil (b_p-\eta)_+ \log Q/\log p\rceil}
+ \ \ge\ Q^{B_S(b)-|S|\eta}.
+\]
+The number of possible centers on a bounded interval is
+$O_I(Q^{2-B_S(b)+|S|\eta})$ and the radii are at most
+$Q^{-1-a+\eta}$. Summing powers of the diameters, then taking
+$\eta\downarrow0$ and exhausting the primes, gives the upper bound
+$\cost(a,b)$. This bound applies whenever a specified point is
+required in $\E(x)$.
+
+For every finite $S$ and every $\eps>0$,
+\begin{equation}\label{sum}
+ \sum_{q\ge2}q^{-1-\eps}q_S
+ \le \zeta(1+\eps)\prod_{p\in S}(1-p^{-\eps})^{-1}<\infty.
+\end{equation}
+This follows by splitting $q=q_S(q/q_S)$. The event
+$\norm{qx}\le q^{-1-\eps}q_S$ has Lebesgue measure at most
+$2q^{-1-\eps}q_S$ on $[0,1]$. Apply Borel--Cantelli to the countably
+many finite $S$ and positive rational $\eps$. Almost surely
+$\tau=1$ and $\E(x)=\varnothing$, since every point in $\D$ satisfies
+$a+B_S(b)>1$ for some finite $S$.
+
+\section{A construction with no extra exceptional limits}\label{construct}
+
+Assume $K\ne\varnothing$ and write $s=s_K\in(0,1)$.
+Choose a sequence in $K$ whose subsequential limits in $\D$ are
+exactly $K$, by cycling through longer initial segments of a countable
+dense subset. At step $n$ replace its pair by $(a_n,b^{(n)})$ with
+the same $a_n$ and with $b^{(n)}$ truncated to finite support and
+multiplied by a factor just below one. We can arrange
+\begin{equation}\label{slack}
+ 0\le B_n:=B(b^{(n)})<1,\qquad
+ a_n+B_n>1,\qquad 2-B_n>s(1+a_n).
+\end{equation}
+For an original pair with $B=0$ instead decrease $a$ slightly,
+keeping it above one. Take the total change in $a$ and in the
+$\ell^1$ norm of $b$ below $1/n$. This preserves exactly the desired
+limits. The last strict inequality in \eqref{slack} will give the
+critical measure assertion.
+
+\subsection{Reduced centers in a parent interval}
+
+Temporarily fix a step and suppress $n$. Let $Q$ be a large integer,
+$T$ the finite support of the adjusted vector $b$, and put
+\[
+ P=\prod_{p\in T}p^{\lfloor b_p\log Q/\log p\rfloor},\qquad
+ R=Q/P,\qquad d=P/(4Q^2),\qquad L=Q^{-1-a}/100 .
+\]
+Then $R\to\infty$ and $L/d\to0$ for this fixed step.
+Use denominators $M=Pr$ with $R\le r<2R$ and $r$ squarefree.
+
+\begin{lemma}[Supply and separation]\label{centers}
+Let $J\subset[0,1]$ be an interval of length $\ell>0$. For $Q$
+sufficiently large depending on the step and $\ell$, at least
+$c_T\ell/d$ distinct reduced fractions $j/M$ lie in the middle half
+of $J$, where $c_T>0$ depends only on $T$. Distinct centers have
+distance at least $d$.
+\end{lemma}
+\begin{proof}
+The number of nonsquarefree $r$ in the range is at most
+$R\sum_{m\ge2}m^{-2}+O(\sqrt R)$. Also
+\[
+ \sum_{R\le r<2R}\sum_{p\mid r}\frac1p
+ \le R\sum_{m\ge2}m^{-2}+O(\log(2R)).
+\]
+Since $\sum_{m\ge2}m^{-2}<3/4$, a fixed positive proportion of the
+$r$ are squarefree and have $\sum_{p\mid r}1/p\le 8$. On these,
+$\varphi(M)/M\ge e^{-16}\prod_{p\in T}(1-1/p)$, using
+$\log(1-u)\ge-2u$ for $0\le u\le1/2$. By inclusion--exclusion the
+number of eligible numerators for each such $M$ is
+$\ell\varphi(M)/2+O(\sqrt M)$, since $M$ has at most $2\sqrt M$
+divisors. Summing gives $\gg_T\ell QR\asymp_T\ell/d$. Finally the
+nonzero numerator of the difference over $MM'$ is divisible by $P$,
+so the distance is at least $P/(4Q^2)$.
+\end{proof}
+
+Start with any closed interval $J_0$ of positive length $L_0$ in
+$(0,1)$. Integer translations suffice for other open intervals.
+At step $n$ take the same $Q_n$ for every parent, and use all the
+centers of Lemma~\ref{centers} with the indicated squarefree
+cofactor. About each center put the closed child
+\begin{equation}\label{annulus}
+              [j/M+L_n,\ j/M+2L_n].
+\end{equation}
+Choose $Q_n$ large enough that these children lie in their parents,
+$d_n>10L_n$, $2Q_n<Q_{n+1}$ and $L_n<L_{n-1}/10$, imposing the
+condition on the next scale when it is chosen. Distribute each
+parent's mass equally among its children, starting with mass one.
+The consistent cylinder masses define a Borel probability $\mu$
+on the nested intersection, for instance by the measure on infinite
+paths followed by the unique intersection map.
+
+For any parent $J$ and interval $U$ of length $u$, separation gives
+\begin{equation}\label{local}
+ \mu(J\cap U)\le\mu(J)\min\left(1,C_n\frac{u+d_n}{L_{n-1}}\right),
+ \qquad
+ \mu(\text{one child})\le\mu(J)\frac{C_nd_n}{L_{n-1}} .
+\end{equation}
+Indeed at most $1+(u+L_n)/d_n$ children meet $U$.
+The constants $C_n\ge1$ depend only on the predetermined supports,
+so they are known before choosing any scales. Require in addition
+\begin{align}
+ \frac{C_n C_{n+1}}{L_{n-1}}&\le Q_n^{1/n},\label{scale1}\\
+ \frac{C_nd_n}{L_{n-1}}&\le \frac{L_n^s}{n C_{n+1}},
+ \qquad
+ \frac{2C_nd_n}{L_{n-1}}\le d_n^{1-1/n}.\label{scale2}
+\end{align}
+These are possible successively, since $d_n\le Q_n^{B_n-2}/4$
+and \eqref{slack} makes $d_n/L_n^s\to0$ at each fixed step.
+We may also impose $Q_n\ge 2^n$.
+
+\subsection{The mass bounds at all scales}
+
+For $L_n\le u<L_{n-1}$ an interval $U$ meets at most one parent,
+by separation at the preceding level. For $n\ge2$,
+\eqref{local} and \eqref{scale2} give
+\[
+ \mu(U)\le
+ \frac{L_{n-1}^{s-1}u}{n-1}+
+ \frac{L_n^s}{n C_{n+1}}
+ \le \left(\frac1{n-1}+\frac1n\right)u^s .
+\]
+In the first term we used the preceding bound for the parent mass.
+In the second we used only that this mass is at most one.
+Thus \emph{every} full $\mu$-measure set has infinite
+$\HH^s$ measure, by summing over arbitrarily fine covers.
+
+At $u=d_n$ we likewise have $\mu(U)\le d_n^{1-1/n}$, taking
+$d_n<L_{n-1}$ as we may. Every set of positive $\mu$ outer measure
+therefore has upper box dimension one. In any countable cover of
+a full measure set at least one member has positive outer measure.
+The countable-cover characterization of packing dimension
+\cite[Chapter 3]{Falconer} gives packing dimension one.
+
+\subsection{A determinant bound without a gcd error}
+
+\begin{lemma}\label{det}
+For positive integers $M,q$ and $H\ge0$, there are at most $2H$
+pairs $0\le j<M$, $z\in\mathbb Z$ such that
+\[
+                       0<|qj-Mz|\le H .
+\]
+\end{lemma}
+\begin{proof}
+Write $g=\gcd(q,M)$. There are at most $2\lfloor H/g\rfloor$
+possible nonzero determinants. For each one, the congruence fixes
+$j$ modulo $M/g$ and hence allows at most $g$ choices in the
+half-open range. Each determines $z$.
+\end{proof}
+
+The exclusion of zero is important. With $q=M$ even an arbitrarily
+small positive $H$ would otherwise count $M$ pairs.
+
+\begin{proposition}[Intermediate denominators]\label{sieve}
+For $\mu$-almost every $x$, every finite $S\subset\PP$ and every
+$\eps>0$, all sufficiently large reduced $q$ satisfying
+\[
+              A_q(x)+B_S(b(q))\ge1+\eps
+\]
+are denominators of the chosen centers on the path to $x$.
+\end{proposition}
+\begin{proof}
+It suffices to take rational $0<\eps<1$. For each large $q$ choose
+$n$ by $Q_n\le q^4<Q_{n+1}$. A relevant fraction $z/q$ is within
+$\rho=q^{-2-\eps}q_S$ of $x$. If $j/M$ is the level $n$ center
+and the two fractions differ, then
+\[
+          0<|qj-Mz|\le qM(2L_n+\rho).
+\]
+For each $M$ use Lemma~\ref{det} globally, across all parents.
+Since there are at most $2R_n$ possible $M$, all below $2Q_n$,
+the total number of pairs of fractions to consider is
+\[
+                 \ll q(L_n+\rho)/d_n .
+\]
+For a single pair, the level $n$ child has mass at most
+$C_nd_n/L_{n-1}$. Its intersection with the $\rho$-interval about
+$z/q$ has relative mass at most
+$\min(1,3C_{n+1}\rho/L_n)$ by \eqref{local} at the next level,
+since $d_{n+1}\le Q_{n+1}^{-1}<q^{-4}<\rho$. Consequently the
+probability of an approximation with distinct center is at most
+\begin{align*}
+ &\ll \frac{C_nC_{n+1}}{L_{n-1}}\,
+             q(L_n+\rho)\min(1,\rho/L_n)\\
+ &\ll Q_n^{1/n}q\rho
+ \le q^{-1-\eps+4/n}q_S .
+\end{align*}
+Here $(L+\rho)\min(1,\rho/L)\le2\rho$ in both size ranges.
+Since $n\to\infty$, \eqref{sum} with $\eps/2$ proves summability.
+Borel--Cantelli and countable intersection prove the assertion,
+as equality of the two reduced fractions forces $q=M$ and $z=j$.
+\end{proof}
+
+\subsection{Identification of the limits}
+
+On every path the chosen $M$ has nearest numerator $j$ for all large
+$n$, by \eqref{annulus}, since $M\cdot 2L_n\le Q_n^{-a_n}/25$.
+In particular the points are irrational, after additionally requiring
+$Q_n^{a_n}\ge n$ at each step. A rational point has nonzero
+nearest-integer errors bounded away from zero. Uniformly along the paths,
+\[
+ A_M(x)=a_n+O_K(1/\log Q_n),\qquad
+ b_p(M)=b^{(n)}_p+O_p(1/\log Q_n)
+\]
+for each fixed prime, the second estimate following from rounding
+and the squarefree cofactor. Thus the limits of the chosen data in
+$\D$ are precisely $K$. Every other reduced subsequence converging
+to a point of $\D$ must eventually satisfy the inequality of
+Proposition~\ref{sieve} for some fixed finite $S$ and $\eps>0$,
+so almost surely it yields no additional limit.
+
+For completeness, reduction does not increase the denominator and
+can only improve the exponent measured at positive thresholds.
+If $z/q=j/M$ in lowest terms with $q=hM$ and $z$ nearest to $qx$,
+then $\norm{qx}=h\norm{Mx}$. For any weights $0\le w_p\le1$,
+\begin{equation}\label{reduce}
+ \frac{\norm{qx}}{\prod_p p^{w_p\nu_p(q)}}
+ \ \ge\ \frac{\norm{Mx}}{\prod_p p^{w_p\nu_p(M)}} .
+\end{equation}
+The reduced denominators tend to infinity along any such sequence
+$q\to\infty$, since the approximants tend to the irrational $x$.
+Thus the unweighted limsup agrees with its reduced version, which
+is finite almost surely by Proposition~\ref{sieve} with $S$ empty
+and the bounded chosen first coordinates. This proves
+Theorem~\ref{cluster}.\hfill$\square$
+
+\section{From exceptional limits to exact orders}\label{ordinary}
+
+For the upper bounds we need to allow the exceptional point itself
+to vary with $x$.
+
+\begin{lemma}[Variable limits]\label{variable}
+For $0<r<1$, the set of irrationals $x$ for which
+$\inf_{(a,b)\in\E(x)}\cost(a,b)\le r$ has Hausdorff dimension
+at most $r$, using the empty-set convention of Theorem~\ref{cluster}.
+\end{lemma}
+\begin{proof}
+Fix $r<r'<1$. Such an $x$ has an exceptional point with
+$\cost(a,b)<r'$. Choose a finite $S$, rational $0<u<a$ and
+rational $0\le v_p<b_p$ for $p\in S$, dropping zero coordinates,
+so that $(2-\sum_{p\in S}v_p)/(1+u)<r'$. Along the converging
+subsequence, $A_q>u$ and $b_p(q)\ge v_p$ simultaneously infinitely
+often. For each fixed rational choice the dyadic cover in
+Section~\ref{data} gives dimension at most
+$(2-\sum v_p)/(1+u)$. The choices are countable. Let $r'\downarrow r$.
+\end{proof}
+
+Let $\W$ consist of vectors $w\in[0,1]^\PP$ tending to zero along
+the primes. For $x$ of finite ordinary exponent define
+\[
+ F_x(w)=\limsup_{q\to\infty}
+        \left(A_q(x)+\sum_p w_p b_p(q)\right).
+\]
+Thus $F_x(0)=\tau(x)$ and $F_x(e_p)=\tau_p(x)$ for the coordinate
+vectors $e_p$. For $w\in\W$ the map $b\mapsto w\cdot b$ is continuous
+on $\mathcal B$ in the product topology, by uniform approximation with
+finite sums. By \eqref{reduce} we can take the limsup over reduced
+denominators. Compactness of $\mathcal B$ and boundedness of the
+first coordinates now give
+\begin{equation}\label{envelope}
+ F_x(w)=\sup\big(\{1\}\cup\{a+w\cdot b:(a,b)\in\E(x)\}\big).
+\end{equation}
+Indeed Dirichlet gives the baseline, and any value above one is
+attained at a subsequential limit in $\D$. The restriction to $\W$
+matters. For the constant weight one the left side would be
+$\tau(x)+1$ even for typical $x$ with empty exceptional set.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+For the lower bound take the relative closure in $\D$ of the points
+$(t,\delta_p e_p)$ that belong to $\D$, adding $(t,0)$ if $t>1$.
+A sequence of distinct primes can only add the point $(t,0)$.
+By \eqref{envelope}, every $x$ supplied by Theorem~\ref{cluster}
+has exactly the required exponents. The infimum of $\cost$ is the
+claimed $s$, including the empty case by convention.
+
+Conversely, fix a specified prime with $T=t+\delta_p>1$.
+There is some $(a,b)\in\E(x)$ with $a+b_p=T$ and $a\le t$.
+Then
+\[
+ \cost(a,b)\le \frac{2-T+a}{1+a}
+      =1-\frac{T-1}{1+a}\le\frac{2-\delta_p}{1+t}.
+\]
+Apply Lemma~\ref{variable} and take the infimum over primes.
+If no $T>1$ occurs the trivial upper bound suffices.
+Unspecified primes can be assigned gap zero for the lower bound.
+\end{proof}
+
+\section{Products of prime norms}\label{sets}
+
+For a finite set $S$ of primes put
+\[
+  \tau_S(x)=\limsup_{q\to\infty}
+     \left(A_q(x)+\frac{\log q_S}{\log q}\right)
+   = F_x(\mathbf 1_S).
+\]
+In particular $\tau_\varnothing=\tau$. In this section one may take
+all finite subsets of any fixed set of primes, finite or infinite.
+We prescribe $\tau=t$ and $\tau_S=t+g(S)$ simultaneously.
+Necessarily $g(\varnothing)=0$, $0\le g\le1$, and $g$ is
+nondecreasing under inclusion. Assume these conditions throughout.
+
+For nonempty $S$, write $c(U)=\sum_{p\in U}c_p$ and define
+\begin{equation}\label{coverLP}
+ M(S)=\min\left\{c(S):\ c_p\ge0,\quad
+          c(S\setminus T)\ge g(S)-g(T)\quad(T\subsetneq S)\right\}.
+\end{equation}
+This finite minimum exists since taking all entries equal to one
+is feasible and a bounded objective bounds each entry. In particular
+$M(S)\ge g(S)$.
+
+\begin{theorem}[All finite products]\label{setsThm}
+The data are realizable if and only if $M(S)\le1$ for every nonempty
+finite $S$. In this case the exact level set has packing dimension
+one and Hausdorff dimension
+\begin{equation}\label{prodDim}
+ \boxed{\quad\inf\left(\left\{\frac2{1+t}\right\}\cup
+ \left\{\frac{2-M(S)}{1+t+g(S)-M(S)}:g(S)>0\right\}\right).\quad}
+\end{equation}
+The same local measure conclusions as in Theorem~\ref{all} hold.
+\end{theorem}
+\begin{proof}
+For $g(S)>0$ take a limit $(a,b)\in\E(x)$ attaining
+$a+b(S)=t+g(S)$ in \eqref{envelope}. Subtracting the inequalities
+$a+b(T)\le t+g(T)$ proves feasibility in \eqref{coverLP} with
+$c=b|_S$. Consequently $M(S)\le b(S)\le1$. For $g(S)=0$ the zero
+choice suffices. Since $t+g(S)>1$, the function
+\[
+                 u\longmapsto\frac{2-u}{1+t+g(S)-u}
+\]
+is decreasing on $[0,1]$. Thus $\cost(a,b)$ is at most the
+corresponding term in \eqref{prodDim}. For $t>1$ an ordinary
+witness also gives $\cost\le2/(1+t)$. Lemma~\ref{variable} proves
+the upper bound whenever the displayed infimum is below one.
+
+Conversely, for each positive $g(S)$ take an optimizer $c$,
+extend it by zero to $b$ on all primes, and put
+\[
+                   a=t+g(S)-M(S).
+\]
+Then $0<a\le t$, $a+B(b)=t+g(S)>1$, and for any tested $T$,
+\[
+   a+b(T)=t+g(S)-c(S\setminus T)
+              \le t+g(S\cap T)\le t+g(T).
+\]
+Equality holds at $T=S$. Add $(t,0)$ if $t>1$, and take the
+relative closure of all these pairs in $\D$. The constraints are
+preserved since each test uses finitely many coordinates, and the
+lower bound on $\cost$ is preserved by lower semicontinuity of $B$.
+Apply Theorem~\ref{cluster} and \eqref{envelope}. This also proves
+the critical measure and packing statements.
+\end{proof}
+
+\subsection{Why two-prime tests do not suffice}
+
+For distinct $p,r$, prescribe singleton gains $\alpha,\beta$ and
+pair gain $\gamma$. The two singleton tests in the program for
+$\{p,r\}$ require $c_p\ge\gamma-\beta$ and
+$c_r\ge\gamma-\alpha$. Along with the empty-set test this gives
+\[
+ M(\{p,r\})=\max(\gamma,2\gamma-\alpha-\beta),\qquad
+ \max(\alpha,\beta)\le\gamma\le
+           \min\big(1,(1+\alpha+\beta)/2\big)
+\]
+where the second assertion is the exact feasibility interval.
+A gain at the pair can occur even if both singleton gains vanish.
+
+For a symmetric prescription $g(S)=g_{|S|}$ the optimum can be
+averaged over permutations. Writing $r=|S|$ gives the explicit rule
+\begin{equation}\label{sym}
+            M(S)=\max_{0\le j<r}\frac{r(g_r-g_j)}{r-j}.
+\end{equation}
+For example, take $g_0=g_1=0$, $g_2=1/2$ and $g_3=3/4$ on three
+primes. All pair prescriptions are possible. Even adding the
+constraints on any collection of disjoint nonempty subsets $U$
+of the three primes gives
+$\sum_U(g_3-g_{3-|U|})\le1$. Yet the three two-element subsets
+each require $c(U)\ge3/4$. Adding yields $2c(S)\ge9/4$, which
+is impossible. Overlapping subsets are essential.
+
+\begin{corollary}[A gain invisible on smaller sets]\label{hidden}
+Fix $r$ distinct primes. Suppose every proper subset has exponent
+$t$ and the whole set has exponent $t+\gamma$. The sharp range
+is $0\le\gamma\le1/r$. The dimension in \eqref{prodDim} becomes
+\[
+          \frac{2-r\gamma}{1+t-(r-1)\gamma}.
+\]
+At $\gamma=1/r$ this is $1/(t+1/r)$.
+\end{corollary}
+\begin{proof}
+Each singleton complement forces one coordinate to be at least
+$\gamma$, and taking all $r$ coordinates equal to $\gamma$ suffices.
+Thus $M=r\gamma$. Substitution gives the stated expression, which
+is at most $2/(1+t)$.
+\end{proof}
+
+\section{Varying the prime weights}\label{weighted}
+
+Two numbers can agree at every single prime and behave differently
+when two factors in the same denominator are rewarded together.
+The whole function admits a geometric characterization.
+
+\begin{theorem}[Weighted orders]\label{profile}
+A finite real function $F$ on $\W$ equals $F_x$ for some irrational
+$x$ if and only if $F(0)\ge1$ and $F$ is convex, coordinatewise
+nondecreasing and $1$-Lipschitz in the supremum norm.
+
+For a finite set $S$ of primes let $F_S$ be the restriction to the
+cube on $S$, with other weights zero. At $w\in[0,1]^S$ define
+$\mathcal L_S(w)$ to be the affine functions $\ell(v)=a+b\cdot v$
+satisfying
+\[
+ a\ge0,\quad b\ge0,\quad \sum_{p\in S}b_p\le1,\quad
+ \ell\le F_S\ \text{on the cube},\qquad \ell(w)=F_S(w).
+\]
+The level set $F_x=F$ has packing dimension one and Hausdorff dimension
+\begin{equation}\label{dimension}
+ D(F)=\inf_{\substack{S\ \mathrm{finite},\ w\in[0,1]^S\\ F_S(w)>1}}
+      \ \max_{\ell\in\mathcal L_S(w)}
+                \frac{2-\sum_{p\in S}b_p}{1+a}.
+\end{equation}
+For $F\equiv1$ the dimension is one with full Lebesgue measure.
+Otherwise the measure in dimension $D(F)$ is infinite.
+All conclusions hold locally in every nonempty open interval.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from \eqref{envelope}, since the slopes are
+nonnegative with sum at most one. Conversely, on each finite cube
+a supporting affine function exists at every interior point by
+separation of the epigraph. Its slopes are nonnegative by moving
+a small distance down each coordinate and using monotonicity.
+Moving up along the all-ones vector gives their sum at most one.
+Hence $a=F_S(w)-b\cdot w\ge0$ and $a\le F(0)$.
+At boundary points take limits from the interior using compactness.
+This also gives compact nonempty sets $\mathcal L_S(w)$, with the
+zero-dimensional case interpreted as the constant function $F(0)$.
+
+If $F_x=F$, any $w$ in \eqref{dimension} has a maximizing exceptional
+point in \eqref{envelope}. Restricting its slope to $S$ gives a
+member of $\mathcal L_S(w)$, and deleting the remaining coordinates
+only increases $\cost$. Thus the infimum of $\cost$ over $\E(x)$ is
+at most $D(F)$ and Lemma~\ref{variable} gives the upper bound when
+$F\not\equiv1$. In that case $0<D(F)<1$ by bounded intercepts and
+the existence of at least one finite $w$ with $F_S(w)>1$.
+
+For the converse choose a maximizing affine function for every finite
+$S$ and every rational $w$ with $F_S(w)>1$. Extend its slope by zero.
+Each chosen pair lies in $\D$. Its affine function is bounded above
+by $F$ everywhere, by monotonicity under truncation. Take their
+relative closure $K$ in $\D$. All the affine minorant inequalities
+persist by continuity, and so does
+$B(b)+D(F)(1+a)\le2$ by lower semicontinuity of $B$.
+For the points given by Theorem~\ref{cluster}, \eqref{envelope}
+therefore gives $F_x\le F$ with equality on a dense set, hence
+everywhere. Their dimension is at least $D(F)$, proving equality
+and the measure assertions. For the constant one use $K=\varnothing$.
+\end{proof}
+
+\begin{corollary}[A test using only values of the profile]\label{secants}
+For $0\le d\le1$, the dimension $D(F)$ is at least $d$ if and only
+if for every finite cube and $0\le h\le1$,
+\[
+   F_S((1-hd)w+h\mathbf1)\le (1-hd)F_S(w)+h(2-d)
+\]
+whenever both arguments are in the cube.
+\end{corollary}
+\begin{proof}
+If $D(F)\ge d$, use the supports from the construction of
+Theorem~\ref{profile}. Each satisfies $B(b)+da\le2-d$.
+Substitution gives the inequality after taking the supremum,
+including the constant one. Conversely at an interior $w$ with
+$F_S(w)>1$ substitute any affine lower support on the left and
+cancel $h>0$ small. The result is $\sum_{p\in S}b_p+da\le2-d$.
+Pass to the boundary by compactness of the supports, using interior
+points approaching the desired weight. Apply \eqref{dimension}.
+\end{proof}
+
+\begin{corollary}[Finitely many affine pieces]\label{poly}
+On a fixed finite cube suppose a prescribed profile is the maximum of
+$1$ and finitely many admissible affine functions $a_j+b_j\cdot w$
+as in Theorem~\ref{profile}. Remove redundant pieces, retaining one
+copy of each distinct piece. If some nonconstant or constant piece
+above one remains, the Hausdorff dimension for this prescription is
+\[
+                  \min_j\frac{2-\sum_p b_{j,p}}{1+a_j},
+\]
+where the minimum is over the retained pieces other than the baseline.
+\end{corollary}
+\begin{proof}
+Extend by ignoring other coordinates and prescribe just the retained
+pairs using Theorem~\ref{cluster}. Conversely, each retained piece
+wins strictly on an open subset of the cube. At an interior point
+there its affine support is unique, so the upper bound argument of
+Theorem~\ref{profile} applies even if no other weights are prescribed.
+\end{proof}
+
+\begin{example}[The same single-prime data]\label{twoprimes}
+Fix distinct primes $p,r$. On their square take the two profiles
+\[
+ F_1(u,v)=1+\tfrac12\max(u,v),\qquad
+ F_2(u,v)=1+\tfrac12(u+v).
+\]
+Extend by ignoring all other primes. Both have ordinary exponent one,
+mixed exponents $3/2$ at $p,r$ and one elsewhere. At $(1,1)$ they
+give $3/2$ and $2$ respectively. Corollary~\ref{poly} and the same
+zero extensions give dimensions $3/4$ and $1/2$. Requiring the
+two gains to occur together therefore has a measurable cost.
+\end{example}
+
+\begin{example}[A curved profile]
+At one prime prescribe $F(u)=1+u^2/2$ on $[0,1]$. At interior $u>0$
+the unique support has slope $u$ and intercept $1-u^2/2$, so the
+dimension is $\inf_{0<u<1}(2-u)/(2-u^2/2)=2/3$.
+Indeed the ratio decreases to that value and the limiting supports
+also apply at the endpoints. Prescribing only $F(0)$ and $F(1)$
+would give $3/4$.
+\end{example}
+
+\section{Size at the critical dimension}
+
+The perturbation in \eqref{slack} permits a stronger conclusion than
+infinite measure for the power gauge. Write $\HH^h$ for Hausdorff
+measure with a nondecreasing gauge $h$ positive off zero and tending
+to zero at zero.
+
+\begin{corollary}[Critical gauges]\label{gauges}
+Let $K$ be as in Theorem~\ref{cluster}, nonempty, and $s=s_K$.
+Suppose
+\[
+           \limsup_{u\downarrow0}\frac{\log h(u)}{\log u}\le s .
+\]
+Then the exact set in that theorem has locally infinite $\HH^h$
+measure. The conclusion also holds for Theorem~\ref{all} whenever
+$s<1$. Given countably many such gauges, a single probability
+witnesses the conclusion for all of them on every set of full mass
+in the chosen interval.
+\end{corollary}
+
+\begin{proof}
+We may assume $h(u)/u$ is nonincreasing for $0<u\le1$. Indeed the
+minorant $\widetilde h(u)=u\inf_{0<v\le u}h(v)/v$ has this property.
+It is nondecreasing. For $0<u<w$, terms in the infimum for
+$\widetilde h(w)$ with $v\le u$ give at least $\widetilde h(u)$
+after multiplication by $w$, and those with $u<v\le w$ give at
+least $h(u)$. For $s<\sigma<1$, $h(v)\ge v^\sigma$ eventually as
+$v\downarrow0$. Thus for all small $u$ and $0<v\le u$,
+$h(v)/v\ge v^{\sigma-1}\ge u^{\sigma-1}$. In particular the
+minorant is positive and dominates $u^\sigma$ near zero.
+
+List the resulting gauges as $h_1,h_2,\ldots$, repeating as needed.
+At step $n$ choose
+\[
+              s<\sigma_n<(2-B_n)/(1+a_n)<1.
+\]
+Use $L_n^{\sigma_n}$ in place of $L_n^s$ on the right of
+\eqref{scale2}, and impose
+$L_n^{\sigma_n}\le\min_{i\le n} h_i(L_n)$. These changes are possible
+by the strict inequality defining $\sigma_n$. All the estimates
+excluding unwanted limits remain valid. For $n>i$ and
+$L_n\le u<L_{n-1}$ the two terms in the interval estimate now give
+\[
+ \mu(U)\le
+ \frac{h_i(L_{n-1})u}{(n-1)L_{n-1}}+\frac{h_i(L_n)}n
+       \le \left(\frac1{n-1}+\frac1n\right)h_i(u).
+\]
+Summing over covers proves the assertion. The same choice of $K$
+as for Theorem~\ref{all} gives its stated extension.
+\end{proof}
+
+For example, one can take $h(u)=u^s\exp(-\sqrt{\log(1/u)})$
+near zero. More generally, if the logarithmic order of the gauge
+exists, the measure is infinite at every order at most $s$ and zero
+at every larger order. The latter follows by comparison with an
+intermediate power and the Hausdorff upper bound.
+
+
+\begin{corollary}[A zero--infinity test for arbitrary gauges]\label{irregular}
+For $K\ne\varnothing$ in Theorem~\ref{cluster}, or $s<1$ in
+Theorem~\ref{all}, let
+\[
+           h_*(u)=u\inf_{0<v\le u} h(v)/v.
+\]
+If $h_*$ vanishes identically, the $h$-measure is zero.
+Otherwise the exact set has locally infinite $\HH^h$ measure
+if and only if
+\begin{equation}\label{lowerorder}
+              \liminf_{u\downarrow0}\frac{\log h_*(u)}{\log u}\le s .
+\end{equation}
+In the complementary case it has measure zero.
+The same criterion applies to the positive-dimensional exact
+prescriptions in Theorems~\ref{setsThm} and \ref{profile}
+when their dimension is less than one.
+\end{corollary}
+
+\begin{proof}
+The minorant is either everywhere positive or identically zero
+on $(0,1]$, since $h(v)/v$ is bounded below away from zero
+on intervals separated from zero. On the line we have
+$\HH^{h_*}\le\HH^h\le 2\HH^{h_*}$, interpreting a zero
+minorant by the covering definition. Indeed an interval of
+length $u$ can be subdivided into at most $2u/v$ intervals
+of length at most $v$ for any $0<v\le u$. Optimize separately
+for each interval with arbitrarily small summable errors.
+If the lower order exceeds $s$, the minorant is eventually
+bounded above by a power with exponent greater than $s$.
+
+For the other direction use $h_*$ alone in the preceding proof.
+For each fixed $n$ one needs only arbitrarily late choices of
+$Q_n$ with $L_n^{\sigma_n}\le h_*(L_n)$. By \eqref{lowerorder}
+there are arbitrarily small $r$ with
+$h_*(r)\ge r^{(s+\sigma_n)/2}$. Choose the largest integer
+$Q$ with $Q^{-1-a_n}/100\ge r$. The resulting length is
+asymptotic to $r$ along these choices, so monotonicity gives
+the desired inequality. All the other requirements hold for
+every sufficiently large $Q$. This proves the infinite measure
+conclusion. The constructions for finite products and for
+weight profiles use a single prescribed $K$ with exactly the
+claimed dimension, so the same reasoning applies.
+\end{proof}
+
+The use of the minorant is essential for gauges with large
+oscillations. For gauges with $h(u)/u$ nonincreasing near zero
+one has $h_*=h$ there. The lower-order test is for one gauge
+at a time. The countable simultaneous conclusion of
+Corollary~\ref{gauges} uses its stronger upper-order hypothesis.
+
+\paragraph{Scope.}
+The lower bound uses arbitrarily sparse scales and concerns limiting
+exponents. In particular it imposes no uniform supply of good
+approximants at every height. The original Lean proof in \cite{direct}
+covers strict inequality. Here \texttt{SharpUpper.lean} proves the
+Hausdorff upper bound of Theorem~\ref{all} on $[0,1]$ using the
+infinitely-often inequalities for the exponents. Additional Lean
+files check Lemma~\ref{det}, the conditional sieve and critical
+measure estimates, and the finite-product inequalities.
+The construction of the measure, verification of the input bounds,
+and realization statements rely on the written arguments.
+
+\paragraph{AI disclosure.}
+OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps. Priority and the proofs require
+independent assessment.
+
+\begin{thebibliography}{9}
+\bibitem{BHV} Y. Bugeaud, A. Haynes and S. Velani.
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning
+the mixed Littlewood conjecture}. \emph{Int. J. Number Theory}
+\textbf{7} (2011), 593--609. See especially \S4.2.
+\bibitem{Falconer} K. Falconer.
+\emph{Fractal Geometry. Mathematical Foundations and Applications},
+2nd ed., Wiley, 2003. Chapter 3.
+\bibitem{direct} R. Gounder and S. Schmidt.
+\emph{Ordinary and mixed approximation exponents differ on a set
+of full dimension}. Preprint, 2026.
+\href{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}{GitHub archive}.
+\end{thebibliography}
+\end{document}

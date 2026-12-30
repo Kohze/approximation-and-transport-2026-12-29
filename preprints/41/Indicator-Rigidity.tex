@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={How much do prime-subset tests determine? Sharp dimension bounds at every finite order}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cube}{\mathcal W}
+\newcommand{\cmp}{\mathcal Y}
+\newcommand{\Cst}{\mathcal C}
+
+
+\title{\vspace{-32pt}How much do prime-subset tests determine?\\Sharp dimension bounds at every finite order\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/41}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807032}{10.5281/zenodo.25807032}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We show that the full list of mixed orders indexed by subsets
+of the primes has fibres of Hausdorff dimension at most
+$1/(1+t)$ at ordinary order $t$. Equality is possible at
+every finite $t\ge1$. This requires only indicator weights,
+even though they do not in general determine the orders for
+intermediate weights. We prove a sharp one-sided comparison
+theorem with error $\delta<t-1$ and a separate sharp result
+for $t=1$. The argument converts a difference of logarithmic
+costs into one set of primes by treating all sufficiently
+good reduced approximations to a competitor at once.
+\end{abstract}
+
+\section{Results}
+Write $\PP$ for the primes and $\|z\|$ for distance to the
+nearest integer. For irrational $x$, integer $q\ge2$ and
+$w\in\cube=[0,1]^\PP$, put
+\[
+ A_q(x)=\frac{-\log\|qx\|}{\log q},\qquad
+ b_p(q)=\frac{\nu_p(q)\log p}{\log q},\qquad
+ F_x(w)=\limsup_{q\to\infty}(A_q(x)+b(q)\cdot w).
+\]
+Each $b(q)$ is a finitely supported probability vector.
+The ordinary order is $\tau(x)=F_x(0)$. For $S\subset\PP$
+the indicator test gives
+\[
+   \tau_S(x)=F_x(\mathbf1_S)=
+       \limsup_q\frac{\log(q_S/\|qx\|)}{\log q},
+   \qquad q_S=\prod_{p\in S}p^{\nu_p(q)}.
+\]
+We allow all prime sets, including infinite ones.
+
+
+For a reference irrational $x$ and nonnegative error $\delta$
+define
+\[
+  \cmp(x,u,\delta)=
+    \{y\notin\Q:\tau(y)\le u,\quad
+          \tau_S(y)\ge\tau_S(x)-\delta\text{ for every }S\subset\PP\}.
+\]
+The cap $u$ on the ordinary order is part of the hypothesis.
+
+\begin{theorem}\label{main}
+Let $1<t=\tau(x)<\infty$ and $0\le\delta<t-1$.
+For $u\ge t-\delta$ with $u+\delta-t\le1$,
+\begin{equation}\label{bound}
+       \dimH\cmp(x,u,\delta)\le\frac{1+u+\delta-t}{1+u}.
+\end{equation}
+For $t=1$ the same conclusion holds for $u\ge1$ and
+$0\le\delta\le2-u$.
+In both regimes a single reference of order $t$ can give
+equality for all the indicated $u,\delta$, in every open
+interval, with packing dimension one and, when $u+\delta-t<1$,
+locally infinite measure in the indicated dimension.
+\end{theorem}
+
+
+\begin{corollary}\label{diam}
+For $1\le t<\infty$ the largest Hausdorff dimension of
+a family of ordinary order $t$ with all its prime-subset
+orders fixed is $1/(1+t)$. If the orders on each subset
+may vary by at most $\delta\in[0,1]$, the largest dimension
+is $(1+\delta)/(1+t)$ provided $t=1$ or $\delta<t-1$.
+This last conclusion also holds for the diameter over
+the full weight cube.
+\end{corollary}
+For the upper bounds take any family member as reference and
+set $u=t$. We give the simultaneous sharp examples below.
+
+For background on fixed-prime mixed exponents see Bugeaud,
+Haynes and Velani \cite{bhv}. The companion papers give
+a countable fibre at almost every reference \cite{sparse}
+and exceptional fibres shared by a continuum of numbers
+\cite{maximal}. The preceding dimension argument \cite{fibers}
+reaches the exact-profile upper bound using arbitrarily fine
+weights, with an indicator version at order one. Here we
+remove the need for intermediate weights also at higher
+orders. The improvement matters because different functions
+on the full weight cube can have identical values on every
+indicator \cite[Section 5]{maximal}. We give all upper-bound
+arguments, recalling the short cost estimate for convenience.
+
+\section{A counting estimate}
+Call $c\in[0,1]^\PP$ admissible if
+\begin{equation}\label{sum}
+             \sum_p p^{-c_p-\epsilon}<\infty
+                                  \qquad(\epsilon>0).
+\end{equation}
+The constant one is admissible. For $T>1$ define
+\[
+ D_c(q,T)=\sum_p\nu_p(q)(c_p\log p-\log T)_+ .
+\]
+This measures how much the logarithmic cost assigned to the
+factors of $q$ exceeds the cutoff $\log T$ per factor.
+
+\begin{lemma}\label{count}
+Fix admissible $c$. For $h\ge0$, the number of $q$ with
+$e^T\le q<e^{T+1}$ and $D_c(q,T)\le h\log q$ is at most
+$\exp((h+o(1))T)$ as $T\to\infty$.
+\end{lemma}
+\begin{proof}
+For fixed $\epsilon>0$ the sum of $e^{-D_c(q,T)}q^{-\epsilon}$
+over all positive integers is
+\[
+           \prod_p (1-p^{-\epsilon}\min(1,Tp^{-c_p}))^{-1}.
+\]
+The logarithm divided by $T$ tends to zero by dominated
+convergence. Indeed each term divided by $T$ tends to zero
+and is at most $C_\epsilon p^{-\epsilon-c_p}$ by
+$-\log(1-z)\le C_\epsilon z$ for $0\le z\le2^{-\epsilon}$.
+Each integer counted contributes at least
+$\exp(-(h+\epsilon)(T+1))$. Let $\epsilon\downarrow0$.
+\end{proof}
+
+
+\section{One indicator for the whole competitor}
+Suppose $t>1$. Choose denominators $q_i\to\infty$ with
+$A_{q_i}(x)\to t$. For $0<\epsilon<1$ put
+\[
+  \mu_0=\inf_{c\ {\rm admissible}}\liminf_i b(q_i)\cdot c .
+\]
+Choose an admissible $c$ with lower limit less than
+$\mu_0+\epsilon^2$ and pass to a subsequence realizing that
+lower limit. On the subsequence we have, simultaneously in
+the sense of a pointwise assertion for every admissible
+$c'\le c$,
+\begin{equation}\label{ref}
+             \limsup_i b(q_i)\cdot(c-c')\le\epsilon^2 .
+\end{equation}
+Indeed the lower limit for $c'$ on the subsequence cannot
+be smaller than its lower limit on the original sequence.
+The assignment $c$ will be fixed for the dimension count.
+
+Fix $0<\beta<t-1-\delta$, and for any irrational $y$
+consider the list $\mathcal Q(y)$ of reduced denominators
+$q$ with $A_q(y)\ge1+\beta$ and $T_q=\lfloor\log q\rfloor\ge2$.
+Here reduced means that the nearest numerator is coprime to
+$q$. Consecutive members $q<q'$ satisfy
+\[
+       1/(qq')\le 2q^{-2-\beta},\qquad
+                  q'\ge q^{1+\beta}/2
+\]
+by the separation of distinct reduced fractions. Thus
+$\sum_{\mathcal Q(y)} T_q^{-\eta}<\infty$ for every $\eta>0$.
+
+Set
+\[
+ c'_p=\inf\left(\{c_p\}\cup
+        \{\log T_q/\log p:q\in\mathcal Q(y),\ p\mid q\}\right).
+\]
+This is admissible. Indeed only $p>T_q$ can contribute new
+terms and their additional contribution to \eqref{sum} is
+bounded by
+\[
+       \sum_{q\in\mathcal Q(y)} \frac1{T_q}
+          \sum_{\substack{p\mid q\\p>T_q}} p^{-\eta}
+                      \ll\sum_{q\in\mathcal Q(y)} T_q^{-\eta}
+\]
+with $\eta>0$ the exponent in that test. For every $q$ on
+the list,
+\begin{equation}\label{update}
+          D_c(q,T_q)/\log q\le b(q)\cdot(c-c').
+\end{equation}
+This holds termwise. The geometric growth of logarithms is
+what permits \eqref{update} on the whole list.
+
+Now take the single prime set
+\[
+                         S=\{p:c_p-c'_p\le\epsilon\}.
+\]
+Write $b_S(q)=\log q_S/\log q$. By \eqref{ref},
+$\limsup_i(1-b_S(q_i))\le\epsilon$, and hence
+$\tau_S(x)\ge t+1-\epsilon$. On the other hand
+\begin{equation}\label{cost}
+       \frac{D_c(q,T_q)}{\log q}\le 1-b_S(q)+\epsilon
+                                  \qquad(q\in\mathcal Q(y))
+\end{equation}
+by \eqref{update}, since the cost drop is at most one
+everywhere. The prime set depends on $y$ but the cost
+in \eqref{cost} does not.
+
+
+\section{Dimension of the comparison set}
+Take $y\in\cmp(x,u,\delta)$ and
+$2\epsilon<t-1-\delta-\beta$. The preceding $S$ gives
+infinitely many reduced denominators with
+\[
+           A_q(y)+b_S(q)\ge t+1-\delta-2\epsilon.
+\]
+To see that reduction suffices, divide the fraction with
+nearest numerator by its common factor $g$. The error is
+divided by $g$ and $q_S$ loses a factor of at most $g$.
+The new denominator tends to infinity by irrationality.
+The reduced expression is at least as large.
+Since $b_S\le1$, these denominators are eventually on
+$\mathcal Q(y)$. By \eqref{cost} they satisfy
+\begin{equation}\label{ineq}
+ \frac{D_c(q,T_q)}{\log q}\le A_q(y)+\delta-t+3\epsilon,
+ \qquad t-\delta-2\epsilon\le A_q(y)\le u+\epsilon
+\end{equation}
+after discarding a finite prefix.
+
+Cover this last range by finitely many bins of length at
+most $\epsilon$. In a bin starting at $a$ the lemma of
+Section 2 gives at most
+\[
+                   \exp((a+\delta-t+4\epsilon+o(1))T)
+\]
+denominators with $T_q=T$. Each contributes $O(e^T)$ intervals
+of radius $e^{-(1+a)T}$ on $[0,1]$. Summing powers over $T$
+and letting $\epsilon\downarrow0$ gives
+\[
+    \dimH\cmp(x,u,\delta)\le
+              \max_{t-\delta\le a\le u}
+                     \frac{1+a+\delta-t}{1+a}
+              =\frac{1+u+\delta-t}{1+u}.
+\]
+This works on any unit interval. In particular no regularity
+of the comparison set indexed by all subsets was required.
+
+\subsection{The endpoint \texorpdfstring{$t=1$}{t=1}}
+Here the list in Section 3 can miss the relevant approximations.
+Instead we use a sparse witness as in \cite[Section 4]{fibers}.
+There is an infinite prime set $S$ with
+$\sum_{p\in S}p^{-\eta}<\infty$ for every $\eta>0$ and
+$\tau_S(x)=2$. Indeed for adjacent continued fraction
+denominators $Q_0<Q$ take $q=kQ+Q_0$, $1\le k\le Q^\epsilon$.
+Then $\|qx\|\le(k+1)/Q$, so $A_q(x)\ge1-O(\epsilon)$
+for large $Q$. For primes $p\le Q^{\epsilon/2}$ the average
+contribution to $\log q$ summed over such primes is at most
+\[
+ \sum_{p\le Q^{\epsilon/2}}\frac{\log p}{p-1}
+            +O(Q^{-\epsilon/2}\log Q)\ll\epsilon\log Q .
+\]
+Indeed each prime power divides at most one residue class of
+$k$ modulo that power, and the sum estimate follows from
+Chebyshev's bound by partial summation. Choose a $k$ at most
+the average in this contribution. Take $\epsilon\downarrow0$,
+at step $i$ choosing $Q$ so large that the larger prime
+factors give a sum of inverse $1/i$ powers smaller than
+$2^{-i}$. This is possible since there are $O(\log Q)$ of them.
+Their union has the desired properties.
+
+For $y$ in the comparison set we now have, infinitely often,
+\[
+           1-b_S(q)\le A_q(y)+\delta-1+\epsilon .
+\]
+Use the admissible cost $c_p=0$ on $S$, $1$ elsewhere.
+Then $D_c(q,T_q)/\log q\le 1-b_S(q)$ automatically.
+Thus \eqref{ineq} and the same count apply with $t=1$
+when $\delta<1$. If $\delta=1$ the claimed upper bound is one.
+
+
+\section{Sharp examples}
+Use the following construction result of
+\cite[Proposition 7]{fibers}. For $u\ge1$ and $0\le h<1$
+there is a set of numbers $y$ with
+\begin{equation}\label{lo}
+        u+(1-h)L(w)\le F_y(w)\le u+L(w),\qquad
+                  L(w)=\limsup_{p\to\infty}w_p ,
+\end{equation}
+simultaneously for all $w\in\cube$. It has locally infinite
+Hausdorff measure at $(1+h)/(1+u)$ and packing dimension
+one in every open interval. The construction uses denominators
+with a moving prime carrying fraction $1-h$ of the logarithm
+and a squarefree free part carrying the rest.
+
+Choose one reference $x$ from \eqref{lo} at $u=t$, $h=0$.
+Then $F_x=t+L$. For $h=u+\delta-t\in[0,1)$ take
+\eqref{lo} at $u,h$. The ordinary order is exactly $u$
+and
+\[
+           F_x(w)-F_y(w)\le t-u+hL(w)
+                     =\delta-h(1-L(w))\le\delta .
+\]
+This proves sharpness, even with one-sided tests on the
+entire cube. If $h=1$ and $u>1$, let $u'$ approach $u$
+from below with $h'=u'+\delta-t<1$ and use the same
+reference and cap $u$. If $u=1$ and $h=1$ in the stated
+range then $t=1$ and $\delta=1$. The upper bound one is
+attained by all numbers of ordinary order one, a set of
+full measure by Dirichlet's theorem and Borel--Cantelli.
+
+For the diameter statement take $u=t$, so $h=\delta$.
+The common interval in \eqref{lo} has length at most
+$\delta$ everywhere. When $\delta=1$ use the union of
+the examples for $\delta'\uparrow1$ at $u=t$, whose
+values are all between $t$ and $t+1$. This proves
+Corollary~\ref{diam}.
+
+\paragraph{Boundary of the argument.}
+For $1<t\le2$ and $t-1\le\delta\le1$ the diameter question
+remains open here. At $\delta=t-1$ the target mixed order
+$t+1-\delta$ is two. It can be approached using denominators
+with $A_q(y)\to1$. One would need to control these without
+the geometric growth of logarithms in Section 3, or show
+that a different bound is sharp.
+
+
+\paragraph{Verification scope.}
+The accompanying \texttt{Indicators.lean} checks the threshold,
+cost, monotonicity and comparison inequalities. The finite
+tests concern the common cost estimate, clipping and deletion
+of primes. The proofs, including the cited lower construction,
+and novelty need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{fibers} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0}{Sharp dimension bounds for fibres of mixed approximation profiles}.
+Companion paper 40, 2026.
+\bibitem{maximal} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0}{Mixed exponents on the full prime weight cube and the largest extension of a profile}.
+Companion paper 39, 2026.
+\bibitem{sparse} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0}{Sparse prime sets determine almost every real number up to rational affine maps}.
+Companion paper 38, 2026.
+\bibitem{bhv} Y. Bugeaud, A. Haynes and S. Velani,
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning the mixed Littlewood conjecture},
+\emph{Int. J. Number Theory} \textbf{7} (2011), 593--609.
+\end{thebibliography}
+\end{document}

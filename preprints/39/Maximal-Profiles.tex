@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Mixed exponents on the full prime weight cube and the largest extension of a profile}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cube}{\mathcal W}
+\newcommand{\sat}{\mathcal S}
+\newcommand{\Lev}{\mathcal X}
+\newcommand{\fin}{\mathrm{fin}}
+
+
+\title{\vspace{-32pt}Mixed exponents on the full prime weight cube\\and the largest extension of a profile\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/39}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807024}{10.5281/zenodo.25807024}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+We extend mixed approximation profiles from prime weights
+tending to zero to arbitrary bounded weights between zero
+and one. Every admissible finite-coordinate profile has a
+largest extension and we compute it explicitly. More generally
+we characterize all profiles for which every infinite set
+of primes gives the largest possible mixed order. Every such
+profile at ordinary order $t$ has a level set of Hausdorff
+dimension $1/(1+t)$ and packing dimension one, with locally
+infinite measure at the critical dimension. A continuum of
+uniformly separated profiles at ordinary order one can agree
+on every product of prime norms, finite or infinite.
+\end{abstract}
+
+\section{The full cube}
+For an irrational real number $x$ and integers $q\ge2$ write
+\[
+ A_q(x)=\frac{-\log\|qx\|}{\log q},\qquad
+ b_p(q)=\frac{\nu_p(q)\log p}{\log q}
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer and
+$p$ ranges over the primes $\PP$. Let $\cube=[0,1]^\PP$ and
+$\cube_0=\cube\cap c_0$. For $w\in\cube$ set
+\[
+ F_x(w)=\limsup_{q\to\infty}(A_q(x)+b(q)\cdot w),
+ \qquad L(w)=\limsup_{p\to\infty}w_p .
+\]
+In particular $F_x(0)=\tau(x)$ is the ordinary order and
+$F_x(\mathbf1_S)=\tau_S(x)$ involves the part of $q$ supported
+on $S\subset\PP$. Each $b(q)$ is a finitely supported
+probability vector. We assume $\tau(x)$ finite throughout.
+
+The finite-prime mixed problem goes back in part to
+Bugeaud, Haynes and Velani \cite{bhv}. The characterization
+on $\cube_0$ in \cite{exact} uses convexity and the supremum
+norm. The companion rigidity theorem \cite{sparse} says that
+for almost every reference number, all the indicator tests
+together determine precisely its rational affine orbit.
+Here we find large exceptional families, answering the question
+about ordinary order one at the end of that paper.
+
+Call $f:\cube_0\to\R$ admissible if $t=f(0)\ge1$ and $f$ is
+convex, coordinatewise nondecreasing and $1$-Lipschitz in the
+supremum norm. Call a full profile saturated if
+\begin{equation}\label{sat}
+       F(\mathbf1_S)=t+1\qquad(S\subset\PP\text{ infinite}),
+              \qquad t=F(0).
+\end{equation}
+This is the largest possible value for those tests.
+
+\begin{theorem}\label{max}
+For every admissible $f$ there is a largest realizable extension
+to $\cube$, given by
+\[
+        F^{\max}(w)=L(w)+f((w-L(w))_+).
+\]
+It is saturated. In every open interval its exact level set
+has Hausdorff dimension $1/(1+t)$ and packing dimension one.
+\end{theorem}
+
+
+
+\newpage
+\begin{theorem}\label{general}
+Let $F:\cube\to\R$ have $t=F(0)\ge1$. The following
+conditions are necessary and sufficient for $F$ to be a
+realizable saturated profile.
+\begin{enumerate}
+\item $F(w)\ge t+L(w)$ throughout $\cube$.
+\item There is a sequence of numbers $0\le a_n\le t$
+and finitely supported probability vectors $b_n$ on $\PP$
+such that simultaneously on $\cube$
+\begin{equation}\label{array}
+        F(w)=\limsup_n (a_n+b_n\cdot w).
+\end{equation}
+\end{enumerate}
+For every such $F$ the dimensions in Theorem~\ref{max} hold.
+Moreover, writing $s=1/(1+t)$, in every open interval the
+exact level set has infinite Hausdorff measure for every
+nondecreasing gauge $h$ positive off zero, tending to zero
+at zero, with
+\begin{equation}\label{gauge}
+          \limsup_{u\downarrow0}\frac{\log h(u)}{\log u}\le s .
+\end{equation}
+\end{theorem}
+
+The representation in \eqref{array} involves no Diophantine
+condition or growth restriction on the sequence. Its necessity
+is immediate by taking all denominators and clipping $A_q(x)$
+to $t$ at cost $o(1)$. Also if \eqref{sat} holds, for any
+$0<c<L(w)$ the infinite set $\{p:w_p\ge c\}$ has a witnessing
+subsequence with $A_q(x)\to t$ and total weight $b(q)$ there
+tending to one. Hence $F_x(w)\ge t+c$. The case $L(w)=0$
+uses monotonicity. Conversely the two conditions force
+\eqref{sat} directly. The content of the sufficiency assertion
+is the freedom to convert an entire sequence of real affine
+functions to arithmetic witnesses without raising a single
+value elsewhere on the nonseparable cube.
+
+\begin{corollary}\label{one}
+The exact set of irrationals with $\tau(x)=1$, every
+finite-set order one and every infinite-set order two is
+exactly the level set $F_x(w)=1+L(w)$. Its Hausdorff
+dimension is $1/2$ and packing dimension one in every open
+interval, with the measure conclusion of Theorem~\ref{general}.
+\end{corollary}
+Indeed finite-set orders one imply $f\equiv1$ by monotonicity
+and continuity. The largest extension then equals the universal
+lower bound in Theorem~\ref{general}. Thus even the entire
+profile can be shared by numbers of ordinary order one in
+uncountably many different rational affine orbits.
+
+
+\section{The largest extension}
+Write $l=L(w)$. The vector $(w-l)_+$ belongs to $\cube_0$,
+and $b(q)\cdot w\le l+b(q)\cdot(w-l)_+$. This proves the
+upper bound in Theorem~\ref{max}. The proposed extension
+agrees with $f$ on $\cube_0$ and is at least $t+l$.
+We verify \eqref{array}.
+
+There is a countable family of affine minorants
+$\ell_j(v)=c_j+\beta_j\cdot v$ on $\cube_0$ with
+$\beta_j$ finitely supported nonnegative, $|\beta_j|_1\le1$,
+$0\le c_j\le t$, and supremum $f$. Indeed on each finite
+cube take supporting planes at rational interior points.
+Moving down each coordinate gives nonnegative slopes and
+moving up in the all-ones direction bounds their sum by one.
+Their intercepts are at most $f(0)$ and at least $t-1$.
+Extend by zero slopes outside the cube, using monotonicity.
+The resulting supremum is $1$-Lipschitz and agrees with $f$
+on a dense set. Include also all minorants obtained by
+deleting any subset of slopes. Each is still a minorant
+on the nonnegative domain. Hence
+\begin{equation}\label{prune}
+ l+f((w-l)_+)=
+        \sup_j\big(c_j+\beta_j\cdot w+(1-|\beta_j|_1)l\big).
+\end{equation}
+One inequality is termwise. For the other, delete exactly
+the slopes on $w_p<l$.
+
+At the $n$th prime $p_n$ include the finite list
+\[
+           (c_j,\ \beta_j+(1-|\beta_j|_1)e_{p_n}),
+                          \qquad 1\le j\le n ,
+\]
+where $e_p$ is the coordinate vector. On concatenating the
+lists, the limsup equals \eqref{prune}. Each fixed $j$
+can be read along a subsequence realizing $l$, and the
+upper error for the whole $n$th list is at most $(w_{p_n}-l)_+$.
+Theorem~\ref{general} will thus imply Theorem~\ref{max}.
+
+\section{An upper bound from one sparse product}
+Choose any infinite $S$ with $\sum_{p\in S}p^{-\epsilon}<\infty$
+for all $\epsilon>0$. If $F_x$ is saturated with ordinary
+order $t$, then for each small $\epsilon>0$ infinitely many
+$q$ have
+\[
+               q/q_S\le q^\epsilon,\qquad A_q(x)>t-\epsilon .
+\]
+The number of $S$-supported integers up to $X$ is at most
+$X^\epsilon\prod_{p\in S}(1-p^{-\epsilon})^{-1}$.
+Thus on $Q\le q<2Q$ there are $O_{\epsilon,S}(Q^{2\epsilon})$
+possible denominators. Each contributes $O(Q)$ intervals on
+$[0,1]$ of radius $Q^{-1-t+\epsilon}$. Summing over dyadic
+$Q$ and letting $\epsilon$ decrease gives dimension at most
+$1/(1+t)$. This bound applies even to the union of all the
+saturated level sets at fixed $t$.
+
+
+\section{Realizing an arbitrary affine sequence}
+The construction below uses one denominator at each level.
+The large gap between levels absorbs even severe restrictions
+on its factorization. The determinant argument is a version
+of the one in \cite{exact}.
+
+\subsection{Preparing the scales}
+Fix a sequence from Theorem~\ref{general}. Replace $a_n$ by
+$\alpha_n\in(0,t)$ with $|\alpha_n-a_n|\to0$, keeping
+\eqref{array}. Put $s=1/(1+t)$ and take one gauge as in
+\eqref{gauge}, or a prescribed countable list $h_i$.
+We may suppose $h_i(u)/u$ is nonincreasing near zero.
+Indeed the minorant
+\[
+           \widetilde h_i(u)=u\inf_{0<v\le u} h_i(v)/v
+\]
+is nondecreasing (split the infimum at a smaller argument)
+and has this property. For any $s<\sigma<1$, $h_i(v)\ge v^\sigma$
+for all sufficiently small $v$, and hence also
+$\widetilde h_i(u)\ge u^\sigma$. Thus the minorant stays
+positive and satisfies \eqref{gauge}.
+
+Let $P_n$ be the support of $b_n$, $m_n=\#P_n$ and
+$C_n=100\cdot 4^{m_n}$. In a fixed closed interval in $(0,1)$
+of length $B_0>0$ (after translation), choose successively
+\[
+ M_n=\prod_{p\in P_n}p^{\lfloor b_{n,p}U_n/\log p\rfloor},
+                        \qquad B_n=M_n^{-1-\alpha_n}.
+\]
+As $U_n$ grows, $\log M_n=U_n+O_{P_n}(1)$ and
+$\|b(M_n)-b_n\|_1\to0$ for fixed $n$. Make this error
+at most $1/n$ and take $U_n$ large enough that
+\begin{align}
+ M_n^{\alpha_n}&\ge100n,\qquad
+       C_n C_{n+1}/B_{n-1}\le M_n^{1/n},\label{scale}\\
+ \frac{C_n}{M_n B_{n-1}}&\le
+          \frac1n\min_{i\le n}h_i(B_n).\label{mass}
+\end{align}
+For a finite gauge list repeat entries. All choices are
+possible since there is a $\sigma_n$ strictly between $s$
+and $1/(1+\alpha_n)$ and $h_i(B_n)\ge B_n^{\sigma_n}$
+eventually for the finite list. Take also $M_n>2M_{n-1}$
+when applicable and $M_n B_{n-1}>2C_n$.
+
+\subsection{The probability and local estimates}
+Within the middle half of each parent of length $B_{n-1}$
+use every reduced $j/M_n$ and retain
+\[
+             [j/M_n+B_n,\ j/M_n+2B_n].
+\]
+These intervals are separated by at least $1/(2M_n)$
+and are contained in the parent. The count of reduced centres
+in an interval of length $u$ inside the unit interval is
+$u\varphi(M_n)+O(2^{m_n})$ by inclusion--exclusion, with
+absolute error at most $2\cdot2^{m_n}$. Since
+$\varphi(M_n)\ge2^{-m_n}M_n$, the number per parent is at least
+$B_{n-1}\varphi(M_n)/4$. Divide mass equally among children
+within each parent, obtaining a probability $\mu$.
+Each child has relative mass at most $C_n/(M_n B_{n-1})$.
+For any interval of length $u$ the relative mass in the parent
+is at most
+\begin{equation}\label{local}
+     \min\left(1,\frac{4u}{B_{n-1}}+
+                               \frac{C_n}{M_n B_{n-1}}\right).
+\end{equation}
+Indeed translate back by $B_n$ and enlarge by $B_n$
+to count possible centres, applying the preceding estimate
+before cancelling $\varphi(M_n)$ in the leading term.
+
+
+If $B_n\le u<B_{n-1}$, at most one parent is met at late
+steps. Use \eqref{mass} for the parent in the linear term
+of \eqref{local}, and $\mu(\text{parent})\le1$ in the other
+term. For $n>i$ this gives
+\[
+  \mu(J)\le \frac{4 h_i(B_{n-1})u}{(n-1)B_{n-1}}+
+                               \frac{h_i(B_n)}n=o(h_i(u))
+                      \qquad(|J|=u\to0).
+\]
+Thus every set of full mass has infinite $\HH^{h_i}$ measure,
+by summing over fine covers. At length $1/M_n$ the bound
+is $M_n^{-1+o(1)}$ by \eqref{scale}. Every set of positive
+outer mass therefore has upper box dimension one. The countable
+covering characterization gives packing dimension one on
+every set of full measure.
+
+\subsection{Excluding other approximations}
+Every path gives an irrational $x$. Indeed $j$ is the nearest
+numerator at $M_n$, with nonzero error tending to zero, and
+$A_{M_n}(x)=\alpha_n+O(1/\log M_n)$.
+Fix a finite prime set $P$ and rational $0<\epsilon<1$.
+For any large $q$ choose $n$ by
+$M_n\le q^4<M_{n+1}$ and put $\rho=q^{-2-\epsilon}q_P$.
+Count intersections with $|x-z/q|\le\rho$ for which
+the level $n$ centre is distinct from $z/q$. We must have
+\[
+              0<|qj-M_n z|\le qM_n(2B_n+\rho).
+\]
+The number of such pairs $(j,z)$ across all parents is
+$O(qM_n(B_n+\rho))$, because the nonzero determinant is
+a multiple of $\gcd(q,M_n)$ and each value allows at most
+that many choices for $0\le j<M_n$.
+
+Each level $n$ child has mass at most
+$C_n/(M_n B_{n-1})$. Within it the fraction of mass in the
+$\rho$-interval is
+$\ll C_{n+1}\min(1,\rho/B_n)$ by \eqref{local}, since
+$1/M_{n+1}<q^{-4}<\rho$. Thus the total mass for $q$ is
+\[
+ \ll\frac{C_n C_{n+1}}{B_{n-1}} q\rho
+       \le q^{-1-\epsilon+4/n}q_P .
+\]
+This is summable by extracting the $P$-part and summing
+the geometric series at its finitely many primes, using
+$4/n\le\epsilon/2$ eventually. By Borel--Cantelli, on a
+single full measure set and for every finite $P$ we have
+\begin{equation}\label{other}
+ \limsup_{\substack{q\to\infty\ {\rm reduced}\\q\ne M_j\ \forall j}}
+         \left(A_q(x)+\frac{\log q_P}{\log q}\right)\le1 .
+\end{equation}
+Here reduced means that the nearest numerator is coprime to
+$q$, so coincidence forces $q=M_n$.
+
+\subsection{Why this controls every bounded weight}
+For any nonreduced denominator $q$ divide it and its nearest
+numerator by their gcd $g$, obtaining a reduced denominator
+$q'=q/g$. Its error is divided by $g$ as well.
+The numerator of the normalized weighted order at $q'$
+is at least that at $q$, since the removed prime contributions
+are at most $\log g$. Also $q'\to\infty$ as $q\to\infty$
+by irrationality. Thus reduced denominators suffice.
+
+For a fixed path satisfying \eqref{other}, take any $w\in\cube$.
+Given $\delta>0$ the set $P=\{p:w_p>L(w)+\delta\}$ is finite.
+On the other denominators the upper limit of the weighted
+orders is at most $1+L(w)+\delta$, by \eqref{other}.
+This contributes at most $F(w)$ on letting $\delta\downarrow0$.
+On the chosen denominators, the error from \eqref{array}
+is bounded by
+\[
+        |\alpha_n-a_n|+O(1/\log M_n)+\|b(M_n)-b_n\|_1=o(1)
+\]
+uniformly on the entire cube. Hence $F_x=F$. This finishes
+Theorem~\ref{general}, with no uncountable intersection of
+full measure sets.
+
+
+\section{All subset tests can miss a continuum of profiles}
+For an infinite subset $P$ of odd primes let
+$L_P(w)=\limsup_{p\in P,\ p\to\infty} w_p$. Define
+\[
+             F_P(w)=1+\max\left(L(w),\frac{w_2+L_P(w)}2\right).
+\]
+Each profile satisfies Theorem~\ref{general}. Interleave
+the affine lists of intercept one and slopes
+\[
+               e_p\quad(p\in\PP),\qquad
+               (e_2+e_p)/2\quad(p\in P)
+\]
+in increasing prime order within each list. The resulting
+limsup is exactly $F_P$. For every subset $S$ of primes,
+\[
+ F_P(\mathbf1_S)=
+ \begin{cases}
+  2 & S\text{ infinite},\\
+  1+\tfrac12\mathbf1_{\{2\in S\}} & S\text{ finite}.
+ \end{cases}
+\]
+On $\cube_0$ all these functions also agree, at
+$1+w_2/2$. If $P\setminus P'$ is infinite, take $w_2=1$,
+weight $1/2$ on $P\setminus P'$ and zero elsewhere.
+The two values are $7/4$ and $3/2$. Interchanging the sets
+handles the reverse difference. Equality holds if the symmetric
+difference is finite. Thus choosing one representative from
+each class modulo finite changes gives continuum many profiles
+at pairwise supremum distance at least $1/4$. Each has
+the same two dimensions and infinite critical measure.
+
+\paragraph{Further problem.}
+For a full bounded-weight profile outside the saturated regime,
+determine when its level set has positive Hausdorff dimension.
+The argument in Section 4 still realizes arrays dominating
+$1+L(w)$, with the same lower bounds. The single sparse product
+upper bound used here relies on attaining $t+1$.
+
+
+\paragraph{Verification scope.}
+The accompanying \texttt{MaximalProfile.lean} checks selected
+envelope and determinant inequalities. The numerical tests
+concern finite affine lists and finite arithmetic examples.
+The constructions, limit arguments, dimension conclusions
+and novelty need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{sparse} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0}{Sparse prime sets determine almost every real number up to rational affine maps}.
+Companion paper 38, 2026.
+\bibitem{bhv} Y. Bugeaud, A. Haynes and S. Velani,
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning the mixed Littlewood conjecture},
+\emph{Int. J. Number Theory} \textbf{7} (2011), 593--609.
+\bibitem{exact} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.0.0}{Exact ordinary and mixed approximation at all primes}.
+Companion paper 01, 2026.
+\end{thebibliography}
+\end{document}

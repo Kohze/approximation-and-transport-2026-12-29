@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Sharp dimension bounds for fibres of mixed approximation profiles}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cube}{\mathcal W}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cst}{\mathcal C}
+
+
+\title{\vspace{-32pt}Sharp dimension bounds for fibres\\of mixed approximation profiles\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{30 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.1/preprints/40}{GitHub repository}\quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.25807028}{10.5281/zenodo.25807028}\quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\begin{abstract}
+Among numbers of finite ordinary approximation order $t$,
+the largest possible Hausdorff dimension of a family sharing
+all bounded prime-weighted orders is $1/(1+t)$. We give
+an upper bound using a summable assignment of costs to the
+primes and an Euler product. Even arbitrarily small weights
+with finite rational range suffice. At ordinary order one
+the same sharp bound holds for products over arbitrary
+subsets of primes. More generally, if the orders can differ
+by at most $\delta\in[0,1]$, the largest dimension at order
+one is $(1+\delta)/2$. The lower constructions have packing
+dimension one and infinite measure at the critical dimension
+when it is below one.
+\end{abstract}
+
+\section{Results}
+Write $\PP$ for the primes and $\|z\|$ for distance to the
+nearest integer. For irrational $x$, integer $q\ge2$ and
+$w\in\cube=[0,1]^\PP$, put
+\[
+ A_q(x)=\frac{-\log\|qx\|}{\log q},\qquad
+ b_p(q)=\frac{\nu_p(q)\log p}{\log q},\qquad
+ F_x(w)=\limsup_{q\to\infty}(A_q(x)+b(q)\cdot w).
+\]
+Each $b(q)$ is a finitely supported probability vector.
+The ordinary order is $\tau(x)=F_x(0)$. For $S\subset\PP$
+the indicator test gives
+\[
+   \tau_S(x)=F_x(\mathbf1_S)=
+       \limsup_q\frac{\log(q_S/\|qx\|)}{\log q},
+   \qquad q_S=\prod_{p\in S}p^{\nu_p(q)}.
+\]
+We allow all prime sets, including infinite ones.
+
+\begin{theorem}\label{main}
+Fix $1\le t<\infty$. Every set of irrationals of ordinary
+order $t$ sharing a single function $F_x$ has Hausdorff
+dimension at most $1/(1+t)$. It suffices that the functions
+agree on all finite-range rational weights bounded by any
+fixed positive constant. The bound is attained in every
+open interval, with packing dimension one and locally
+infinite measure in dimension $1/(1+t)$.
+\end{theorem}
+
+For a family $X$ and weights $W\subset\cube$ write
+\[
+       \diam_W X=\sup_{x,y\in X,\ w\in W}|F_x(w)-F_y(w)|.
+\]
+Let $W_{\rm sp}$ consist of the indicators of all infinite
+$S$ with $\sum_{p\in S}p^{-\epsilon}<\infty$ for every
+$\epsilon>0$.
+
+
+\begin{theorem}\label{stable}
+If $\tau(x)=1$ on $X$ and $\diam_{W_{\rm sp}} X\le\delta$,
+$0\le\delta\le1$, then
+\[
+                        \dimH X\le (1+\delta)/2.
+\]
+Equality is possible even with $\diam_{\cube} X\le\delta$,
+$\tau_S(x)=1$ for every finite $S$ and every $x\in X$,
+and packing dimension one in every open interval.
+For $\delta<1$ the example has locally infinite measure
+in the indicated dimension.
+\end{theorem}
+
+For a single prime the mixed problem was studied by
+Bugeaud, Haynes and Velani \cite{bhv}. In the companion
+papers, prescribing every individual order still allows
+dimension one at ordinary order one \cite{exact}, whereas for
+almost every $x$ the full fibre is only a countable rational
+affine orbit \cite{sparse}. The saturated examples in
+\cite{maximal} attain $1/(1+t)$. We show this is the maximum
+over \emph{all} profiles. The proofs below, including sharpness,
+do not require those papers.
+
+\section{The cost of a denominator}
+Call $c\in[0,1]^\PP$ admissible if
+\begin{equation}\label{sum}
+             \sum_p p^{-c_p-\epsilon}<\infty
+                                  \qquad(\epsilon>0).
+\end{equation}
+The constant one is admissible. For $T>1$ define
+\[
+ D_c(q,T)=\sum_p\nu_p(q)(c_p\log p-\log T)_+ .
+\]
+This measures how much the logarithmic cost assigned to the
+factors of $q$ exceeds the cutoff $\log T$ per factor.
+
+\begin{lemma}\label{count}
+Fix admissible $c$. For $h\ge0$, the number of $q$ with
+$e^T\le q<e^{T+1}$ and $D_c(q,T)\le h\log q$ is at most
+$\exp((h+o(1))T)$ as $T\to\infty$.
+\end{lemma}
+\begin{proof}
+For fixed $\epsilon>0$ the sum of $e^{-D_c(q,T)}q^{-\epsilon}$
+over all positive integers is
+\[
+           \prod_p (1-p^{-\epsilon}\min(1,Tp^{-c_p}))^{-1}.
+\]
+The logarithm divided by $T$ tends to zero by dominated
+convergence. Indeed each term divided by $T$ tends to zero
+and is at most $C_\epsilon p^{-\epsilon-c_p}$ by
+$-\log(1-z)\le C_\epsilon z$ for $0\le z\le2^{-\epsilon}$.
+Each integer counted contributes at least
+$\exp(-(h+\epsilon)(T+1))$. Let $\epsilon\downarrow0$.
+\end{proof}
+
+\begin{lemma}\label{update}
+Let $c$ be admissible, and let $q_i$ satisfy
+$T_i=\lfloor\log q_i\rfloor\ge2^i$. There is an admissible
+$c'\le c$ with
+\[
+           b(q_i)\cdot(c-c')\ge D_c(q_i,T_i)/\log q_i
+                                                \qquad(i\ge1).
+\]
+If $c$ takes values in $G_m=\{1/(m+1),2/(m+1),\ldots,1\}$, one can
+require $c'$ to take values there as well, at a loss of
+at most $1/(m+1)$ on the right.
+\end{lemma}
+\begin{proof}
+For each prime take the minimum of $c_p$ and all
+$\log T_i/\log p$ with $p\mid q_i$. Only finitely many can
+lower $c_p$. This gives the inequality term by term. The
+additional contribution in \eqref{sum} is bounded by
+\[
+      \sum_i T_i^{-1}\sum_{\substack{p\mid q_i\\p>T_i}}
+                                      p^{-\epsilon}
+           \ll\sum_i T_i^{-\epsilon}<\infty
+\]
+since there are $O(T_i)$ distinct factors. Rounding each
+new cost upwards to the grid preserves admissibility and costs
+at most $1/(m+1)$ after averaging with a probability vector.
+\end{proof}
+
+\section{An upper bound with finitely many weight values}
+\begin{theorem}\label{quant}
+Suppose $\tau=t<\infty$ on a nonempty family $X$, and
+$0<\lambda\le1$. If $\diam_W X\le\delta$ on
+$W=\{0,\lambda/m,2\lambda/m,\ldots,\lambda\}^\PP$, then
+\[
+       \dimH X\le
+             \frac{1+\frac{m\delta}{(m+1)\lambda}+\frac1{m+1}}{1+t-\lambda}.
+\]
+For $W=[0,\lambda]^\PP$ take the limit as $m\to\infty$.
+\end{theorem}
+\begin{proof}
+Use admissible assignments $c$ on the grid, or all assignments
+satisfying \eqref{sum} for the continuous case. Denote the
+rounding loss by $\rho$ and put $w(c)=\lambda(1-c)/(1-\rho)$.
+Take
+\[
+            M=\sup_{x\in X,c} F_x(w(c))\in[t,t+\lambda].
+\]
+For $\epsilon>0$ choose a \emph{single} $c$ with
+$\sup_X F_x(w(c))>M-\epsilon$. Then for all $x\in X$
+\[
+                         F_x(w(c))\ge M-\epsilon-\delta.
+\]
+Independently, $F_x(w(c))\ge t$ by nonnegativity.
+
+Fix $x\in X$ and take $q_i$ along which the order at $w(c)$
+is attained in the limit. Pass to a subsequence satisfying
+the growth in Lemma~\ref{update}. The assignment $c'$ there
+may depend on $x$. By the definition of $M$,
+\begin{align*}
+ M&\ge F_x(w(c'))\\
+  &\ge F_x(w(c))+\frac{\lambda}{1-\rho}
+   \left(\limsup_i D_c(q_i,T_i)/\log q_i-\rho\right).
+\end{align*}
+Consequently infinitely many $q$ satisfy simultaneously
+\[
+  D_c(q,\lfloor\log q\rfloor)\le
+           \left(\rho+(1-\rho)\frac{\delta+2\epsilon}{\lambda}\right)\log q,
+       \qquad A_q(x)\ge t-\lambda-\epsilon.
+\]
+Crucially the cost on the left is the original common one.
+On the unit interval each $q$ gives $O(q)$ intervals of radius
+$q^{-1-t+\lambda+\epsilon}$. Apply Lemma~\ref{count}, sum
+over integer $T$ in powers above the resulting dimension
+bound and let $\epsilon\downarrow0$. Integer translation
+gives the assertion on $\R$.
+\end{proof}
+Taking $\delta=0$, $m\to\infty$ and then rational
+$\lambda\downarrow0$ proves the upper bound in
+Theorem~\ref{main}. For example, a uniform diameter at most
+$\delta>0$ on the whole cube, with $\delta\le1$, gives the
+bound $(1+\sqrt\delta)/(1+t-\sqrt\delta)$ by
+$\lambda=\sqrt\delta$.
+
+
+\section{Sparse witnesses from continued fractions}
+\begin{lemma}\label{witness}
+For every irrational $x$ there exists an indicator in
+$W_{\rm sp}$ with $\tau_S(x)\ge2$. One $S$ can be chosen
+for any given countable family of irrationals.
+\end{lemma}
+\begin{proof}
+Take adjacent denominators $Q_0<Q$ of continued fraction
+convergents to $x$. For $1\le k\le K=\lfloor Q^\epsilon\rfloor$
+put $q=kQ+Q_0$. Then $\|qx\|\le(k+1)/Q$, so
+\[
+          A_q(x)\ge \frac{1-\epsilon-o(1)}{1+\epsilon+o(1)}
+\]
+for fixed $0<\epsilon<1/2$. Let $P$ be the primes at most
+$Q^{\epsilon/2}$. Primes dividing $Q$ cannot divide $q$.
+For any other prime power $p^l$ at most $K/p^l+1$
+choices of $k$ give divisibility. Therefore
+\[
+  \frac1K\sum_{k\le K}\log q_P
+       \le\sum_{p\le Q^{\epsilon/2}}\frac{\log p}{p-1}
+         +\frac{Q^{\epsilon/2}\log((K+1)Q)}K
+       \ll \epsilon\log Q+o(1).
+\]
+Here the first sum is $O(\log(Q^{\epsilon/2}))$ by the
+elementary Chebyshev bound and partial summation.
+Choose a $k$ no worse than the average. All but
+$O(\epsilon)$ of the logarithmic mass is on larger primes.
+
+Take $\epsilon\downarrow0$, visiting each member of the
+countable family infinitely often. At step $i$ take $Q$
+so large that $Q^{\epsilon/2}>2^i$ and the new larger primes
+contribute at most $2^{-i}$ to the sum of inverse $1/i$
+powers. This is possible since there are $O(\log Q)$ of them
+for fixed $\epsilon$. Their union $S$ has the required
+convergence and gives the witnesses claimed.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{stable}]
+Fix one $x\in X$ and its $S$ from Lemma~\ref{witness}.
+For every $y\in X$ we have $\tau_S(y)\ge2-\delta$ and
+$\tau(y)=1$. For any small $\epsilon>0$ infinitely many
+$q$ satisfy, with $b=\log q_S/\log q$,
+\[
+       b\ge1-\delta-2\epsilon,\qquad
+                   A_q(y)\ge2-\delta-b-\epsilon.
+\]
+Partition $[0,1]$ into finitely many bins of length at most
+$\epsilon$. For $b$ in a bin starting at $v$, the number of
+denominators in $[Q,2Q)$ is $O_{\epsilon,S}(Q^{1-v+\epsilon})$,
+since the part outside $S$ is at most $(2Q)^{1-v}$ and
+$\prod_{p\in S}(1-p^{-\epsilon})^{-1}<\infty$ bounds the
+Dirichlet series over the $S$-part. Each gives $O(Q)$ intervals
+of radius $Q^{-3+\delta+v+2\epsilon}$ on the unit interval.
+The usual dyadic summation followed by $\epsilon\downarrow0$
+gives
+\[
+        \dimH X\le\max_{1-\delta\le v\le1}
+                  \frac{2-v}{3-\delta-v}=\frac{1+\delta}2 ,
+\]
+since the quotient is nonincreasing.
+\end{proof}
+
+\section{Sharpness with quantitative control of the tail}
+Write $L(w)=\limsup_{p\to\infty}w_p$. We give the construction
+in detail since the estimates must hold simultaneously for
+every bounded weight. The intermediate-denominator argument
+is related to \cite{exact,maximal}.
+
+\begin{proposition}\label{lower}
+For $1\le t<\infty$ and $0\le\delta<1$ there is a family
+satisfying, for all $w\in\cube$,
+\begin{equation}\label{range}
+          t+(1-\delta)L(w)\le F_x(w)\le t+L(w).
+\end{equation}
+It has locally infinite Hausdorff measure in dimension
+$s=(1+\delta)/(1+t)$ and packing dimension one.
+\end{proposition}
+\begin{proof}
+Work in a closed subinterval of $(0,1)$ of length $B_0$
+after translation. Let $p_n$ run through the primes in
+order and choose $\delta<\alpha_n<t$ tending to $t$.
+At step $n$ choose a large power $P_n$ of $p_n$ and put
+\[
+  Q_n=P_n^{1/(1-\delta)},\quad
+  D_n=\frac{P_n}{4Q_n^2},\qquad B_n=Q_n^{-1-\alpha_n}.
+\]
+Thus $D_n=Q_n^{-1-\delta}/4$. Take the powers large enough
+that $B_n<D_n/100$, $D_n<B_{n-1}/100$, $Q_n>2Q_{n-1}$
+where applicable, and
+\begin{equation}\label{conditions}
+  B_{n-1}^{-1}\le Q_n^{1/n},\qquad
+                   D_n/B_{n-1}\le B_n^s/n^2.
+\end{equation}
+This is possible since $s(1+\alpha_n)<1+\delta$.
+
+In the middle half of each parent of length $B_{n-1}$ take
+every reduced fraction $j/M$ with
+$M=P_n r\in[Q_n,2Q_n)$, $r$ squarefree. Retain the interval
+$[j/M+B_n,j/M+2B_n]$. Separation of centres is at least
+$D_n$ by the common factor in the determinant. Uniformly
+there are $\asymp B_{n-1}/D_n$ choices. To see the lower
+bound write $R=Q_n/P_n$. If $\delta=0$, take $r=1$.
+Otherwise among $R\le r<2R$ a positive proportion are
+squarefree and satisfy $\sum_{p\mid r}1/p\le8$.
+Indeed at most $R\sum_{k\ge2}k^{-2}+O(\sqrt R)$ fail the
+squarefree condition and the first moment of the sum is
+at most $R\sum_{k\ge2}k^{-2}+O(\log R)$.
+On the retained fraction of denominators $\varphi(M)\gg M$.
+Inclusion--exclusion counts $B_{n-1}\varphi(M)/2+O(\sqrt M)$
+numerators, giving the assertion by increasing the powers
+as needed.
+
+Split mass equally within each parent. Spacing and the count
+give relative mass $\ll\min(1,(u+D_n)/B_{n-1})$ in any interval
+of length $u$, and $\ll D_n/B_{n-1}$ per child. For
+$B_n\le u<B_{n-1}$ at most one parent is met at late steps.
+Use its mass $O(B_{n-1}^s/(n-1)^2)$ for the linear term
+and the bound one for the spacing term. By \eqref{conditions}
+this gives $o(u^s)$ uniformly. Thus every set of full mass
+has infinite $\HH^s$ measure. At lengths $D_n$ the mass is
+at most $D_n^{1-o(1)}$, so every set of positive outer mass
+has upper box dimension one. This proves the packing assertion
+for full measure subsets by the countable covering
+characterization.
+
+
+On every path the chosen denominators $M_n$ have nearest
+numerators $j$, with nonzero errors tending to zero. This
+excludes rational limits and gives
+\[
+ A_{M_n}(x)=\alpha_n+o(1),\qquad
+ b_{p_n}(M_n)=1-\delta+o(1),\qquad
+ b_p(M_n)\to0\quad\text{for each fixed }p .
+\]
+The estimates follow from squarefreeness and the moving prime.
+In particular the lower bound in \eqref{range} holds on every
+path.
+
+For an arbitrary fixed finite set $P$ and rational $0<\epsilon<1$,
+consider $|x-z/q|\le\rho=q^{-2-\epsilon}q_P$.
+For large $q$ choose $n$ by $Q_n\le q^4<Q_{n+1}$.
+If $z/q$ differs from the step centre $j/M$, then
+\[
+           0<|qj-Mz|\le qM(2B_n+\rho).
+\]
+For each $M$ there are $\ll qM(B_n+\rho)$ pairs $(j,z)$
+across the whole unit interval since each nonzero determinant
+is a multiple of $\gcd(q,M)$ and has at most that many
+numerator pairs for $0\le j<M$. Summing over the
+$O(Q_n/P_n)$ moduli costs $\ll q(B_n+\rho)/D_n$ pairs.
+Each child has mass $\ll D_n/B_{n-1}$, and the next step
+bounds the relative mass of the $\rho$-interval within it by
+$O(\min(1,\rho/B_n))$, since $D_{n+1}<q^{-4}<\rho$.
+The total mass for this $q$ is therefore
+\[
+       \ll q\rho/B_{n-1}\le q^{-1-\epsilon+4/n}q_P .
+\]
+This is summable by extracting the $P$-part and summing
+geometric series, since eventually $4/n\le\epsilon/2$.
+
+For reduced denominators (nearest numerator coprime to $q$),
+coincident centres force $q=M_n$. Borel--Cantelli over
+all finite $P$ and rational $\epsilon$ gives on a single
+full measure set
+\[
+ \limsup_{\substack{q\to\infty\ {\rm reduced}\\q\ne M_n\ \forall n}}
+       (A_q(x)+\log q_P/\log q)\le1
+                  \qquad(P\text{ finite}).
+\]
+For the chosen denominators this limsup with each fixed
+$P$ is $t$. Reduced denominators suffice for every $w$.
+Indeed dividing a fraction by its common factor $g$ decreases
+the prime reward in the logarithmic numerator by at most
+$\log g$ and increases the approximation term by $\log g$.
+The reduced denominator still tends to infinity by irrationality.
+Finally put $P=\{p:w_p>L(w)+\epsilon\}$. This set is finite,
+and all primes outside it contribute together at most
+$L(w)+\epsilon$ after normalization. This proves \eqref{range}
+as $\epsilon\downarrow0$. Repeat in a countable base of open
+intervals and take the union.
+\end{proof}
+
+Taking $\delta=0$ proves sharpness of Theorem~\ref{main}.
+Taking $t=1$ gives the examples for Theorem~\ref{stable}
+when $\delta<1$. At $\delta=1$ take the full-measure family
+with every finite order one, using Dirichlet's theorem and
+Borel--Cantelli as above. Its diameter on $\cube$ is at most
+one.
+
+
+\paragraph{Open problem.}
+Determine the sharp diameter bound at $t>1$, including
+the case of indicator weights alone. Proposition~\ref{lower}
+gives $(1+\delta)/(1+t)$ as a lower bound for the largest
+dimension at full-cube diameter at most $\delta<1$.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{Fibers.lean} checks selected cost
+identities, grid rounding and dimension inequalities. The
+finite tests check effective counts and cost updates. The
+analytic proofs, limits and novelty require independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, write the text and prepare the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small
+\bibitem{maximal} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0}{Mixed exponents on the full prime weight cube and the largest extension of a profile}.
+Companion paper 39, 2026.
+\bibitem{sparse} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0}{Sparse prime sets determine almost every real number up to rational affine maps}.
+Companion paper 38, 2026.
+\bibitem{bhv} Y. Bugeaud, A. Haynes and S. Velani,
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning the mixed Littlewood conjecture},
+\emph{Int. J. Number Theory} \textbf{7} (2011), 593--609.
+\bibitem{exact} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.0.0}{Exact ordinary and mixed approximation at all primes}.
+Companion paper 01, 2026.
+\end{thebibliography}
+\end{document}
