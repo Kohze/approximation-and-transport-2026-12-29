@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Separated height observations}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Separated height observations}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\DP}{\mathfrak D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HP}{\dim_{\mathrm{HP}}}
+\newcommand{\Win}{\mathcal W}
+\newcommand{\clp}{\operatorname{clip}}
+\newcommand{\prc}{\mathcal E}
+\newcommand{\avg}{\operatorname{av}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Separated observations of successive minima\\[3pt] and the dimension of a prescribed path\par}
+\end{center}
+
+\begin{abstract}
+We prescribe rows of logarithmic successive minima of a single
+linear form at selected times, assuming that the height intervals
+of the target rows have disjoint interiors. The comparison rows
+may leave these intervals. We give exact Hausdorff and packing
+dimension formulas, valid also for excursions of macroscopic
+length. A canonical interpolation realizes the same dimensions
+when the entire path is prescribed to the same accuracy. The key
+is an inequality for the dispersion of a clipped ordered row,
+including a version before the observation time. For smaller
+excursions we obtain an inverse theorem for the dimension curves
+and a sharp normalization in every dimension. At a fixed
+relative scale, the smallest Hausdorff dimensions can all be
+realized together. We compute the unavoidable excess in
+packing dimension, including a limiting fraction $1/(4\exp(1))$
+for the unconstrained optimum and a cube-root law near the
+opposite endpoint.
+\end{abstract}
+
+\section{Observing a single linear form}
+Let $d\ge2$ and let $A\in\R^{d-1}$ be a row vector.
+Write $X_A(q)$ for the ordered logarithms of the successive
+minima on $\Z\times\Z^{d-1}$ for
+\[
+           (u,v)\mapsto \max(e^q|u+Av|,\norm v_\infty).
+\]
+The problem here has expanding rank one. The number of
+simultaneously moving minima is unrestricted.
+
+Take intervals and ordered rows
+\begin{equation}\label{samples}
+  [s_j,s_j+h_j],\qquad x^j\in[0,h_j]^d,\qquad
+  q_j=d s_j+\sum_i x^j_i,\qquad j\ge1 ,
+\end{equation}
+where $0\le s_j$, $h_j>0$, $s_j+h_j\le s_{j+1}$ and
+$s_j\to\infty$. The target at $q_j$ is $s_j\mathbf1+x^j$.
+The time intervals $I_j=[d s_j,d(s_j+h_j)]$ may touch.
+Given arbitrary $g_j\ge1$ tending to infinity and $c\ge0$ put
+\[
+ S_c=\left\{A:\limsup_{j\to\infty}
+      \frac{\norm{X_A(q_j)-s_j\mathbf1-x^j}_\infty}{g_j}
+              \le c\right\}.
+\]
+There are no restrictions between observations in this set.
+
+\subsection{The interpolation}
+For an ordered row $x\in[0,h]^d$, write $S=\sum x_i$ and put
+\begin{equation}\label{fill}
+ P_x(r)_i=
+ \begin{cases}
+       \min(x_i,z),&0\le r\le S,\\
+       \max(x_i,z),&S\le r\le dh,
+ \end{cases}
+ \quad\text{where }\sum_i P_x(r)_i=r .
+\end{equation}
+The level $z$ is common to the row and the entries are unique.
+Thus the path starts tied, stops entries at their prescribed
+heights, then raises the lowest entries until all tie at $h$.
+Let $P$ use the rows $s_j\mathbf1+P_{x^j}(q-ds_j)$ on $I_j$
+and the diagonal $(q/d)\mathbf1$ in the intervening intervals,
+including any initial portion.
+
+Consider the smaller set $T_c$ defined by imposing
+\[
+  \limsup_{j\to\infty}
+      g_j^{-1}\sup_{q\in I_j}\norm{X_A(q)-P(q)}_\infty\le c
+\]
+and requiring bounded distance from the diagonal on the
+complement of the union of the $I_j$. In particular $T_c\subseteq S_c$.
+
+\subsection{An explicit calculation}
+For $e\ge0$ define the row
+\begin{equation}\label{level}
+      W_e(x)_i=\min(x_i+e,\max(x_i-e,\theta)),\qquad
+                 \sum_iW_e(x)_i=S .
+\end{equation}
+A level $\theta\in[0,h]$ always works, and the resulting row
+is unique. Its entries lie in $[0,h]$. Define the dispersion
+and its accumulated value before and after the observation by
+\[
+   \DP(y)=\sum_{i<j}(y_j-y_i)
+      =\sum_{i=1}^d w_i y_i,\qquad w_i=2i-d-1,
+\]
+\begin{equation}\label{partial}
+   \Phi_x(e,r)=
+   \begin{cases}
+       0,&r\le0,\\
+       \DP(P_{W_e(x)}(r)),&0\le r\le S,\\
+       \DP(W_e(x)),&r\ge S .
+   \end{cases}
+\end{equation}
+Use $\mathbf1$ for the constant row of ones and set
+\[
+        V_a(Q)= (d-1)-Q^{-1}
+                  \sum_{j\ge1}\Phi_{x^j}(a g_j,Q-ds_j).
+\]
+The sum has only finitely many nonzero terms. Write
+$\HP=(\dimH,\dimP)$ and let $\avg V$ denote the pair of
+lower and upper limits of $V(Q)$ as $Q\to\infty$.
+
+\begin{theorem}[Observation formula]\label{main}
+For every $c\ge0$,
+\begin{equation}\label{result}
+               \HP T_c=\HP S_c=\inf_{a>c}\avg V_a .
+\end{equation}
+The infimum is coordinatewise. A single template satisfying
+the whole-path bounds attains both variational rates.
+\end{theorem}
+
+A useful feature of the formula is the partial term in
+\eqref{partial}. A long opening can lower Hausdorff dimension
+even when all averages at the ends of the completed time
+intervals are high. No assumption $h_j=o(s_j)$ or bound on
+the ratios $s_{j+1}/s_j$ is used in Theorem~\ref{main}.
+
+\section{A clipping inequality for ordered rows}
+All the arguments in this section are finite dimensional.
+Write $v_+$ for entrywise positive part and
+$\clp(v)=\min(h,v_+)$ entrywise. Keep $x,h,S$ as in
+\eqref{fill}. For any nonnegative ordered row $v$ and
+$0\le r\le\sum v_i$ denote by $Y_v(r)$ the row
+$(\min(v_i,z))_i$ of sum $r$. Its dispersion is
+\begin{equation}\label{support}
+   \DP(Y_v(r))=\max_{0\le k<d}\big\{k r-H_k(v)\big\},
+       \qquad H_k(v)=\sum_{i\le k}(k-w_i)v_i .
+\end{equation}
+Indeed, for any ordered row $y\le v$ of sum $r$, average
+the coefficients $w_i$ after position $k$ to their mean
+$k$. This can only decrease the scalar product with $y$,
+by pairing the ordered differences. The first $k$ coefficients
+$w_i-k$ are negative. Thus
+$\DP(y)\ge kr-H_k(v)$, with equality for $Y_v(r)$ when
+$k$ is the number of entries strictly below its common level.
+At $r=\sum v_i$ choose that level to be $\max v_i$.
+In particular $\DP(Y_v(r))$ is nondecreasing in $r$.
+We use the same coefficient averaging on other consecutive
+groups as well.
+
+\begin{lemma}[Dispersion after clipping]\label{clip}
+Let $u$ be any ordered row of sum $S$ with
+$\norm{u-x}_\infty\le e$. It need not lie in $[0,h]^d$.
+Put $W=W_e(x)$. Then
+\begin{align}
+            \DP(\clp(u))&\ge\DP(W),                         \label{finish}\\
+            \DP(y_+)&\ge\DP(Y_W(r))
+       &&\big(y\text{ ordered},\ y\le u,\ \sum_i y_i=r,\
+                                                    0\le r\le S\big).
+                                                               \label{early}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $A=\#\{i:W_i<\theta\}$ and $B=\#\{i:W_i>\theta\}$.
+The first $A$ entries equal $x_i+e$, the last $B$ equal
+$x_i-e$. Since the sum is unchanged, the total decrease $Be$
+on the last group must be balanced by the other entries.
+Each of those can increase by at most $\min(e,\theta)$, so
+\begin{equation}\label{mass}
+             (d-B)\min(e,\theta)\ge Be .
+\end{equation}
+
+Write $b=\#\{i:u_i<0\}$, $a=\max(A,b)$, and
+$\lambda=a-B$. We have $a\le d-B$ because $u_i\ge W_i$
+on the last $B$ indices. For either $v=\clp(u)$ or $v=u_+$
+the following facts hold:
+\[
+  v_i\le W_i\ (i\le a),\qquad v_i\ge W_i\ (i>d-B),\qquad
+                  v_i=0\ (i\le b).
+\]
+On the middle group $a<i\le d-B$ the row $W$ is constant.
+When nonempty, this group's mean coefficient $w_i$ is
+$\lambda$. With
+\[
+     Z=\sum_{i=1}^{b}(\lambda-w_i) W_i
+        \ge b(d+a-B-b)\min(e,\theta)\ge bBe
+\]
+we have used $W_i\ge\min(e,\theta)$ for $i\le b$,
+$\lambda-w_i\ge0$ there, and \eqref{mass}.
+
+For \eqref{finish} take $v=\clp(u)$ and first suppose
+$M=\sum_i(v_i-u_i)\ge0$. Since $0\le M\le be$, averaging
+the middle coefficients gives
+\[
+ \DP(v)-\DP(W)\ge
+       \lambda M+\sum_{i\le a}(\lambda-w_i)(W_i-v_i)
+               +\sum_{i>d-B}(w_i-\lambda)(v_i-W_i)
+       \ge\lambda M+Z\ge0.
+\]
+If $M<0$, reverse all rows and subtract the entries from $h$.
+This operation preserves dispersion, commutes with clipping,
+carries the balanced row to the balanced row and reverses the
+sign of $M$. This proves \eqref{finish}.
+
+For \eqref{early} take $v=u_+$ and
+$M=\sum_i(v_i-u_i)$, again between zero and $be$.
+Now $y_+\le v$ and $\sum_i(y_i)_+\ge r+M$.
+Choose an active $k$ in \eqref{support} for $W$ at $r$ by
+counting entries strictly below the level. Either $k\le A$
+or $k\ge d-B$ since the intervening entries are equal.
+In the first case $H_k(v)\le H_k(W)$.
+In the second case the coefficients of $H_k$ are
+$k-w_i$ through $k$ and then zero. They are nonincreasing,
+and on the middle group above they average to $k-\lambda$.
+Averaging these coefficients \emph{increases} the scalar
+product with $v$, and leaves that with $W$ unchanged. Outside
+the middle group, the coefficients before it are at least
+$k-\lambda$, and those after it at most $k-\lambda$.
+Consequently
+\[
+        H_k(v)-H_k(W)\le(k-\lambda)M-Z\le kM .
+\]
+This holds also when the middle group is empty by the
+same outer coefficient bounds. Applying the supporting
+inequality to $y_+$ gives
+\[
+       \DP(y_+)\ge k(r+M)-H_k(v)
+                   \ge kr-H_k(W)=\DP(Y_W(r)).
+\]
+\end{proof}
+
+\begin{corollary}\label{mono}
+For each $r$, $\Phi_x(e,r)$ is nonincreasing and convex in
+$e\ge0$. Further,
+\[
+               \norm{P_{W_e(x)}(r)-P_x(r)}_\infty\le e
+                                     \qquad(0\le r\le dh).
+\]
+\end{corollary}
+\begin{proof}
+For $0\le r\le S$, the value $\Phi_x(e,r)$ is the minimum
+of $\DP(y)$ subject to the linear conditions
+\[
+  0\le y\le u\le h\mathbf1,\quad
+   \sum y_i=r,\quad\sum u_i=S,\quad
+      \norm{u-x}_\infty\le e,\qquad y,u\ \text{ordered}.
+\]
+This follows from \eqref{early}, with equality for $u=W_e(x)$
+and $y=Y_u(r)$. Interpolation of feasible rows gives convexity,
+and nesting gives monotonicity. For $r\ge S$ take $r=S$.
+
+For the distance bound, $W=W_e(x)$ is less spread than $x$:
+all its prefix sums are at least the corresponding prefix
+sums of $x$ because $W_i-x_i$ passes from nonnegative to
+nonpositive and has total zero. Thus
+$\sum\min(W_i,z)\ge\sum\min(x_i,z)$ for every $z$ by taking
+the minimum over prefixes of their sums plus the remaining
+number of entries times $z$. If $\sum\min(x_i,z)=r$, then
+\[
+      \sum(W_i-(z-e))_+\ge\sum(x_i-z)_+=S-r .
+\]
+The level for $W$ can therefore be taken between $z-e$
+and $z$, proving the claim on the opening portion. Reflection
+of the rows in $h$ and time reversal give the closing portion.
+\end{proof}
+
+\section{Counting the loss by heights}
+We use the template form of the variational principle of
+Das, Fishman, Simmons and Urbański \cite[Section 4]{dfsu}.
+In our coordinates an ordered row $R$ is a template if it is
+continuous locally piecewise linear, has sum $q$ and speeds
+in $[0,1]$, and each prefix on an interval where the next
+coordinate is strictly larger is convex with integer slopes.
+The normalization is $q=(1+1/(d-1))t$ with a common shift
+$q/d$. At almost every time exactly one block of equal
+coordinates moves, each at speed reciprocal to the size of
+the block. Indeed total speed is one and each block has
+integer total speed.
+
+The contraction rate $\delta(R,q)$ is $d-i$ if $i$ is the
+first moving index. A family of templates stable under
+bounded perturbations and Borel in the template space gives
+a corresponding matrix set, using bounded distance from its
+members. The two dimensions are the suprema of the respective
+lower and upper time averages of $\delta$. These facts use
+\cite[Theorems 4.2 and 4.3]{dfsu}. The conditions of
+Theorem~\ref{main} on templates define such families since
+$g_j\to\infty$ and all the uniform bounds can be tested by
+countable tail and constant choices and intersections of closed
+sets of inequalities. A constant offset of the sum can be
+removed by translation. The corresponding matrix sets are
+precisely $S_c,T_c$.
+
+\begin{lemma}[Height counting]\label{height}
+At almost all times
+\begin{equation}\label{identity}
+        d-1-\delta(R,q)=
+                \sum_{i<k}\1_{\{R_i(q)<R_k(q)\}}R'_k(q).
+\end{equation}
+For a pair $i<k$, an observed row at time $t\le Q$ forces the
+pair's integrated contribution up to $Q$ to include the
+length of the interval $(R_i(t),R_k(t))$ above $R_k(0)$.
+One may add such lower bounds for disjoint height intervals
+even if the observation times differ.
+\end{lemma}
+\begin{proof}
+Every moving index has the same number of strictly lower
+entries, exactly the loss on the left of \eqref{identity},
+and the moving speeds sum to one. For each height in the
+indicated interval above $R_k(0)$, the upper entry crossed
+that height by time $t$, while the lower entry was still
+strictly below it by monotonicity. Integrate with respect
+to $\dd R_k$, or change variables separately on every
+increasing linear piece. Heights of plateaus are negligible.
+The same height need only be counted once per pair.
+\end{proof}
+
+\subsection{The upper bound}
+Take any template $R$ satisfying the observations of $S_c$
+and any fixed $a>c$. Eventually the rows at the observations
+differ by at most $a g_j$ from their targets. For every
+completed observation $q_j\le Q$, count only the heights
+inside $[s_j,s_j+h_j]$ in Lemma~\ref{height}. Summing over
+pairs gives at least
+\[
+     \DP\big(\clp(R(q_j)-s_j\mathbf1)\big)
+      \ge \Phi_{x^j}(a g_j,\textstyle\sum_i x^j_i)
+\]
+by \eqref{finish}, with $h=h_j$. This applies on the tail
+where $s_j$ exceeds every initial entry. If $d s_j<Q<q_j$
+for the next observation, count the intervals forced at
+time $Q$, keeping \emph{all} heights above $s_j$. They are
+disjoint from the heights counted for earlier observations.
+Apply \eqref{early} with
+\[
+    y=R(Q)-s_j\mathbf1,\qquad
+    u=R(q_j)-s_j\mathbf1,\qquad r=Q-ds_j.
+\]
+We have $y\le u$, so this gives the partial term of
+\eqref{partial}. Discarding finitely many initial observations
+costs a bounded amount. We conclude that
+\[
+                Q^{-1}\int_0^Q\delta(R,q)\,\dd q
+                            \le V_a(Q)+O_{R,a}(1/Q).
+\]
+This proves both upper bounds. The unfinished observation
+uses the constraint at a future time, which is why the
+one-sided version of the clipping lemma was needed.
+
+\subsection{Sharp interpolation}
+The path $P_x$ in \eqref{fill} is legal. On the first part
+only a terminal tied block moves, and on the second part
+only an initial tied block moves. At a strict gap the
+corresponding prefix speed is zero during the opening
+and one during the closing. At all other changes the
+relevant internal cuts are tied. Hence the join is legal,
+also when parts are degenerate. On the opening,
+$\DP(P_x)$ has derivative $d-1-\delta(P_x,\cdot)$,
+by \eqref{identity} since no moving entry lies strictly
+below any higher one. During closing the loss is zero.
+The integral of the loss through any time is consequently
+exactly \eqref{partial} with $e=0$.
+
+Replace $x^j$ by $W_{c g_j}(x^j)$ in this interpolation.
+Corollary~\ref{mono} shows that the comparison template
+satisfies even the whole-path bounds. Its average rate
+through $Q$ is $V_c(Q)$, which therefore lies in $[0,d-1]$.
+For each fixed $Q$ the function $c\mapsto V_c(Q)$ is
+nondecreasing and concave by Corollary~\ref{mono}. In
+particular, for $0<c<a$,
+\begin{equation}\label{cont}
+        0\le V_a(Q)-V_c(Q)\le(d-1)(1-c/a).
+\end{equation}
+Thus the infimum in \eqref{result} is just $\avg V_c$ for
+$c>0$, and both rates are attained.
+
+For $c=0$ take $a_i=1/i$ and let $(l_i,u_i)=\avg V_{a_i}$.
+Start epoch $i$ at a time $ds_j$ so late that
+$V_{a_i}(Q)\ge l_i-1/i$ thereafter. Include a time $Q_i$
+with $V_{a_i}(Q_i)\ge u_i-1/i$ before the next epoch.
+This is possible since the start times tend to infinity.
+Use the levelled interpolation with multiplier $a_i$ on
+all intervals of epoch $i$, extending the first choice
+back to the start. The earlier intervals used larger
+multipliers, so their accumulated loss is no larger than
+the loss with the current multiplier. This template
+satisfies the whole-path little-order condition and attains
+both required lower bounds. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{Extremal values and two examples}
+\begin{example}[A long opening]\label{long}
+Fix $R>1$ and put $s_j=R^j$, $h_j=(R-1)s_j$,
+$g_j=\sqrt{s_j}$. Take $x^j=(0,\ldots,0,h_j)$.
+For every finite $c\ge0$ the two dimensions are
+\[
+           \frac{(d-1)^2}{R+d-1},\qquad \frac{(d-1)^2}{d}.
+\]
+Indeed changing from exact targets to any fixed multiplier
+changes the accumulated loss by $O_{c,d}(\sum_{ds_j<Q}g_j)
+=O_{c,d,R}(\sqrt Q)$ by Corollary~\ref{mono}.
+At the start of $I_j$ the total previous loss at zero
+multiplier is $(d-1)(s_j-s_1)$. The loss then increases
+at speed $d-1$ until time $(R+d-1)s_j$, and stays constant
+until the end of $I_j$. Thus the lowest dimension reading
+comes at the observation and the highest at the ends of the
+completed intervals. Theorem~\ref{main} gives the claim.
+\end{example}
+
+\begin{proposition}[Sharp loss from one row]\label{sharp}
+Among ordered rows in $[0,h]^d$ the largest complete loss
+at radius $e$ is
+\begin{equation}\label{extreme}
+   \max_{1\le k\le\lfloor d/2\rfloor}
+                      k\big((d-k)h-de\big)_+ .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The minimum of $\DP(u)$ over ordered rows in the cube
+within $e$ of $x$ and with the same sum equals $\DP(W_e(x))$.
+The constraints are jointly linear in $u,x,e$.
+Thus the value is convex in $x$ and reaches its maximum
+at a vertex of the ordered cube, namely a two-level row of
+zeros and $h$'s, including the two constant vertices.
+Let $k$ be the smaller multiplicity in a nonconstant
+vertex. Until the two groups meet, the smaller group moves
+by $e$ and the other by $ke/(d-k)$, towards one another.
+Multiplying the surviving gap by $k(d-k)$ proves
+\eqref{extreme}.
+\end{proof}
+
+\begin{example}[The best split changes]\label{splitexample}
+For $d=4,h=1$ the maximum is
+$\max\{(4-8e)_+,(3-4e)_+\}$. The balanced split is optimal
+up to $e=1/4$, and beyond that a split of one against three
+is optimal. The two rows therefore cannot be ranked independently
+of the error constant.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=1cm,font=\small]
+\draw[->,ink] (-.02,0)--(.93,0) node[right] {$e$};
+\draw[->,ink] (0,-.08)--(0,4.55) node[above] {loss};
+\draw[ink,thin,dashed] (0,4)--(.5,0);
+\draw[ink,thin,dotted] (0,3)--(.75,0);
+\draw[sea,very thick] (0,4)--(.25,2)--(.75,0)--(.88,0);
+\draw[gray,dashed] (.25,0)--(.25,2)--(0,2);
+\fill[ink] (.25,2) circle (1.7pt);
+\foreach \x/\lab in {.25/{1/4},.50/{1/2},.75/{3/4}}
+  \node[below] at (\x,0) {$\lab$};
+\foreach \y in {2,3,4}\node[left] at (0,\y) {$\y$};
+\node[ink] at (.29,3.54) {two against two};
+\node[ink] at (.63,1.66) {one against three};
+\end{tikzpicture}
+\caption{Maximum loss from one observation in dimension four.
+The envelope changes slope before either split is completely
+flattened.}
+\end{figure}
+
+\subsection{Which loss functions come from one row?}
+The entire function of the radius has a finite description
+which is more informative than the maximum in
+\eqref{extreme}. Work at width at most one. Form the states
+\[
+  (A,B)\ne(0,0),\qquad 0\le A,B<d/2,\quad A,B\in\Z,
+\]
+adding the state $(d/2,d/2)$ if $d$ is even. Define
+\begin{align*}
+    m(A,B)&=d(A+B)-2AB,\\
+    w(A,B)&=
+      \begin{cases}
+         2,& AB>0,\\
+         d/(d-A-B),&AB=0 .
+      \end{cases}
+\end{align*}
+The notation $w(A,B)$ for a width rate is distinct from
+the indexed coefficients $w_i$ of dispersion.
+
+\begin{theorem}[One-row inverse description]\label{states}
+Take a finite chain $(A_j,B_j)$ of these states with both
+coordinates nonincreasing, and positive durations $t_j$.
+Use each state in turn on consecutive radius intervals of
+length $t_j$ starting at zero. Put $m(u)=m(A_j,B_j)$ there
+and zero after the last interval. If
+\begin{equation}\label{space}
+                   \sum_j w(A_j,B_j)t_j\le1,
+\end{equation}
+then some ordered $x\in[0,1]^d$ has loss function
+\[
+                 \DP(W_e(x))=\int_e^\infty m(u)\,\dd u.
+\]
+Every such loss function arises in this way, allowing the
+empty chain. The sum in \eqref{space} is the width of the
+constructed row.
+\end{theorem}
+
+\begin{proof}
+Increase the radius from zero. In even dimension $d=2l$,
+until the central entries meet, the lower $l$ rise at speed
+one and the upper $l$ fall at speed one. This lasts half the
+central gap, possibly zero. The sum stays fixed and the
+clipping formula is satisfied. Thereafter use as central
+group all entries tied at the meeting level. In odd dimension
+start with the group tied at the median.
+
+If $A$ entries are strictly below the central group and $B$
+strictly above, those outer entries have speeds one and
+minus one respectively. The common middle speed is
+\[
+                       v=(B-A)/(d-A-B).
+\]
+Since $A,B<d/2$, we have $|v|<1$. Continue until one or
+more outer entries reach the middle group, then absorb
+all arrivals. Entries already in the group stay inside
+their expanding allowed intervals since $|v|<1$.
+Thus this indeed gives \eqref{level} at every radius.
+The loss decreases at speed
+\[
+          A(d-A)+B(d-B)+(A-B)^2=m(A,B)
+\]
+by summing the coefficients of dispersion. For the even
+initial group use the same expression with $A=B=d/2$.
+The distance from minimum to maximum decreases at the
+stated speed $w(A,B)$ by comparing the extreme velocities.
+This proves necessity.
+
+Conversely start with a constant row at the final radius
+and run the prescribed motions backwards in reverse order.
+At each change, positions newly counted among the outer
+entries are released from the common middle level.
+The old outer entries move at the same outward speeds and
+remain ordered. Since the absolute middle speed is less
+than one, every released entry separates immediately from
+the middle. The exceptional even state, if used, comes
+last in reverse time, with the two central positions
+initially equal. No move changes the sum. The final spread
+is \eqref{space}, so translate the row into $[0,1]^d$.
+Reading this construction forwards gives the claimed
+clipping motions and the loss vanishes at the end.
+\end{proof}
+
+\begin{example}[A third height matters]
+For $d=3$ the row $(0,1/2,1)$ has loss $(2-4e)_+$.
+Every row with at most two distinct entries has loss
+of initial slope of magnitude at most three. No probability
+mixture of such two-height responses can give this curve,
+even though a two-height row attains the largest loss at
+each fixed radius.
+\end{example}
+
+\section{Sublinear height intervals}
+Assume henceforth
+\begin{equation}\label{tile}
+           s_{j+1}=s_j+h_j,\qquad h_j=o(s_j).
+\end{equation}
+Use the constants
+\[
+    M_d=\lfloor d^2/4\rfloor,\quad
+    b_*=d-1-M_d/d,\qquad
+             \HP S_c=(b_*+M_d L(c)/d,\ b_*+M_d U(c)/d).
+\]
+Write $z_j=x^j/h_j$, $\lambda_j=g_j/h_j$, and
+$X=\{z:0\le z_1\le\cdots\le z_d\le1\}$.
+For fixed $c>0$ the function
+\[
+             J_c(\lambda,z)=1-\DP(W_{c\lambda}(z))/M_d
+\]
+is continuous on $[0,\infty]\times X$, with value one at
+infinity. This follows by compactness of the clipping
+level interval and uniqueness of the row, and since
+$e\ge1$ forces equality. It is concave nondecreasing
+in $c$ with range in $[0,1]$ by Corollary~\ref{mono}
+and Proposition~\ref{sharp}. With $H_N=\sum_{j\le N}h_j$,
+\begin{equation}\label{read}
+  (L(c),U(c))=
+   \left(\liminf_{N\to\infty},\limsup_{N\to\infty}\right)
+        \frac1{H_N}\sum_{j\le N}h_j J_c(\lambda_j,z_j).
+\end{equation}
+Indeed, by \eqref{tile} an incomplete interval costs
+$o(Q)$ and at completed intervals the formula is just
+\eqref{result} with \eqref{cont}. At zero use the right
+limits, by \eqref{result}.
+
+\subsection{Fixed observation scales}
+Suppose the height-weighted laws
+$H_N^{-1}\sum_{j\le N}h_j\delta_{\lambda_j}$ have a weak
+limit $\nu$ on $[0,\infty]$. Define the compact convex
+set of functions
+\[
+ \mathcal K_\nu=\left\{c\mapsto
+     \int J_c(\lambda,z)\,\dd\pi(\lambda,z):
+     \pi\ \text{a probability on }[0,\infty]\times X
+                \text{ with first marginal }\nu\right\}
+\]
+on $c>0$, with compactness in pointwise convergence.
+It follows from compactness of the laws and continuity
+of the integrands.
+
+\begin{theorem}\label{couple}
+With the observation scales fixed as above, the possible
+normalized pairs on $(0,\infty)$ are exactly the pointwise
+lower and upper envelopes of a common nonempty subset of
+$\mathcal K_\nu$. Use right limits at zero.
+\end{theorem}
+\begin{proof}
+Necessity follows by taking weak cluster laws in
+\eqref{read}. For sufficiency, take a countable list of
+couplings giving the same envelopes. Such a list is obtained
+by approaching the two extremes at each positive rational,
+using the common continuity bound
+$0\le J_b-J_a\le1-a/b$ for $0<a<b$.
+
+Here are details on realizing the couplings when the weights
+$h_j$ are prescribed. Schedule stages $i\to\infty$ with one
+coupling $\pi_i$ from the list at each stage, visiting every
+member infinitely often. Partition the compactified scale
+axis into finitely many bins of diameter at most $1/i$ in
+the coordinate $\lambda/(1+\lambda)$, with internal boundaries
+of zero $\nu$-mass. Partition $X$ into finitely many Borel
+sets of diameter at most $1/i$. Each stage uses consecutive
+batches of indices, ending a batch begun after index $N$
+at the first index $N'$ with
+$H_{N'}\ge(1+1/i)H_N$.
+
+For fixed $i$, as $N\to\infty$ the proportions of the
+scale bins in such a batch tend to their $\nu$-masses by
+subtracting the cumulative proportions at its ends.
+Also the largest single weight divided by the batch weight
+tends to zero by \eqref{tile}. In a bin of positive mass
+allocate the available indices to the sets of $X$ according
+to the conditional proportions of $\pi_i$ on that bin.
+Use the weights in their actual order and cut at the first
+partial sum attaining each desired cumulative proportion.
+The error per cut is bounded by the largest weight. Choose
+any representative of each nonempty assigned set for $z_j$.
+Bins of zero mass can be filled arbitrarily. Start this
+stage so late that on every batch the total error in the
+finite table of proportions is at most $1/i$, and that
+$H_{N'}/H_N\le1+2/i$.
+
+Extend stages over whole batches until the ending cumulative
+weight is at least $i+1$ times the starting one and the
+next stage can start. For each fixed $c>0$, continuity gives
+the desired reading on every batch with error tending to
+zero. An unfinished batch is negligible. Cumulative readings
+therefore stay between the envelopes up to vanishing errors,
+and every listed law is approached at its stage ends.
+This proves sufficiency.
+\end{proof}
+
+\begin{corollary}[Finite tests for fixed scales]\label{fixed}
+At prescribed constants $c_1,\ldots,c_r>0$, write
+$\mathcal K$ for the projection of $\mathcal K_\nu$ to
+these coordinates. Lower and upper data are feasible
+exactly when the intersection of $\mathcal K$ with the
+data box meets each of its $2r$ faces, allowing different
+points for different faces. Its support function before
+intersection is
+\begin{equation}\label{supportK}
+       \sup_{v\in\mathcal K}\xi\cdot v
+          =\int \max_{z\in X}\sum_{a=1}^r
+                 \xi_a J_{c_a}(\lambda,z)\,\dd\nu(\lambda).
+\end{equation}
+For a finitely supported rational scale law and rational
+constants the tests reduce to rational linear programs.
+\end{corollary}
+\begin{proof}
+The face test follows from Theorem~\ref{couple} and compactness.
+For \eqref{supportK} the upper bound is immediate. For the
+reverse, use increasingly fine finite nets of $X$ and choose
+the first maximizer in each net, a measurable choice. Uniform
+continuity gives convergence. For a fixed finite scale and
+constant, the row \eqref{level} is piecewise affine in $z$.
+Indeed specify the initial and final groups where the box
+bounds are active. The common middle level then follows by
+one linear equation, or if no middle index remains use
+the stated endpoints. The consistency inequalities are
+linear, projecting out the level if needed. Take a common
+polyhedral subdivision for the $r$ constants. The convex
+hull of the image is generated by the images of the vertices,
+all rational for rational data. The infinite scale gives
+a single constant vector. Combine these convex hulls with
+the given masses and impose the face equalities.
+\end{proof}
+
+\paragraph{A smaller enumeration in the radius variable.}
+For a finite scale $\lambda$ we can instead use
+Theorem~\ref{states}. Start at
+$(\lfloor(d-1)/2\rfloor,\lfloor(d-1)/2\rfloor)$, prepending
+the even exceptional state when applicable. Decrease one
+coordinate by one at a time until reaching zero in both.
+Every chain is contained in such a list, allowing durations
+zero. Write $u_i$ for the successive cumulative durations
+through the nonzero states. Then
+\[
+  0=u_0\le u_1\le\cdots\le u_l\le1,\qquad
+                   \sum_i w_i^*(u_i-u_{i-1})\le1,
+\]
+where $w_i^*$ are the width rates. The last upper bound
+on time follows since each rate is at least one.
+Slice these polytopes at the knots $\lambda c_a$ in $[0,1]$.
+Each reading is affine on every cell. At a vertex all times
+are knots (including $0,1$), except possibly one run of
+consecutive equal times. Indeed, two distinct runs off the
+knots permit a nonzero two-sided perturbation preserving
+the width. A single exceptional run must be uniquely fixed
+by equality in the width constraint, by the same argument.
+Thus one can list candidate columns together with explicit
+witness rows by running the chains backwards. This is the
+procedure in \texttt{scales.py}.
+
+\subsection{How far can packing dimension stay above the pointwise minimum?}
+Take $g_j=h_j\to\infty$ in \eqref{tile}. At each $c$ the
+smallest possible normalized reading, by \eqref{extreme}, is
+\[
+  J_*(c)=1-\frac{F(d(1-c))}{M_d},\quad
+  F(x)=\max_{1\le k\le l} k(x-k)_+,\qquad l=\lfloor d/2\rfloor .
+\]
+A single choice of targets realizes $L=J_*$ simultaneously,
+by taking the lower envelope of the $l$ two-height curves
+in Theorem~\ref{couple}. The situation for $U$ is different.
+Define the unnormalized excess
+\[
+         r_d=M_d\inf_{\text{targets}}\sup_{c>0}
+                              \{U(c)-J_*(c)\}.
+\]
+In the original matrix dimension the optimal uniform excess
+is $r_d/d$.
+
+\begin{theorem}[Uniform excess]\label{excess}
+We have $r_2=r_3=0$ and $r_d>0$ for $d\ge4$. For $d\ge4$
+use the knots
+\[
+         0,1,\ldots,l,d,\qquad f_i=\lfloor i^2/4\rfloor .
+\]
+Let $b_i(r)$ be the slope just to the right of $i$ of the
+linear interpolant of $(f_i-r)_+$ at these knots.
+Then $r_d$ is the unique root in $[0,f_l]$ of
+\begin{equation}\label{root}
+        \sum_{i=1}^{l}\frac{b_i(r)-b_{i-1}(r)}i=1 .
+\end{equation}
+The summands at the root give an optimal probability law
+on the smaller multiplicity in a two-height row, attaining
+the infimum with $L=U$. Furthermore,
+\[
+    \left|r_d-\frac{d^2}{16\exp(1)}\right|\le\frac14,\qquad
+          \lim_{d\to\infty}\frac{r_d}{M_d}=\frac1{4\exp(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Any single member of the family giving an upper envelope
+has no larger excess than that envelope. It suffices to
+minimize over single laws on $X$. Since the loss is convex
+in the target row, replacing each ordered row by a mixture
+of the vertices of the ordered cube with that barycentre
+can only increase the loss, simultaneously at all radii.
+The barycentric coordinates are measurable since they
+are consecutive differences including the endpoints.
+Replace constant vertices by any nonconstant one. Thus
+with $x=d(1-c)$ we minimize, over probability vectors $p$,
+\begin{equation}\label{game}
+    \max_{0\le x\le d}\{F(x)-K_p(x)\},
+       \qquad K_p(x)=\sum_{k=1}^l p_k k(x-k)_+ .
+\end{equation}
+Continuity permits the endpoint $d$. For $l=1$ the result
+is immediate. Suppose $l\ge2$.
+
+On every interval between knots $K_p$ is affine and $F$
+is convex, so it suffices to test the knots. There $F(i)=f_i$
+by completing a square. The least nonnegative knot values
+compatible with excess at most $r$ are $(f_i-r)_+$.
+Their interpolant is convex and vanishes on $[0,1]$.
+Any such interpolant $K$ with slopes $b_i$ has a unique
+representation $K_p$ by nonnegative masses given by the
+slope jumps divided by their knot indices. The total mass
+is
+\[
+             \frac{b_l}{l}+
+                 \sum_{i=1}^{l-1}\frac{b_i}{i(i+1)} .
+\]
+This expression is strictly increasing in every ordinate
+$K_i$ for $i=2,\ldots,l,d$ separately. Indeed it is a
+weighted sum of successive differences, with strictly
+decreasing weights
+$1/(i(i+1))$ for $1\le i<l$ followed by $1/(l(d-l))$.
+Hence the least mass is the left side of \eqref{root}.
+If it is at most one, fill any missing mass arbitrarily.
+
+On $[0,f_l]$ the least mass is continuous and strictly
+decreasing. At $r=0$ matching $f_2$ already takes unit mass
+at one, insufficient to match $f_d>d-1$. At $r=f_l$ the
+mass is $(f_d-f_l)/(l(d-l))<1$. This proves the formula.
+For instance $r_4=1/2$ with equal weights on the two splits.
+The values $J_*(1/8)=1/4,\ J_*(1/2)=3/4$ cannot both hold
+for a single limiting law in dimension four. The former
+forces a balanced split and the latter a split of one
+against three, even after the vertex replacement.
+
+For the estimate we solve a continuous comparison problem.
+Put $a=1/(2\sqrt{\exp(1)})$ and $b=1/2$. Allow any law of
+$S\in[0,b]$ and minimize over such laws
+\[
+      \max_{0\le t\le1}\{t^2/4-\E[S(t-S)_+]\}.
+\]
+The optimum is $a^2/4$. For the upper bound put mass $1/2$
+at $a$, density $1/(2s)$ on $(a,b)$ and mass $1/4$ at $b$.
+These sum to one since $\log(b/a)=1/2$. Up to $a$ the
+error is $t^2/4$. From $a$ to $b$ it is constant, since
+the derivative of the expectation is $t/2$ there. From
+$b$ to one it is convex with both endpoint values $a^2/4$,
+as the expectation has slope $3/8$ there.
+
+For the lower bound average the error against the probability
+law of $T$ with density $2a^2/t^3$ on $(a,b)$ and mass
+$a^2/b^2$ at one. Then
+\[
+     \E[T^2/4]=5a^2/4,\qquad
+     \E[(T-s)_+]=
+       \begin{cases}
+           2a-s,&0\le s\le a,\\
+           a^2/s,&a\le s\le b .
+       \end{cases}
+\]
+These identities follow by integration, using $2b=1$.
+Thus $s\E[(T-s)_+]\le a^2$ for every $s$, giving the
+matching bound.
+
+Finally $0\le d^2t^2/4-F(dt)\le1/4$ by rounding $dt/2$
+to a nearest allowable integer, including zero and choosing
+the smaller in a tie. Hence the continuous optimum gives
+$r_d\ge d^2a^2/4-1/4$. For the reverse inequality round $dS$
+to neighbouring integers with conditional mean $dS$ and
+conditional variance at most $1/4$. For any $x\le d$ the
+expected value of $k(x-k)_+$ after this rounding is at least
+$dS(x-dS)_+-1/4$ conditionally, by taking the positive part
+after expectation of the quadratic. An extra integer $l+1$
+when $d$ is odd can be replaced by $l$ without decreasing
+the value, and zero can be replaced by one. This proves
+the estimate and the limit.
+\end{proof}
+
+\subsection{The full trade-off and a cube-root law}
+Write $R_d(s)$ for the least uniform excess for $U$ in the
+same units as $r_d$, subject to
+\[
+               M_d\sup_{c>0}(L(c)-J_*(c))\le s .
+\]
+Thus $r_d$ is the unconstrained minimum. In the following
+theorem use $0\le s\le r\le M_d$. For data $v$ on the knot
+set $\{0,1,\ldots,l,d\}$ write $m(v)$ for the left side
+of \eqref{root}, using the slopes of the interpolant of $v$.
+
+\begin{theorem}[Two excess bounds]\label{trade}
+There is a choice of targets with excesses at most $s,r$ for
+$L,U$ respectively if and only if
+\begin{equation}\label{tradecost}
+    m\left(\left(\max\{0,f_i-r,k(i-k)-s\}\right)_i\right)
+                  \le1\qquad (1\le k\le l).
+\end{equation}
+At most $l$ two-height mixtures suffice. In particular
+$R_d(0)=M_d-(d-1)$. If $\eta_d\to0$ and $d^3\eta_d\to\infty$,
+then
+\begin{equation}\label{cube}
+           R_d(M_d\eta_d)/M_d
+                       =1-(3+o(1))\eta_d^{1/3}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Replace each law in the family by a vertex mixture as in
+Theorem~\ref{excess}. This improves both upper bounds.
+Let $\mathcal P_r$ be the compact convex set of probability
+vectors with $K_p\ge F-r$ everywhere on $[0,d]$. We need
+$\mathcal P_r$ nonempty with
+$\max_{p\in\mathcal P_r}K_p(x)\ge F(x)-s$ everywhere.
+This is equivalent to requiring, for each $k$, one vector
+$p\in\mathcal P_r$ with
+\[
+                K_p(x)\ge k(x-k)-s\qquad(0\le x\le d).
+\]
+Indeed, if no such vector exists, separate the compact
+convex set of its possible knot vectors from the translate
+of the positive orthant defined by these lower bounds.
+The separating coefficients are nonnegative, so normalize
+them to probability weights. Every $K_p$ then has weighted
+average strictly below the weighted average of the line.
+By convexity of $K_p$ the line beats every $K_p$ at the
+barycentre of the knots, a contradiction. Conversely use
+one such witness for each $k$ in Theorem~\ref{couple}.
+The maximum in \eqref{tradecost} is convex on the knots and
+vanishes at zero and one. The least mass argument proves
+the test, since interpolation between knots majorizes
+both lower constraints. For $s=0$ the test for $k=1$ forces
+unit mass there by evaluation at two when $l\ge2$.
+The resulting excess at $d$ is $M_d-(d-1)$. It suffices to
+use the individual splits for every $k$, since
+$F(x)-k(x-k)_+$ has maximum at $0,k$ or $d$, and
+$f_l\le M_d-(d-1)$ for $d\ge4$. For $l=1$ both excesses
+vanish.
+
+Here are details of the asymptotic. Write $s=M_d\eta_d$,
+$D=(ds)^{1/3}$, so $D\to\infty$ and $D=o(d)$.
+For $r\ge f_l$ the only additional constraint from $F-r$
+is at $d$. For a fixed $k$ put $z=k+s/k$.
+If $z\ge l$, the line is nonpositive up to $l$ and unit
+mass at $l$ suffices. Otherwise let $I$ be the rounding
+of $z$ to neighbouring integers with mean $z$. The least
+mass for the line alone is $p=k\E[1/I]$: up to the last
+knot the interpolant of $k(i-z)_+$ has slope jumps
+$k\Pr(I=i)$ at the two rounding indices. It already gives
+$k(d-z)$ at $d$. The remaining mass permits an additional
+$M_d(1-p)$ there, precisely by increasing the last slope.
+Thus feasibility amounts to
+\[
+     M_d-r\le \min_{k:\ z<l} A_k,\qquad
+          A_k=k(d-z)+M_d(1-k\E[1/I]).
+\]
+In this range
+\[
+       \frac{s}{k(z+1)}\le1-k\E[1/I]\le\frac{s}{kz}
+\]
+by $I\ge k$, $I\le z+1$ and convexity of the reciprocal.
+
+For $k/D\to u\in(0,\infty)$ we have $z/k\to1$ and
+$A_k/(dD)\to u+1/(4u^2)$. Choosing one such $k$ shows
+that the minimum is $O(dD)=o(d^2)$, so even $r=f_l$ fails
+for large $d$ and the preceding regime applies at the
+optimum. Any minimizing $k$ is $O(D)$ since $d-z\ge d/2$.
+It cannot have $k/D\to0$ along a subsequence, since then
+$k(z+1)=k^2+s+k=o(D^2)$ and the lower reciprocal bound
+would give $A_k/(dD)\to\infty$. Minimizing the limiting
+function gives $u=2^{-1/3}$ and minimum $3/2^{4/3}$.
+As $M_d\sim d^2/4$, this is exactly \eqref{cube}.
+\end{proof}
+
+\begin{example}[The transition in dimension ten]
+For $s\ge0$ one has the exact formula
+\[
+ R_{10}(s)=\max\left\{16-\frac{23}2s,\quad
+  9-\frac{19}6s,\quad \frac{29}6-\frac{13}{12}s,\quad
+  \frac{58}{25}\right\}.
+\]
+Here $m(v)=v_2/3+v_3/12+v_4/30+v_5/100+v_{10}/25$.
+Use $v_{10}\ge25-r$ in every test. First use the $k=1$
+line at indices two through five. Then use $k=2$ starting
+at three, and again starting at four, putting zero on
+earlier indices. This gives the first three lower bounds.
+The last follows from \eqref{root}. For the reverse bound
+the masses in \eqref{tradecost} at the endpoints of the
+three descending segments are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$s$&$r$&$k=1$&$k=2$&$k=3$&$k=4$&$k=5$\\
+\midrule
+$0$&$16$&1&1&1&1&1\\
+$21/25$&$317/50$&1&1&$93/100$&$479/500$&$604/625$\\
+$2$&$8/3$&$437/450$&1&$44/45$&$437/450$&$449/450$\\
+$58/25$&$58/25$&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Convexity of each mass in $(s,r)$ gives the intermediate
+values, and relaxing $s$ beyond the last point preserves
+feasibility.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.45cm,y=.235cm,font=\small]
+\draw[ink,->] (0,0)--(2.93,0) node[right] {$s$};
+\draw[ink,->] (0,0)--(0,17.4) node[above] {$R_{10}(s)$};
+\foreach \x/\y in {.84/6.34,2/2.666667,2.32/2.32}
+ {\draw[densely dotted,gray] (\x,0)--(\x,\y);}
+\draw[densely dotted,gray] (0,2.32)--(2.32,2.32);
+\draw[very thick,sea] (0,16)--(.84,6.34)--(2,2.666667)--(2.32,2.32)--(2.8,2.32);
+\foreach \x/\y in {0/16,.84/6.34,2/2.666667,2.32/2.32}
+ {\fill[ink] (\x,\y) circle (1.7pt);}
+\node[left] at (0,16) {$16$};
+\node[left] at (0,2.32) {$58/25$};
+\node[below] at (0,0) {$0$};
+\node[below] at (.84,0) {$21/25$};
+\node[below] at (2,0) {$2$};
+\node[below right] at (2.24,0) {$58/25$};
+\node[anchor=west,ink] at (.31,13.2) {split $1+9$};
+\node[anchor=west,ink] at (1.19,6.1) {split $2+8$};
+\node[anchor=west,ink] at (2.24,4.3) {optimum};
+\end{tikzpicture}
+\caption{Least uniform packing excess for a given upper
+bound on Hausdorff excess. Divide both axes by ten to read
+the excesses in units of dimension. The labels identify
+binding tests, not the complete optimizing mixtures.}
+\end{figure}
+
+\subsection{Free observation scales}
+Here we may choose $g_j$ as well as $x^j$. We give the
+range over all sequences with \eqref{tile}. In fact the
+single choice $h_j=j$, $s_1=1$ suffices for the converse.
+
+\begin{theorem}\label{range}
+The possible normalized pairs are exactly the nondecreasing
+right-continuous functions $0\le L\le U\le1$ on $[0,\infty)$
+such that for $x,y\ge0$, $0\le t\le1$,
+\begin{align*}
+ L((1-t)x+ty)&\ge(1-t)L(x)+t L(y),\\
+ U((1-t)x+ty)&\ge(1-t)L(x)+t U(y).
+\end{align*}
+The same statement holds if the targets in the converse
+must use just the two endpoints of their respective height
+intervals with multiplicities differing by at most one.
+\end{theorem}
+\begin{proof}
+For necessity apply concavity to each average in
+\eqref{read}, taking lower limits for the first inequality.
+For the second use a subsequence realizing the upper limit
+at $y$ and the lower bound at $x$. Right limits extend the
+inequalities to zero.
+
+For sufficiency we recall the elementary representation in
+\cite[Section 3]{constants}. Include $L$ and the concave
+majorants obtained by raising its value at one positive
+rational $y$ to $U(y)$ and taking the smallest concave
+majorant. The latter is the supremum, at fixed argument
+$(1-t)x+ty$, of $(1-t)L(x)+t U(y)$. The second inequality
+places it below $U$. These functions are nondecreasing by
+boundedness and concavity on the half-line. Their lower
+and upper envelopes are $L,U$ by continuity away from
+zero, which for $U$ follows by setting $x=0$ in the second
+test. Each member $J$ is the transform of a probability on
+$[0,\infty]$ with kernel
+\[
+           K_c(z)=\min(1,c/z),\quad K_c(0)=1,\quad
+                               K_c(\infty)=0,\qquad c>0.
+\]
+Indeed the distribution function on the finite half-line
+is $J(z)-zJ'_+(z)$ with its right limit at zero, and the
+unused mass goes at infinity. See \cite{constants} for the
+derivative argument.
+
+Take $k=\lfloor d/2\rfloor$ zeros and $d-k$ ones in every
+$z_j$. By the two-level calculation in
+Proposition~\ref{sharp}, the reading for this row is
+$K_c((d-k)/(d\lambda_j))$. For indices
+$b^2\le j<(b+1)^2$, take the $2b+1$ midpoint quantiles of
+the current law, clipped to $[1/b,b]$, as the arguments
+$(d-k)/(d\lambda_j)$. Use $g_j=j\lambda_j$, adjusted to
+be at least one for early indices. Then $g_j\to\infty$.
+The ratio of the largest to the smallest weight $h_j=j$
+in this batch tends to one. Quantile averaging for monotone
+functions with values in $[0,1]$ costs at most $1/(2b+1)$
+by counting midpoints, and clipping costs $o(1)$ for each
+fixed positive $c$. Schedule epochs of whole batches
+visiting each law infinitely often, with ratios of terminal
+to initial cumulative weights tending to infinity. The
+unfinished batch has negligible weight. The lower and upper
+averages are exactly the two envelopes, proving the result.
+\end{proof}
+
+\subsection{Tolerances given as functions of time}
+A further application of Theorem~\ref{main} is available
+without choosing the tolerance sequence. Suppose \eqref{tile}
+holds and $g(q)\ge1$ diverges with
+$\Var_{[0,Q]}g=o(Q)$. Use $g_j=g(q_j)$. Then even the class
+defined by the entire path and the pointwise condition
+\[
+                \limsup_{q\to\infty}
+                \norm{X_A(q)-P(q)}_\infty/g(q)\le c
+\]
+has the dimensions in \eqref{result}. The upper bound
+follows by sampling. For the lower bound take the infimum
+of $g$ on each $I_j$ in place of $g_j$ and use the whole-path
+construction. Changing $e$ by $\eta$ changes the minimum
+dispersion by $O_d(|\eta|)$. For instance the minimum is
+piecewise affine with slopes bounded in terms of $d$ alone
+by the active-group computation in Corollary~\ref{fixed}.
+Thus for any fixed multiplier the total difference at
+completed intervals is bounded by that multiplier times
+$O_d(\Var_{[0,Q]}g)=o(Q)$. The remaining interval is
+negligible by \eqref{tile}. Taking the right limits also
+covers $c=0$.
+
+\section{Scope and checking}
+The disjointness of the height intervals prevents counting
+the same forced pair twice at the same height. Without it
+the addition in the formula requires further justification.
+The rank-one identity \eqref{identity} is also essential.
+For systems with several expanding directions, two strictly
+separated coordinates can move simultaneously.
+
+The script \texttt{heights.py} tests ordered rows allowing
+both lower and upper overshoot, the supporting inequalities
+and the partial dispersion. The independent graph search in
+\texttt{paths.py} compares the cost formula to paths on a
+height lattice. The rational solver \texttt{scales.py}
+reconstructs rows and checks them by a separate clipping
+calculation. The scripts \texttt{regret.py} and
+\texttt{tradeoff.py} test the slope formulas and the trade-off
+against rational programs. The Lean file \texttt{ClippedRow.lean} checks
+the compensation inequality and its use for a list of
+entries, assuming the reserve and coefficient bounds after
+averaging. The file \texttt{UniformExcess.lean} checks
+monotonicity of the weighted sum of increments, the
+pointwise dual inequality, the rounding estimate and the
+last scalar minimization. These finite checks leave the
+infinite constructions and dimension arguments for independent
+review. Prepared with OpenAI Codex. Priority is provisional.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435.
+\bibitem{constants}
+\emph{Fixed constants in the approximation of successive
+minima}. Companion research draft 20, 30 December 2026.
+\end{thebibliography}
+\end{document}

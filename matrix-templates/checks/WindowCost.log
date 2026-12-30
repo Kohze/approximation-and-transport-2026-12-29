@@ -1,0 +1,17 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+cfac5ba97408de2c2d6b4df9176e5458b1406ba8e1124b2b6304081506e291d6 WindowCost.lean
+lean -j3 -DwarningAsError=true -o build\WindowCost.olean WindowCost.lean
+'WindowCost.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowCost.suffixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowCost.middleIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.1 seconds
+leanchecker -v --fresh WindowCost
+replaying WindowCost with --fresh
+
+134.0 seconds
+Kernel replay passed.

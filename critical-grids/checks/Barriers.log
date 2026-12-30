@@ -1,0 +1,17 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+42dfc57d24cff579e89474b379cc744791610693d31be9e8407df1fc2791f83a Barriers.lean
+lean -j3 -DwarningAsError=true -o build\Barriers.olean Barriers.lean
+'CriticalDirections.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalDirections.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalDirections.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.9 seconds
+leanchecker -v --fresh Barriers
+replaying Barriers with --fresh
+
+176.5 seconds
+Kernel replay passed.

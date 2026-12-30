@@ -1,0 +1,21 @@
+2 {'strips': 94470, 'slots': 93944, 'labels': 2020, 'original': 8111, 'surviving': 6504, 'cases': 1450}
+3 {'strips': 190372, 'slots': 188794, 'labels': 4915, 'original': 20810, 'surviving': 16218, 'cases': 2900}
+4 {'strips': 284254, 'slots': 281183, 'labels': 8778, 'original': 38711, 'surviving': 28992, 'cases': 4350}
+5 {'strips': 377161, 'slots': 372111, 'labels': 13837, 'original': 61668, 'surviving': 44562, 'cases': 5800}
+6 {'strips': 471115, 'slots': 463699, 'labels': 19978, 'original': 89087, 'surviving': 62455, 'cases': 7250}
+7 {'strips': 564450, 'slots': 553967, 'labels': 28186, 'original': 125723, 'surviving': 84497, 'cases': 8700}
+8 {'strips': 656865, 'slots': 642946, 'labels': 37630, 'original': 166991, 'surviving': 108648, 'cases': 10150}
+9 {'strips': 752654, 'slots': 734743, 'labels': 48961, 'original': 215126, 'surviving': 135827, 'cases': 11600}
+10 {'strips': 845433, 'slots': 823046, 'labels': 62250, 'original': 271624, 'surviving': 165961, 'cases': 13050}
+11 {'strips': 940244, 'slots': 912751, 'labels': 77504, 'original': 335711, 'surviving': 199117, 'cases': 14500}
+12 {'strips': 1034148, 'slots': 1001249, 'labels': 94188, 'original': 405146, 'surviving': 234261, 'cases': 15950}
+13 {'strips': 1128435, 'slots': 1089527, 'labels': 113307, 'original': 484069, 'surviving': 272815, 'cases': 17400}
+14 {'strips': 1224454, 'slots': 1179055, 'labels': 134495, 'original': 572088, 'surviving': 314104, 'cases': 18850}
+15 {'strips': 1319144, 'slots': 1266724, 'labels': 157896, 'original': 668857, 'surviving': 358069, 'cases': 20300}
+16 {'strips': 1412464, 'slots': 1352586, 'labels': 183775, 'original': 774851, 'surviving': 404737, 'cases': 21750}
+17 {'strips': 1507019, 'slots': 1439259, 'labels': 211343, 'original': 888727, 'surviving': 454333, 'cases': 23200}
+18 {'strips': 1601390, 'slots': 1525291, 'labels': 241131, 'original': 1010883, 'surviving': 506589, 'cases': 24650}
+19 {'strips': 1695738, 'slots': 1610649, 'labels': 274324, 'original': 1146990, 'surviving': 562631, 'cases': 26100}
+20 {'strips': 1789778, 'slots': 1695677, 'labels': 307668, 'original': 1283126, 'surviving': 618507, 'cases': 27550}
+21 {'strips': 1884672, 'slots': 1780777, 'labels': 345262, 'original': 1437464, 'surviving': 679286, 'cases': 29000}
+All checks passed. Namespace(trials=1450, max_d=21, seed=221508)

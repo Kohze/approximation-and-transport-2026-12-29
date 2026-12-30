@@ -1,0 +1,20 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+e1c59105bc93a906a9f6f9187246e34fe26477112bd1343508fc9fd6ad5806c3 WindowGap.lean
+lean -j3 -DwarningAsError=true -o build\WindowGap.olean WindowGap.lean
+'WindowGap.secondDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.squareIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.parityEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.parityOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.nearestComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.6 seconds
+leanchecker -v --fresh WindowGap
+replaying WindowGap with --fresh
+
+134.8 seconds
+Kernel replay passed.

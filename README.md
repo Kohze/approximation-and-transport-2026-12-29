@@ -1,5 +1,18 @@
 # Approximation and transport
 
+**Public research drafts · 30 December 2026**
+
+## Drafts 15–23
+
+[Release v1.1.0 and SHA-256 checksums](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.1.0) · [Nine-paper source and evidence bundle](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.1.0/Drafts-15-23.zip)
+
+* [Critical directions on prime-divisible grids](critical-grids/README.md) contains drafts 15 and 16. The manuscripts study simultaneous failures and which directions can have empty subsequences of primitive points.
+* [Matrix templates and successive minima](matrix-templates/README.md) contains drafts 17–23. Start with [individual template classes](matrix-templates/17-Matrices/Template-Classes.pdf), [joint frequencies](matrix-templates/18-Windows/Joint-Windows.pdf) or [separated observations](matrix-templates/23-Heights/Height-Constraints.pdf).
+
+These are research drafts prepared with OpenAI Codex. The results and their novelty require independent review. The formal checks cover specific auxiliary statements. The collected reader below covers the first fourteen drafts.
+
+## Drafts 01–14
+
 **Public research drafts · 29 December 2026 · v1.0.0**
 
 Fourteen manuscripts on Diophantine approximation, successive minima and quadratic transport. Prepared with OpenAI Codex. The results are proposed for independent review. The Lean replays cover specific statements. Authorship and priority remain open.

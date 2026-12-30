@@ -1,0 +1,10 @@
+2 {'good': 2860, 'starts': 40, 'extra_events': 0, 'dominance': 3626, 'high': 939, 'rotations': 848, 'crossings': 0, 'binary': 2499, 'lag_cells': 6635, 'lag_nonfull': 426, 'paths': 18}
+3 {'good': 11976, 'starts': 240, 'extra_events': 14, 'dominance': 11086, 'high': 2234, 'rotations': 4983, 'crossings': 0, 'binary': 8094, 'lag_cells': 12663, 'lag_nonfull': 426, 'paths': 54}
+4 {'good': 29534, 'starts': 688, 'extra_events': 56, 'dominance': 22547, 'high': 4001, 'rotations': 12168, 'crossings': 0, 'binary': 16683, 'lag_cells': 18206, 'lag_nonfull': 3126, 'paths': 108}
+5 {'good': 60592, 'starts': 1473, 'extra_events': 178, 'dominance': 38119, 'high': 7375, 'rotations': 21631, 'crossings': 0, 'binary': 27183, 'lag_cells': 20598, 'lag_nonfull': 4337, 'paths': 180}
+6 {'good': 104856, 'starts': 3019, 'extra_events': 308, 'dominance': 58711, 'high': 11467, 'rotations': 34075, 'crossings': 0, 'binary': 40411, 'lag_cells': 26794, 'lag_nonfull': 8880, 'paths': 270}
+7 {'good': 168045, 'starts': 5165, 'extra_events': 580, 'dominance': 84222, 'high': 18628, 'rotations': 47559, 'crossings': 0, 'binary': 54150, 'lag_cells': 27875, 'lag_nonfull': 9837, 'paths': 378}
+8 {'good': 245022, 'starts': 7975, 'extra_events': 944, 'dominance': 114678, 'high': 27220, 'rotations': 63215, 'crossings': 0, 'binary': 69988, 'lag_cells': 30656, 'lag_nonfull': 11949, 'paths': 504}
+9 {'good': 347115, 'starts': 11626, 'extra_events': 1489, 'dominance': 150394, 'high': 37854, 'rotations': 80589, 'crossings': 0, 'binary': 87403, 'lag_cells': 34663, 'lag_nonfull': 15956, 'paths': 648}
+10 {'good': 472523, 'starts': 15870, 'extra_events': 2177, 'dominance': 191015, 'high': 50887, 'rotations': 99171, 'crossings': 0, 'binary': 106000, 'lag_cells': 34832, 'lag_nonfull': 16125, 'paths': 810}
+All checks passed. Namespace(rounds=18, max_d=10, time=191, seed=220417)

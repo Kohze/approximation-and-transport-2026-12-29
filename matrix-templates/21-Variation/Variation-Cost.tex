@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The variation cost of a dimension curve}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The variation cost of a dimension curve}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\price}{\mathcal V}
+\newcommand{\mesh}{\mathcal R}
+\newcommand{\mix}{\mathcal K}
+\newcommand{\prob}{\mathcal P}
+\newcommand{\Varc}{\mathfrak v}
+\newcommand{\dash}{\mathop{\rm ess\,sup}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The variation cost of a dimension curve\\[3pt] in planar Diophantine approximation\par}
+\end{center}
+
+\begin{abstract}
+How much variation must an error tolerance have to produce a
+specified dimension curve for the successive minima of a real
+number? We give an exact answer, measuring variation per unit
+time and assuming sublinear displacement from the diagonal.
+At finitely many error constants the minimum for a common
+Hausdorff and packing curve is computed by one forward scan.
+For a whole curve the answer is an integral involving the
+absolutely continuous part and a running maximum. Each jump
+of normalized size $a$ at $r>0$ costs at least $a/(2r)$, and
+the sum of the corresponding costs is exact for purely atomic
+laws. We also give finite linear tests for two distinct curves.
+One fixed centre suffices for all the optimal constructions.
+For rectangular matrices with separated moving pairs we obtain
+an exact rescaling depending on parity.
+\end{abstract}
+
+\section{The cost problem}
+Let $X_y(q)$ be the two ordered logarithms of the successive
+minima on $\Z^2$ for the norm
+\[
+              (u,v)\mapsto \max(e^q|u+yv|,|v|).
+\]
+We consider centres $y\in\R$ satisfying
+\begin{equation}\label{diag}
+             X_y(q)=(q/2,q/2)+o(q).
+\end{equation}
+An admissible tolerance $g:[0,\infty)\to[1,\infty)$ is
+locally of bounded variation with $g(q)\to\infty$ and
+$g(q)=o(q)$. Put
+\[
+   \Varc(g)=\limsup_{Q\to\infty}\frac{\Var_{[0,Q]}g}{Q},\qquad
+   E_c=\left\{z:\limsup_{q\to\infty}
+               \frac{\norm{X_z(q)-X_y(q)}_\infty}{g(q)}
+               \le c\right\}.
+\]
+The two normalized dimension curves are
+\[
+          L(c)=2\dimH E_c-1,\qquad U(c)=2\dimP E_c-1
+                               \qquad(0\le c<\infty).
+\]
+They are nondecreasing, right continuous and $0\le L\le U\le1$,
+by \cite{constants}. We seek the smallest value of $\Varc(g)$
+among realizations of the data. A curve on $[0,\infty)$ is
+identified with a distribution function on the compact half-line
+$[0,\infty]$, putting unused probability at infinity. In
+particular its mass at zero is its value at zero.
+
+\subsection{One common curve}
+Let $F$ be any right-continuous nondecreasing function
+$[0,\infty)\to[0,1]$. On a finite grid
+$\mesh=\{0<r_1<\cdots<r_N\}$ write $F_i=F(r_i)$.
+For the scan only, put $r_0=F_0=0$ regardless of $F(0)$.
+Set
+\begin{align}
+  h_i&=(F_{i+1}-F_i)/(r_{i+1}-r_i) \quad (0\le i<N),
+              & h_N&=0,\nonumber\\
+  D_0&=0,\qquad D_i=\max(D_{i-1},F_i-r_i h_i),
+              & p_i&=(F_i-D_i)/r_i\quad (1\le i\le N).
+                                                            \label{scan}
+\end{align}
+Use $p_0=h_0$. The finite price is
+\begin{equation}\label{gridcost}
+        V_{\mesh}(F)=\frac12\sum_{i=1}^N
+            \frac{F_i-F_{i-1}-p_{i-1}(r_i-r_{i-1})}{r_i}.
+\end{equation}
+All terms are nonnegative. Only the values on the grid
+are needed.
+
+For the continuous formula let $\mu=\dd F$ on $(0,\infty)$
+and let $h$ denote the density of its absolutely continuous
+part. Use the right-continuous running maximum
+\begin{equation}\label{D}
+   D(r)=\lim_{u\downarrow r}
+     \max\left(0,\dash_{0<s<u}\{F(s)-s h(s)\}\right),
+       \qquad p(r)=\frac{F(r)-D(r)}r .
+\end{equation}
+We will see that $0\le p\le h$ almost everywhere.
+
+\begin{theorem}[Minimum variation]\label{single}
+At finitely many positive constants the minimum cost of
+$L(r_i)=U(r_i)=F_i$ is \eqref{gridcost}.
+For $L=U=F$ on the whole half-line, the minimum is
+\begin{equation}\label{fullcost}
+ \price(F)=\sup_{\mesh} V_{\mesh}(F)
+       =\frac12\int_{(0,\infty)}
+                 \frac{\mu(\dd r)-p(r)\,\dd r}{r}.
+\end{equation}
+One may take only positive rational grids in the supremum.
+An infinite price means that no finite cost works.
+There is one $y$ satisfying \eqref{diag} for which all these
+minima are attained by continuous tolerances.
+\end{theorem}
+
+For example, the common normalized curve
+$F(c)=\1_{\{c\ge r\}}$ costs $1/(2r)$. The curve uniform
+on $[0,r]$ costs zero. For the distribution uniform on
+$[a,b]$ with $0<a<b$, the cost is $1/(2b)$,
+independently of the lower endpoint. Indeed $D=0$ before $b$
+and the integrand on $(a,b)$ including the factor $1/2$ is
+$a/(2(b-a)r^2)$. These three curves illustrate how the
+location and shape of a transition matter.
+
+\subsection{Two different curves}
+For $0\le s\le t<\infty$, $t>0$, put
+\begin{equation}\label{atoms}
+    J_{s,t}(c)=\1_{\{c\ge s\}}\min(1,c/t),
+       \qquad w_{s,t}=\frac{\1_{\{s>0\}}}{2t}.
+\end{equation}
+This distribution is that of $\max(s,tX)$ for $X$ uniform
+on $[0,1]$. Also use the zero curve, denoted $J_{\infty,\infty}$,
+with cost zero. For a finite grid the available columns are the
+zero curve and \eqref{atoms} with $t\in\mesh$,
+$s\in\{0\}\cup\mesh$, $s\le t$.
+
+Given two ordered nondecreasing rows $L_i\le U_i$ in $[0,1]$,
+minimize the mean cost of a probability on these columns
+subject to
+\begin{equation}\label{lp}
+             L_i\le\sum_{s,t}\lambda_{s,t}J_{s,t}(r_i)
+                       \le U_i\qquad(1\le i\le N)
+\end{equation}
+and equality at one specified lower or upper constraint.
+Take the largest of the $2N$ minima, denoted $V_{\mesh}(L,U)$.
+The programs are feasible, since either entire row is a
+mixture of step functions and the zero curve.
+
+\begin{theorem}[Joint price]\label{joint}
+The minimum cost for the specified lower and upper readings
+on a grid is $V_{\mesh}(L,U)$. For any two nondecreasing
+right-continuous curves $0\le L\le U\le1$ the minimum cost
+on the entire half-line is
+\[
+                   \sup_{\mesh} V_{\mesh}(L,U).
+\]
+Positive rational grids suffice. The same fixed centre and
+continuous tolerances as in Theorem~\ref{single} suffice.
+\end{theorem}
+
+The problem of exact variation differs from the unconstrained
+range problem. For instance, any two such curves occur if
+arbitrarily large asymptotic variation is allowed
+\cite{constants}. The price distinguishes behaviours that
+the range theorem alone cannot separate.
+
+\section{Excursions and the largest forced interval}
+We specify the input from \cite{constants}. In the normalization
+of \cite{dfsu} there is a planar template $P$ within bounded
+distance of $X_y$. Its sum is $q$ and its nonnegative gap
+$b=P_2-P_1$ consists of tents of slopes $1,-1$ between
+consecutive zeros, with zero intervals allowed. This follows
+from the integer convex prefix rule at a positive gap.
+The first interval may be truncated, but \eqref{diag} rules
+out an infinite final positive interval and implies $b(q)=o(q)$.
+An unfinished tent at a large time $Q$ has length $o(Q)$,
+since at its peak $t$ the height is $o(t)$ and both endpoints
+are $t+o(t)$.
+
+Define
+\[
+ R(q)=\sup_{t\ge0}\frac{b(t)-|q-t|}{2g(t)},\qquad
+ F_Q(c)=Q^{-1}\big|\{q\in[0,Q]:R(q)\le c\}\big|.
+\]
+Vertical bars on time sets denote length. Theorem 2 of
+\cite{constants} gives the normalized readings
+\begin{equation}\label{input}
+ L(c)=\inf_{a>c}\liminf_Q F_Q(a),\qquad
+ U(c)=\inf_{a>c}\limsup_Q F_Q(a).
+\end{equation}
+The normalization uses $P_1(Q)/Q\to1/2$.
+This input follows by requiring the comparison gap to dominate
+$b-2ag$ and propagating that obstacle at speed one. A component
+of the forced positive set supports a single smaller tent.
+
+If $\mathcal M$ is the weak cluster set of the laws with
+distribution functions $F_Q$, then
+\begin{equation}\label{limits}
+             L(c)=\inf_{\rho\in\mathcal M}\rho([0,c]),
+            \qquad U(c)=\sup_{\rho\in\mathcal M}\rho([0,c]).
+\end{equation}
+For $a>c$, convergence along a subsequence to $\rho$ gives
+a lower bound $\rho([0,c])$ on its lower limit at $a$ by
+the open interval $[0,a)$, and an upper bound $\rho([0,a])$
+on its upper limit by closedness. Using subsequences at a
+lower limit proves the first assertion. For the upper equality,
+choose $a_j\downarrow c$ and $Q_j\to\infty$ with
+$F_{Q_j}(a_j)\ge U(c)-1/j$. Pass to a weak limit and test
+every fixed $a>c$ by closedness. The bound at $c$ follows
+by continuity from above. In particular a common curve is
+equivalent to weak convergence of the laws.
+
+\subsection{The geometric estimate}
+A zero of the gap prevents the propagation of a positive
+constraint across it. On a single tent of height $H$ starting
+at $u$, rescale time and height by $H$ and put
+\[
+      b_0(x)=\min(x,2-x),\qquad
+      f(x)=g(u+Hx)/H,\qquad 0\le x\le2 .
+\]
+For $c>0$ form the union of open intervals
+\[
+ O(c)=\bigcup_{0\le x\le2}
+          (x-a_x(c),x+a_x(c)),\qquad
+            a_x(c)=(b_0(x)-2cf(x))_+ .
+\]
+Let $S(c)=|O(c)|/2$, $A(c)=\sup_x a_x(c)$, and set
+\[
+                 F=1-S,\qquad K=1-A .
+\]
+Then $F$ is the excursion distribution and $K$ is a
+concave majorant, nondecreasing and valued in $[0,1]$.
+The key restriction is on their difference.
+
+\begin{lemma}[Largest interval]\label{largest}
+For $c>0$,
+\begin{equation}\label{major}
+      q(c)=\frac{K(c)-F(c)}c
+           =\frac{S(c)-A(c)}c
+       \quad\text{is nonincreasing},\qquad
+                         0\le q(c)\le\Var_{[0,2]} f .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First use only finitely many source positions, including
+the peak $x=1$. The endpoints of positive intervals are
+affine until extinction. Both $S$ and $A$ are continuous
+piecewise affine with finitely many pieces.
+Away from crossings and extinctions, take a source $x$ for a
+largest positive radius and the component of the union
+containing its interval. Suppose its left and right endpoints
+come from sources $u,v$ respectively. Then $u\le x\le v$:
+a source further right than $x$ cannot reach its left endpoint
+with a radius no larger, and conversely on the right.
+
+The affine extension to $c=0$ of this component's half-length
+has intercept
+\[
+               \frac{v+b_0(v)-u+b_0(u)}2\ge b_0(x),
+\]
+since $z+b_0(z)$ and $z-b_0(z)$ are nondecreasing.
+All other components have nonnegative intercepts. Hence
+$S-cS'\ge A-cA'$ on every such piece, also trivially when
+no radius survives. This says $(S-A)/c$ is nonincreasing.
+
+For small $c$ the peak supplies the largest radius.
+The distances of the extreme endpoints from $0,2$ are at
+least $2c$ times the respective minima of $f$ on the sampled
+positions in $(0,1]$ and $[1,2)$. This holds for sufficiently
+small $c$ because finitely many positions on the opposite
+side of the peak have a positive limiting distance from
+the relevant end. Thus the initial quotient is at most
+\[
+       2f(1)-\min_{(0,1]} f-\min_{[1,2)} f\le\Var f
+\]
+with minima over sampled points. Nonnegativity is inclusion.
+
+For arbitrary sources, at any fixed $c$ the length of the
+open union is the supremum of lengths of finite subunions by
+inner regularity. Approximate the lengths and largest radii
+at any two positive constants simultaneously, using one finite
+set including the peak. Passage to the limit proves
+\eqref{major} without regularity assumptions on the source
+positions.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.72cm,font=\small]
+\draw[ink,thin] (0,0)--(8,0);
+\draw[sea,very thick] (1,0)--(8,0);
+\draw[ink,thick] (1,1)--(4.6,1);
+\draw[sea,very thick] (2,2)--(7,2);
+\draw[ink,thick] (5.6,3)--(8,3);
+\foreach \p/\h/\txt in {2.8/1/u,4.5/2/x,6.8/3/v}{
+ \fill[ink] (\p,\h) circle (1.7pt);
+ \node[above,ink] at (\p,\h) {$\txt$};
+}
+\draw[densely dotted] (1,0)--(1,1) (8,0)--(8,3);
+\node[right,sea] at (8.35,0) {union};
+\node[right,sea] at (8.35,2) {largest};
+\end{tikzpicture}
+\caption{At fixed $c$ the component endpoints may come from
+other sources. Their order controls the intercept of its
+length as $c$ varies.}
+\end{figure}
+
+\begin{corollary}\label{limitK}
+If $\Varc(g)\le B<\infty$, every weak cluster law with
+distribution function $F$ in \eqref{limits} admits a
+nondecreasing concave function $K$ on $(0,\infty)$ with
+$F\le K\le1$ and
+\begin{equation}\label{budget}
+       q(c)=(K(c)-F(c))/c\quad\text{nonincreasing},
+                \qquad 0\le q(c)\le2B.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Average the preceding functions $K$ with time weights $2H/Q$
+over the complete tents before time $Q$. Use the unit
+constant function on ties and any omitted portion, accounting
+for a bounded initial interval and the unfinished tent by
+$o(1)$ in the distribution functions. The bound in
+\eqref{major} averages to at most
+$2\Var_{[0,Q]}g/Q$ by additivity on adjacent intervals.
+Along a weakly convergent sequence extract a locally uniform
+limit of the concave majorants on $(0,\infty)$, using boundedness
+and concavity. Passing to the limit at continuity points of
+$F$ proves the inequalities there, and passage from the right
+gives them everywhere.
+\end{proof}
+
+\section{The finite problem}
+Fix a grid. Call a row $(F_1,\ldots,F_N)$ budgeted at $B$
+if it is the restriction of a distribution and majorant as
+in \eqref{budget}. The zero column has this property at zero
+cost. Each other column $J_{s,t}$ does at cost $w_{s,t}$:
+take $K(c)=\min(1,c/t)$. The difference quotient equals
+$1/t$ before $s$ and zero from $s$ onwards. Taking mixtures
+preserves the property at the mean cost.
+
+\begin{lemma}\label{finite}
+For any nondecreasing row in $[0,1]$ the least mean cost
+of a mixture of grid columns with those readings is exactly
+$V_{\mesh}(F)$. Every row budgeted at $B$ has
+$V_{\mesh}(F)\le B$.
+\end{lemma}
+\begin{proof}
+Suppose \eqref{budget} holds. Put $K_i=K(r_i)$,
+$q_i=(K_i-F_i)/r_i$ for $i\ge1$ and let $k_i$ be the
+corresponding forward slopes of $K$, using $k_N=0$.
+Then $K_i-r_i k_i$ is nonnegative and nondecreasing by
+concavity. For $1\le i<N$,
+\[
+ F_i-r_i h_i
+    =K_i-r_i k_i+
+      \frac{r_i r_{i+1}}{r_{i+1}-r_i}(q_{i+1}-q_i)
+    \le K_i-r_i k_i .
+\]
+This holds also at $N$ by $F_N\le K_N$. Hence
+$D_i\le K_i-r_i k_i$ and $p_i\ge k_i-q_i$.
+Write
+\[
+           e_i=F_i-F_{i-1}-p_{i-1}(r_i-r_{i-1}).
+\]
+Since $D_i\le F_i$ and $p_i\le h_i$, all $p_i,e_i$ are
+nonnegative, and $e_1=0$. Substitution gives
+$e_{i+1}\le r_{i+1}(q_i-q_{i+1})$ for $1\le i<N$.
+Summing gives $2V_{\mesh}\le q_1-q_N\le2B$. This includes
+the case of a one-point grid.
+
+For the converse we give an explicit decomposition. Think
+of a slope of size $z$ starting at $s$ and stopping at $t$
+as the function
+\[
+          z\min(c,t)\1_{\{c\ge s\}}=zt J_{s,t}(c).
+\]
+Its mass is $zt$ and its price is $z/2$ if $s>0$, zero if
+$s=0$. Start with slope $p_0$ at zero. At $r_i$ start
+additional slope $e_i/r_i$, then stop slope
+$(D_i-D_{i-1})/r_i$, splitting existing amounts as needed.
+This is possible since
+\begin{equation}\label{flow}
+       p_i=p_{i-1}+e_i/r_i-(D_i-D_{i-1})/r_i\ge0 .
+\end{equation}
+The value rises over the preceding open interval at speed
+$p_{i-1}$, then jumps by $e_i$, so it has value $F_i$.
+At the last point $p_N=0$ and all slopes have stopped.
+Their masses sum to $F_N$. Add the zero column for the
+balance. The total price is exactly \eqref{gridcost}.
+\end{proof}
+
+For a common prescription, \eqref{limits} and
+Corollary~\ref{limitK} give the necessary finite lower
+bound at once. For two readings, every weak cluster law
+has a grid decomposition of price at most $\Varc(g)$
+if the cost is finite. At each specified lower or upper
+face take laws approaching the corresponding extremum in
+\eqref{limits}. Compactness of the \emph{finite} probability
+simplex gives a limit of their grid coefficients. The limit
+satisfies the chosen equality and all other bounds. This
+proves necessity of the prices in Theorem~\ref{joint} without
+requiring an extremal weak law for a lower reading.
+
+\begin{example}
+At thresholds $1,2,4$ take normalized readings
+$1/4,1/4,1$. The scan gives $D_1=D_2=1/4$ and
+$p_0=1/4$, $p_1=p_2=0$. All the increase from $2$ to $4$
+is paid for at the last threshold. The optimal
+mixture is $J_{0,1}/4+3J_{4,4}/4$ at price $3/32$.
+The scan is linear in the number of grid points in exact
+arithmetic operations.
+\end{example}
+
+\section{Realizing the prices with a fixed centre}
+Here is a direct conversion from grid columns to tolerances.
+Take consecutive gap tents of heights $j=1,2,\ldots$, each
+over $[j(j-1),j(j+1)]$, with pair mean $q/2$. This gives
+a legal template satisfying \eqref{diag}. Fix one number
+$y$ representing it via \cite[Theorem 4.2]{dfsu}.
+All that follows varies the tolerance, keeping $y$ unchanged.
+
+\subsection{One column on one tent}
+In units of height $j$, the profile for $0<s\le t$ is
+\begin{equation}\label{column}
+          f(x)=\min\left(\frac{b_0(x)}{2s},\frac1{2t}\right).
+\end{equation}
+For $c<s$ every interior point has positive obstacle.
+For $c\ge s$ the forced set is exactly $\{b_0>c/t\}$.
+Indeed the portions with $f=b_0/(2s)$ contribute no open
+interval, and on the rest the assertion follows from the
+constant cutoff and the Lipschitz bound. Thus the distribution
+is precisely $J_{s,t}$. Its total variation in these units
+is $1/t$. Dividing by the length two gives $w_{s,t}$.
+When $s=0$ take $f=1/(2t)$ constant instead, giving the
+correct column at zero cost.
+
+For actual use set $g=\max(\sqrt j,j f)$ on the tent.
+For a fixed finite collection of columns, once $j$ is large
+this changes the readings by $O(\max t/\sqrt j)$ uniformly
+in $c$ for those columns. For $c<s$ only points with
+$b_0\le 2s/\sqrt j$ can become unforced, and for $c\ge s$
+the central forced intervals are unchanged when
+$1/\sqrt j<1/(2t)$. The entire variation is at most
+$2j w_{s,t}$. For the zero column use $g=\sqrt j$ throughout,
+giving reading at most $2c/\sqrt j$ for fixed $c$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->,ink] (-.15,0)--(4.5,0) node[right] {$x$};
+\draw[->,ink] (0,-.08)--(0,2.7) node[above] {$f$};
+\draw[ink,thin,dashed] (0,0)--(2,2.4)--(4,0);
+\draw[sea,very thick] (0,0)--(1,1.2)--(3,1.2)--(4,0);
+\node[left] at (0,1.2) {$1/(2t)$};
+\node[below] at (1,0) {$s/t$};
+\node[below] at (4,0) {$2$};
+\begin{scope}[shift={(7cm,0)}]
+\draw[->,ink] (-.15,0)--(4.5,0) node[right] {$c$};
+\draw[->,ink] (0,-.08)--(0,2.7) node[above] {$J_{s,t}$};
+\draw[gray,dashed] (1.65,0)--(1.65,1.1)--(0,1.1)
+     (3.3,0)--(3.3,2.2)--(0,2.2);
+\draw[sea,very thick] (0,0)--(1.65,0) (1.65,1.1)--(3.3,2.2)--(4.15,2.2);
+\draw[sea,fill=white] (1.65,0) circle (1.9pt);
+\fill[sea] (1.65,1.1) circle (1.9pt);
+\node[below] at (1.65,0) {$s$};
+\node[below] at (3.3,0) {$t$};
+\node[left] at (0,1.1) {$s/t$};
+\node[left] at (0,2.2) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{A truncated tent and its distribution when $s=t/2$.
+The jump has size $s/t$. For $s=0$ the profile is constant.}
+\end{figure}
+
+\subsection{Mixtures without additional asymptotic cost}
+Group the tent indices $j$ in batches
+$k^2\le j<(k+1)^2$. There are $2k+1$ tents of comparable
+length, and the total duration is $O(k^3)$ compared with
+elapsed time of order $k^4$. For a fixed finite mixture,
+allocate consecutive runs of tents in a batch by its weights,
+rounding the counts with bounded error. Use one transition
+tent per run if needed. The ratios of the tent lengths
+within the batch tend uniformly to one.
+
+For a run with $s=0$ it is important to avoid dropping the
+constant level to the floor between successive tents.
+Use the same constant $k^2/(2t)$ throughout the run.
+For the zero column and for the floor in all other runs,
+use $k$ in place of $\sqrt j$. The ratio of either
+replacement to the original choice tends uniformly to one.
+The positive-$s$ argument above still works, including
+\emph{at} the jump $s$, since only the floor changes.
+The $s=0$ kernels change by $o(1)$ uniformly, by the
+ratio bound. Join levels linearly on the transition tents,
+using the first and last tent of every batch to join to
+common boundary heights $k$ and $k+1$, respectively.
+For fixed data the lost fraction is $O(1/k)$, and
+the extra variation is $O(k^2)$ per batch. These transitions
+cannot affect the other tents since the gap is zero at the
+joins.
+
+Consequently, for each fixed finite collection of mixtures,
+the distribution on a batch agrees with the chosen mixture
+up to $o(1)$ at each fixed positive argument. Convergence is
+uniform over the collection and over bounded sets of arguments.
+The variation per unit time is at most the price of the
+mixture plus $o(1)$. The tolerance tends to infinity and is
+sublinear, since for fixed data its values are between $k$
+and $O(k^2)$ on the batch for all large $k$.
+
+\subsection{Passing to all readings}
+For a single finite grid choose a minimizing mixture for
+each of the finitely many faces of \eqref{lp}. Use long
+epochs of whole batches carrying one mixture at a time,
+visiting each infinitely often, so that the ratio of terminal
+to initial time of each epoch tends to infinity. At any large
+time the averages are convex combinations of the mixture
+readings up to $o(1)$, since an unfinished batch has negligible
+weight. Each mixture is approached at its epoch ends. The
+resulting lower and upper pointwise limits at every positive
+argument are the minimum and maximum of this finite list.
+Both are right continuous, so \eqref{input} gives exactly
+the desired data. Variation within an unfinished batch is
+bounded by its full variation, negligible relative to the
+elapsed time. This proves attainment of the grid prices.
+
+For a whole pair of curves take increasing finite grids
+exhausting the positive rationals. For grid $i$ schedule
+one epoch for each face, at the optimum of its program.
+Postpone this stage to a sufficiently late batch so all
+mixtures of the stage have reading errors at most $1/i$
+on the grid and variation error at most $1/i$. Also require
+$g(q)/q\le1/i$ on these batches and $g\ge k$. All are
+eventual requirements for a finite collection. Extend
+the preceding stage if needed. Make each epoch's terminal
+to initial time ratio at least $i+1$. Then every fixed
+positive rational has lower and upper pointwise limits
+equal to its prescribed readings, by the same averaging
+argument after omitting finitely many stages. Monotonicity
+allows the infima over $a>c$ in \eqref{input} to be taken
+over rationals. Right continuity gives the required curves
+everywhere. If the supremum of the prices is finite, the
+batch estimates give the same upper bound on $\Varc(g)$
+including unfinished batches. An infinite supremum still
+permits the construction, with no bound needed on that
+limsup. This proves Theorem~\ref{joint} and the grid and
+supremum assertions in Theorem~\ref{single}.
+
+\section{The integral formula}
+We prove the last equality of \eqref{fullcost}. The argument
+also identifies the contributions of singular and absolutely
+continuous mass.
+
+\subsection{The lower bound}
+Use the right-continuous function $D$ of \eqref{D}.
+It is nondecreasing, $0\le D\le F$, and
+$D(r)\ge F(r)-rh(r)$ almost everywhere by the essential
+supremum. Thus $0\le p\le h$ almost everywhere. At the ends,
+\[
+                 D(0+)=F(0),\qquad D(\infty-)=F(\infty-).
+\]
+Indeed $h$ is integrable, so $rh(r)$ approaches zero along
+sequences of ordinary points tending to either endpoint,
+even after removal of a null set. Otherwise the integral
+would dominate a positive multiple of $\int \dd r/r$ near
+that endpoint.
+
+Suppose a common curve $F$ is realized at finite cost $B$.
+Use $K,q$ from Corollary~\ref{limitK}.
+Concavity gives a nondecreasing function
+$D_K(r)=K(r)-rK'_+(r)$, nonnegative by the intercept
+inequality at zero. From $F=K-rq$ we get almost everywhere
+\[
+            F(r)-rh(r)=K(r)-rK'(r)+r^2 q'(r)
+                          \le D_K(r).
+\]
+Here the derivative of the distribution function equals
+the density almost everywhere, and $q'\le0$. Since $D_K$
+is right continuous we have $D\le D_K$. In particular
+$p\ge K'_+-q$. As measures on $(0,\infty)$ this yields
+\begin{equation}\label{variation}
+         0\le\frac{\dd F-p\,\dd r}{r}
+              =-\dd q+\frac{K'_+-q-p}{r}\,\dd r\le-\dd q .
+\end{equation}
+Only local absolute continuity of $K$ and the product rule
+for a smooth factor times a function of bounded variation
+are used. Integration gives the lower bound in
+\eqref{fullcost}, since $q(0+)\le2B$.
+
+\subsection{A decomposition of an arbitrary law}
+Suppose the proposed price in \eqref{fullcost} is finite.
+On $(0,\infty)$ form the positive measures
+\[
+               \alpha=\frac{\dd F-p\,\dd r}{r},
+               \qquad
+               \beta=\frac{\dd D}{r}.
+\]
+The first is finite, the second has finite tails away from
+zero. By the definition of $p$ and the same product rule,
+$\dd p=\alpha-\beta$ locally. Since $p(\infty-)=0$ and $p$
+is right continuous,
+\begin{equation}\label{tails}
+         \beta((r,\infty))-\alpha((r,\infty))=p(r)\ge0
+                                \qquad(r>0).
+\end{equation}
+Thus one can match each positive start time $s$ with a
+stopping time $t\ge s$, putting any extra starts at zero.
+
+For precision, take Lebesgue measure on
+$(0,\beta((0,\infty)))$, allowing an infinite endpoint.
+For $\gamma=\alpha,\beta$ use the decreasing quantile
+\[
+        T_\gamma(u)=
+        \sup\big(\{r>0:\gamma((r,\infty))>u\}\cup\{0\}\big).
+\]
+These are finite for $u>0$ and have the asserted positive
+tails by right continuity. Under $u\mapsto
+(s,t)=(T_\alpha(u),T_\beta(u))$ the image $\pi$ satisfies
+$0\le s\le t$, $t>0$ almost everywhere by \eqref{tails}.
+Its second marginal is $\beta$, and the positive part of
+its first marginal is $\alpha$.
+
+Mix the columns $J_{s,t}$ with weights $t\,\dd\pi$.
+The total mass is
+$\int t\,\dd\beta=F(\infty-)-F(0)$. At $c>0$ their value is
+\begin{align*}
+ \int \min(c,t)\1_{\{s\le c\}}\,\dd\pi
+   &=\int_{(0,c]} t\,\dd\beta(t)
+      +c\big(\beta((c,\infty))-\alpha((c,\infty))\big)\\
+   &=D(c)-F(0)+cp(c)=F(c)-F(0).
+\end{align*}
+Add the mass at zero and the unused mass at infinity as
+constant readings one and zero. The mean price equals
+$\alpha((0,\infty))/2$.
+
+To apply the finite result, each column on any positive grid
+has an exact finite decomposition costing at most its own price
+by Lemma~\ref{finite}. Equivalently, average the concave
+majorants $\min(1,c/t)$ of these columns, using identical
+constants for the two constant readings. Their quotients
+are nonincreasing with initial values $2w_{s,t}$, so the
+averaged function satisfies \eqref{budget} with
+$B=\alpha((0,\infty))/2$. Lemma~\ref{finite} bounds every
+grid price by $B$. The already proved realization of the
+grid supremum proves the upper bound. If the integral is
+infinite, \eqref{variation} rules out any finite cost.
+This finishes Theorem~\ref{single}.
+
+\subsection{Consequences}
+Write $\mu=h(r)\,\dd r+\mu_{\rm sing}$ on $(0,\infty)$.
+The exact formula splits as
+\begin{equation}\label{split}
+ \price(F)=\tfrac12\int_{(0,\infty)} r^{-1}\,\dd\mu_{\rm sing}(r)
+                  +\tfrac12\int_0^\infty \frac{h(r)-p(r)}r\,\dd r .
+\end{equation}
+In particular the singular contribution is additive even
+in the presence of a density, in the sense of this decomposition.
+The second term can also depend on the singular part through
+the running maximum.
+
+\begin{corollary}\label{sing}
+If the law on $(0,\infty)$ is singular, its minimum price is
+half its inverse first moment there. More generally the same
+conclusion for the singular contribution alone gives the
+entire price whenever the density $h$ is nonincreasing.
+\end{corollary}
+\begin{proof}
+For a nonincreasing density, $F(r)-rh(r)$ is nondecreasing
+at regular points. Indeed for $s<r$ the difference is at
+least $s(h(s)-h(r))$ by integrating $h$ and retaining all
+singular increments. The expression is nonnegative by
+integration from zero. Thus $p=h$ almost everywhere.
+\end{proof}
+
+For instance masses $2^{-j}$ at $2^{-j}$, $j\ge1$, give
+infinite price, despite each jump having finite individual
+cost. With masses $3\cdot4^{-j}$ at the same locations the
+price is $3/2$. Endpoint masses at zero and infinity never
+contribute directly.
+
+Zero price is equivalent to concavity on the positive
+half-line. One direction follows from \eqref{budget} with
+$B=0$. Conversely a nondecreasing concave function has
+nonincreasing density and no singular part in the interior.
+This recovers the qualitative common-curve result of
+\cite{accuracy,constants} and identifies the additional cost
+when concavity is lost.
+
+\section{Rectangular matrices with separated moving pairs}
+The planar result extends to the pair condition of
+\cite{constants} with a rescaling of the cost. The rescaling
+comes from the time during which all pairs can use the
+\emph{same} tolerance.
+
+Let $d=m+n$, $k=\min(m,n)$, $\rho=2\lfloor d/2\rfloor/d$
+and $M=k\rho$. Use the ordered log minima of
+$\max(e^q\norm{u+Av}_\infty,\norm v_\infty)$ and a template
+$P$ within bounded distance of them. Assume $P_i(q)=mq/d+o(q)$.
+At resolution $s$, keep only the cuts at consecutive gaps
+greater than $s$. In a block of length $a$ the sum of speeds
+is an integer $p$, and the block is mixed when $0<p<a$.
+The pair condition for $(P,g)$ requires that for every fixed
+$C$ the time in $[H,2H]$ with a mixed block of length at
+least three at resolution $C\sup_{[H,2H]}g$ be $o(H)$
+along dyadic $H$. Define $E_c$ as above with matrices in
+place of numbers.
+
+\begin{theorem}\label{rect}
+Subject to these restrictions, prescribe the normalized
+curves by
+\[
+           (\dimH E_c,\dimP E_c)
+                 =\frac{mn}{2}(1,1)+\frac{M}{2}(L(c),U(c)).
+\]
+For every finite grid or complete prescription the exact
+minimum variation per unit time is $\rho$ times the price
+in Theorem~\ref{single} or~\ref{joint}. A fixed centre
+for each shape suffices.
+\end{theorem}
+\begin{proof}
+We detail the reduction to make clear the role of the
+hypothesis. Use the cell partition and parity estimate of
+\cite[Sections 2--3]{constants}. On the good cells record
+each mixed pair on complete positive gap tents and on
+intervals of equality. Up to time $Q$ the marked times with
+multiplicity total at most $MQ+o(Q)$ by the parity estimate,
+and the pointwise multiplicity is at most $k$. Give each
+tent's distribution weight equal to its length divided by
+$MQ$, and each tie its time weight at zero. Normalize away
+any $o(1)$ excess or add unused mass at infinity.
+By the propagated gap theorem of \cite{constants} the
+normalized readings are \eqref{input} for these distributions.
+Indeed at every fixed positive argument the discarded
+indicator time is $o(Q)$ and the mean of the baseline
+score tends to $mn/2$. Propagation does not cross the
+endpoint zeros of a complete pair tent.
+
+Average the majorants of Lemma~\ref{largest} with the same
+weights. In place of \eqref{budget} the upper bound is
+$2k\Varc(g)/M$, because a variation increment is counted
+at most $k$ times. More explicitly the interiors of the
+marked tents have multiplicity at most $k$ and may be
+coloured in $k$ classes with disjoint interiors by starting
+each interval in a free class, in order of its left end.
+Variations on adjacent closed intervals add. Thus
+Corollary~\ref{limitK} and the finite lower bounds apply with
+$B=\Varc(g)/\rho$.
+
+For the reverse bound use the simultaneous-pair construction
+in \cite[Section 4]{constants}, whose periods we recall.
+After reflecting if necessary, let $m=k$. In each paired
+step the last two entries at each of $k$ successive levels
+rise together by one in time two. There are $\lfloor d/2\rfloor$
+such steps, and one extra time unit with single entries moving
+exactly when $d$ is odd. On the available interiors of the
+paired steps all $k$ pairs can carry synchronous tents.
+The fraction of time available is $\rho+o(1)$.
+
+Use batches and slots on $[H,2H]$ as in that construction,
+with $i=i(H)\to\infty$ slowly. Assign slots to the finite
+mixture by rounding the weights, and use in every available
+interval complete synchronous tents of height $H^{1/4}$,
+with leftover time at equality. These choices of the centre
+are independent of the slot labels. Put the tolerance for
+the assigned column on those tents as in \eqref{column}
+and the two constant cases above, with the floor $H^{1/8}$.
+During the rest of the time keep this floor, joining to
+the next floor during a reserved diagonal interval. For
+constant positive columns reserve one tent length at each
+end of the available interval to join the floor to the
+constant and back. The discarded time and switch variation
+are negligible. In detail the number of available intervals
+per batch is $O_d(i^2)$ and the transition cost per interval
+is $O(H^{1/4})$ for each fixed finite collection of columns.
+The batch length is $H/i$ and $i$ may increase arbitrarily
+slowly. Also $\sup g=o(H/i^5)$, ensuring the required
+separation. We may choose $i$ once, independently of the
+data, for example $i=\lfloor\log H\rfloor$ on late shells,
+then delay the use of each finite list as necessary.
+
+Every active tent now contributes $k$ copies of the same
+reading while incurring the variation of only one tolerance.
+After normalization by $M$ the readings are the planar
+ones. The cost on a batch is at most $\rho$ times the
+mixture price per unit time plus $o(1)$. The epoch
+construction of Section 4, using whole dyadic shells
+for the epoch boundaries, proves the assertion. This
+argument includes finite-grid prescriptions and unbounded
+limiting prices.
+\end{proof}
+
+\section{Why two curves can be cheaper}
+An upper reading can have positive price as a common curve
+even when the two-curve data have zero joint price.
+Take $L=0$ and
+\[
+           U(c)=\max\{\tfrac12\min(1,c),\min(1,c/4)\}.
+\]
+The three laws with curves $0$, $\tfrac12 J_{0,1}$ and
+$J_{0,4}$ all cost zero, completing missing mass at infinity.
+Their envelopes have the prescribed values, so the joint
+price vanishes. But $U$ takes the values $1/2,1/2,1$ at
+$1,2,4$, which by the scan already cost $1/16$ for a common
+prescription. For the entire common curve the same price is
+exact. On $(2,4)$ we have $h=1/4$, $D=1/2$ and
+$h-p=1/(2r)$, while outside this interval $h-p$ vanishes
+almost everywhere. There is no singular mass. Thus
+\eqref{split} gives $1/16$. This example explains why
+optimizing two complete rows separately would give an
+incorrect general rule.
+
+\section{Checks and scope}
+The module \texttt{Variation.lean} proves the intercept comparison
+and the cumulative finite scan bound under the stated algebraic hypotheses.
+The script \texttt{cost.py} compares the forward scan,
+a reconstruction of the columns, and direct rational simplex
+optimization. For two prescribed rows it solves every face
+problem with checked primal and dual certificates.
+The script \texttt{cones.py} checks finite source sets by
+subdividing at crossings of all endpoints and radii. These
+are finite tests. The passage to weak cluster laws and the
+variational principle remain separate dependencies. The price
+is minimized over centres satisfying \eqref{diag} and over
+admissible tolerances. It need not be the price at a previously
+chosen centre. Research draft prepared with OpenAI Codex,
+pending independent verification and priority review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435.
+\bibitem{accuracy}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/14-Accuracy/Accuracy.pdf}{The dimension of directions with successive minima prescribed to a given accuracy}.
+Project manuscript 14, 29 December 2026.
+\bibitem{constants}
+\emph{Fixed constants in the approximation of successive
+minima}. Companion research draft 20, 30 December 2026.
+\end{thebibliography}
+\end{document}

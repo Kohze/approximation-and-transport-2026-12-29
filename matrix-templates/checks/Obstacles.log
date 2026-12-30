@@ -1,0 +1,20 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+d08ab361f89576ac278c05fbdc4c819fd0ebc38fb939efe40600b2ad16ba6fc5 Obstacles.lean
+lean -j3 -DwarningAsError=true -o build\Obstacles.olean Obstacles.lean
+'ForcedIntervals.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedIntervals.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedIntervals.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedIntervals.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedIntervals.tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedIntervals.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.9 seconds
+leanchecker -v --fresh Obstacles
+replaying Obstacles with --fresh
+
+133.6 seconds
+Kernel replay passed.

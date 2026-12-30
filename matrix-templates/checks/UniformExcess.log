@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+72403a101b768b2bca752d13952b2df31b1d645f0fa6916c710b74128e423b0d UniformExcess.lean
+lean -j3 -DwarningAsError=true -o build\UniformExcess.olean UniformExcess.lean
+
+6.2 seconds
+leanchecker -v --fresh UniformExcess
+replaying UniformExcess with --fresh
+
+135.5 seconds
+Kernel replay passed.

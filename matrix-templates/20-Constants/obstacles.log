@@ -1,0 +1,15 @@
+1 {'instances': 2, 'states': 17, 'empty': 1, 'full': 1}
+2 {'instances': 14, 'states': 262, 'empty': 2, 'full': 6, 'propagating': 4}
+3 {'instances': 158, 'states': 4990, 'empty': 3, 'full': 75, 'propagating': 116}
+4 {'instances': 3038, 'states': 135763, 'empty': 4, 'full': 1680, 'propagating': 2868}
+5 {'instances': 89438, 'states': 5178850, 'empty': 5, 'full': 55877, 'propagating': 88756}
+6 {'instances': 3718238, 'states': 266134242, 'empty': 6, 'full': 2536586, 'propagating': 3715508}
+10000 {'instances': 3728238, 'states': 287456006, 'empty': 307, 'full': 2538572, 'propagating': 3725077}
+20000 {'instances': 3738238, 'states': 309423718, 'empty': 631, 'full': 2540576, 'propagating': 3734620}
+30000 {'instances': 3748238, 'states': 331387125, 'empty': 956, 'full': 2542526, 'propagating': 3744148}
+40000 {'instances': 3758238, 'states': 353426138, 'empty': 1254, 'full': 2544537, 'propagating': 3753714}
+50000 {'instances': 3768238, 'states': 374915402, 'empty': 1565, 'full': 2546524, 'propagating': 3763257}
+60000 {'instances': 3778238, 'states': 396506378, 'empty': 1896, 'full': 2548530, 'propagating': 3772766}
+70000 {'instances': 3788238, 'states': 418375596, 'empty': 2185, 'full': 2550516, 'propagating': 3782337}
+80000 {'instances': 3798238, 'states': 440253601, 'empty': 2475, 'full': 2552489, 'propagating': 3791904}
+All checks passed. {'instances': 3798238, 'states': 440253601, 'empty': 2475, 'full': 2552489, 'propagating': 3791904} Namespace(height=6, random=80000, seed=200301)

@@ -1,0 +1,921 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Accuracy profiles at a prescribed trajectory}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Accuracy profiles at a prescribed trajectory}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\diag}{\mathbf{1}}
+\newcommand{\atol}{\mathcal{S}}
+\newcommand{\Cmp}{\mathcal C}
+\newcommand{\Prf}{\mathcal A}
+\newcommand{\EL}{\mathcal M}
+\newcommand{\EU}{\mathcal N}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\epsn}{\varepsilon_n}
+\newcommand{\ord}{\prec}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Accuracy profiles at a prescribed trajectory\\[3pt] of successive minima\par}
+\end{center}
+
+\begin{abstract}
+Fix an arbitrary trajectory of the successive minima of a
+system of linear forms, up to sublinear error. Within that class
+we prescribe the Hausdorff and packing dimensions of the smaller
+classes around a single matrix, simultaneously at many accuracies.
+We give necessary and sufficient conditions. Two inequalities
+on every terminal segment of every limiting trajectory account
+for the interaction between the two dimensions. Across scales
+the only additional condition is monotonicity. The result holds
+for arbitrary rectangular matrices, for all powers at once and
+for ordered families of more general tolerances. The proof uses
+a pair of ordered envelopes and a cycle with an exact response
+to changes in resolution.
+\end{abstract}
+
+\section{The range problem}
+Let $m,n$ be positive integers, $d=m+n$, and $X_A(q)$ the
+increasing row of logarithms of the successive minima on
+$\Z^m\times\Z^n$ for the norm
+\[
+           (u,v)\longmapsto
+           \max\{e^q\norm{u+Av}_\infty,\norm v_\infty\},
+           \qquad q\ge0,
+\]
+where $A$ is a real $m\times n$ matrix. For $*=o,O$ let
+\[
+  \Cmp_*(A,g)=\{A':\norm{X_{A'}(q)-X_A(q)}_\infty=*(g(q))\},
+       \quad q\to\infty .
+\]
+The problem concerns the two dimensions of \emph{each} of
+these classes as its centre $A$ varies subject to
+\begin{equation}\label{prescribed}
+                  X_A(q)=P(q)+o(q).
+\end{equation}
+One can take $P=X_{A_0}$ for any fixed matrix $A_0$.
+Equivalently one can take a template in the following normalization.
+
+\begin{definition}
+A template is an ordered, continuous, locally piecewise linear
+row $P$ with $0\le P_i'\le1$ and $\sum P_i(q)=mq$.
+For $1\le j<d$, on every interval with $P_j<P_{j+1}$ the prefix
+$\sum_{i\le j}P_i$ is convex with integer slopes.
+\end{definition}
+
+Every matrix row is within bounded distance of a template and
+conversely by \cite[Theorem 4.2]{dfsu}, with
+$q=(1/m+1/n)t$ and the common shift $mq/d$. The normalization
+of the sum costs only a bounded translation. Condition
+\eqref{prescribed} preserves the whole path on the scale $q$.
+This includes its limiting trajectories and the limits of
+its empirical distributions in logarithmic time.
+
+\subsection{Data read from a limiting trajectory}
+Write $Y$ for the cluster set of $P(Qv)/Q$ as $Q\to\infty$ in
+local uniform convergence on $[0,\infty)$. We may take $P$
+to be a template. Then $Y$ is nonempty and compact by the
+Lipschitz bound, and every $B\in Y$ starts at zero.
+It inherits the strict prefix rule by passage to the limit
+on compact subintervals of a strict gap. In fact there are
+at most $m$ changes of slope there. We do not require a
+locally finite partition for $B$.
+
+At almost every time, split $B$ into maximal blocks of equal
+coordinates. In a block of length $k$ the total speed $p$ is
+an integer and each entry has speed $p/k$. Indeed at a
+differentiability time a vanishing gap has derivative zero.
+Replace this block by $p$ pluses followed by $k-p$ minuses.
+Write $D_0(B,v)$ for the number of plus-before-minus pairs
+in the concatenated word, and put
+\[
+ \sigma(w)=\sum_{i=1}^d(d-i)w_i-\binom m2,\qquad
+ b(B;x)=\int_x^1\sigma(B'(v))\,\dd v,\qquad
+ I(B;x)=\int_x^1 D_0(B,v)\,\dd v .
+\]
+In particular $b(B;x)$ uses only $B(x)$ and $B(1)$.
+A binary speed row with $m$ ones has $\sigma$ equal to its word
+score. The extreme points of $[0,1]^d\cap\{\sum w_i=m\}$ are
+such rows, so $0\le\sigma\le mn$. Moving all pluses to the
+left within each tied block gives the identity
+\begin{equation}\label{bonus}
+              D_0(B,v)=\sigma(B'(v))
+                    +\tfrac12\sum_{\rm blocks}p(k-p).
+\end{equation}
+Indeed, in a block the $p$ leftmost positions have weight sum
+$p(k-p)/2$ above $p$ times the average weight.
+We use the same definitions on actual templates.
+
+\subsection{The region}
+Define $\Prf(Y)$ to consist of the pairs $0\le L\le U\le mn$
+such that
+\begin{align}
+  \min_{B\in Y} b(B;0)&\le L,\qquad
+                    U\le\max_{B\in Y} I(B;0),                     \label{edge}\\
+ Lx+b(B;x)&\le U,\qquad L\le Ux+I(B;x)
+              &&(B\in Y,\ 0\le x\le1).                          \label{cuts}
+\end{align}
+The maxima of $I$ exist by upper semicontinuity, recalled below.
+This is a compact convex region. At $x=0$ the interval tests also
+give $L\le\inf_B I(B;0)$ and $U\ge\max_B b(B;0)$.
+The tests for interior $x$ cannot generally be dropped.
+
+\begin{theorem}[Power profiles]\label{powers}
+Use the labels $(0,O)$ and $(\alpha,o),(\alpha,O)$ for
+$0<\alpha<1$, in increasing order of $\alpha$, with $o$ before
+$O$ at the same power. A prescribed pair of functions
+$(L_\lambda,U_\lambda)$ on these labels is realized as
+\[
+  \big(\dimH\Cmp_*(A,q^\alpha),\dimP\Cmp_*(A,q^\alpha)\big),
+                     \qquad \lambda=(\alpha,*),
+\]
+by a single matrix satisfying \eqref{prescribed} if and only if
+both functions are nondecreasing and every pair belongs to
+$\Prf(Y)$. The extra label $(1,o)$ has the forced value
+\[
+                \left(\inf_{B\in Y} I(B;0),
+                             \max_{B\in Y} I(B;0)\right).
+\]
+\end{theorem}
+
+For $P_i(q)=mq/d$ the region is the triangle
+$mn/2\le L\le U\le mn$. This recovers the full freedom of
+the diagonal example in the one-direction setting of
+\cite{accuracy} in every matrix shape. At the opposite extreme,
+if $B'$ is binary almost everywhere for each $B\in Y$, then
+$b=I$ and the pair is forced at every label.
+
+\begin{theorem}[Ordered tolerances]\label{general}
+Replace the powers in Theorem~\ref{powers} by a family of
+functions $g:[1,\infty)\to[1,\infty)$ containing $1$, with
+\[
+               V_g(H)=g(1)+\operatorname{Var}_{[1,H]}g=o(H).
+\]
+Suppose any two distinct functions are strictly ordered by
+$g\ord h$ meaning $g/h\to0$, and each nonempty subfamily
+has both a countable cofinal and a countable coinitial subset.
+Use the label $(1,O)$ for the constant \emph{function} and
+both labels for every other function, in the order just described.
+The same characterization holds. The linear little-order
+condition may again be appended with its forced value.
+\end{theorem}
+
+The countability condition holds in particular for subsets
+of a finite lexicographic product of real lines. To see this,
+take a countable cofinal sequence in the projection to the first
+axis if that projection has no largest element. Otherwise use
+induction on the last fibre. Reverse the order for coinitiality.
+Thus logarithmic and iterated logarithmic factors may be included
+at every power whenever the resulting functions satisfy the
+growth hypotheses. One can use the entire family
+$q^\alpha(1+\log q)^\beta$ for $0<\alpha<1$ and real $\beta$,
+truncated below at one and with the constant added.
+
+The argument below uses the resolution formula of the companion
+paper \cite{classes} as a substantive input. We first isolate
+the interval tests, then solve the order constraints for the
+desired scores, and finally construct one template encoding
+all these scores.
+
+\section{Dimension input and necessity}
+For a template $T$, define $D_s(T,q)$ by keeping only the cuts
+at consecutive gaps strictly greater than $s$ and sorting pluses
+first in each resulting block, with counts given by its total
+speed. Deleting a cut cannot decrease the score.
+For $Z$ a bounded measurable function on the half-line put
+\[
+  \operatorname{av}(Z)=\left(\liminf_{t\to\infty}
+       \frac1t\int_0^t Z(q)\,\dd q,\ \limsup_{t\to\infty}
+       \frac1t\int_0^t Z(q)\,\dd q\right).
+\]
+We use the following results from \cite{classes}.
+
+\begin{proposition}[Resolution input]\label{input}
+If $\norm{X_A-T}_\infty=O(1)$ then for the sublinear labels in
+Theorem~\ref{general},
+\[
+      \big(\dimH\Cmp_*(A,g),\dimP\Cmp_*(A,g)\big)
+      =\lim_{c\to c_*}\operatorname{av}
+                       \big(q\mapsto D_{cg(q)}(T,q)\big),
+      \qquad c_O=\infty,\quad c_o=0^+ .
+\]
+Values before time one are immaterial.
+For the class with error $o(q)$ the pair equals
+$(\inf_{B\in Y_T}I(B;0),\max_{B\in Y_T}I(B;0))$, where $Y_T$
+denotes the limiting trajectories of $T$.
+\end{proposition}
+
+Here is the basic convergence argument. Suppose
+$T(Q_j v)/Q_j\to B(v)$ locally uniformly. On a closed interval
+strictly inside a gap of $B$, the corresponding prefix slopes
+converge at differentiability times by convexity and the bounds
+from the two secants. Integrality makes them eventually equal.
+At almost every $v>0$ this holds for all strict cuts of $B$,
+and all relevant slopes exist along the sequence. Hence
+\begin{equation}\label{sandwich}
+ \limsup_j D_{s(Q_jv)}(T,Q_jv)\le D_0(B,v)
+            \le\liminf_j D_{\eta Q_jv}(T,Q_jv)
+             \qquad (s(q)=o(q),\ \eta>0).
+\end{equation}
+In the first case all strict cuts survive, and in the second
+case all ties of the limit are merged. The first argument also
+works for a convergent sequence in $Y$ at resolution zero,
+giving upper semicontinuity of $I(B;x)$ by integration.
+The $\sigma$ integrals converge on every segment by the
+endpoint formula.
+
+Now suppose $A$ satisfies \eqref{prescribed} and let $T$ model
+$X_A$ to bounded error. Thus $Y_T=Y$. For a fixed $c>0$ and
+a sublinear label, put $Z(q)=D_{cg(q)}(T,q)$ and
+$(L_c,U_c)=\operatorname{av}(Z)$. By \eqref{bonus},
+$Z\ge\sigma(T')$. Along any sequence giving $B$,
+\[
+  b(B;x)\le\liminf_j\frac1{Q_j}\int_{xQ_j}^{Q_j}Z
+     \le\limsup_j\frac1{Q_j}\int_{xQ_j}^{Q_j} Z\le I(B;x).
+\]
+Subtract the two integrals starting at zero to obtain
+\eqref{cuts} for $(L_c,U_c)$. Taking subsequences at the two
+extreme averages gives \eqref{edge}. The region is closed, so
+Proposition~\ref{input} gives necessity. Monotonicity follows
+from inclusion of the classes.
+
+\subsection{How many centres have a specified profile?}
+We record a useful consequence of the bounded-distance formula.
+Write $[A]=\Cmp_O(A,1)$ and $\dim_{\rm HP}=(\dimH,\dimP)$.
+\begin{proposition}\label{saturate}
+For any nonempty union $S$ of bounded-distance classes,
+\[
+                   \dim_{\rm HP} S
+                    =\sup_{A\in S}\dim_{\rm HP}[A]
+\]
+with coordinatewise suprema, even without measurability of $S$.
+\end{proposition}
+\begin{proof}
+For a template $T$, the pair $J(T)$ on the right in
+Proposition~\ref{input} for bounded error is unchanged by bounded
+perturbations. It is Borel in the template space. Indeed use
+integer times for the averages and integer resolutions tending
+to infinity. The finite scores are jointly Borel in $T,q$
+by difference quotients and finitely many block tests, defining
+them arbitrarily on the negligible exceptional times. Integration
+preserves Borel measurability. Include templates with constant
+offset of their sum by normalization.
+
+For either coordinate $i$ let $a$ be the corresponding supremum
+in the statement. The Borel family $J_i(T)\le a$ is stable under
+bounded perturbations and its matrix set contains $S$. The
+$i$th time average at resolution zero for each such $T$ is at
+most $J_i(T)$. The upper bound follows from
+\cite[Theorem 4.3]{dfsu}, and the reverse bound is inclusion.
+\end{proof}
+
+\begin{corollary}\label{centres}
+For any nonempty set of centres described by \eqref{prescribed}
+and a complete prescribed profile as above, its two dimensions
+are the prescribed pair at bounded error. Each of its bounded
+classes already has both dimensions.
+\end{corollary}
+\begin{proof}
+All requirements are invariant under bounded displacement, since
+each little-order tolerance diverges. Apply Proposition~\ref{saturate}.
+\end{proof}
+
+\section{A single supply of scores}
+For a function $F$ let $F[a,b]=F(b)-F(a)$. We next construct
+two Lipschitz primitives $B_0,C$ starting at zero, with
+$0\le B_0'\le C'\le mn$. The lower one is
+\[
+                    B_0(t)=\int_0^t\sigma(P'(q))\,\dd q .
+\]
+Our construction of $C$ keeps long blocks available for a
+later refinement inside each one. The following limits will
+be used in the envelope argument. For $0\le z\le1$ put
+\[
+ E_z=(1-z)B_0+zC,\qquad
+ J_z(B;x)=(1-z)b(B;x)+zI(B;x).
+\]
+
+\begin{lemma}\label{supply}
+There is a choice of $C$ such that for every $0\le x,z\le1$,
+\begin{align}
+ \liminf_{t\to\infty} E_z[xt,t]/t
+     &=\inf_{B\in Y} J_z(B;x), \label{liminf}\\
+ \limsup_{t\to\infty} E_z[xt,t]/t
+     &=\max_{B\in Y} J_z(B;x). \label{limsup}
+\end{align}
+The estimates from below by the infimum and from above by
+the maximum hold with $o(1)$ error uniform in $(x,z)$.
+\end{lemma}
+
+\begin{proof}
+We detail the choice, including the geometry needed later.
+On each dyadic shell $[H,2H]$ use an integer $i=i(H)$ tending
+to infinity as slowly as necessary, nondecreasing. Put
+$s=2^{-2i}H$. Use the following partition, as in the local
+replacement argument of \cite{classes}.
+
+Choose $r=2^h s$, $0\le h<i$, so that the sum over gaps of
+the times spent strictly between $r$ and $2r$ is at most
+$(d-1)H/i$. This follows by adding over the disjoint bands.
+Keep cuts initially at gaps greater than $r$. Drop a kept cut
+at $r$ and restore it at $2r$. Except for a first change,
+each change costs time at least $r$ in the band, by the
+Lipschitz bound. Further subdivide at each change of a kept
+prefix slope. Quantization and convexity give
+$O_d(1+H/(ir))$ pieces. Also subdivide into a mesh of width
+at most $H/i$ by adding at most $i$ endpoints. We call the
+resulting intervals cells. In particular
+\begin{equation}\label{cells}
+     r\cdot\#\{\text{cells}\}\ll_d ir+H/i=o(H),\qquad
+     2^{-2i}H\le r\le 2^{-i}H .
+\end{equation}
+
+On each cell take $C'$ to be the constant word score of the
+kept partition. Each block has width at most $2dr$ and constant
+integer total speed, while kept gaps are at least $r$. Up to
+null sets a kept cut has gap strictly greater than $r$, as
+the rule drops it at first contact. Thus
+\begin{equation}\label{sand}
+ D_{2^{-2i-1}q}(P,q)\le C'(q)\le D_{2r}(P,q).
+\end{equation}
+In particular $C'\ge B_0'$ by \eqref{bonus}.
+We may use $C'=D_0(P,\cdot)$ on an initial compact interval.
+
+For any slow choice $i(H)\to\infty$, the upper bound in
+\eqref{sand} and \eqref{sandwich} show that along each
+sequence converging after dilation to $B$ the upper limit
+of $E_z[xt,t]/t$ is at most $J_z(B;x)$. This gives the
+upper estimates in both \eqref{liminf} and \eqref{limsup}.
+
+For each fixed $i$, first replace $C'$ in the averages by
+$D_{2^{-2i-1}q}(P,q)$. By the other half of \eqref{sandwich},
+the lower limit is at least the indicated infimum, and the
+upper limit at least the indicated maximum by taking
+dilations converging to a maximizer. The lower estimate is
+eventually uniform up to $1/i$ on the unit square by uniform
+Lipschitz bounds in $x,z$. Start epoch $i$ at a dyadic time
+after this estimate holds. Before starting epoch $i+1$,
+include in epoch $i$ a witnessing time for the upper estimate
+within $1/i$ for every point of a finite $1/i$-net. Use
+$i(H)=i$ in the entire epoch. By monotonicity of the thresholds
+in the epoch index, all earlier shells also give at least the
+fixed-$i$ comparison score, apart from a bounded initial
+interval. This proves both lower estimates. Uniformity follows
+again by the Lipschitz bounds. Epoch starts can be delayed by
+arbitrary further finite requirements.
+\end{proof}
+
+\section{Ordered primitives between two rates}
+The next argument solves the simultaneous prescription
+problem before the template is changed. The orders of the
+\emph{derivatives} matter, since a coarser scale can only
+increase the score at a given time.
+
+\begin{lemma}\label{envelope}
+Given any countable ordered list of pairs
+$(L_j,U_j)\in\Prf(Y)$ nondecreasing in each coordinate,
+there are Lipschitz functions $A_j$ vanishing at zero with
+\[
+ B_0'\le A_j'\le A_k'\le C' \quad\text{a.e. if } j\le k,
+      \qquad \operatorname{av}(A_j')=(L_j,U_j).
+\]
+Here and below the labels can form a countable dense order.
+\end{lemma}
+\begin{proof}
+Write $\underline J_z(x)=\inf_B J_z(B;x)$ and
+$\overline J_z(x)=\max_B J_z(B;x)$. By Lemma~\ref{supply}
+there is a function $e(t)\ge0$, with $e(0)=0$ and $e(t)=o(t)$
+at infinity, such that for every $t,x,z$,
+\begin{equation}\label{slack}
+ t\underline J_z(x)-e(t)
+    \le E_z[xt,t]\le t\overline J_z(x)+e(t).
+\end{equation}
+One can take the maximum of zero and the two worst violations.
+The same $e$ is used for every pair.
+
+\paragraph{Lower envelope.}
+For a pair $(L,U)$ set
+\begin{equation}\label{env}
+ M_L(t)=\sup_{s\ge0}\left\{Ls-e(s)+
+ \begin{cases}
+    B_0[s,t],&s\le t,\\
+    -C[t,s],&s\ge t .
+ \end{cases}\right\}.
+\end{equation}
+The value at $s=t$ gives the lower bound in
+\[
+                       Lt-e(t)\le M_L(t)\le Ut+e(t).
+\]
+For $s\le t$ the upper bound follows from \eqref{slack}
+at $x=s/t$, $z=0$, and the first test of \eqref{cuts}.
+For $s\ge t$ use $x=t/s$, $z=1$ and the second test.
+The term $e(s)$ cancels precisely the possible error at the
+longer horizon. These inequalities also give $M_L(0)=0$.
+
+Every function of $t$ under the supremum has increments
+between those of $B_0$ and $C$, so $M_L$ does as well.
+Moreover $M_L'$ is nondecreasing with $L$ almost everywhere.
+In detail, for $t<u$ the increment of a single term is
+\[
+ \begin{cases}
+ B_0[t,u],&s\le t,\\
+ C[t,s]+B_0[s,u],&t\le s\le u,\\
+ C[t,u],&s\ge u,
+ \end{cases}
+\]
+which is nondecreasing in $s$. For $L\le K$ take approximate
+maximizers $s,r$ at $(L,u),(K,t)$ respectively. If $s\le r$
+the increment comparison allows exchange of the times. If
+$s>r$ the inequality $Ls+Kr\le Lr+Ks$ allows exchange of
+the slopes. Passing to the supremum gives
+\[
+                M_L(u)+M_K(t)\le M_L(t)+M_K(u).
+\]
+Taking derivatives yields the order assertion.
+
+Finally $\underline J_z(0)$ is continuous and nondecreasing
+in $z$, with range from $\min b(B;0)$ to $\inf I(B;0)$.
+By \eqref{edge} and \eqref{cuts} select $z$ with
+$\underline J_z(0)=L$. Then $E_z(s)\ge Ls-e(s)$ and
+$B_0'\le E_z'\le C'$. These two properties imply
+$M_L(t)\le E_z(t)$ in both cases in \eqref{env}.
+By \eqref{liminf}, $\liminf M_L(t)/t=L$.
+
+\paragraph{Upper envelope.}
+Apply the same argument to the primitives $-C,-B_0$, the pair
+$(-U,-L)$ and the segment data $-I,-b$, interchanging the
+roles of the two bounds. In this application use suprema and
+infima irrespective of attainment. This gives
+\[
+ N_U(t)=\inf_{s\ge0}\left\{Us+e(s)+
+ \begin{cases}
+      C[s,t],&s\le t,\\
+      -B_0[t,s],&s\ge t .
+ \end{cases}\right\}.
+\]
+It lies between $Lt-e(t)$ and $Ut+e(t)$, has ordered
+derivatives between $B_0'$ and $C'$, and
+$\limsup N_U(t)/t=U$. Equivalently, for the last assertion
+choose $z$ with $\overline J_z(0)=U$ and use $N_U\ge E_z$.
+
+\paragraph{One common switch.}
+Choose an absolutely continuous weight $w$ in $[0,1]$ with
+$t|w'(t)|\to0$ in essential supremum on tails. Alternate
+plateaus at zero and one with transitions linear in $\log t$
+over lengths tending to infinity in that variable. On the
+$i$th zero plateau wait for times witnessing the lower limit
+within $1/i$ for each of the first $i$ functions $M_{L_j}$
+in an enumeration. On the one plateaus use the upper limits
+of $N_{U_j}$. Each wait is finite. Put
+\[
+                 A_j'=(1-w)M_{L_j}'+wN_{U_j}' .
+\]
+This respects the derivative order. Integration by parts gives
+\[
+ A_j(t)=(1-w(t))M_{L_j}(t)+w(t)N_{U_j}(t)+o(t),
+\]
+since the error is bounded by $mn\int_0^t u|w'(u)|\,\dd u$.
+The bounds on the envelopes and the chosen plateaus prove
+both limits.
+\end{proof}
+
+\section{A cycle with a linear response}
+We need to realize a specified fraction of the interval
+between $\sigma$ and the sorted score. A direct construction
+works with any number of pluses in a block.
+
+\begin{lemma}\label{rotation}
+Let $0<p<k$ be integers and $h>0$. There is a legal motion
+of a block with total speed $p$, starting and ending at a
+constant row, with duration $kh/\gcd(k,p)$ and width at most
+$h$. Its average internal word score at resolution $s\ge0$ is
+\begin{equation}\label{linear}
+            \frac{p(k-p)}{2}\left(1+\min(1,s/h)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at zero. At step $j$ write $jp=ak+r$, $0\le r<k$.
+There are $k-r$ entries at $ah$ and $r$ entries at $(a+1)h$.
+If there are at least $p$ lower entries, raise the last $p$
+of them at speed one for time $h$. Otherwise raise all the
+lower entries and the last $p-(k-r)$ of the upper ones.
+This proves the claimed row at step $j+1$, and the row ties
+again after $k/\gcd(k,p)$ steps. At a step boundary the only
+possible strict cut is at $k-r$, where the outgoing prefix
+has the largest possible slope $\min(p,k-r)$. Thus all joins
+are legal and the width never exceeds $h$.
+
+Within a step the speeds are binary, constant on tied blocks.
+Each minus-before-plus pair consists of stationary and moving
+entries which were at the same height at the start of the
+step. They are in consecutive groups, with gap precisely the
+elapsed time. Sorting at resolution $s$ removes all such
+inversions for elapsed time at most $s$, and none after that.
+The average at resolution zero is $p(k-p)/2$ by the endpoint
+formula for $\sigma$ in size $(p,k-p)$. Each step therefore
+recovers a fraction $\min(1,s/h)$ of its own lost score, giving
+\eqref{linear}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.1cm,font=\small]
+\foreach \x in {0,...,4}{
+  \fill[sea!10] (\x,0) rectangle (\x+.33,2.4);
+  \draw[gray!45,densely dotted] (\x,0)--(\x,2.4);
+}
+\draw[->,ink] (-.15,-.22)--(5.35,-.22) node[right] {$q/h$};
+\draw[->,ink] (-.15,-.22)--(-.15,2.7) node[above] {height$/h$};
+\foreach \x in {0,...,5}{\node[ink,below] at (\x,-.22) {\x};}
+\draw[ink,thick] (0,0)--(2,0) (1,1)--(4,1) (3,2)--(5,2);
+\draw[sea,very thick] (0,0)--(1,1) (1,0)--(2,1) (2,0)--(3,1)
+  (2,1)--(3,2) (3,1)--(4,2) (4,1)--(5,2);
+\foreach \x/\y in {0/0,1/0,1/1,2/0,2/1,3/1,3/2,4/1,4/2,5/2}
+ \fill[ink] (\x,\y) circle (1.4pt);
+\end{tikzpicture}
+\caption{The cycle for $(k,p)=(5,2)$. Coincident entries are
+drawn once. Shaded portions have full score for $s=h/3$.
+The mean internal score increases from $3$ to $4$.}
+\end{figure}
+
+\section{Encoding all the derivatives}
+We prove sufficiency in Theorem~\ref{general}.
+The order in the theorem allows a countable determining list
+of labels. Indeed for each rational $a$ take a countable
+cofinal subset of $\{j:L_j<a\}$ and a countable coinitial
+subset of $\{j:L_j>a\}$ whenever nonempty, and do the same for
+$U$. The doubled order of labels still has the countability
+property by projection. Include the bounded label and both
+labels at each selected nonconstant function. Agreement on
+the resulting list implies agreement everywhere for any
+other pair of nondecreasing functions, by rational separation.
+
+Enumerate the selected functions starting with $1$. In epoch
+$i$ use the first $i$ functions, or all if fewer. Keep the
+construction of $C$ in Lemma~\ref{supply}. The following
+requirements on its epoch starts only involve finitely many
+functions for each $i$, and can be imposed in advance:
+\begin{equation}\label{delays}
+  \max_g V_g(2H)\le 2^{-4i}H,\qquad
+   g(q)\le i^{-3}f(q)\quad
+     (q\in[H,2H],\ g\ord f)
+\end{equation}
+for those functions on every shell of epoch $i$. Use
+Lemma~\ref{envelope} for the determining list and the resulting
+$C$.
+
+\subsection{Heights separating neighbouring labels}
+Within epoch $i$, write the active labels in increasing order
+as $1,\ldots,l$, where $l\le2i$ and indices in this subsection
+are local. For each of the $l+1$ slots, one before label one
+and one after each label, assign a positive height $h_j(q)$
+as follows:
+\begin{itemize}
+\item $h_0=1$ before the bounded label.
+\item Between the two labels of $g$, use $h_j=g$.
+\item After the big-order label of $g$, use $h_j=i g$,
+including the final slot.
+\end{itemize}
+Thus for the label $(g,O)$ all earlier slots have height
+at most $g$ and all later slots (starting immediately after
+the label) have height at least $ig$. For $(g,o)$ all earlier
+slots have height at most $g/i^2$ and all later slots have
+height at least $g$. These assertions use \eqref{delays}
+for large $i$. The use of height exactly comparable to $g$
+separates the two readings at a jump.
+
+On any time interval allocated to a single slot use finitely
+many constant heights $\tilde h$ with $h_j/2\le\tilde h\le2h_j$
+away from endpoints. Their sum is bounded by an absolute
+constant times
+\begin{equation}\label{variation}
+         \sup h_j+\operatorname{Var} h_j
+\end{equation}
+on that interval. Here is one construction. Use the accumulated
+variation as a nondecreasing coordinate. From the infimum of
+remaining coordinate values take a half-open bin of length
+$a/2$, where $a$ is a value of $h_j$ within $1/4$ in variation
+coordinate of the infimum. This is possible since $h_j\ge1$.
+Use height $a$ on its preimage, and continue at the next
+infimum. These disjoint bins have length at least $1/2$ and
+all but the last fit inside the variation range. Values on
+a bin differ from $a$ by at most $a/2$. Singleton preimages
+can be ignored for integration. This proves the claimed bound.
+In particular the sum per slot in a cell is $O(i2^{-4i}H)$.
+
+\subsection{Realizing the slot lengths in one cell}
+Take a cell $J=[a,b]$ of length $T$ in \eqref{cells}.
+Write $k_\nu,p_\nu$ for its block data and $D=C'|_J$.
+Put
+\[
+  W=\tfrac12\sum_\nu p_\nu(k_\nu-p_\nu),\qquad S=D-W .
+\]
+Then
+\begin{equation}\label{cellbase}
+                 |B_0[a,b]-ST|\ll_d r.
+\end{equation}
+Indeed, replace each block at both ends by its own mean.
+This changes each endpoint by at most $2dr$. The mean row
+has within-block speeds $p_\nu/k_\nu$, whose $\sigma$ value
+is $S$ by the block computation in \eqref{bonus}.
+
+When $W>0$ define
+\[
+   z_j=\max\{0,\min\{1,(A_j[a,b]-ST)/(WT)\}\}
+                    \quad(1\le j\le l).
+\]
+Set $z_0=0$ and $z_{l+1}=1$. They are ordered by the derivative
+inequalities. Clamping costs $O_d(r)$ in the integral by
+\eqref{cellbase} and $B_0'\le A_j'\le C'$. If $W=0$ take
+all intermediate $z_j=0$, with the same error bound.
+
+For $T\le4d^2r$ leave the entire cell unchanged. On longer cells
+use length $2d^2r$ at each end for levelling the blocks. As in
+\cite{classes}, from an initial row $y$ of a block of size $k$
+with total speed $0<p<k$ use at elapsed time $u$ the entries
+\[
+           \min(y_a+u,\max(y_a,\zeta)),
+            \qquad \text{with total sum }\sum_a y_a+pu .
+\]
+They reach the mean row by time $k$ times the initial width,
+have maximum allowable prefix speeds at strict cuts and stay
+inside the current range of the original block. Run the reverse
+negated construction at the other end. Blocks with $p=0,k$
+keep their original motion throughout. All kept prefixes are
+unchanged and the endpoint inequalities permit joining to either
+original or modified neighbouring cells.
+
+Divide the remaining time into slot lengths proportional to
+$z_{j+1}-z_j$ for $0\le j\le l$. For each constant height
+piece of a slot, repeat the cycles of Lemma~\ref{rotation} in
+each mixed block separately, as many whole cycles as fit, and
+spend any remainder at the mean. Every such piece begins and
+ends with each mixed block tied. The different blocks need
+not have synchronous cycles. Their excursions from their means
+are at most $2i2^{-4i}H=o(r)$ by \eqref{delays}. Thus kept
+gaps remain at least $r/2$ for all sufficiently late epochs,
+also when one of the blocks is unmixed. Use the original
+template on any required finite initial portion.
+
+This defines a template $T_*$ with $T_*-P=o(q)$. The sup norm
+bound on a shell is $O_d(r)$, since each mixed block stays near
+its own mean. The local finiteness of the construction follows
+from the finite cell and slot partitions and positive heights.
+
+\subsection{Reading the prescribed rates}
+Fix an active label $j=(g,*)$ and a constant $c>0$. Eventually
+$cg(q)<r/2$ throughout its shell. Thus the cross-block score
+is fixed on each cell by its block counts. A cycle in block
+$\nu$ contributes the baseline $p_\nu(k_\nu-p_\nu)/2$ plus
+a fraction of that same amount given by \eqref{linear}.
+For the varying cutoff $cg(q)$, bound this fraction above
+and below using the pointwise bounds on $cg(q)/\tilde h$
+throughout each constant height piece and monotonicity.
+For $(g,O)$ and $c\ge2$ all earlier slots give the full
+fraction and later ones at most $2c/i$. For $(g,o)$ at any
+fixed $c>0$ all earlier ones eventually give the full
+fraction and later ones at most $2c$. These are exactly the
+two limit orders needed here.
+
+Each discarded remainder of a cycle has length at most
+$d\tilde h$. Summed over blocks, pieces and slots this costs
+$O_d(i^2 2^{-4i}H)=o(r)$ per cell by \eqref{variation}.
+The two end intervals, the short cells and clamping cost at
+most $O_d(r)$ per cell. For every completed cell $J$ we get
+\begin{equation}\label{cellestimate}
+ \left|\int_J D_{cg(q)}(T_*,q)\,\dd q-A_j[a,b]\right|
+ \ll_d r+
+    \begin{cases}
+       (c/i)|J|,& *=O,\ c\ge2,\\
+       c|J|,& *=o,\ c>0 .
+    \end{cases}
+\end{equation}
+For an incomplete final cell use the trivial bound $mnH/i$.
+Sum using \eqref{cells}, then sum over the dyadic shells.
+After division by time and passage to the time limits the
+errors are zero for each fixed $c\ge2$ in the first case,
+and $O_d(c)$ in the second.
+
+Take $A$ with $X_A-T_*=O(1)$. Proposition~\ref{input} and
+Lemma~\ref{envelope} now give the target values on the entire
+determining list. Monotonicity extends them to every label.
+The linear little-order value follows from the same proposition.
+This proves Theorems~\ref{general} and~\ref{powers}.
+\hfill$\square$
+
+\section{Consequences and a finite computation}
+\begin{corollary}[Partial prescriptions]\label{partial}
+Suppose both dimensions are prescribed only at some nonempty
+subset of the sublinear labels in Theorem~\ref{general}.
+The same tests on that subset are necessary and sufficient.
+If feasible, the two dimensions of the set of centres in
+\eqref{prescribed} with these readings are
+\[
+              \left(\inf_j L_j,\ \inf_j U_j\right)
+\]
+where the infima are over the prescribed labels.
+\end{corollary}
+\begin{proof}
+A coordinatewise infimum or supremum of a nonempty chain in
+$\Prf(Y)$ belongs to the region by closedness. At each missing
+label take the supremum of prescribed pairs below it, using
+the global infimum if there are none below. This gives a
+nondecreasing extension with the stated value at bounded error.
+Theorem~\ref{general} and Corollary~\ref{centres} give the
+lower bound. Every admissible centre has its bounded class
+dimensions at most this pair by inclusion, so the upper bound
+follows from Proposition~\ref{saturate}.
+\end{proof}
+
+\subsection{Periodic trajectories}
+Suppose $P$ agrees from some time on with a path $R$ defined
+on $q>0$ with $R(\rho q)=\rho R(q)$, $\rho>1$. Suppose $R$ is
+piecewise linear with finitely many pieces on $[1,\rho]$.
+Set $R(0)=0$ and use the primitives
+\[
+       B_R(t)=\int_0^t\sigma(R'),\qquad C_R(t)=\int_0^t D_0(R,q)\,\dd q .
+\]
+They too are homogeneous under multiplication by $\rho$.
+The limiting trajectories are precisely $R(tv)/t$,
+$1\le t\le\rho$, by reducing the dilation modulo powers of
+$\rho$ and using uniform convergence near zero.
+Choose phase vertices $1=t_1<\cdots<t_k<\rho$, including all
+breakpoints in the period. Redundant vertices do no harm.
+
+\begin{proposition}\label{poly}
+The region is a polygon, possibly degenerate. For
+\eqref{edge} take the minimum of $B_R(t_i)/t_i$ and maximum
+of $C_R(t_i)/t_i$. For \eqref{cuts} it suffices to check
+\begin{equation}\label{polytest}
+    Ls+B_R[s,t]\le Ut,\qquad
+                   Lt\le Us+C_R[s,t]
+\end{equation}
+at $t=t_i$ and $s$ either zero or the last occurrence of
+each vertex type at or before $t$. All quantities are rational
+if the times, ratio and speeds are rational.
+\end{proposition}
+\begin{proof}
+The endpoint ratios are monotone or constant between adjacent
+vertices. For the two-variable tests partition $0<s\le t$
+at vertices in both variables. Each test is affine on each
+resulting rectangle or triangle. Checking vertices suffices,
+with the diagonal covered by $L\le U$. Use homogeneity to
+reduce $t$ to its phase. For each phase of $s$ the expressions
+are affine in $s$, since both primitive-to-time ratios are
+fixed on that geometric sequence. The last occurrence and
+zero therefore suffice. Values at time one are obtained by
+dividing the integral on $[1,\rho]$ by $\rho-1$.
+\end{proof}
+
+\begin{example}[A forced separation]\label{triangle}
+Let $m=n=1$, $\rho=4$. Start at $R(1)=(1/2,1/2)$. On
+$[1,2]$ raise the second entry alone, on $[2,3]$ raise
+the first alone, and on $[3,4]$ raise both at speed $1/2$.
+Repeat by dilation and take a diagonal prefix before time one
+for $P$. The only strict interior change increases the first
+prefix slope. We obtain
+\[
+\begin{array}{c|ccc}
+ t&1&2&3\\ \hline
+ B_R(t)&1/2&1/2&3/2\\
+ C_R(t)&2/3&2/3&5/3
+\end{array}
+\]
+and the exact region
+\begin{equation}\label{triangle-region}
+                 1/4\le L\le 1/3,\qquad 2L\le U\le 2/3 .
+\end{equation}
+Indeed, \eqref{edge} and the second test at $s=1$, $t=2$
+give the necessary bounds. For the reverse inclusion, a
+constant score rate $a$ on the tied interval, $1/2\le a\le1$,
+and the rates zero and one on the first two intervals give
+averages at phases one and two of $(1+a)/3$ and $(1+a)/6$.
+These are the maximum and minimum since the average on the
+third interval increases to $(1+a)/3$. This checks the sloping
+edge of \eqref{triangle-region} by integration of rates
+between $B_R'$ and $C_R'$. Increasing $U$ up to $2/3$ only
+weakens the two tests. Thus the endpoints considered separately
+would allow $(1/3,1/2)$, but the interval $[1,2]$ excludes it.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.27cm,y=1.27cm]
+\fill[sea!10] (3,0) rectangle (4,2.1);
+\draw[->,ink] (.82,-.1)--(4.35,-.1) node[right] {$q$};
+\draw[->,ink] (.82,-.1)--(.82,2.32);
+\draw[sea,very thick] (1,.5)--(2,.5)--(3,1.5)--(4,2);
+\draw[ink,very thick] (1,.5)--(2,1.5)--(3,1.5);
+\foreach \x in {1,2,3,4}\node[below] at (\x,-.1) {\x};
+\node at (2.5,2.55) {One period};
+\end{scope}
+\begin{scope}[shift={(6.7cm,.15cm)},x=3.12cm,y=2.38cm]
+\fill[sea!15] (0,0)--(0,1)--(1,1)--cycle;
+\draw[gray,dashed] (0,0) rectangle (1,1);
+\draw[->,ink] (-.15,-.13)--(1.25,-.13) node[right] {$L$};
+\draw[->,ink] (-.15,-.13)--(-.15,1.25) node[above] {$U$};
+\draw[sea,very thick] (0,0)--(0,1)--(1,1)--cycle;
+\node[below] at (0,-.13) {$1/4$};
+\node[below] at (1,-.13) {$1/3$};
+\node[left] at (-.15,0) {$1/2$};
+\node[left] at (-.15,1) {$2/3$};
+\node[ink,rotate=37] at (.67,.44) {$U=2L$};
+\node at (.5,1.27) {Admissible pairs};
+\end{scope}
+\end{tikzpicture}
+\caption{An interval with zero score enforces a lower bound
+on packing dimension as a function of Hausdorff dimension.}
+\end{figure}
+
+\section{Scope and checks}
+A prescribed centre is allowed to change by $o(q)$.
+Fixing the centre up to a smaller tolerance may freeze some
+of the values. The proof does not prescribe a function of
+the finite constant $c$ in a distance bound, and it uses
+strictly ordered rather than crossing scales.
+
+The supplied \texttt{Envelope.lean} proves the two-sided
+increment bound and order of increments for the lower envelope,
+including suprema that need not be attained.
+The script \texttt{rotation.py} tests the binary cycles by
+direct word counts, splitting each step at the possible
+threshold crossings. The program \texttt{periodic.py} computes
+the rational polygon and checks it against linear programs
+using values at phase vertices. These tests are partial.
+The resolution theorem of \cite{classes} is an independent
+dependency requiring review, as are the present construction
+and its priority. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435. Numbering follows the arXiv text.
+\bibitem{accuracy}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/14-Accuracy/Accuracy.pdf}{The dimension of directions with successive minima prescribed to a given accuracy}.
+Project manuscript 14, 29 December 2026.
+\bibitem{classes}
+\emph{Dimensions of individual template classes for systems of
+linear forms}. Companion research draft 17, 30 December 2026.
+\end{thebibliography}
+\end{document}

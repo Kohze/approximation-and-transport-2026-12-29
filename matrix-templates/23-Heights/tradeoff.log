@@ -1,0 +1,51 @@
+2 {'LP': 10, 'lines': 10, 'tests': 10}
+3 {'LP': 20, 'lines': 20, 'tests': 20}
+4 {'LP': 40, 'lines': 40, 'tests': 30}
+5 {'LP': 60, 'lines': 60, 'tests': 40}
+6 {'LP': 90, 'lines': 90, 'tests': 50}
+7 {'LP': 120, 'lines': 120, 'tests': 60}
+8 {'LP': 160, 'lines': 160, 'tests': 70}
+9 {'LP': 200, 'lines': 200, 'tests': 80}
+10 {'LP': 250, 'lines': 250, 'tests': 90}
+11 {'LP': 300, 'lines': 300, 'tests': 100}
+12 {'LP': 360, 'lines': 360, 'tests': 110}
+13 {'LP': 420, 'lines': 420, 'tests': 120}
+14 {'LP': 490, 'lines': 490, 'tests': 130}
+15 {'LP': 560, 'lines': 560, 'tests': 140}
+16 {'LP': 640, 'lines': 640, 'tests': 150}
+17 {'LP': 720, 'lines': 720, 'tests': 160}
+18 {'LP': 810, 'lines': 810, 'tests': 170}
+19 {'LP': 900, 'lines': 900, 'tests': 180}
+20 {'LP': 1000, 'lines': 1000, 'tests': 190}
+21 {'LP': 1100, 'lines': 1100, 'tests': 200}
+22 {'LP': 1100, 'lines': 1210, 'tests': 210}
+23 {'LP': 1100, 'lines': 1320, 'tests': 220}
+24 {'LP': 1100, 'lines': 1440, 'tests': 230}
+25 {'LP': 1100, 'lines': 1560, 'tests': 240}
+26 {'LP': 1100, 'lines': 1690, 'tests': 250}
+27 {'LP': 1100, 'lines': 1820, 'tests': 260}
+28 {'LP': 1100, 'lines': 1960, 'tests': 270}
+29 {'LP': 1100, 'lines': 2100, 'tests': 280}
+30 {'LP': 1100, 'lines': 2250, 'tests': 290}
+31 {'LP': 1100, 'lines': 2400, 'tests': 300}
+32 {'LP': 1100, 'lines': 2560, 'tests': 310}
+33 {'LP': 1100, 'lines': 2720, 'tests': 320}
+34 {'LP': 1100, 'lines': 2890, 'tests': 330}
+35 {'LP': 1100, 'lines': 3060, 'tests': 340}
+36 {'LP': 1100, 'lines': 3240, 'tests': 350}
+37 {'LP': 1100, 'lines': 3420, 'tests': 360}
+38 {'LP': 1100, 'lines': 3610, 'tests': 370}
+39 {'LP': 1100, 'lines': 3800, 'tests': 380}
+40 {'LP': 1100, 'lines': 4000, 'tests': 390}
+41 {'LP': 1100, 'lines': 4200, 'tests': 400}
+42 {'LP': 1100, 'lines': 4410, 'tests': 410}
+43 {'LP': 1100, 'lines': 4620, 'tests': 420}
+44 {'LP': 1100, 'lines': 4840, 'tests': 430}
+45 {'LP': 1100, 'lines': 5060, 'tests': 440}
+46 {'LP': 1100, 'lines': 5290, 'tests': 450}
+47 {'LP': 1100, 'lines': 5520, 'tests': 460}
+48 {'LP': 1100, 'lines': 5760, 'tests': 470}
+100 coefficient 2.70536956 critical k 3
+10000 coefficient 2.94050155 critical k 17
+1000000 coefficient 2.98729095 critical k 79
+All checks passed. {'LP': 1100, 'lines': 5760, 'tests': 470} Namespace(max_d=48, trials=7, lp=21, seed=231206, large=[100, 10000, 1000000])

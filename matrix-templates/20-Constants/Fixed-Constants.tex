@@ -1,0 +1,889 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Fixed constants and successive minima}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fixed constants and successive minima}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pair}{\mathrm{Pair}}
+\newcommand{\HP}{\dim_{\mathrm{HP}}}
+\newcommand{\capr}{\mathfrak a}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Fixed constants in the approximation\\[3pt] of successive minima\par}
+\end{center}
+
+\begin{abstract}
+We study Hausdorff and packing dimension as functions of the
+constant in a prescribed error for logarithmic successive
+minima. In dimension two we allow arbitrary diverging sublinear
+tolerances, with no regularity assumption. An explicit formula
+propagates the error restrictions from each time to all other
+times. It extends to rectangular matrices under a condition
+excluding large mixed groups at the tolerance scale.
+Near the diagonal, the sharp upper endpoint in this setting
+depends on the parity of the total dimension. For a fixed
+tolerance of sublinear total variation we characterize all pairs
+of dimension curves by a one-sided concavity inequality. When
+the tolerance may vary more rapidly, all ordered right-continuous
+nondecreasing curves in the same range occur. Continuous examples
+show why variation bounds matter for formulas using only
+instantaneous gaps.
+\end{abstract}
+
+\section{The error constant as a parameter}
+For a real $m\times n$ matrix $A$, $m,n\ge1$, let
+$d=m+n$ and let $X_A(q)$ be the ordered logarithms of the
+successive minima on $\Z^m\times\Z^n$ for
+\[
+             \max(e^q\norm{u+Av}_\infty,\norm v_\infty).
+\]
+Throughout let $g:[0,\infty)\to[1,\infty)$ be locally bounded,
+$g(q)\to\infty$ and $g(q)=o(q)$. Put
+\begin{equation}\label{classes}
+ E_c=\left\{A':\limsup_{q\to\infty}
+       \frac{\norm{X_{A'}(q)-X_A(q)}_\infty}{g(q)}\le c\right\},
+       \qquad 0\le c<\infty .
+\end{equation}
+We write $\HP E=(\dimH E,\dimP E)$. Thus $E_0$ is the
+little-order class and $\bigcup_{k=1}^\infty E_k$ the
+big-order class. Even when these endpoints are known, the
+intervening curves can contain additional information.
+
+We work in the template coordinates of \cite{dfsu}, with
+$q=(1/m+1/n)t$ and the shift $mq/d$ in every coordinate.
+A template $P$ is a continuous locally piecewise linear ordered
+row, $\sum P_i(q)=mq$, $0\le P_i'\le1$, with the following
+rule. On every interval where $b_j=P_{j+1}-P_j>0$, the prefix
+$\sum_{i\le j}P_i$ is convex with integer slopes. Take $P$ at
+bounded distance from $X_A$. Such a $P$ exists, and conversely
+each $P$ represents some matrix, by \cite[Theorem 4.2]{dfsu}.
+A bounded translation can normalize a constant offset of the
+sum. In \eqref{classes} one can replace $X_A$ by $P$.
+
+\subsection{The condition on mixed groups}
+At a differentiability time of $P$ and a resolution $s\ge0$,
+retain cuts at gaps $b_j>s$, including the two external cuts.
+The resulting consecutive blocks have length $k$ and integer
+total speed $p$. A block is mixed if $0<p<k$.
+Put $G_H=\sup_{H\le q\le 2H}g(q)$ for dyadic $H$.
+
+\begin{definition}\label{cond}
+The pair condition holds if for every fixed $M>0$ the time in
+$[H,2H]$ at which a mixed block of length at least three occurs
+at resolution $M G_H$ is $o(H)$ as $H\to\infty$.
+\end{definition}
+
+The condition is automatic in size two. It allows blocks of
+any size with all velocities zero or all one. It also permits
+several moving pairs at the same time. Since merging a mixed
+block with a neighbour preserves mixedness, the bad event is
+nondecreasing in the resolution.
+
+\subsection{A formula with propagation in time}
+For $1\le j<d$ define
+\begin{equation}\label{margin}
+       R_j(q)=\sup_{t\ge0}
+                 \frac{b_j(t)-|q-t|}{2g(t)} .
+\end{equation}
+This function is nonnegative, finite and $1/2$-Lipschitz,
+even for a nonmeasurable tolerance, since every gap is
+$1$-Lipschitz. Write
+\[
+ \sigma(v)=\sum_{i=1}^d(d-i)v_i-\binom m2,\qquad
+ Z_a(q)=\sigma(P'(q))+\frac12\sum_{j=1}^{d-1}
+            \1_{\{P_j'+P_{j+1}'=1\}}\1_{\{R_j(q)\le a\}} .
+\]
+Values at breakpoints can be set to zero.
+For an integrable-on-compacts bounded function $Z$ let
+$\av Z$ denote the lower and upper limits of
+$Q^{-1}\int_0^Q Z(q)\,\dd q$ as $Q\to\infty$.
+
+\begin{theorem}[Propagated gaps]\label{propagated}
+Under the pair condition, for every $c\ge0$,
+\begin{equation}\label{formula}
+               \HP E_c=\inf_{a>c}\av Z_a
+\end{equation}
+coordinatewise. A single template satisfying the bound in
+\eqref{classes} attains both variational rates for that $c$.
+In particular both dimension curves are right continuous,
+including at zero. The big-order dimensions are the limits at
+infinity.
+\end{theorem}
+
+For $m=n=1$ the first term in $Z_a$ is $P_1'$ and there is
+just one indicator $\1_{\{R_1\le a\}}$. The rule measures how
+often the gap can be made zero. A large value of $b_1(t)$ at
+even one time can rule out a tie over a substantial interval.
+
+\subsection{The sharp range near the diagonal}
+For our inverse results assume in addition
+\begin{equation}\label{diag}
+                  P_i(q)=mq/d+o(q)\qquad(1\le i\le d).
+\end{equation}
+Put
+\[
+           b_*=\frac{mn}{2},\qquad
+           \capr=\frac{\min(m,n)\lfloor d/2\rfloor}{d}.
+\]
+Write $\HP E_c=(b_*+\capr L(c),b_*+\capr U(c))$.
+The coefficient $\capr$ is half the smaller size in even
+dimension and strictly smaller in odd dimension.
+
+\begin{theorem}[Two ranges]\label{ranges}
+Among centres satisfying \eqref{diag} and the pair condition
+the following statements hold.
+\begin{enumerate}
+\item For every fixed $g$ with
+$V(Q)=g(0)+\Var_{[0,Q]}g=o(Q)$, the possible pairs are exactly
+the nondecreasing right-continuous functions
+$0\le L\le U\le1$ on $[0,\infty)$ satisfying
+\begin{align}
+  L((1-t)x+ty)&\ge(1-t)L(x)+t L(y), \label{concave}\\
+  U((1-t)x+ty)&\ge(1-t)L(x)+t U(y) \label{mixed}
+\end{align}
+for all $x,y\ge0$, $0\le t\le1$.
+\item Allowing $g$ to vary, all nondecreasing right-continuous
+pairs $0\le L\le U\le1$ occur. In fact one centre works for
+the entire range by varying $g$. For any prescribed
+$\omega(Q)\to\infty$ the tolerances can be chosen continuous
+with $V(Q)=O(Q\omega(Q))$.
+\end{enumerate}
+\end{theorem}
+
+The upper endpoint here is specific to the pair condition.
+For instance in higher dimensions an exactly diagonal template
+has full dimension at every constant. The dimension-two common
+curve for power tolerances appeared in \cite{accuracy}. The
+new issues include distinct lower and upper curves, irregular
+gaps in the time restrictions and the parity bound.
+
+\section{Proof of the propagation formula}
+For a template $T$, write $\delta(T,q)$ for the number of
+plus-before-minus pairs in the word obtained at resolution zero
+by placing $p$ pluses first in each block, followed by $k-p$
+minuses. The elementary identity
+\begin{equation}\label{score}
+ \delta(T,q)=\sigma(T'(q))+\tfrac12\sum_{\rm blocks}p(k-p)
+\end{equation}
+follows by counting the positions of the plus signs. Indeed a
+binary row of speeds has score $\sigma$, and in an equal block
+the mean speeds $p/k$ instead of the left-packed ones decrease
+the weighted sum by $p(k-p)/2$.
+
+By \cite[Theorem 4.3]{dfsu}, $\HP E_c$ is the coordinatewise
+supremum of $\av\delta(T,\cdot)$ over templates with
+$\limsup\norm{T-P}_\infty/g\le c$. This family is stable under
+bounded perturbations and is Borel. For each fixed starting
+time and constant the intersection of the non-strict bounds at
+\emph{all} subsequent real times is closed. Countably many
+starting times and constants suffice in the limit test.
+The same reasoning permits constant offsets of the total
+sum. For every comparison template of interest,
+\begin{equation}\label{sig}
+      \int_0^Q(\sigma(T')-\sigma(P'))\,\dd q=o(Q)
+\end{equation}
+by the endpoint formula, since $T-P=o(q)$.
+
+\subsection{Separation into cells}
+Choose integers $i=i(H)\to\infty$ sufficiently slowly that
+$2^{2i}G_H=o(H)$ and the exceptional time of
+Definition~\ref{cond} at resolution $2^{2i}G_H$ is $o(H)$.
+On each shell there is a partition into cells and a scale
+$2^i G_H\le r\le2^{2i-1}G_H$ such that
+\begin{enumerate}
+\item kept cuts have gaps at least $r$ and omitted cuts
+gaps at most $2r$ on a cell,
+\item each kept prefix has constant integer slope, and
+\item the cell count $N$ satisfies $Nr=o(H)$.
+\end{enumerate}
+Here is the argument of \cite{classes} in this setting.
+Among $i$ consecutive dyadic bands $(r,2r)$ choose one
+where the sum of the time spent by the gaps is at most
+$(d-1)H/i$. Keep a cut initially for gaps greater than $r$,
+drop it at $r$ and restore it at $2r$. Except for a first
+change, every change uses at least $r$ time in the open band.
+Subdivide also at changes of each kept prefix slope. The
+number of intervals increases by a bounded factor by
+convexity and integrality. Thus $Nr=O_d(r+H/i)$.
+
+Call a cell bad if a block in this partition is mixed with
+length at least three. The partition at $2^{2i}G_H$ is
+coarser, so bad cells occupy $o(H)$ time. In other cells the
+only mixed blocks are pairs of total speed one. All other
+blocks have every coordinate stationary or every coordinate
+rising with speed one.
+
+The hypothesis is intrinsic to the bounded-distance class.
+Indeed if $\tilde P-P=O(1)$ then all kept gaps are strict
+for $\tilde P$ too on late cells. At a kept cut the prefix of
+$\tilde P$ is convex with integer slopes and within $O(1)$
+of the affine prefix of $P$. The time with different slopes
+is $O_d(1)$ per cell, with the implied constant also depending
+on the distance. This follows by considering the two intervals
+where the difference has slope at most $-1$ or at least one.
+Outside these exceptions the $\tilde P$ partition at $MG_H$
+refines the kept partition for any fixed $M$ on late shells,
+with the same block totals at kept cuts. Refinement cannot
+create a large mixed block inside a good cell.
+
+\subsection{Upper bound}
+Fix $a>c$. Eventually $\norm{T(q)-P(q)}_\infty\le a g(q)$.
+At a tie of $T$ at cut $j$ and time $q$ we have
+\[
+                  b_j(t)\le 2a g(t)+|t-q|
+\]
+for every sufficiently late $t$ by the Lipschitz bound for
+the gap of $T$. For $q$ sufficiently large the same inequality
+holds for the bounded initial interval by the term $|t-q|$.
+Thus $R_j(q)\le a$.
+
+All kept cuts remain strict in $T$ on late shells. As above,
+the time with any disagreement of their prefix derivatives is
+$O_d(aG_H)$ per cell, since the prefix discrepancies are bounded
+by $daG_H$. Its total is $o(H)$. Outside these exceptions and
+the bad cells the bonus in \eqref{score} can come only from
+ties in the mixed pairs of $P$'s kept partition. Each is
+counted in $Z_a$. Together with \eqref{sig} this proves the
+upper bound in \eqref{formula}. An incomplete shell is covered
+by its full exceptional-time bound, and summing $o(H)$ over
+dyadic shells through $Q$ gives $o(Q)$.
+
+\subsection{An obstacle on a tent}
+Inside a cell, consider a mixed pair of $P$.
+Its mean is affine of slope $1/2$. On each positive component
+of its gap $b=b_j$, the gap has speed one or minus one and may
+switch only from one to minus one. This follows by subtracting
+the affine earlier prefix from the internal prefix. Thus every
+component with zeros at both ends is a tent
+\[
+                  b(q)=\min(q-u,v-q),\qquad u<q<v .
+\]
+Components cut off by a cell boundary will be left alone.
+For a complete tent and a threshold $a>0$, set
+\begin{equation}\label{open}
+    O_a=\bigcup_{u<t<v}
+         \big(t-(b(t)-2ag(t))_+,\ t+(b(t)-2ag(t))_+\big).
+\end{equation}
+Each interval is inside the tent. Within $(u,v)$ this is exactly
+$\{R_j>a\}$, since a zero of a nonnegative $1$-Lipschitz gap
+prevents an interval from crossing it.
+
+On each component $(u',v')$ of $O_a$ put the tent with those
+endpoints, and put zero elsewhere. The new gap $\beta$ obeys
+\begin{equation}\label{obstacle}
+             (b-2ag)_+\le\beta\le b .
+\end{equation}
+Indeed, every point of positive obstacle is the centre of an
+interval in \eqref{open} of radius equal to its obstacle value.
+The distance from that point to the nearer component endpoint
+is at least this radius. The upper bound follows from interval
+inclusion. To keep the template locally piecewise linear,
+discard all components of length less than one. Only finitely
+many remain in a bounded cell, and the lower bound is weakened
+by at most $1/2$ in height. Preserve the mean of the pair.
+The changed entries differ by at most $ag+1/4$ from the
+original ones.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.75cm,font=\small]
+\draw[->,ink] (-.15,0)--(10.55,0) node[right] {$q$};
+\draw[->,ink] (0,-.2)--(0,5.55) node[above] {gap};
+\fill[sea!13] (1,0)--(3,2)--(5,0)--cycle;
+\fill[sea!13] (6,0)--(7,1)--(8,0)--cycle;
+\draw[ink,very thick] (0,0)--(5,5)--(10,0);
+\draw[sea,very thick] (0,0)--(1,0)--(3,2)--(5,0)--(6,0)--(7,1)--(8,0)--(10,0);
+\foreach \x/\y in {3/2,7/1}{\fill[ink] (\x,\y) circle (2pt);}
+\node[ink] at (6.45,4.2) [right] {original};
+\node[sea] at (3,1) {forced};
+\foreach \x in {0,1,3,5,6,7,8,10}\node[below] at (\x,0) {\x};
+\end{tikzpicture}
+\caption{An original tent on $[0,10]$. If the positive obstacle
+takes values $2$ at $3$ and $1$ at $7$ and vanishes elsewhere,
+the two smaller tents give a legal gap with the largest tie set.}
+\end{figure}
+
+\subsection{One comparison template for both limits}
+On each good cell do this for all complete tents in all mixed
+pairs, preserving ties already present. Leave the other blocks
+and bad cells unchanged. Each new pair stays inside its old
+range, so the kept gaps persist and the kept prefixes are
+unchanged. Internal switches at zero are legal. At an endpoint
+with a strict internal gap the old motion has been kept in a
+one-sided neighbourhood. Thus all joins are legal.
+
+In a good cell, for $a$ bounded and $H$ large, kept gaps have
+$R_j>a$ by testing $t=q$. No internal adjacent speeds in an
+unmixed block sum to one. The bonus in \eqref{score} therefore
+captures at least $Z_a-\sigma(P')$, except possibly on partial
+tents. Each partial tent contributes at most $4aG_H$ time
+when its gap is at most $2aG_H$, by its two possible unit
+slopes. This includes the case of one component spanning
+the cell. The loss is again $o(H)$.
+
+For clarity about the limit at a jump, put $a_k=c+1/k$
+and $(l_k,u_k)=\av Z_{a_k}$. Start epoch $k$ at a dyadic
+time so late that every subsequent cumulative average of
+$Z_{a_k}$ is at least $l_k-1/k$. Before starting the next
+epoch, include a time at which it is at least $u_k-1/k$.
+Use $a_k$ on all shells of epoch $k$. The resulting template
+has limsup error ratio at most $c$ since $g\to\infty$.
+Earlier thresholds are larger, so the accumulated bonuses
+dominate the current targets up to $o(Q)$ after using
+\eqref{sig}. This proves simultaneous attainment and
+\eqref{formula}. Right continuity follows by the infimum
+over $a>c$. Both dimensions are countably stable, proving
+the last assertion of Theorem~\ref{propagated}.
+
+\section{The parity bound and the regularity of the curves}
+We continue with the cells above and impose \eqref{diag}.
+The cumulative mean of $\sigma(P')$ tends to $b_*$ by the
+endpoint formula. In a good cell mark each mixed pair through
+the entire cell. Count its marked times with multiplicity if
+several pairs are active. Ignore partial positive tents of each
+pair, leaving the complete tents and the times of equality.
+Partial tents have length at most $4r$, because the pair gap is
+at most $2r$ and the two slopes have unit absolute value.
+Thus the discarded marked time is $o(H)$ on a shell. The same
+estimate applies if we stop in the middle of a cell at $Q$
+and discard newly cut tents.
+
+\begin{lemma}\label{parity}
+Up to time $Q$ the retained marked time $T_Q$ is at most
+$2\capr Q+o(Q)$.
+\end{lemma}
+\begin{proof}
+Each marked pair contains exactly one even index. On each
+complete tent the integral of the speed at this index is half
+the tent length by equality at the ends. On the tie set its
+speed is $1/2$ almost everywhere. The same statements hold
+for one minus the speed. Pairs in a cell are disjoint. Thus
+\[
+  \frac{T_Q}2\le
+ \min\left(\sum_{j\ {\rm even}}\int_0^Q P_j',
+           \sum_{j\ {\rm even}}\int_0^Q(1-P_j')\right)
+          =\frac{\lfloor d/2\rfloor\min(m,n)}{d}Q+o(Q).
+\]
+\end{proof}
+At any fixed $a>0$, only these marks contribute to the sum
+of indicators in $Z_a$, up to $o(Q)$ time. It follows already
+that the normalized curves in Theorem~\ref{ranges} are ordered
+and take values in $[0,1]$.
+
+\subsection{The excursion transform}
+From now until the construction suppose $V(Q)=o(Q)$.
+On $[0,\infty]$, the one-point compactification of the
+nonnegative half-line, put
+\[
+    K_a(z)=\min(1,a/z)\quad(0<z<\infty),\qquad
+    K_a(0)=1,\quad K_a(\infty)=0\qquad(a>0).
+\]
+Record each complete marked tent on $[u,v]$ of height
+$h=(v-u)/2$ by placing mass $2h$ at $z=h/(2g(u))$.
+Place all retained marked tie time at zero. Divide this
+measure by $2\capr Q$. If its mass exceeds one, normalize it
+to one, which costs $o(1)$ by Lemma~\ref{parity}. Otherwise
+put the unused mass at infinity. Denote the probability by
+$\mu_Q$ and its weak cluster set by $\mathcal M$.
+
+\begin{proposition}\label{transform}
+For $c>0$ the two normalized dimension readings are
+\[
+        L(c)=\min_{\mu\in\mathcal M}\int K_c\,\dd\mu,
+        \qquad
+        U(c)=\max_{\mu\in\mathcal M}\int K_c\,\dd\mu .
+\]
+\end{proposition}
+\begin{proof}
+For a constant tolerance on a tent the fraction unforced by
+\eqref{open} is $\min(1,2ag/h)$. Indeed the open set is where
+$b>2ag$, by the Lipschitz bound and evaluation at the point
+itself. For a varying tolerance, compare with its infimum
+and supremum on the tent. The error in the \emph{length}
+on using $g(u)$ is at most $4a\osc_{[u,v]}g$.
+Summed over complete tents this costs at most $4adV(Q)$
+since the tents of each cut have disjoint interiors.
+Consequently
+\[
+            \frac1Q\int_0^Q Z_a
+                   =b_*+\capr\int K_a\,\dd\mu_Q+o(1)
+\]
+for each fixed $a>0$. The kernel is continuous on the compact
+space and depends continuously on $a>0$ in the uniform norm.
+Take lower and upper limits, then apply \eqref{formula}.
+\end{proof}
+
+Each transform is increasing in the weak sense, concave and
+bounded between zero and one. Their minimum is concave. For
+\eqref{mixed}, take a transform realizing $U(y)$ and use
+its value at $x$, which is at least $L(x)$. Right continuity
+extends these inequalities to the endpoints. This proves
+all the claimed necessary inequalities.
+
+\begin{corollary}[Rigidity]
+If the two curves agree at every positive constant then
+$\mu_Q$ converges. Conversely convergence implies agreement.
+Writing $J$ for their common normalized value, the limiting
+measure satisfies
+\[
+                 \mu([0,c])=J(c)-cJ'_+(c),\qquad c>0.
+\]
+\end{corollary}
+\begin{proof}
+The right derivative of a transform is
+$\int_{(c,\infty)}z^{-1}\,\dd\mu(z)$ by dominated convergence,
+giving the identity, including atoms at $c$. The endpoint
+masses follow by passage to the limits. Thus the transform
+determines each weak cluster law.
+\end{proof}
+
+\subsection{Representing the two curves}
+For completeness we give the converse at the level of laws.
+Any nondecreasing concave function $J:(0,\infty)\to[0,1]$
+is a transform. Indeed $F(x)=J(x)-xJ'_+(x)$ is right
+continuous and nondecreasing by the supporting-line
+inequalities. Moreover
+\[
+              0\le xJ'_+(x)\le2(J(x)-J(x/2)),
+\]
+so the product tends to zero at both ends. Use $F$ as the
+distribution function with mass $J(0+)$ at zero and the
+remaining mass $1-J(\infty-)$ at infinity. The transform
+of this law has the same $F$ by the derivative formula.
+The difference $D$ of the two functions satisfies
+$D=xD'_+$, so $D/x$ is constant by local absolute
+continuity. Boundedness forces the constant to vanish.
+
+Given $L,U$ satisfying the tests, include $L$ in a list of
+concave functions. For every positive rational $y$, also
+include the smallest concave majorant of $L$ and the single
+raised point $(y,U(y))$. Explicitly its value at $s$ is
+\begin{equation}\label{major}
+    \sup\{(1-t)L(x)+tU(y):(1-t)x+ty=s,\ x\ge0,\ 0\le t\le1\}.
+\end{equation}
+This is the concave majorant because any finite convex
+combination of points on the graph of $L$ can be collapsed
+to their barycentre using concavity of $L$. By \eqref{mixed}
+it is bounded above by $U$. It is nondecreasing since a
+concave function bounded below on this half-line cannot
+decrease. It touches $U$ at $y$. Finally \eqref{mixed} at
+$x=0$ gives, for $0<s<y$,
+\[
+                 0\le U(y)-U(s)\le1-s/y .
+\]
+Thus $U$ is continuous at positive arguments. The supremum
+of the list equals $U$ there by rational approximation
+from the left, while its minimum is $L$. We have reduced
+sufficiency to realizing a countable list of excursion laws.
+
+\section{Realizing the maximum number of pairs}
+We give a construction that will work for both assertions
+of Theorem~\ref{ranges}. The point of the construction is to
+make the even-index estimate sharp while leaving the internal
+gaps of the pairs free.
+
+We may take $m\le n$. For the other case replace the template
+by $q\mathbf1-(P_d,\ldots,P_1)$. This exchanges $m,n$,
+preserves the prefix rule by taking complementary reversed
+suffixes, and reverses the word while interchanging signs.
+It preserves the score, all error distances, and the pair
+condition. Thus the variational statements transfer.
+
+For $H$ large choose an integer $i=i(H)\to\infty$ slowly,
+nondecreasing on dyadic shells. Use $i$ equal batches of
+length $H/i$ on $[H,2H]$, each divided into $i$ equal slots.
+Put
+\[
+                        T=H/i^3,\qquad D=H/i^5 ,
+\]
+requiring $D\to\infty$.
+
+\begin{lemma}[Simultaneous pairs]\label{available}
+On every slot, outside $O_d(1/i)$ relative time, there are
+intervals of two kinds:
+\begin{enumerate}
+\item During a proportion $2\lfloor d/2\rfloor/d+O_d(1/i)$
+of the slot, there are exactly $m$ moving pairs of mean speed
+$1/2$. All other entries are stationary. Each pair can carry
+arbitrary complete tents of height at most $D/10$ and ties,
+using the same finite schedule in all pairs.
+\item During the remaining nonexceptional time, every group
+is stationary or has unit speed.
+\end{enumerate}
+Distinct groups or pairs are separated by gaps at least $D/2$.
+There are $O_d(i)$ intervals per slot. The motion is legal,
+satisfies \eqref{diag} and returns to diagonal rows at the
+slot endpoints. Thus the average number of available pairs
+is $2\capr+O_d(1/i)$.
+\end{lemma}
+\begin{proof}
+Put $l=\lfloor d/2\rfloor$. We describe a period in units
+of time and height $T$, up to common translation. Choose a
+list of $l$ integers
+\[
+             y_0\le\cdots\le y_{l-1}
+\]
+in which each of $0,\ldots,m-1$ occurs at least once and
+there are no other values. Extend by $y_{j+l}=y_j+m$.
+In particular successive increments are zero or one.
+
+\paragraph{The paired steps.}
+At the start of step $j$, $0\le j<l$, use two copies each
+of $y_j,\ldots,y_{j+l-1}$, with one additional copy of the
+fixed level $m$ in odd dimension. Sort the row. At each
+of the levels
+\[
+                    y_j,\ y_j+1,\ldots,y_j+m-1
+\]
+raise the last two entries at speed $1/2$ for two time
+units. The levels are present with the required multiplicity.
+In the multiset this removes two copies of $y_j$ and adds two
+of $y_j+m=y_{j+l}$. The stated row therefore holds at the
+next step. After $l$ steps all doubled levels have been
+translated by $m$. In even dimension the period is complete.
+
+\paragraph{The extra step.}
+In odd dimension the additional copy at level $m$ is now at
+the bottom. At each of the levels $m,\ldots,2m-1$ raise
+the last \emph{single} entry at speed one for one unit of
+time. This transfers one copy from $m$ to $2m$ and restores
+the initial pattern translated by $m$. The total period
+length is $d$ in either case.
+
+\paragraph{Legality.}
+Within a step the motion has the required order, since every
+moving group starts on the right of its level and rises just
+one unit. On strict cuts the prefix speeds are integral.
+At a step boundary take a strict cut after all entries
+at levels at most $a$, with $a$ an occupied level below
+the top. Entering paired step $j$ from the preceding paired
+step, the incoming prefix speed counts the groups arriving
+at or below $a$, namely $a-y_{j-1}$. The outgoing speed is
+$a+1-y_j$. The latter is at least the former. Indeed the
+lowest occupied level is $y_j$ and the highest is at most
+$y_j+m$, including the extra copy of $m$. This also checks
+the periodic join in even dimension by using $j=l$.
+
+On entering the extra step the speeds are both $a+1-m$,
+since $y_{l-1}=m-1$. At its end, using the translated levels
+$m,\ldots,2m$, the incoming speed is $a-m$ and the outgoing
+one is $a+1-m$. This proves all prefix inequalities.
+
+\begin{example}
+For $d=7,m=3$ take $0,1,2$ as the initial levels.
+The boundary rows, written as strings of digits, are
+\[
+     0011223\ \longrightarrow\ 1122333\
+       \longrightarrow\ 2233344\ \longrightarrow\ 3334455\
+       \longrightarrow\ 3344556 .
+\]
+The three paired steps last two units each, followed by
+one unit with three single entries moving.
+\end{example}
+
+\paragraph{Insertion and joining.}
+Restore units $T$. In each paired step leave intervals of
+length $2D$ at both ends unchanged. In the interior the moving
+pairs are separated from other levels by at least $D$ and
+from each other by at least $T$. Prescribing the internal
+tents preserves pair sums, moves entries by at most $D/20$,
+and changes no boundary joins. Inside the extra step omit
+the same end intervals when counting available time, so
+different groups have gaps at least $D/2$ there too.
+
+At either end of the repeated periods reserve $O_d(T)$
+time to reach or leave the initial pattern from a diagonal
+row. Centre the pattern at the prescribed mean. For closing,
+raise the bottom $m$ positions, sharing any remaining speed
+equally in a tie crossing position $m$. Equivalently clamp
+a common level to each interval $[x_a,x_a+u]$ at elapsed time
+$u$ from the row $x$, choosing the prescribed sum. This
+reaches the diagonal within $d$ times the width, and at
+every strict cut after $b$ entries the prefix speed is
+$\min(b,m)$, as in \cite{classes}. Opening uses time reversal
+and reversal and negation of the entries. Its prefix speeds
+are minimal, so both joins are legal. Wait on the diagonal
+to fill any remaining time. Reserve at least $T$ of such
+waiting time at the end of the slot.
+
+The slot length is $iT$. End passages and remainders cost
+$O_d(1/i)$ in relative time, the omitted parts within steps
+$O_d(D/T)$. The deviation from the prescribed mean is $O_d(T)$
+throughout. These observations give all the assertions.
+\end{proof}
+
+\section{Encoding prescribed laws}
+We finish the sufficiency proofs. In both constructions
+$G_H=o(D)$. Therefore all groups in Lemma~\ref{available}
+are separated at every fixed multiple of $G_H$ on the
+indicated intervals in late shells. This gives the pair
+condition. In computing $Z_a$, the kept boundaries between
+these groups have $R_j>a$ eventually by testing at the same
+time. Within a stationary or unit-speed group the indicator
+on the speed sum is zero. During moving pair time the only
+issue is the unforced fraction of each tent. At its endpoints
+the gap is zero, so the value of the tolerance outside a
+tent cannot affect its interior test in \eqref{open}.
+
+\subsection{Scheduling}
+Work on the compact half-line $[0,\infty]$. Take successive
+epochs of whole dyadic shells, each carrying a target probability.
+Require the ratio of the terminal to the initial time of an
+epoch to tend to infinity. In the first construction use a list
+of the laws obtained from \eqref{major} and $L$, visiting
+every member infinitely often. In the second construction
+alternate two laws, with distribution functions $L$ and $U$
+on $[0,\infty)$ and any remaining mass at infinity. These
+are probabilities by monotonicity and right continuity.
+
+In every batch of shell $H$, use as slot marks the $i$ quantiles
+at $(j-1/2)/i$, $1\le j\le i$, of the current probability,
+clipped to $[1/i,i]$. Before clipping, the empirical measure
+has error at most $1/i$ on any initial interval, by counting
+midpoints. Hence the error of averaging a monotone function
+with values in $[0,1]$ is at most $1/i$ by integrating over
+its level sets. For each fixed $a>0$, clipping changes the
+average of $K_a$ by $o(1)$ uniformly in the law, and eventually
+does not change the fraction of marks at most $a$.
+
+The following elementary observation applies to either
+construction. Suppose the contribution of the indicators to
+the average of $Z_a$ on every batch is $\capr$ times the
+prescribed law reading up to an error tending uniformly to
+zero. Then the lower and upper limits of the cumulative
+contribution are $\capr$ times the infimum and supremum of
+these readings. In fact at most one batch is unfinished at
+a stopping time, and it has length $o(H)$. All completed
+batches give weighted averages between the two extremes up
+to vanishing error. At the ends of epochs the earlier times
+have negligible weight, so every law reading is approached.
+The baseline is handled globally by \eqref{diag}.
+
+\subsection{A fixed tolerance of sublinear total variation}
+Given such a $g$ choose $i(H)$ increasing so slowly that
+$V(2H)\le H/i^{12}$ on all late shells. In every available
+interval of a slot with mark $z$, partition time into bins
+on which $g$ differs from a constant $a_0$ by at most $a_0/i$,
+with
+\[
+           \sum_{\rm bins} a_0
+                  \le i\Var_{\rm interval}g+G_H .
+\]
+For this, use accumulated variation as coordinate. At the
+infimum of the remaining coordinates start a half-open bin
+of length $a_0/i$, choosing $a_0$ at a coordinate within
+$1/(2i)$ of that infimum. Values satisfy $g\ge1$.
+All but the last bin fit inside the available variation
+range. Preimages are intervals and singleton times need
+no allocation.
+
+Fill each bin with complete pair tents of height $2za_0$,
+spending the leftover time at equality. All heights are
+at most $2iG_H=o(D)$. The total leftover time over a shell,
+even counting simultaneous pairs, is
+\[
+       O_d\big(i^2 V(2H)+i^5 G_H\big)=o(H).
+\]
+Indeed there are $i^2$ slots and $O_d(i^2)$ available
+intervals per slot. The same bound with $V(2H),G_H$ applies
+to a single batch and is $o(H/i)$. Endpoints of the bins
+may use other values of $g$, but all complete tents have
+zero gap there. By comparison with the constant tolerances
+$a_0(1\pm1/i)$ the fraction of a complete tent unforced
+at fixed $a>0$ is $K_a(z)+O(1/i)$, uniformly in $z$.
+Lemma~\ref{available} and the scheduling argument give
+the two target readings at $a$ for the averages of $Z_a$.
+Right continuity and \eqref{formula} now prove the first
+part of Theorem~\ref{ranges}.
+
+\subsection{A fixed centre with variable tolerances}
+Fix any $\omega(Q)\to\infty$ for the moment.
+One could choose $i$ according to $\omega$. To allow a
+single centre even across different choices of $\omega$,
+instead use a fixed $i(H)\to\infty$ so slowly that
+$i^{10}\le H^{1/4}$ eventually. In this construction the
+number of quantiles per batch is still $i$, but clip them
+to $[1/j,j]$ where $j=j(H)\to\infty$ is nondecreasing with
+$j\le i$ and $j\le\inf_{Q\ge H}\omega(Q)$ eventually.
+The same quantile estimates apply.
+
+On each available interval fill all moving pairs synchronously
+with complete tents of height $h=H^{1/4}$, leaving the last
+remainder at equality. The time cost per batch is
+$O_d(i^3h)=o(H/i)$. The centre now depends on neither the
+laws nor $\omega$. During each of these tents, for its
+slot mark $z$ and the common pair gap $b$, put
+\begin{equation}\label{assign}
+               g(q)=\max\{\sqrt h,b(q)/(2z)\}.
+\end{equation}
+Use $\sqrt h$ elsewhere on the shell, interpolating linearly
+to the next shell's initial value on the final reserved
+diagonal interval. This gives a continuous diverging function
+with $G_H\ll jh=o(D)$. The variation on a shell is $O(jH)$,
+since each tent costs at most $jh$ and simultaneous tents
+share a single tolerance. Dyadic summation gives
+$V(Q)=O(Q\omega(Q))$.
+
+If $z\le a$ then $b\le2ag$ throughout the tent, and its
+entire length is unforced. If $z>a$ then every time with
+$b>2z\sqrt h$ is forced by the constraint at that time.
+The exceptional fraction is at most $2j/\sqrt h=o(1)$.
+Thus the unforced fraction is $\1_{\{z\le a\}}+o(1)$
+even for marks exactly at $a$. The scheduling argument
+applies at each $a>0$ with distribution functions in place
+of transforms. Use \eqref{formula} to take the right limits,
+including at zero. This proves Theorem~\ref{ranges}.
+\hfill$\square$
+
+\begin{example}
+In size two the normalized curves
+$L(c)=0$, $U(c)=\min(1,c)$ are attainable with any fixed
+tolerance in the first part of the theorem. A common normalized
+curve $\1_{\{c\ge1\}}$ is impossible there, but is attained
+with a continuous tolerance in the second part by taking the
+unit point mass at one. For this single law \eqref{assign}
+even gives $V(Q)=O(Q)$.
+\end{example}
+
+\section{Sharpness of a variation hypothesis}
+The propagated score cannot in general be replaced by a score
+using only the current gap. To make this precise, let $D_s$
+denote the word score obtained by sorting within the blocks
+at resolution $s$, as in \cite{classes}. In size two it is
+one except on the ascending part of a gap tent with gap
+greater than $s$, where it is zero.
+
+\begin{proposition}\label{variationfail}
+In size two there is a centre satisfying \eqref{diag} with
+the following properties.
+\begin{enumerate}
+\item For a continuous Lipschitz $g$ with $V(Q)=O(Q)$,
+\[
+  \lim_{a\to\infty}\av D_{ag(q)}(P,q)=(1,1),
+       \qquad \HP\bigcup_{k=1}^\infty E_k=(1/2,1/2).
+\]
+\item For every $\omega(Q)\to\infty$ there is a continuous
+$g$ with $V(Q)=O(Q\omega(Q))$ for which
+\[
+  \lim_{a\downarrow0}\av D_{ag(q)}(P,q)=(1,1),
+                    \qquad \HP E_0=(1/2,1/2).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use consecutive gap tents of height $j=1,2,\ldots$, on
+$[j(j-1),j(j+1)]$, with pair mean $q/2$. Let $\lambda_j\ge1$
+be nondecreasing, at most $\sqrt j$. At time $j^2$ put
+$g=\sqrt j$, and at the left endpoint of tent $j$ put
+$g=\sqrt j+\lambda_j j$. Interpolate linearly between these
+data, using the next left endpoint as the current right one.
+This is a continuous diverging sublinear tolerance. For each
+fixed $a>0$, the constraint at $j^2$ alone forces the whole
+interval of radius $(j-2a\sqrt j)_+$ around $j^2$.
+The unforced fraction tends to zero, so both dimensions are
+$1/2$ for every finite $c$ by \eqref{formula}.
+
+In contrast the instantaneous score can be below one only
+in a final segment of the ascending part of length at most
+$j/(a\lambda_j)$. Use $\lambda_j=1$ for the first assertion.
+The slopes of $g$ are then uniformly bounded. For the second,
+choose $\lambda_j\to\infty$ so slowly that eventually
+$\lambda_{j+1}\le\inf_{Q\ge j(j-1)}\omega(Q)$, still with
+$\lambda_j\le\sqrt j$. Summing the variations gives the
+claimed bound, and the instantaneous deficit has vanishing
+average for each fixed $a>0$. An unfinished tent has negligible
+relative length in both cases.
+\end{proof}
+
+These examples show the limits of the general variation
+assumptions $V=o(Q)$ for big order and $V=O(Q)$ for little
+order in \cite{classes}. They do not assert that every
+tolerance outside those assumptions gives a failure.
+
+\paragraph{Scope and verification.}
+The pair condition is substantive in higher dimensions. The
+argument uses the two-slope structure of a strict mixed pair
+and does not handle arbitrary close triples. The proof of
+Theorem~\ref{propagated} uses the variational principle directly.
+The module \texttt{Obstacles.lean} proves the distance bounds,
+zero-set test and tent formula under explicit endpoint hypotheses.
+The finite checks examine obstacle configurations and block
+joins. Neither covers the limiting dimension assertions.
+Research draft prepared with OpenAI Codex for independent
+proof and priority review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435. Numbering follows the arXiv text.
+\bibitem{accuracy}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/14-Accuracy/Accuracy.pdf}{The dimension of directions with successive minima prescribed to a given accuracy}.
+Project manuscript 14, 29 December 2026.
+\bibitem{classes}
+\emph{Dimensions of individual template classes for systems of
+linear forms}. Companion research draft 17, 30 December 2026.
+\end{thebibliography}
+\end{document}

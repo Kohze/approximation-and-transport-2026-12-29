@@ -1,0 +1,1084 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Prescribing critical grid directions}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Prescribing critical grid directions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\I}{\mathcal I}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\toprow}{\pi}
+\newcommand{\proj}{\mathcal J}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\pp}{\widehat\omega}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Which critical directions can have\\[3pt] empty subsequences of primitive points?\par}
+\end{center}
+
+\begin{abstract}
+Empty subsequences in a family of prime-divisible grids propagate
+along equality in a Lipschitz bound. Their parameter set must also
+be a countable intersection of open sets. We show that these two
+conditions together are insufficient. For profiles built from pairs of primes we classify product
+prescriptions with full counts elsewhere. Every factor must be a
+countable intersection of open sets and all but one must also be a
+countable union of closed sets. Without this requirement
+two copies of the irrationals become realizable. For
+exclusions built from copies of a regular Cantor set, exact
+realization is equivalent to divergence of an integral of its
+mass function. The same integral decides whether a third factor
+can be added to two irrationality restrictions. Without regularity, the realizing numbers retain dimension
+$1/2$ precisely when the compact parameter set is microscopic.
+Both answers occur among uncountable sets of dimension zero.
+At a logarithmic endpoint two different integral tests govern
+Hausdorff measure, one coming from the cost of switching between
+excluded coordinates.
+\end{abstract}
+
+\section{A prescription problem}
+Write $\B=\{d\in\ell^1(\PP):d_p\ge0,\ |d|\le1\}$, with $\PP$
+the primes and $|\cdot|$ the sum norm. For irrational $x$ put
+$v=n\log 2$ and
+\[
+ P=\prod_p p^{\lfloor d_p v/\log p\rfloor},\quad
+ B_v=(e^v/P)^{1/2},
+\]
+\[
+ H_x(d)=\limsup_{n\to\infty}
+   \frac{-2}{v}\log\min_{(r,j)\in\Z^2\setminus\{0\}}
+       \max\{|r|/B_v,B_v|Prx-j|\}.
+\]
+Fix a profile $H$, and consider $x$ with $H_x=H$.
+At a finitely supported $d$ with $0<H(d)<1-|d|$,
+set $a=(1-|d|-H(d))/2$, $E=e^{-av}$ and $R=e^{(1-a)v}/P$.
+These are the critical parameters. For $\gcd(r,j)=1$ consider
+\begin{equation}\label{points}
+                   (r/R,(Prx-j)/E).
+\end{equation}
+An empty subsequence avoids every fixed compact set away from
+zero eventually. The full count means that on the whole sequence,
+in any bounded open rectangle $W$ and any class $b\bmod k$
+with $\gcd(b_1,b_2,k)=1$, the count divided by $RE$ tends to
+\[
+                \frac{\vol(W)}{k^2\zeta(2)}
+                          \prod_{p\mid k}(1-p^{-2})^{-1}.
+\]
+Let $\U$ be the set of critical directions above and
+$Z_x\subset\U$ the directions admitting an empty subsequence.
+The grid formulation in \cite{grids} uses a different arithmetic
+step in $v$, immaterial by \cite[Lemma 2]{gauge}.
+
+For arbitrary admissible $H$ two necessary conditions from
+\cite{grids} are that $Z_x$ be relatively $G_\delta$ in $\U$ and
+\begin{equation}\label{order}
+ d\in Z_x,\quad e\in\U,\quad
+              |d-e|+H(e)-H(d)=0\quad\Longrightarrow\quad e\in Z_x .
+\end{equation}
+The earlier paper gives sufficiency under a strict Lipschitz
+hypothesis, a criterion on the union of axes, and a directed cover
+test more generally. Here we resolve a different case with many
+equalities, and separate these two necessary conditions from
+realizability. The proofs use the companion manuscript
+\cite{gauge} for the arithmetic estimates. We specify the inputs
+in Section~\ref{inputs}.
+
+\subsection{Paired coordinates}
+Take $m\ge2$ and $2m$ distinct primes. Group their coordinates
+into $m$ ordered pairs. Put $C=1/2$, $\ell=1/(8m)$, $I=[0,\ell]$,
+and define
+\[
+ \toprow(t)=(t_1,\ell-t_1,\ldots,t_m,\ell-t_m),\quad
+ K=\toprow(I^m),\qquad H(d)=(C-\dist(d,K))_+ .
+\]
+Extend displayed vectors by zeros at other primes. Thus every
+point of $K$ has norm $1/8$ and lies in $\U$.
+For $d$ with $i$th pair $(a_i,b_i)$ let
+\[
+ J_i(d)=I\cap[\min(a_i,\ell-b_i),\max(a_i,\ell-b_i)] .
+\]
+It is nonempty since $a_i\ge0$ and $\ell-b_i\le\ell$.
+For nonempty $A_1,\ldots,A_m\subseteq I$ put
+\begin{equation}\label{target}
+       Z(A)=\{d\in\U:J_i(d)\cap A_i\ne\varnothing
+                                      \text{ for every }i\}.
+\end{equation}
+This set is precisely the closure of $\toprow(\prod_i A_i)$
+under the implication \eqref{order}, as proved below.
+It imposes conditions on the entire critical domain including
+directions using additional primes.
+
+Call a realization \emph{exact} if $H_x=H$ and $Z_x=Z(A)$.
+Call it \emph{strong} if in addition the full count holds at
+every $d\in\U\setminus Z(A)$. The distinction is relevant because
+failure of the full count can occur without empty subsequences.
+All descriptive set conditions on the factors are relative to $I$.
+
+\begin{theorem}\label{class}
+The following condition is equivalent to the existence of a
+strong realization:
+\begin{equation}\label{simple}
+ \text{every $A_i$ is $G_\delta$ and at most one $A_i$ fails
+ to be $F_\sigma$.}
+\end{equation}
+If two factors fail to be $F_\sigma$ and a third has positive
+Hausdorff dimension, even exact realization is impossible.
+In particular, when some factor equals $I$, \eqref{simple} is
+also equivalent to existence of an exact realization.
+Under \eqref{simple}, in every open interval the set of strong
+realizations has Hausdorff dimension $1/2$ and packing dimension
+one.
+\end{theorem}
+
+Here $F_\sigma$ means a countable union of closed sets. For example
+with four primes take two copies of $I\setminus\Q$. Strong
+realization is impossible. With six primes take
+\begin{equation}\label{example}
+   A_1=A_2=I\setminus\Q,\qquad A_3=I .
+\end{equation}
+Now even exact realization is impossible, although $Z(A)$ is a
+relative $G_\delta$ set satisfying \eqref{order}. In contrast,
+with only one irrationality restriction and all other factors
+equal to $I$, strong realization is possible. The irrationals
+of an interval are not $F_\sigma$, by the Baire category theorem.
+
+Here is a finer test. Let $F\subset[0,1]$ be a nonempty compact
+set with a probability $\sigma$ and a positive nondecreasing
+function $h$ satisfying, uniformly at $u\in F$,
+\begin{equation}\label{reg}
+ \sigma(B(u,r))\asymp h(r),\qquad h(2r)\ll h(r)
+                          \quad(0<r\ll1).
+\end{equation}
+For two factors suppose also that every interval in $[0,1]$
+contains a gap of $F$ of at least a fixed proportion of its
+length. Let $D_F$ be the union of the increasing affine images
+of $F$ in all dyadic subintervals of $I$, including $I$.
+
+\begin{theorem}\label{four}
+The following two problems each admit an exact realization
+if and only if
+\begin{equation}\label{integral}
+                     \int_0^{1/2} h(r)\,\frac{\dd r}r=\infty .
+\end{equation}
+\begin{enumerate}
+\item Four primes, $A_1=A_2=I\setminus D_F$, with the gap hypothesis.
+\item Six primes, $A_1=A_2=I\setminus\Q$, $A_3=\ell F$,
+without the gap hypothesis.
+\end{enumerate}
+In the divergent case the exact realizations have Hausdorff
+dimension $1/2$ and packing dimension one in every open interval.
+The four-prime conclusion in the divergent case also holds
+for arbitrary countable complements in the first two factors.
+\end{theorem}
+Neither numbered example admits a strong realization. Indeed
+$D_F$ in the first case is dense and meagre, so its complement
+is a dense $G_\delta$ with no interior and cannot be $F_\sigma$
+by Baire. For the middle-thirds Cantor set the integral converges.
+For $h(r)=(\log(1/r))^{-\alpha}$ the answer changes at
+$\alpha=1$, with realization at equality. We construct these
+examples below.
+
+A set is \emph{microscopic} if for every $0<\epsilon<1$ it
+can be covered by intervals of lengths at most $\epsilon^j$,
+one for each $j\ge1$. This covering notion goes back to Appell,
+see \cite{micro}. Scaling by a fixed positive constant preserves
+it, by first reducing $\epsilon$.
+
+\begin{theorem}\label{micro}
+In both numbered problems of Theorem~\ref{four}, drop
+\eqref{reg}, keeping compactness, nonemptiness and the indicated
+gap assumption. The set of exact realizations has Hausdorff
+dimension $1/2$ if and only if $F$ is microscopic. In that case
+the dimensions are $1/2$ and $1$ respectively for Hausdorff and
+packing dimension in each open interval. Otherwise the Hausdorff
+dimension is bounded by $1/2-\delta_F$ for some $\delta_F>0$.
+\end{theorem}
+The dimension drop by itself does not rule out isolated
+realizations or a smaller positive-dimensional family.
+We prove the convergent obstruction first, give the common
+construction, then show how the two-denominator bound of the
+companion paper forces the dimension drop.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.15cm,y=3.15cm,font=\small]
+\foreach \offset/\txt in {0/{one factor},4.75/{two factors},9.5/{one free parameter}}{
+ \begin{scope}[xshift=\offset cm]
+ \fill[sea!7] (0,0) rectangle (1,1);
+ \draw[ink] (0,0) rectangle (1,1);
+ \foreach \x in {.2,.3333,.5,.6667,.8}\draw[ink!60] (\x,0)--(\x,1);
+ \ifdim\offset pt>0pt
+  \foreach \y in {.2,.3333,.5,.6667,.8}\draw[ink!60] (0,\y)--(1,\y);
+ \fi
+ \ifdim\offset pt>5pt
+  \fill[sea] (.42,.44) circle(1.6pt);
+  \draw[sea,ultra thick,->] (.42,.44)--(.78,.89);
+  \node[above,sea] at (.78,.89) {$z$};
+ \fi
+ \node[below,ink] at (.5,-.05){\txt};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Selected rational exclusions after rescaling the interval.
+One family of exclusions allows strong realization. Two rule
+it out. Adding a free direction $z$ rules out even exact
+realization for the two irrationality restrictions.}
+\end{figure}
+
+
+\section{Arithmetic inputs and the geometry of the target}\label{inputs}
+
+For reduced denominators $q$ of $x$ put
+\[
+ L_q=\log(q/\|qx\|),\quad u_p(q)=\nu_p(q)\log p/L_q,
+\]
+\[
+ S_q(d)=1-\frac{\log q}{L_q}-|u(q)-d|,\qquad
+ B_q(d)=L_q(S_q(d)-H(d)).
+\]
+Reduced means the nearest numerator is coprime to $q$.
+The sum of the $u_p(q)$ is $\log q/L_q$, so these are the
+scores of \cite[Section 2]{gauge}. Its Lemma 2 gives
+\begin{equation}\label{critical}
+ d\in Z_x \ \Longleftrightarrow\ \limsup_q B_q(d)=+\infty,\qquad
+ \text{full count at }d\ \Longleftrightarrow\
+                         \limsup_q B_q(d)=-\infty .
+\end{equation}
+All $q$ limits here and below are taken over reduced denominators.
+The sets $\{d:B_q(d)>n\}$ are relatively open. Moreover
+\begin{equation}\label{trans}
+ B_q(e)\ge B_q(d)-L_q\delta(d,e),\qquad
+                 \delta(d,e)=|d-e|+H(e)-H(d).
+\end{equation}
+This proves the two general necessary conditions.
+
+On the top cube $J_i(\toprow(t))=\{t_i\}$. In general, for $t\in I^m$,
+\begin{equation}\label{dist}
+    \delta(\toprow(t),d)=2\sum_i\dist(t_i,J_i(d)),\qquad d\in\U.
+\end{equation}
+Indeed, for each pair the distance to the point $(t_i,\ell-t_i)$
+is $|a_i-t_i|+|\ell-b_i-t_i|$. Its minimum is $|a_i+b_i-\ell|$
+and the excess is twice the displayed distance, since clipping
+the interval to $I$ preserves distances from $I$. Contributions
+from the other primes cancel. Thus \eqref{target} is precisely
+the set forced by the top product, since $\delta$ satisfies the
+triangle inequality. This proves \eqref{order}.
+
+If $Z(A)$ is relatively $G_\delta$, taking slices of $K$ with
+the other parameters fixed in their respective nonempty
+$A_j$ gives the same property for every $A_i$. Conversely,
+the two endpoints of $J_i(d)$ depend continuously on $d$.
+Meeting $A_i$ means that at least one endpoint belongs to
+$A_i$, or that the open interval between the endpoints meets
+$A_i$. The last condition is open, being a union over points
+of $A_i$. A finite union of $G_\delta$ sets is $G_\delta$.
+This proves the converse, including intervals reduced to a point.
+
+\subsection{The construction used below}
+Write $y_i=\log T_i$ and take a gauge of \cite[Theorem 1]{gauge}
+at $s=1/2$, with $\psi$ as there and $J_m(\psi)=\infty$.
+For example one may take $\psi(y)=y^{-1/m}$. The schedule of
+that paper satisfies
+\[
+ w_i=\psi(y_i)\downarrow0,\quad
+ y_{i+1}=y_i+2\log(1/w_i),\quad
+ \sum_i w_i^m=\infty,\qquad T_iw_i\to\infty .
+\]
+For arbitrary $t^{(i)}\in I^m$ with every point of the cube
+a subsequential limit, and any $|\eta_i|\le w_i/4$,
+Lemma 4 of \cite{gauge} supplies $x$ with $H_x=H$ and reduced
+denominators $M_i$ satisfying
+\[
+  L_{M_i}=T_i+O(1),\qquad
+  B_{M_i}(d)=T_i\big(\eta_i-\delta(\toprow(t^{(i)}),d)\big)
+                                      +O_d(1)
+\]
+for each critical $d$. Off these denominators $B_q(d)\to-\infty$
+for all such $d$ simultaneously. All deductions hold on a common
+set of infinite $\HH^g$ measure and packing dimension one in each
+open interval. The error need not be uniform in a moving direction.
+
+\section{Covering the last factor by distance layers}
+Relabel so that $A_j$ is $F_\sigma$ for $j<m$.
+Exhaust these $A_j$ by increasing compact sets $K_{j,n}$,
+and every $I\setminus A_j$, including $j=m$, by increasing
+compact sets $F_{j,n}$. For stage $n$ take the product of
+$K_{j,n}$, $j<m$, with $A_m$. Split the last factor into layers
+according to $D_n(t)=\dist(t,F_{m,n})$:
+\[
+    1/(h+1)\le D_n(t)\le 1/h\quad(h\ge1),\qquad
+                         D_n(t)\ge1\quad(h=0).
+\]
+If $F_{m,n}$ is empty use a single layer $h=0$ without
+restriction. List the nonempty products in increasing order
+of $n+h$, with arbitrary ordering of ties.
+
+Use even indices for a repeated dense list in $I^m$, with
+$\eta_i=-w_i/4$. The odd indices still have divergent sum
+of $m$th powers. At a listed product wait until $w_i$ is
+smaller than all positive separations
+$\dist(K_{j,n},F_{j,n})$ for $j<m$ with both sets nonempty.
+If $F_{m,n}$ is nonempty also require $w_i<1/(h+1)$.
+Waiting indices use negative signs. For this product use
+finitely many successive available odd indices with positive
+signs and centres in the product so that the sum-norm balls
+of radii $w_i/16$ cover it. This is possible even for a
+nonclosed layer. Select a point yet uncovered at each step.
+The half-radius balls are disjoint in a bounded region of
+$\R^m$, contradicting divergence of their total volume if
+the procedure does not terminate.
+
+For $d\in Z(A)$ fix a witness $t_j\in J_j(d)\cap A_j$
+in every coordinate. The point $t$ belongs to a listed product
+for each large $n$. At every covering hit \eqref{dist} is at most
+$w_i/8$, so \eqref{critical} supplies an empty subsequence.
+
+Now suppose $J_j(d)\cap A_j=\varnothing$ for some $j$ and
+write $J=J_j(d)$. Both endpoints of $J$ belong to $F_{j,n}$
+for large $n$. For positive centres the nearest point of $J$
+is one of these endpoints. Hence at late stages the distance
+to $J$ is at least $w_i$, by the waiting rule. We must also
+exclude infinitely many close approaches at one fixed earlier
+$n$. If $j<m$, the distance of $K_{j,n}$ to $J$ is positive.
+If $j=m$ and infinitely many hits have distance less than $w_i$,
+pass to layers with $h\to\infty$ and a fixed nearest endpoint.
+The last coordinates converge to this endpoint. Since
+$D_n\le1/h$, that endpoint belongs to $F_{m,n}$. This contradicts
+$w_i<D_n$ at those centres. Thus eventually
+$\delta(\toprow(t^{(i)}),d)\ge 2w_i$ on positive indices.
+The negative indices already have a uniform deficit in units of
+$w_i$. This proves the full count.
+
+The dimension lower bounds follow from the construction since
+$g$ has logarithmic order $1/2$. For the upper bound, a single
+point of $\prod A_j$ suffices. At infinitely many reduced
+denominators it gives $A_S(q)\le L_q/2$ in the notation of
+\cite[Section 3]{gauge}, where $S$ is the set of paired primes.
+At $n\le L_q<n+1$ there are at most
+$O_S((n+1)^{2m}e^{(n+1)/2})$ centres of radius $e^{-n}$,
+by grouping the exact $S$-parts. Every power greater than
+$1/2$ gives a summable cover.
+
+\begin{corollary}\label{measure}
+Under \eqref{simple}, strong realizations have infinite
+$\HH^g$ measure on every open interval for every gauge in the
+above divergent range. If every $A_j$ has positive length,
+they have zero $\HH^g$ measure in the convergent range.
+\end{corollary}
+\begin{proof}
+For the latter assertion the product on $K$ has positive
+$m$-dimensional Hausdorff measure, so the upper bound of
+\cite[Theorem 1]{gauge} applies.
+\end{proof}
+
+
+\section{Tests at excluded coordinates}\label{barriers}
+For $r\in I\setminus A_i$ use the two tests $e_i^\pm(r)$ with
+pair $i$ equal to $(r,\ell-r)$ and \emph{all} other pairs equal
+to $(\ell,\ell)$ for the plus sign and $(0,0)$ for the minus
+sign. Other primes have zero coordinates. Both tests have
+$H=C-(m-1)\ell$ and norm at most $(2m-1)\ell<1/4$. They belong
+to $\U\setminus Z(A)$.
+
+Write $L=L_q$ and let $z_j(q)$ be the first entry of pair $j$
+of $u(q)$ clipped at $\ell$. If both test scores are at most
+$b$, then for every $j\ne i$,
+\begin{equation}\label{squeeze}
+ B_q(\toprow(t))\le b+2L|t_i-r|-L|z_j(q)-t_j|.
+\end{equation}
+Indeed, resetting $t_i$ to $r$ costs at most $2L|t_i-r|$ by
+\eqref{trans}. From that point the defect to either test is
+zero. For a coordinate $d$ changed to $e$ and corresponding
+entry $v$ of $u(q)$, the score gain divided by $L$ contributes
+\[
+             |e-d|+|v-d|-|v-e|\ge0 .
+\]
+This follows by summing and using the zero defect. For
+$0\le d\le\ell$, the contributions at $e=0$ and $e=\ell$
+sum to $2|\min(v,\ell)-d|$. Average the two inequalities and
+keep the first entry of pair $j$.
+
+Only a sparse list of denominators can have
+$B_q(\toprow(t))\ge-L^\beta$ anywhere on the cube, for fixed
+$0<\beta<1$. Indeed $S_q(d)\le1+|d|-2\log q/L$ gives
+$\log q/L\le 5/16+o(1)<1/3$. Put
+\[
+                 \mathcal Q=\{q\text{ reduced}:\log q\le L_q/3\}.
+\]
+In increasing order of $L$, consecutive members satisfy
+$L'\ge2L-3\log 2$, since the two reduced fractions have distance
+between $1/(qq')$ and $2e^{-L}$. In particular for every
+$\alpha>0$,
+\begin{equation}\label{tail}
+ \sum_{q\in\mathcal Q,\ L_q\ge T} L_q^{-\alpha}
+                      \ll_\alpha T^{-\alpha}\qquad(T\gg1).
+\end{equation}
+
+\subsection{Alternating two excluded coordinates}
+Suppose $A_1,A_2$ are $G_\delta$ but neither is $F_\sigma$.
+For each of them there is a nonempty perfect set $P_i\subset I$
+where the factor and its complement are both dense. To see this,
+remove from $I$ the union $V$ of all basic open intervals on
+which the factor $A$ is $\sigma$-compact, using a countable
+base. Then $A\cap V$ is $\sigma$-compact and $A\setminus V$
+is nonempty. Put $P=\overline{A\setminus V}$. No open interval
+meeting $P$ can have $P$ inside $A$ on that interval, since then
+$A$ there would be the union of the local parts of $P$ and
+$A\cap V$, both $\sigma$-compact. This contradicts the definition
+of $V$ at a point of $A\setminus V$ in the interval. The two
+density statements follow, and preclude isolated points.
+
+Choose a countable dense list of markers in each $P_i\setminus A_i$.
+Write $P_i\cap A_i=\bigcap_n O_{i,n}$ with $O_{i,n}$ decreasing
+and relatively open dense in $P_i$.
+
+\begin{lemma}\label{alternate}
+Assign any finite thresholds $N(i,r,n)$ to these markers at each
+stage $n$. There are nonempty perfect sets $E_i\subset P_i\cap A_i$
+and times $T_n\uparrow\infty$ such that for $T_n\le L<T_{n+1}$,
+$i=1$ at odd $n$ and $i=2$ at even $n$, every $t_i\in E_i$
+has a marker with
+\[
+                N(i,r,n)\le T_n,\qquad |r-t_i|\le1/L .
+\]
+\end{lemma}
+\begin{proof}
+Start with parents $P_i$. At step $n$ choose two distinct markers
+in each current parent of parity $i$, in its relative interior
+and in $O_{i,n}$. Take $T_n$ larger than twice the previous time
+and all thresholds for these choices. After $T_{n+1}$ is chosen,
+shrink the step $n$ neighbourhoods to disjoint relative closed
+balls about their markers with positive radii at most
+$1/T_{n+1}$, inside the prescribed interiors and opens.
+These are the parents at step $n+2$. There is no circular
+choice because step $n+1$ uses the other coordinate.
+The two nested binary constructions give the required sets.
+\end{proof}
+
+For strong realization take thresholds beyond which the plus
+test has score at most $-n$, using \eqref{critical}. Resetting
+and applying \eqref{trans} bounds the top score by $2-n$ on
+$E_1\times E_2\times I^{m-2}$. The full count there contradicts
+the prescription by taking the other coordinates in their factors.
+
+For exact realization both test scores at each marker are bounded
+above eventually. Take thresholds for $b=\log L$ in
+\eqref{squeeze}. For any third index $j$ and any $0<\beta<1$,
+a sufficiently late top score at least $-L^\beta$ on the same
+product requires $q\in\mathcal Q$ and
+\[
+                 |z_j(q)-t_j|\le 2 L^{\beta-1}.
+\]
+By \eqref{tail} the limsup of these intervals has Hausdorff
+dimension zero. Take a countable union over $\beta\uparrow1$.
+Outside this single exceptional set of $t_j$, for all choices of
+the remaining parameters on the product, the full count holds
+with normalized error $O(\exp(-c v^\beta))$ for each $0<\beta<1$,
+by \cite[Lemma 2]{gauge}. Constants may depend on the direction
+and on $\beta$. A positive-dimensional $A_j$ cannot lie inside
+the exceptional set. This finishes Theorem~\ref{class}.
+
+
+\section{A sharp integral test}\label{sharp}
+We prove Theorem~\ref{four}. We use the elementary equivalence
+\[
+  \eqref{integral}\quad\Longleftrightarrow\quad
+            \sum_{k\ge1}h(c e^{-ak})=\infty\qquad(a,c>0),
+\]
+ignoring initial terms. This follows by integration on the
+logarithmic scale.
+
+\subsection{The convergent case}
+By the geometric growth in Section~\ref{barriers}, convergence
+gives, for every $a,c>0$,
+\begin{equation}\label{tailh}
+       \sum_{q\in\mathcal Q}h(c L_q^{-a})<\infty
+\end{equation}
+on the tail. For the six-prime example the exceptional set in
+that section therefore has zero mass for the image of $\sigma$
+on $A_3$. Indeed for each $\beta$ the projected intervals have
+summable masses by \eqref{reg}, recentering at a point of the
+support if necessary. This rules out exactness.
+
+For four primes put $D=D_F$ and let $O_n$ be the complement in
+$I$ of the first $n$ closed copies in a fixed enumeration.
+These are decreasing open dense sets. Every interval $J\subset I$
+contains an interval of length at least $c_n|J|$ inside $O_n$.
+For one copy use the gap hypothesis on its defining interval
+intersected with $J$ if this intersection has length at least
+$|J|/2$. Otherwise there is a side piece of length at least
+$|J|/4$. Iterate for the finite list, shortening slightly to
+keep closed intervals inside the gaps. Consequently $J\cap O_n$
+contains a dyadic interval of length at least $c'_n|J|$.
+The corresponding copy carries a probability $\nu$ satisfying
+\begin{equation}\label{mass}
+ \nu(B(y,b))\ll h(C_n b/|J|)\quad(0<b\ll_n |J|)
+\end{equation}
+by scaling \eqref{reg}.
+
+Suppose there were an exact realization. We construct a point
+$t\in (I\setminus D)^2$ where even the full count holds.
+Call $r\in D$ usable for coordinate $j$ if
+\begin{equation}\label{safe}
+      |r-z_j(q)|\ge L_q^{-1/8}
+                \quad(q\in\mathcal Q,\ L_q\text{ sufficiently large}).
+\end{equation}
+By \eqref{tailh} and \eqref{mass} almost every point of each
+copy for its scaled measure is usable for either coordinate.
+At a usable point both of its own test scores are at most
+$\log L$ for all large $L$, by exactness.
+
+Alternate the coordinate $i$ as in Lemma~\ref{alternate}.
+At step $n$ have a usable marker $r$ in coordinate $i$, and
+a usable old marker $s$ for the other coordinate $j$. Initially
+choose both arbitrarily among usable markers, with the first in
+$O_1$. At subsequent steps the active marker lies in $O_n$ by
+construction. Take $T_n$ as large as needed, exceeding twice
+the preceding time, beyond the two test thresholds for $r$ and
+the threshold in \eqref{safe} for $s$. We now change $s$ to
+a usable marker $s'\in O_{n+1}$ such that
+\begin{equation}\label{move}
+ |s'-s|\le1/(4T_n),\qquad
+ |s'-z_j(q)|\ge L_q^{-1/2}
+                        \quad(q\in\mathcal Q,\ L_q\ge T_n).
+\end{equation}
+Indeed take an interval of length $1/(4T_n)$ adjacent to $s$
+inside $I$. Throughout this interval \eqref{safe} ensures the
+second inequality up to $L_q=T_n^6$, since
+$L_q^{-1/8}\ge T_n^{-3/4}$ there. On a dyadic copy inside
+the interval and $O_{n+1}$ as in \eqref{mass}, the prohibited
+tail has mass at most
+\[
+ \ll_n\sum_{q\in\mathcal Q,\ L_q>T_n^6}
+             h(C'_n T_n L_q^{-1/2})
+ \le \sum_{q\in\mathcal Q,\ L_q>T_n^6} h(C'_n L_q^{-1/3})
+ \longrightarrow0 .
+\]
+The constants precede the choice of $T_n$. This proves
+\eqref{move}. At the next step $s'$ is active and $r$ becomes
+the old marker.
+
+To keep the limiting coordinates inside the opens, when choosing
+$T_n$ also require the relative closed ball of radius $1/T_n$
+about the active marker to lie in $O_n$. Subsequent displacements
+in that coordinate sum to at most $1/(2T_{n+1})$. Thus both
+limits belong to $I\setminus D$. For $T_n\le L<T_{n+1}$ the
+limiting coordinate $t_i$ lies within $1/L$ of $r$, and $t_j$
+lies within $1/L$ of $s'$. Hence for $q\in\mathcal Q$,
+\eqref{squeeze} and \eqref{move} give
+\[
+ B_q(\toprow(t))\le\log L+3-\sqrt L .
+\]
+Outside $\mathcal Q$ the score is eventually less than $-L^{1/3}$,
+as shown in Section~\ref{barriers}. This contradicts emptiness.
+
+
+\subsection{Giving the construction enough scales}
+Assume $F$ is microscopic. Under \eqref{reg} this is equivalent
+to \eqref{integral}. Indeed, in the convergent case any cover
+with lengths $\epsilon^j$ has mass at most
+$O(\sum_j h(\epsilon^j))$, tending to zero as $\epsilon\to0$
+by dominated convergence. In the divergent case greedily centre
+intervals of radii $\epsilon^j/2$ at still uncovered points.
+Their half-radius intervals are disjoint, contradicting divergence
+of the sum of their lower masses if the process never finishes.
+
+The following consequence needs no regularity. Given $A,B>0$,
+a compact microscopic set can be covered in finitely many
+successive slots $j=1,2,\ldots$ by open balls of radii
+$A e^{-Bj}$ centred in the set. Indeed choose $\epsilon$ with
+$\epsilon^j<A e^{-Bj}$ for all $j$. Recenter at a point of
+intersection, drop unused slots and take a finite subcover.
+Moving selected slots earlier only increases the radii.
+
+Choose $\psi$ adaptively on successive plateaux $w=2^{-k}$.
+On a plateau the $y_i$ form an arithmetic progression of step
+$2k\log 2$. Thus the available odd slots for radii $1/T_i$
+satisfy exactly the preceding rule. Each plateau can be extended
+for any finite list of covers and until the odd terms contribute
+at least one to $\sum w_i^m$. To change to the next plateau,
+increase $-\log_2\psi$ by a smooth step of height one over a
+unit interval in $\log y$ with zero derivatives at its ends.
+This gives the derivative bound of \cite{gauge}. Start each
+transition at the last sampled point of the plateau and continue
+the forward recurrence. In this way we can wait for any prescribed
+upper bound on $w_i$ and then hold it fixed through any finite
+task below. Include at least one transition per stage. This
+defines a single nonincreasing function with limit zero and a
+single schedule to which \cite[Lemma 4]{gauge} applies.
+Reserve even indices for the repeated dense list on the top
+cube with negative signs. Waiting or unused indices use
+negative signs too.
+
+One modification of the centres will be useful. In four primes
+we may replace the point $(t_j,\ell-t_j)$ in one pair by
+$(a,\ell-b)$ with $0\le a\le b\le\ell$. Put $\rho=b-a$.
+We only use $\rho\le w_i/16$. For such a modified centre $u$
+the construction gives
+\begin{equation}\label{modified}
+     B_{M_i}(d)=T_i\big(\eta_i+C-H(d)-|u-d|\big)+O_d(1).
+\end{equation}
+Indeed use Lemma 4 there with the larger compact set of possible
+centres, all of norm at most $1/8$. The only subsequential
+limits are on $K$ because $\rho\to0$, and every point of $K$
+is a limit by the even indices. The score formula of that lemma
+therefore gives the original profile $H$, by its Lemma 2.
+On the top cube the contribution to $|u-\toprow(t)|$ from this
+pair is exactly
+\begin{equation}\label{flat}
+                    \rho+2\dist(t_j,[a,b]).
+\end{equation}
+This allows us to cover an interval in one parameter while
+keeping the excess at its prescribed height.
+
+\subsection{Exclusions and their ranks}
+For $j=1,2$ list the excluded set as a disjoint union of nonempty
+compact pieces $P_{j,k}$, $k\ge1$. For countably infinite
+complements take singletons. Finite complements in the
+four-prime countable case were treated in Theorem~\ref{class}.
+For $D_F$, subtract the preceding finitely many copies from
+each copy in turn. The remaining relatively open part is a
+countable disjoint union of relatively clopen sets in the copy.
+Indeed it has a countable clopen base by cutting at points of
+the dense complement, and one can subtract earlier base elements
+in an enumeration. Each nonempty clopen piece is compact
+and microscopic as a subset of a scaled copy. Enumerate all pieces once, and call $k$ the rank.
+Write $F_{j,n}=\bigcup_{k\le n}P_{j,k}$. Let $\Delta_n>0$
+be the least distance between distinct pieces within either
+list up to rank $n+1$.
+
+\subsection{A finite block for each pair of ranks}
+Process all pairs $(k,l)$ in increasing order of $N=\max(k,l)$,
+each pair only once. Write $p=\min(k,l)$. At rank $N$ wait
+until on the entire remaining tail (the derivative bound ensures
+$T_iw_i$ is eventually increasing)
+\[
+           w_i<\Delta_N/16,\qquad T_iw_i\ge 16(N+1).
+\]
+In four primes use rectangles covering $P_{1,k}\times P_{2,l}$.
+Call the coordinate of rank $p$ the first for this description,
+breaking a tie arbitrarily. In that coordinate use radius
+$w_i/32$ and in the other use radius $1/T_i$. Hold $w_i$ fixed on a plateau
+through this block. Cover the first piece by finitely many
+intervals of the stated radius with centres in that piece.
+For each such interval cover the other piece, which is compact
+and microscopic, by a fresh finite run of slots of radii
+$1/T_i$ as proved above. This gives the required rectangles
+with centres in the product.
+
+Clip the first interval to $I$, call it $[a,b]$ and use the
+modified pair of \eqref{modified}. In the other coordinate use
+the ordinary pair at the chosen centre. Put
+\[
+                       \eta_i=\rho+p/T_i\le w_i/4 .
+\]
+By \eqref{flat} the top score at every point of the rectangle
+is at least $p-2+O_t(1)$.
+
+For six primes the pieces are singletons. Use both markers
+as ordinary coordinates and cover the additional factor $\ell F$
+with radii $1/T_i$ and centres in that factor. The same finite
+slot argument works since $\ell F$ is compact and microscopic.
+Take $\eta_i=p/T_i$. This gives the same top score bound. All
+these estimates also hold within distance $\epsilon$ of the
+two pieces in each of the first two coordinates, with the extra
+loss $4T_i\epsilon$, using a covering hit for a nearest pair.
+
+\subsection{The remaining blocks and the switch argument}
+Immediately after processing rank $n+1$, choose
+$\epsilon_n\downarrow0$ with $\epsilon_n<\Delta_n/4$ and
+$4\epsilon_n T_i\le1$ for every rank-block index used so far.
+Before processing the next rank wait until $w_i<\epsilon_n$.
+Use the finite greedy cover of Section~3 with positive signs
+and radii $w_i/16$, on the compact set
+\[
+     \{t\in I^2:\dist(t_j,F_{j,n})\ge\epsilon_n,\ j=1,2\}
+\]
+times $\ell F$ in the six-prime case. Use ordinary centres
+in the set. An empty set needs no indices.
+
+Fix $t\in\prod_j A_j$. If the latter blocks cover it at
+infinitely many stages we are done. Otherwise at every late
+stage choose a coordinate within $\epsilon_n$ of its list.
+The chosen coordinate must switch infinitely often. Indeed,
+while the same coordinate is chosen at successive stages the
+nearby piece cannot change, by separation in the list of
+length $n+1$. An eventual constant choice would put $t$ on an
+excluded compact piece. At a switch from stage $n$ to $n+1$,
+both coordinates are within $\epsilon_n$ of pieces of ranks
+$k,l\le n+1$. The corresponding block has already occurred.
+Its covering hit yields a top score at least
+$\min(k,l)-3+O_t(1)$. Both ranks tend to infinity along switches
+since neither coordinate belongs to any fixed finite union of
+pieces. In particular these hits use unbounded indices.
+This proves emptiness on the top product, and hence on $Z(A)$.
+
+\subsection{Why the wide coordinate does not add directions}
+In six primes if $J_3(d)$ misses $\ell F$, the positive
+centres all have third parameter in $\ell F$, a positive
+distance from that interval. Thus the scores tend to $-\infty$.
+Otherwise, for an excluded direction in either problem some
+$J_j(d)$, $j=1,2$, must be a singleton $\{r\}$ in a piece of
+fixed rank $k_0$. Indeed the allowed set is dense. At late
+ordinary covering blocks the distance to this singleton is at
+least $\epsilon_n>w_i$. The negative indices pose no problem.
+
+At a rank block with $N>k_0$, compare $u$ to the ordinary
+top centre before modification, a displacement at most $\rho$.
+If its $j$th parameter belongs to a piece of different rank,
+\eqref{dist} gives a deficit of at least $2\Delta_N$ before
+modification. Thus the score is at most
+\[
+            T_i(\eta_i+\rho-2\Delta_N)+O_d(1),
+\]
+bounded above. Otherwise $p=k_0$ and this is the coordinate
+with the wider interval in four primes. If the pair of $d$
+is $(x,y)$ with $J_j(d)=\{r\}$, then
+\[
+   |x-a|+|y-(\ell-b)|-|x+y-\ell|
+                 =\rho+2\dist(r,[a,b]).
+\]
+For interior $r$ the pair is $(r,\ell-r)$. At $r=0$ it is
+$(0,y)$ with $y\ge\ell$, and at $r=\ell$ it is $(x,0)$ with
+$x\ge\ell$, giving the same identity. The other pairs have
+nonnegative defect. Thus the score is at most $k_0+O_d(1)$.
+For six primes this follows directly from $\eta_i=k_0/T_i$.
+No excluded direction has unbounded limsup, proving exactness.
+The dimension argument of Section~3 applies unchanged.
+This completes Theorem~\ref{four} and the positive direction of
+Theorem~\ref{micro}.
+
+
+\subsection{The cost of a nonmicroscopic parameter set}
+Suppose $F$ has no cover with lengths $\epsilon^k$, for some
+fixed $0<\epsilon<1$. Choose $R>1$ so large that
+$R^{-1/8}<\epsilon^2$. For a given $x$ keep only denominators
+in $\mathcal Q$ with
+\[
+           \max_{t\in I^m} B_q(\toprow(t))\ge-L_q^{1/3}.
+\]
+Denote this sublist by $\mathcal Q_*$. All sufficiently late
+denominators outside it have smaller scores everywhere on the
+top cube. We claim an exact realization must have infinitely
+many consecutive pairs of this list with $L'\le R L$.
+
+Otherwise consecutive $L$ on the tail grow by a factor
+greater than $R$. In six primes use the alternating sets of
+Section~\ref{barriers} with $\beta=1/3$. The third factor
+must be covered by every tail of the intervals with centres
+$z_3(q)$ and radii $2L_q^{-2/3}$ for $q\in\mathcal Q_*$,
+by emptiness on the product. After rescaling to $[0,1]$ a
+sufficiently late tail has lengths at most $\epsilon^k$,
+a contradiction.
+
+In four primes run the convergent-case proof with $\mathcal Q_*$
+in place of $\mathcal Q$. We give the replacement for both
+measure estimates. On any fixed dyadic copy, all points failing
+\eqref{safe} are covered by a sufficiently late tail of intervals
+of radii $L_q^{-1/8}$. In the coordinates of the original $F$
+the $k$th such interval has length at most $\epsilon^{2k}$
+by taking the tail late enough, even after dividing by the span
+of this copy. Thus usable points exist. When choosing $s'$,
+the copy has span at least $c_n/T_n$ for a fixed stage constant.
+The forbidden intervals of radii $L_q^{-1/2}$ with $L_q>T_n^6$
+have rescaled lengths at most
+\[
+           (2/c_n)T_n L_q^{-1/2}\le (2/c_n)L_q^{-1/3}.
+\]
+Starting with the first such $q$, these are at most
+$\epsilon^{2k-1}$ in order if $T_n$ is sufficiently large.
+The even slots on this same copy can then remove all nonusable
+points as above. The two lists cannot cover $F$. This supplies
+\eqref{move}, including usability. The rest of the contradiction
+is unchanged, proving the claim also for four primes.
+
+Finally write $n=\lfloor L\rfloor$, $m'=\lfloor L'\rfloor$
+for one such pair, and let $S$ contain the paired primes.
+The excess identity in Section 2 of \cite{gauge}, equivalently
+$L(S_q(d)-C)=L/2-A_S(q)-L|d-u_S(q)|$ on this cube, gives
+$A_S(q)\le L/2+L^{1/3}$ and the analogous bound at $q'$.
+The determinant count in \cite[Lemma 3]{gauge} therefore bounds
+the number of possible pairs per unit interval by
+\[
+    (1+m')^{O_S(1)}
+                \exp\big((m'-n)/2+O((m')^{1/3})\big).
+\]
+Cover by the second intervals of radius $e^{-m'}$.
+Since $n\ge m'/R-1$, the total cost in power
+$1/2-1/(4R)$ is summable, even summing over $n\le m'$.
+This proves Theorem~\ref{micro} with $\delta_F=1/(4R)$.
+
+
+\subsection{Uncountable examples at dimension zero}
+For $\alpha>0$ take lengths
+\[
+   b_n=\exp\{-c(2^{n/\alpha}-1)\}\quad(n\ge0)
+\]
+with $c$ so large that $b_{n+1}/b_n\le1/4$. At each step
+retain the two end intervals of length $b_{n+1}$ in each
+interval of length $b_n$. For $b_n\le r<b_{n-1}$ the equal
+mass probability assigns a ball about a support point mass
+between $2^{-n}$ and a fixed multiple of $2^{-n}$, by separation
+of the parents. This gives \eqref{reg} with
+$h(r)=(\log(1/r))^{-\alpha}$ near zero. The $2^n$ intervals
+of length $b_n$ prove dimension zero, and binary branching
+gives uncountability.
+
+For the gap condition, if the middle half of a test interval of
+length $b$ meets the set, take a point there and the first basic
+interval through it of length at most $b/16$. Its parent has
+length greater than $b/16$. Beside the child is a gap of length
+at least $b/32$, of which a subinterval of length $b/64$ lies
+inside the test interval. If the middle half misses the set,
+use that half. This verifies the remaining hypothesis.
+The same reasoning with fixed ratios gives the familiar
+middle-thirds example with $h(r)=r^{\log 2/\log 3}$.
+
+\section{Hausdorff measure in the logarithmic examples}
+For the sets of the previous subsection suppose $0<\alpha\le1$.
+Use any $\psi$ satisfying the derivative and decay hypotheses of
+\cite[Theorem 1]{gauge}, with $g(r)=r^{1/2-\psi(\log\log(1/r))}$.
+Write $X$ for the exact realizations in each problem.
+
+\begin{theorem}\label{sharpmeasure}
+In six primes the measure $\HH^g(X)$ in each open interval is
+infinite or zero according as
+\[
+        \int^\infty
+          \frac{\psi(y)^2}{(\log(1/\psi(y)))^{1+\alpha}}\,\dd y
+\]
+diverges or converges. In four primes the measure is infinite if both integrals
+\begin{equation}\label{both}
+ \int^\infty\frac{\psi(y)^2}{\log(1/\psi(y))}\,\dd y,\qquad
+ \int^\infty\frac{\dd y}{y^\alpha(\log(1/\psi(y)))^{1+\alpha}}
+\end{equation}
+diverge, and zero otherwise. The second always diverges for
+$\alpha<1$.
+\end{theorem}
+
+\begin{proof}
+On the six-prime top product take length in the first two
+coordinates and scaled Cantor probability in the third. The
+rational deletions have zero mass. The mass of a radius $r$
+ball is bounded above by a constant times
+$h_*(r)=r^2(\log(1/r))^{-\alpha}$. In four primes the excluded
+copies have length zero so use $h_*(r)=r^2$. The map $\toprow$
+multiplies sum distances by two. Thus the prescribed top set
+has positive $\HH^{h_*}$ measure, and \cite[Theorem 5]{gauge}
+gives the zero assertions coming from the top product at $C=1/2$.
+
+For divergence retain the given $\psi$ throughout. Lemma 4 of
+\cite{gauge} imposes no divergence condition on the schedule.
+The integral gives $\sum_{i\ {\rm odd}} h_*(w_i)=\infty$
+as in the proof of its Theorem 5, using monotonicity for the
+odd subsequence. Thus the ordinary blocks of Section~5.5 can
+still be completed. The half-radius balls have the matching
+lower mass in the ambient square or in $I^2\times\ell F$,
+even when the subset being covered has been cut down.
+
+For the precision required at the rank blocks, the derivative
+bound gives $\log(1/w_i)=O(\log y_i)$, so
+$y_i=O(i\log(i+1))$ by the recurrence. For instance compare
+with $B(i+i_0)\log(i+i_0)$ by induction with $B,i_0$ large.
+In six primes the balls of radii $1/(2T_i)$ about points of
+$\ell F$ have mass $\gg y_i^{-\alpha}$. This sum diverges on
+odd indices including $\alpha=1$. The disjoint half-radius
+argument therefore gives a finite cover with radii $1/T_i$
+in the available slots at each rank pair.
+
+In four primes cover the two pieces directly by rectangles
+of radii $w_i/32$ and $1/T_i$, choosing a still uncovered point
+at each step. The rectangles of half both radii are disjoint
+since both radii decrease. On each fixed pair of clopen pieces
+the product mass of a halved rectangle is at least a constant
+times
+\[
+       (\log(1/w_i))^{-\alpha} y_i^{-\alpha}
+                       \gg i^{-\alpha}(\log i)^{-2\alpha}.
+\]
+Indeed each piece is a positive distance from its relative
+complement in a scaled copy when that complement is nonempty.
+For $\alpha<1$ the sum diverges automatically, as does the
+second integral since $\log(1/\psi(y))=O(\log y)$. For all
+$\alpha$ here the sum of the left side over odd indices diverges
+exactly with the second integral in \eqref{both}. Indeed the
+integral over $[y_i,y_{i+1}]$ is comparable to that term by
+the schedule and the derivative bound. This gives the required
+finite blocks without holding $w_i$ fixed. The rest of the switch
+argument is unchanged, and the infinite measure follows from
+the same construction lemma.
+
+\paragraph{Necessity of the second integral in four primes.}
+Assume that integral converges. Fix a putative realization $x$
+outside the $\HH^g$-null exceptional set of \cite[Lemma 3]{gauge},
+using the four primes and $M=1$. List just the reduced $q$ with
+$B_q(\toprow(t))\ge0$ somewhere on the cube. For each write
+$Y_q=\log L_q$ and $w(q)=\psi(Y_q)$. The excess identity
+and the two bounds from that lemma give, on the tail,
+\begin{align}
+  B_q(\toprow(t))\ge0&\ \Longrightarrow\
+        |t_j-z_j(q)|\le 6w(q)\quad(j=1,2), \label{window}\\
+  \sum_q\frac{1}{Y_q^\alpha(\log(1/w(q)))^\alpha}&<\infty .
+                                                    \label{budget}
+\end{align}
+Indeed $A_S(q)\le L_q/2$ at a hit, and the lemma bounds
+$L_q/2-A_S(q)$ by $4\lfloor L_q\rfloor\psi(\log\lfloor L_q\rfloor)$.
+Clipping does not increase distance from $I$. Consecutive
+$Y_q$ are separated by at least a constant times
+$\log(1/w(q))$ at the later time, since replacing $L_q$ by
+its floor changes its logarithm by $o(1)$. Integrate the
+nonincreasing second integrand of \eqref{both} over these
+disjoint gaps. This gives \eqref{budget}.
+
+Use the dyadic copies and opens $O_n$ of Section~5.1. On the
+product of any two fixed copies with their scaled probabilities,
+almost every pair $(r,s)$ eventually avoids all rectangles
+\begin{equation}\label{rect}
+ |r-z_i(q)|\le 8w(q),\qquad |s-z_j(q)|\le L_q^{-1/8},
+                  \quad i\ne j .
+\end{equation}
+The product masses are summable by \eqref{budget} and the
+logarithmic mass estimate. Use both orderings. The following
+induction keeps a positive measure of possible active markers
+instead of selecting a single one too early.
+
+At step $n$ keep a fixed old marker $s$ for coordinate $j$
+and a positive-measure Borel set of candidate markers $r$
+on one copy inside $O_n$ for coordinate $i$. Require that
+almost every candidate eventually avoids \eqref{rect} with $s$.
+Initially this follows by Fubini, choosing $s$ on any other
+copy. Pass to a positive-measure subset on which the start of
+avoidance and the two test thresholds for $b=\log L$ at $r$
+are uniformly bounded. This is possible by countable exhaustion,
+since all tests are Borel and $r$ is excluded. Choose $T_n$
+beyond these bounds, larger than twice the previous time and
+as large as needed below. Ensure that the $1/T_n$ neighbourhood
+of the active copy in $I$ lies in $O_n$.
+
+As in Section~5.1 choose a new copy inside $O_{n+1}$ of span
+at least $c_n/T_n$ within $1/(4T_n)$ of $s$.
+For $T_n\le L_q\le T_n^6$ all retained candidates $r$ and
+all points $s'$ of this copy avoid the simultaneous inequalities
+\begin{equation}\label{smallrect}
+       |r-z_i(q)|\le 8w(q),\qquad |s'-z_j(q)|\le L_q^{-1/2}.
+\end{equation}
+Indeed $L_q^{-1/2}+1/(4T_n)<L_q^{-1/8}$ on this range.
+For $L_q>T_n^6$ the second interval has relative radius at
+most $c_n^{-1}L_q^{-1/3}$ on the new copy. Hence, with the
+fixed normalized candidate measure and new copy probability,
+the total forbidden mass is at most a stage constant times
+the tail of \eqref{budget}. The constant is independent of
+$T_n$, since the logarithmic mass bound applies on the original
+unit set after rescaling. Thus the product of choices avoiding
+\eqref{smallrect} for all $L_q\ge T_n$ has positive measure.
+
+By Fubini choose $r$ with a positive-measure fibre of such
+$s'$, on which almost every $s'$ also eventually avoids
+\eqref{rect} with roles reversed and $r$ fixed. This last
+claim uses the full-measure statement for the two current
+copies, valid for every pair of copies. Freeze $r$ as the next
+old marker and retain that fibre as the next candidates.
+This proves the induction. In particular any later selection
+of the next active marker respects the preceding avoidance.
+
+The limits $t$ belong to $(I\setminus D_F)^2$ by the same
+displacement estimate as in Section~5.1. For
+$T_n\le L_q<T_{n+1}$ the two limiting coordinates are within
+$1/L_q$ of $r,s'$ respectively. A nonnegative top score would
+give the first inequality of \eqref{smallrect} by \eqref{window},
+since $1/L_q=o(w(q))$. The second follows from \eqref{squeeze},
+since $(\log L_q+3)/L_q<L_q^{-1/2}$ eventually. This is
+impossible. Thus there is no empty subsequence there, the final
+contradiction.
+\end{proof}
+
+For $\psi(y)=y^{-1/2}(\log y)^{-\gamma}$, the six-prime
+transition is $\gamma=-\alpha/2$ and the four-prime transition
+for $\alpha<1$ is $\gamma=0$, with infinite measure at the
+respective endpoints. For four primes with $\alpha=1$ all
+these gauges give zero measure. Instead take
+$\psi(y)=\exp(-(\log y)^\tau)$, $0<\tau<1$. The first integral
+in \eqref{both} always diverges. The second becomes
+$\int^\infty \dd y/[y(\log y)^{2\tau}]$, giving infinite
+measure precisely for $\tau\le1/2$.
+
+\paragraph{Remaining problem.}
+For a nonmicroscopic compact set without a regular mass bound,
+can a smaller nonempty family of exact realizations occur? The exact
+realization problem for two arbitrary $G_\delta$ factors remains
+open in this analysis. For general regular sets it remains to determine when the two
+integrals in \eqref{both} have analogues with an arbitrary
+mass function in place of logarithmic powers.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{Barriers.lean} checks the scalar
+defect identity and the clipping and averaging inequalities
+used in \eqref{squeeze}. The module \texttt{Plateau.lean} checks
+\eqref{flat} and the singleton identity, including both endpoints. The constructions, counting arguments
+and dimension statements require independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{grids} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/09-Counts/Prime-Grids.pdf}{Counting rational approximations on prime-divisible grids}.
+Research draft 09, version 1.0.0, 29 December 2026.
+\bibitem{gauge} \emph{A zero--infinity law for simultaneous failures
+of primitive lattice counts}. Companion research draft 15,
+29 December 2026.
+\bibitem{micro} O. Zindulka,
+\href{https://im.p.lodz.pl/semwa/pliki/seminar_abstracts/seminar_O_Zindulka_26kwi2021.pdf}{Microscopic sets in metric spaces and Polish groups}.
+Seminar abstract, 2021.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,55 @@
+exhaustive 1 1 8 {'lower_boundary_cases': 9, 'checked_programs': 18, 'feasible_lower': 9}
+exhaustive 1 2 5 {'lower_boundary_cases': 225, 'checked_programs': 542, 'feasible_lower': 65}
+exhaustive 2 1 5 {'lower_boundary_cases': 441, 'checked_programs': 1066, 'feasible_lower': 121}
+exhaustive 1 3 2 {'lower_boundary_cases': 1170, 'checked_programs': 2399, 'feasible_lower': 150}
+exhaustive 2 2 2 {'lower_boundary_cases': 1899, 'checked_programs': 3732, 'feasible_lower': 179}
+exhaustive 3 1 2 {'lower_boundary_cases': 2628, 'checked_programs': 5065, 'feasible_lower': 208}
+exhaustive 1 4 1 {'lower_boundary_cases': 3652, 'checked_programs': 6644, 'feasible_lower': 219}
+exhaustive 2 3 1 {'lower_boundary_cases': 4676, 'checked_programs': 8223, 'feasible_lower': 230}
+exhaustive 3 2 1 {'lower_boundary_cases': 5700, 'checked_programs': 9802, 'feasible_lower': 241}
+exhaustive 4 1 1 {'lower_boundary_cases': 6724, 'checked_programs': 11381, 'feasible_lower': 252}
+mixed 1 2 {'lower_boundary_cases': 6724, 'checked_programs': 11445, 'feasible_lower': 252, 'two_sided_cases': 24, 'feasible_two_sided': 22}
+mixed 2 1 {'lower_boundary_cases': 6724, 'checked_programs': 11512, 'feasible_lower': 252, 'two_sided_cases': 48, 'feasible_two_sided': 41}
+mixed 1 3 {'lower_boundary_cases': 6724, 'checked_programs': 11601, 'feasible_lower': 252, 'two_sided_cases': 72, 'feasible_two_sided': 60}
+mixed 2 2 {'lower_boundary_cases': 6724, 'checked_programs': 11710, 'feasible_lower': 252, 'two_sided_cases': 96, 'feasible_two_sided': 80}
+mixed 3 1 {'lower_boundary_cases': 6724, 'checked_programs': 11823, 'feasible_lower': 252, 'two_sided_cases': 120, 'feasible_two_sided': 99}
+mixed 1 4 {'lower_boundary_cases': 6724, 'checked_programs': 11970, 'feasible_lower': 252, 'two_sided_cases': 144, 'feasible_two_sided': 115}
+mixed 2 3 {'lower_boundary_cases': 6724, 'checked_programs': 12124, 'feasible_lower': 252, 'two_sided_cases': 168, 'feasible_two_sided': 133}
+mixed 3 2 {'lower_boundary_cases': 6724, 'checked_programs': 12269, 'feasible_lower': 252, 'two_sided_cases': 192, 'feasible_two_sided': 150}
+mixed 4 1 {'lower_boundary_cases': 6724, 'checked_programs': 12415, 'feasible_lower': 252, 'two_sided_cases': 216, 'feasible_two_sided': 164}
+mixed 1 5 {'lower_boundary_cases': 6724, 'checked_programs': 12607, 'feasible_lower': 252, 'two_sided_cases': 240, 'feasible_two_sided': 176}
+mixed 2 4 {'lower_boundary_cases': 6724, 'checked_programs': 12815, 'feasible_lower': 252, 'two_sided_cases': 264, 'feasible_two_sided': 190}
+mixed 3 3 {'lower_boundary_cases': 6724, 'checked_programs': 12992, 'feasible_lower': 252, 'two_sided_cases': 288, 'feasible_two_sided': 204}
+mixed 4 2 {'lower_boundary_cases': 6724, 'checked_programs': 13207, 'feasible_lower': 252, 'two_sided_cases': 312, 'feasible_two_sided': 219}
+mixed 5 1 {'lower_boundary_cases': 6724, 'checked_programs': 13404, 'feasible_lower': 252, 'two_sided_cases': 336, 'feasible_two_sided': 231}
+mixed 1 6 {'lower_boundary_cases': 6724, 'checked_programs': 13655, 'feasible_lower': 252, 'two_sided_cases': 360, 'feasible_two_sided': 243}
+mixed 2 5 {'lower_boundary_cases': 6724, 'checked_programs': 13876, 'feasible_lower': 252, 'two_sided_cases': 384, 'feasible_two_sided': 255}
+mixed 3 4 {'lower_boundary_cases': 6724, 'checked_programs': 14106, 'feasible_lower': 252, 'two_sided_cases': 408, 'feasible_two_sided': 268}
+mixed 4 3 {'lower_boundary_cases': 6724, 'checked_programs': 14352, 'feasible_lower': 252, 'two_sided_cases': 432, 'feasible_two_sided': 280}
+mixed 5 2 {'lower_boundary_cases': 6724, 'checked_programs': 14592, 'feasible_lower': 252, 'two_sided_cases': 456, 'feasible_two_sided': 292}
+mixed 6 1 {'lower_boundary_cases': 6724, 'checked_programs': 14826, 'feasible_lower': 252, 'two_sided_cases': 480, 'feasible_two_sided': 304}
+mixed 1 7 {'lower_boundary_cases': 6724, 'checked_programs': 15120, 'feasible_lower': 252, 'two_sided_cases': 504, 'feasible_two_sided': 316}
+mixed 2 6 {'lower_boundary_cases': 6724, 'checked_programs': 15459, 'feasible_lower': 252, 'two_sided_cases': 528, 'feasible_two_sided': 328}
+mixed 3 5 {'lower_boundary_cases': 6724, 'checked_programs': 15783, 'feasible_lower': 252, 'two_sided_cases': 552, 'feasible_two_sided': 340}
+mixed 4 4 {'lower_boundary_cases': 6724, 'checked_programs': 16098, 'feasible_lower': 252, 'two_sided_cases': 576, 'feasible_two_sided': 352}
+mixed 5 3 {'lower_boundary_cases': 6724, 'checked_programs': 16432, 'feasible_lower': 252, 'two_sided_cases': 600, 'feasible_two_sided': 364}
+mixed 6 2 {'lower_boundary_cases': 6724, 'checked_programs': 16756, 'feasible_lower': 252, 'two_sided_cases': 624, 'feasible_two_sided': 376}
+mixed 7 1 {'lower_boundary_cases': 6724, 'checked_programs': 17080, 'feasible_lower': 252, 'two_sided_cases': 648, 'feasible_two_sided': 388}
+mixed 1 8 {'lower_boundary_cases': 6724, 'checked_programs': 17506, 'feasible_lower': 252, 'two_sided_cases': 672, 'feasible_two_sided': 400}
+mixed 2 7 {'lower_boundary_cases': 6724, 'checked_programs': 17907, 'feasible_lower': 252, 'two_sided_cases': 696, 'feasible_two_sided': 412}
+mixed 3 6 {'lower_boundary_cases': 6724, 'checked_programs': 18307, 'feasible_lower': 252, 'two_sided_cases': 720, 'feasible_two_sided': 424}
+mixed 4 5 {'lower_boundary_cases': 6724, 'checked_programs': 18702, 'feasible_lower': 252, 'two_sided_cases': 744, 'feasible_two_sided': 436}
+mixed 5 4 {'lower_boundary_cases': 6724, 'checked_programs': 19133, 'feasible_lower': 252, 'two_sided_cases': 768, 'feasible_two_sided': 449}
+mixed 6 3 {'lower_boundary_cases': 6724, 'checked_programs': 19549, 'feasible_lower': 252, 'two_sided_cases': 792, 'feasible_two_sided': 461}
+mixed 7 2 {'lower_boundary_cases': 6724, 'checked_programs': 19955, 'feasible_lower': 252, 'two_sided_cases': 816, 'feasible_two_sided': 473}
+mixed 8 1 {'lower_boundary_cases': 6724, 'checked_programs': 20387, 'feasible_lower': 252, 'two_sided_cases': 840, 'feasible_two_sided': 485}
+mixed 1 9 {'lower_boundary_cases': 6724, 'checked_programs': 20889, 'feasible_lower': 252, 'two_sided_cases': 864, 'feasible_two_sided': 497}
+mixed 2 8 {'lower_boundary_cases': 6724, 'checked_programs': 21383, 'feasible_lower': 252, 'two_sided_cases': 888, 'feasible_two_sided': 509}
+mixed 3 7 {'lower_boundary_cases': 6724, 'checked_programs': 21925, 'feasible_lower': 252, 'two_sided_cases': 912, 'feasible_two_sided': 521}
+mixed 4 6 {'lower_boundary_cases': 6724, 'checked_programs': 22407, 'feasible_lower': 252, 'two_sided_cases': 936, 'feasible_two_sided': 533}
+mixed 5 5 {'lower_boundary_cases': 6724, 'checked_programs': 22935, 'feasible_lower': 252, 'two_sided_cases': 960, 'feasible_two_sided': 545}
+mixed 6 4 {'lower_boundary_cases': 6724, 'checked_programs': 23463, 'feasible_lower': 252, 'two_sided_cases': 984, 'feasible_two_sided': 557}
+mixed 7 3 {'lower_boundary_cases': 6724, 'checked_programs': 23908, 'feasible_lower': 252, 'two_sided_cases': 1008, 'feasible_two_sided': 569}
+mixed 8 2 {'lower_boundary_cases': 6724, 'checked_programs': 24412, 'feasible_lower': 252, 'two_sided_cases': 1032, 'feasible_two_sided': 581}
+mixed 9 1 {'lower_boundary_cases': 6724, 'checked_programs': 24932, 'feasible_lower': 252, 'two_sided_cases': 1056, 'feasible_two_sided': 593}
+All checks passed. Namespace(max_d=10, trials=24, seed=181206)

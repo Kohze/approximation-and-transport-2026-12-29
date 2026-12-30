@@ -1,0 +1,162 @@
+{
+  "columns": 20,
+  "feasible": true,
+  "faces": [
+    {
+      "constant": "1/8",
+      "face": "low",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    },
+    {
+      "constant": "1/8",
+      "face": "high",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    },
+    {
+      "constant": "1/4",
+      "face": "low",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    },
+    {
+      "constant": "1/4",
+      "face": "high",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    },
+    {
+      "constant": "1/2",
+      "face": "low",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    },
+    {
+      "constant": "1/2",
+      "face": "high",
+      "mixture": [
+        {
+          "scale": "1",
+          "shape": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "weight": "1/2"
+        },
+        {
+          "scale": "2",
+          "shape": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "weight": "1/2"
+        }
+      ]
+    }
+  ]
+}

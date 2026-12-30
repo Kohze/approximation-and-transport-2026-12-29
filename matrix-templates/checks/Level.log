@@ -1,0 +1,16 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+2af37eff4cb5cecfadc4224470102f8e5c5e5b6577b44b6298f661d55d2eb0aa Level.lean
+lean -j3 -DwarningAsError=true -o build\Level.olean Level.lean
+'TemplateRepair.strict_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TemplateRepair.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.6 seconds
+leanchecker -v --fresh Level
+replaying Level with --fresh
+
+156.0 seconds
+Kernel replay passed.

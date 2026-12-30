@@ -1,0 +1,14 @@
+2 {'samples': 28, 'rows': 7, 'chains': 1}
+3 {'samples': 112, 'rows': 21, 'chains': 3}
+4 {'samples': 224, 'rows': 35, 'chains': 5}
+5 {'samples': 644, 'rows': 77, 'chains': 11}
+6 {'samples': 1148, 'rows': 119, 'chains': 17}
+7 {'samples': 3108, 'rows': 259, 'chains': 37}
+8 {'samples': 5348, 'rows': 399, 'chains': 57}
+9 {'samples': 14168, 'rows': 889, 'chains': 127}
+10 {'samples': 23968, 'rows': 1379, 'chains': 197}
+11 {'samples': 62776, 'rows': 3143, 'chains': 449}
+12 {'samples': 105112, 'rows': 4907, 'chains': 701}
+13 {'samples': 273280, 'rows': 11375, 'chains': 1625}
+14 {'samples': 454384, 'rows': 17843, 'chains': 2549}
+All checks passed. Namespace(case=None, trials=7, max_d=14, seed=231922)

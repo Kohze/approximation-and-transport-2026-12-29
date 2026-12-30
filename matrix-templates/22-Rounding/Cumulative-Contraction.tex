@@ -1,0 +1,848 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Rounding templates and cumulative contraction}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rounding templates and cumulative contraction}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\LO}{\underline{\delta}}
+\newcommand{\HI}{\overline{\delta}}
+\newcommand{\Bn}{\mathcal B}
+\newcommand{\Cu}{\mathcal C}
+\newcommand{\Dr}{\mathcal R}
+\newcommand{\score}{\mathcal A}
+\newcommand{\loss}{\mathcal E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Rounding templates while preserving\\[3pt] cumulative contraction\par}
+\end{center}
+
+\begin{abstract}
+For every rectangular shape we discretize a template on one
+fixed lattice while preserving both the row and its cumulative
+contraction to bounded error, uniformly in time. More generally
+we characterize all prescribed cumulative functions obtainable
+to bounded error inside a given template class. The test consists
+of two inequalities on every interval, evaluated on the reference
+path. It gives the entire set of lower and upper contraction
+averages of representatives, including a criterion for attainment
+at a dimension endpoint. A sorting argument permits independent
+binary refinements even when neighbouring blocks collide.
+With one expanding direction, we round all moving-group
+occupations at once by selecting one level per unit strip.
+We also give a finite path test with explicit quantifiers for
+dimensions at a fixed error constant.
+\end{abstract}
+
+\section{The profile inside one bounded-distance class}
+Let $m,n$ be positive integers, $d=m+n$. A template is a
+continuous locally piecewise linear ordered row $P$ on
+$[0,\infty)$ satisfying
+\[
+  \sum_i P_i(q)=mq,\qquad 0\le P_i'\le1 .
+\]
+For $1\le j<d$, the prefix $F_j=\sum_{i\le j}P_i$ must be
+convex with integer slopes on every interval where
+$b_j=P_{j+1}-P_j>0$. Use $F_0=0$ and $F_d=mq$.
+There is no initial condition. These are the coordinates of
+\cite{dfsu} after $q=(1/m+1/n)t$ and the shift $mq/d$
+of each entry, with a possible constant translation of the
+total.
+
+At a differentiability time of $P$ and resolution $c\ge0$,
+retain the two external cuts $0,d$ and just the cuts $j$
+with $b_j>c$. In the block $(i,j]$ put $p=F_j'-F_i'$ pluses
+first and then $j-i-p$ minuses. Let $D_c(P,q)$ denote the
+number of plus-before-minus pairs in the concatenated word.
+Write $\delta(P,q)=D_0(P,q)$ for the contraction rate, and
+\[
+ \sigma(w)=\sum_{i=1}^d(d-i)w_i-\binom m2,\qquad
+ B_P(t)=\int_0^t\sigma(P'(q))\,\dd q,\qquad
+ C_{P,c}(t)=\int_0^t D_c(P,q)\,\dd q .
+\]
+Put $\score_P=C_{P,0}$. All statements about derivatives
+and scores ignore null sets. The function $B_P$ uses only
+the two endpoint rows. We abbreviate increments by
+$F[s,t]=F(t)-F(s)$ for any scalar function $F$.
+
+We use a \emph{time mesh} $\Delta$ and a \emph{height mesh}
+$\tau$. A path on these meshes is affine on each interval
+$[j\Delta,(j+1)\Delta]$ and has values in $(\tau\Z)^d$ at
+its endpoints. The two meshes allow for fractional speeds
+at tied positions.
+
+\begin{theorem}[Uniform rounding]\label{round}
+There are positive rational meshes $\Delta,\tau$ and a
+constant $K$, depending only on $m,n$, such that every
+template $P$ admits a template $T$ on these meshes with
+\[
+   \sup_{q\ge0}\norm{T(q)-P(q)}_\infty\le K,\qquad
+   \sup_{q\ge0}|\score_T(q)-\score_P(q)|\le K.
+\]
+There also exists a representative within bounded distance
+on the same meshes having only binary velocities almost
+everywhere and cumulative score $B_P+O_d(1)$.
+\end{theorem}
+
+The estimate holds on every time interval by subtraction.
+It preserves more than the lower and upper averages. For
+example the two functions have identical subsequential
+limits of $\score(Qv)/Q$ in local uniform convergence,
+jointly with the corresponding rescalings of the row.
+
+\begin{theorem}[All cumulative profiles]\label{main}
+Use the same meshes. For any real-valued function $A$ on
+$[0,\infty)$ with $A(0)=0$ the following are equivalent:
+\begin{enumerate}
+\item There is a template $T$ at bounded distance from $P$
+with $\score_T=A+O(1)$.
+\item Such a template exists on the fixed meshes.
+\item There are finite $c,K\ge0$ such that on all
+$0\le s\le t$,
+\begin{equation}\label{sandwich}
+       B_P[s,t]-K\le A[s,t]\le C_{P,c}[s,t]+K .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The constant $c$ in this test is fixed once for the whole
+half-line. This order of quantifiers is essential at the
+boundary of a variational supremum.
+
+\paragraph{Relation to earlier rounding results.}
+Roy \cite{roy} gives rigid systems in the one-direction
+setting. Das, Fishman, Simmons and Urbański
+\cite[Definition 32.1 and Lemma 32.4]{dfsu} construct a
+simple integral template at bounded distance, with one-sided
+prefix control and both average contraction rates at least
+the original ones. That one-sided result can supply the
+upper path in our rounding proof after a height shift.
+We give a direct version for which simplicity is unnecessary.
+The additional step is controlled reduction of the score
+on selected intervals, with a bound on the cumulative error
+independent of the number of intervals. The resolution
+formula in \cite{classes} concerns the two variational
+suprema. Here we retain the actual scores of representatives.
+
+\section{An interval comparison without a relative error}
+If a word has prefix counts $u_j$ of pluses then its score
+is $\sum_{j=1}^{d-1}u_j-\binom m2$. Among words with fixed
+counts at selected cuts, the sorted word maximizes all
+intervening counts. More precisely between cuts $a,b$ they
+are $\min(u_a+j-a,u_b)$ at $j$. Thus if a second word has
+at least the original counts at its own cuts and is sorted
+inside each of its blocks, its score is at least the original
+score. Also
+\begin{equation}\label{base}
+                0\le \sigma(P')\le\delta(P,q)
+                         \le D_c(P,q)\le mn.
+\end{equation}
+The first inequality follows by minimizing the weighted sum
+on $[0,1]^d$ of total mass $m$. In a tied block of size $k$
+and total speed $p$ the entries have common speed $p/k$.
+Sorting into $p$ leading ones adds $p(k-p)/2$ to the
+weighted sum. Further merging blocks cannot decrease the
+score.
+
+\begin{lemma}[A common time delay]\label{delay}
+Suppose $\norm{P-T}_\infty\le E$ on the half-line.
+If $l>2dE$ and $c\ge l+2E$, then
+\begin{equation}\label{lag}
+                       \delta(T,q)\le D_c(P,q+l)
+\end{equation}
+almost everywhere. Consequently
+\[
+  B_P[s,t]-d(d-1)E\le\score_T[s,t]\le
+                       C_{P,c}[s,t]+mn l .
+\]
+\end{lemma}
+\begin{proof}
+Every interior cut of the right-hand word in \eqref{lag}
+has $b_j(q+l)>c$. Since gaps are $1$-Lipschitz, both
+templates have a strict gap there throughout $[q,q+l]$.
+Denote the corresponding prefixes by $F_j$ for $P$ and
+$H_j$ for $T$. Then
+\[
+   H'_j(q)\le\frac{H_j[q,q+l]}l
+       \le\frac{F_j[q,q+l]}l+\frac{2dE}l
+       < F'_j(q+l)+1
+\]
+using convexity at both ends and writing the increment
+notation also for prefixes. The two derivatives are integers
+so the count at each retained cut is ordered. The word
+comparison proves \eqref{lag}. Translating the integration
+interval costs at most $mn l$ on the upper side. For the
+lower bound use $\score_T[s,t]\ge B_T[s,t]$ and the
+endpoint formula for $B_T-B_P$.
+\end{proof}
+
+The delay removes a possible error proportional to $t-s$.
+This proves the necessity of \eqref{sandwich} even if $T$
+has no discreteness properties.
+
+\section{An integral path above the prescribed score}
+We use the lower convex hull of shifted prefix heights,
+as in \cite[Section 5.1]{solan} and \cite{classes}, together
+with an elementary integer approximation on intervals of
+strict separation.
+
+\begin{lemma}\label{upper}
+For every $c\ge0$ there is a template $G$ satisfying
+\[
+     \norm{G-P}_\infty\ll_d 1+c,\qquad
+                   \delta(G,q)\ge D_c(P,q)\quad\text{a.e.}
+\]
+It is affine on intervals of length $1/L$ of the uniform
+partition starting at zero, with heights in
+$(Ld!)^{-1}\Z$ at the endpoints. Here $L$ is a fixed
+positive integer depending only on the shape.
+\end{lemma}
+\begin{proof}
+For each interior prefix $F_j$ call a unit interval $[a,a+1]$,
+$a$ a nonnegative integer, good if the gap is strictly positive
+on the entire closed interval. At the start of each maximal
+run of consecutive good intervals initialize an approximate
+prefix $V_j$ by $\lfloor F_j(a)\rfloor$. On the run use
+linear interpolation with slope $F'_j((a+1)-)$ on each unit
+interval. At integer nodes not covered by a run use
+$\lfloor F_j\rfloor$ and interpolate linearly on all remaining
+unit intervals. Distinct runs have no shared node. Take
+$V_0=0$ and $V_d=mq$.
+
+On a good run the slopes are nondecreasing integers, and
+the accumulated excess from using right-end slopes instead
+of averages is at most the total slope increase $m$. In
+fact the excess on any one interval or its initial subinterval
+is at most its right minus left interior slope. Consequently
+the errors at integer nodes are at most $m+1$. The Lipschitz
+bound for $F_j$ gives on the whole half-line
+\[
+         |V_j-F_j|\le E_0=2m+2,\qquad
+                  |V'_j|\le W=m+2E_0 .
+\]
+Every unit-interval slope of $V_j$ is integral.
+
+Take an integer $a_0>0$ with $2a_0>4E_0+c+2$ and
+$a_0\ll_d1+c$. At each time let $Y_j$ be the heights of
+the lower convex hull in the index variable of
+\[
+             (j,Z_j),\qquad Z_j=V_j+a_0j(d-j),\quad 0\le j\le d .
+\]
+Set $G_i=Y_i-Y_{i-1}$. Since the original prefixes are convex
+in the index, $F_j\le Y_j\le Z_j$, and the claimed distance
+bound follows. The row is ordered with the correct sum.
+At a strict interior vertex $j$,
+\begin{equation}\label{strict}
+       Y_j=Z_j,\qquad
+        0<Y_{j+1}-2Y_j+Y_{j-1}\le b_j+4E_0-2a_0 .
+\end{equation}
+Hence $b_j>c+2$, and the whole unit interval containing
+that time is good for $j$, including both adjacent intervals
+at a node. On an interval of strict separation the prefix
+therefore follows $Z_j$ within one good run. Its slopes
+are convexly ordered and integral.
+
+For the entry speed check, take consecutive hull vertices
+$i<j$ on an interval of constant hull type inside $[a,a+1]$.
+At both boundaries the derivatives are the corresponding
+original prefix slopes at $(a+1)-$, also for $0,d$.
+Their difference is between zero and $j-i$. Dividing it
+by $j-i$ gives the common speed of these entries.
+This checks the remaining template condition. Moreover,
+at a strict vertex $j$ this prefix speed is at least the
+current $F'_j$ by convexity. By \eqref{strict} it is an
+original cut even at resolution $c$. The word comparison
+now proves the score assertion.
+
+Finally the hull changes only at integer nodes or at zeros
+of nonidentically zero affine collinearity determinants
+\[
+    (k-i) Z_j-(k-j)Z_i-(j-i)Z_k,\qquad i<j<k .
+\]
+The values at integer times are integral and the slopes
+are integers bounded in absolute value by $2dW$.
+Take $L=\lcm(1,\ldots,2dW)$. All such times belong to
+$L^{-1}\Z$. At these mesh nodes the chords giving $Y_j$
+have denominators dividing $Ld!$, which suffices for $G$.
+\end{proof}
+
+\section{Binary refinement at collisions}
+A block motion is a template on a bounded interval with a
+specified integer total speed and an arbitrary initial sum.
+For total speed zero or the full block length take constant
+or unit motion. All prefix requirements are local.
+
+\begin{lemma}[Sorted union]\label{sort}
+Take a finite collection of block motions on the same
+time interval. Combine their rows and sort into increasing
+order at each time. This gives a legal motion of total
+speed equal to the sum of their total speeds.
+\end{lemma}
+\begin{proof}
+Sorting preserves continuity, local piecewise linearity,
+the speed bounds and the sum. On a connected interval where
+the sorted row has a strict cut, the number of entries
+contributed to the lower side by each constituent is locally
+constant, hence constant. Within each constituent this number
+selects a strict cut or an endpoint. The corresponding prefix
+is convex with integer slopes or affine of integer slope.
+Adding proves the assertion for the combined prefix.
+\end{proof}
+
+\begin{lemma}[A binary cycle]\label{binary}
+A tied block of $k$ entries, required to rise by $pT/k$ in
+time $T$ for $0<p<k$, admits a binary motion of total speed
+$p$ between these rows. The steps have length $T/k$ and
+the width stays at most $T/k$.
+\end{lemma}
+\begin{proof}
+Use the rotation from \cite{profiles}. Subtract the initial
+height and use $T/k$ as the time and height unit.
+After $j$ steps write $jp=ak+r$, $0\le r<k$.
+There are $k-r$ entries at $a$ and $r$ at $a+1$. Raise
+the last $p$ lower ones if possible, otherwise raise all
+lower ones and the necessary last upper ones. This gives
+the stated row at the next step. At a joining time with
+a strict cut the only such cut is after $k-r$ entries and
+its outgoing prefix speed is maximal, $\min(k-r,p)$.
+The increments are binary and after $k$ steps all entries
+have risen by $p$.
+\end{proof}
+
+\begin{lemma}\label{refine}
+On every mesh interval $J$ of length $1/L$ of the upper
+path $G$, one may leave $G$ unchanged or replace it by a
+binary path $R$ with the same two rows at the ends. These
+choices may be made independently on every interval. The
+binary option satisfies
+\[
+  \sup_J\norm{R-G}_\infty\le 1/L,\qquad
+                   \int_J\delta(R,q)\,\dd q=\int_J\sigma(G')\,\dd q .
+\]
+Both options are affine on the smaller time mesh
+$\Delta=1/(Ld!)$ with heights at its nodes in the mesh
+$\tau=\Delta/d!$.
+\end{lemma}
+\begin{proof}
+On the interior of $J$ take the blocks of equal entries of
+$G$. Apply Lemma~\ref{binary} independently on each mixed
+block and use the original motion otherwise. Sort the union.
+Lemma~\ref{sort} permits arbitrary crossings between these
+motions. The endpoint rows agree with $G$. At each strict
+cut of either endpoint, the adjoining internal prefix
+derivative is unchanged from $G$: the gap persists near
+that endpoint and the prefix still contains the same whole
+constituent blocks, each with unchanged total speed.
+This proves the assertion on joins.
+
+Before sorting, the deviation within each block from the
+affine motion of its mean is at most $1/L$. Sorting is
+nonexpanding in the uniform norm. On binary pieces, tied
+entries have identical speeds at ordinary times, so
+$\delta=\sigma(R')$. Integrating gives the claim by the
+endpoint formula. The step endpoints have times and heights
+in $\Delta\Z$. Two affine binary strands on such a step
+can change order only at a time in $\Delta\Z$, by their
+integer difference of speeds of absolute value one.
+For the unchanged option use the rational speeds $p/k$.
+This proves both mesh assertions.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.88cm,font=\small]
+\draw[ink,thin,->] (-.15,-.3)--(6.6,-.3) node[right] {time};
+\draw[ink,thin,->] (-.15,-.3)--(-.15,4.7);
+\draw[gray,dashed] (0,0)--(6,3) (0,1.35)--(6,4.35);
+\draw[sea,very thick] (0,0)--(3,3)--(6,3) (0,0)--(3,0)--(6,3);
+\draw[ink,thick] (0,1.35)--(3,4.35)--(6,4.35) (0,1.35)--(3,1.35)--(6,4.35);
+\foreach \x/\y in {1.35/1.35,4.65/3}{\draw[ink,fill=white] (\x,\y) circle (.075);}
+\node[ink,align=left,anchor=west] at (6.8,2.25)
+ {Crossings are ties.\\Strict cuts select\\fixed prefix counts.};
+\end{tikzpicture}
+\caption{Two originally tied pairs with parallel means.
+The two binary cycles cross. Sorting at each time preserves
+the prefix conditions without a separation assumption.}
+\end{figure}
+
+\subsection{Following the target}
+\begin{proof}[Proof of Theorems~\ref{round} and~\ref{main}]
+Assume \eqref{sandwich} and take $G$ from Lemma~\ref{upper}.
+On a mesh interval starting at $u$ use the upper motion if
+$\score_T(u)-A(u)\le0$, and the binary motion otherwise.
+This inductively defines $T$ by Lemma~\ref{refine}.
+
+On any consecutive run of upper choices the discrepancy can
+fall by at most $K$ from its initial value, by the upper test
+in \eqref{sandwich}. On a run of binary choices the discrepancy
+can rise, at mesh endpoints, by at most
+\[
+            K+d(d-1)\norm{G-P}_\infty
+\]
+from its initial value, using the lower test and the endpoint
+formula. On any single interval and any initial portion of
+it the absolute change of discrepancy is at most $K+mn/L$.
+Each run starts at zero or immediately after a crossing of
+zero with this bounded overshoot. Within an upper run all
+starting discrepancies are nonpositive and within a binary
+run all are positive. These facts bound the discrepancy
+uniformly on the entire half-line, even for an infinite run.
+This proves sufficiency. Necessity follows from
+Lemma~\ref{delay} after absorbing the endpoint errors of $A$.
+
+For Theorem~\ref{round} take $A=\score_P$, $c=K=0$
+in the tests, using \eqref{base}. For the binary assertion
+always take the second choice. The constants in the two
+construction lemmas then depend only on the shape.
+\end{proof}
+
+\section{The complete set of two average rates}
+For a primitive $F$ of at most linear growth write
+\[
+  l(F)=\liminf_{t\to\infty} F(t)/t,\qquad
+  u(F)=\limsup_{t\to\infty} F(t)/t.
+\]
+Let $\mathcal S(P)$ be the set of pairs
+$(l(\score_T),u(\score_T))$ as $T$ ranges over the
+bounded-distance class of $P$. These are averages of
+\emph{representatives}, not the dimensions of different
+bounded-distance classes.
+
+Given $B=B_P$ and $C=C_{P,c}$ define $\Dr_c$ by the following
+tests on $0\le a\le b\le mn$:
+\begin{align}
+ l(B)&\le a,\qquad b\le u(C),                              \label{edge}\\
+ ax+\limsup_{t\to\infty}B[xt,t]/t&\le b,\qquad
+ bx+\liminf_{t\to\infty}C[xt,t]/t\ge a
+                       &&(0\le x\le1).                    \label{segs}
+\end{align}
+In particular $a\le l(C)$ and $b\ge u(B)$ by $x=0$.
+These compact convex sets increase with $c$.
+
+\begin{theorem}\label{spectrum}
+One has
+\[
+              \mathcal S(P)=\bigcup_{c\in\N}\Dr_c ,
+\]
+where one may include $c=0$. Every pair in this union is
+realized on the fixed meshes.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{main}. For any realizable $A$, using
+\eqref{sandwich} at $s=0$ gives \eqref{edge}. Using it at
+$s=xt$ gives \eqref{segs}. Increasing $c$ to an integer
+preserves the bounds.
+
+For sufficiency we include the scalar envelope argument,
+a special case of the ordered construction in \cite{profiles}.
+Write $E_z=(1-z)B+zC$, $0\le z\le1$. The functions
+$l(E_z)$ and $u(E_z)$ are continuous nondecreasing in $z$
+by the common rate bounds. Choose $z_-,z_+$ with
+$l(E_{z_-})=a$, $u(E_{z_+})=b$.
+
+Choose $e(t)\ge0$ with $e(0)=0$, $e(t)=o(t)$, so that
+for all $0\le s\le t$
+\begin{align*}
+ as+B[s,t]&\le bt+e(t), & at&\le bs+C[s,t]+e(t),\\
+ E_{z_-}(t)&\ge at-e(t), & E_{z_+}(t)&\le bt+e(t).
+\end{align*}
+Such a choice follows by taking the maximum positive violation.
+For the first line the convergence of violations divided by
+$t$ to zero is uniform in $x=s/t$ by the common Lipschitz
+bound and \eqref{segs}.
+
+Define the lower and upper envelopes
+\begin{align*}
+ M(t)&=\sup_{s\ge0}\left\{as-e(s)+
+       \begin{cases} B[s,t],&s\le t,\\-C[t,s],&s>t,\end{cases}\right\}\\
+ N(t)&=\inf_{s\ge0}\left\{bs+e(s)+
+       \begin{cases} C[s,t],&s\le t,\\-B[t,s],&s>t.\end{cases}\right\}
+\end{align*}
+Both lie between $at-e(t)$ and $bt+e(t)$ by the first
+line of inequalities and testing $s=t$. Each term as a
+function of $t$ has increments between those of $B$ and $C$,
+so both envelopes do too. The second line and the same
+increment bounds for $E_z$ give $M\le E_{z_-}$ and
+$N\ge E_{z_+}$. Therefore $l(M)=a$ and $u(N)=b$.
+
+Take an absolutely continuous $w$ in $[0,1]$ alternating
+plateaus at zero and one with transitions linear in $\log t$
+over lengths tending to infinity in that variable. On zero
+plateaus include successively better witnesses for $l(M)$
+and on one plateaus for $u(N)$. The plateaus can always be
+extended until such witnesses occur. Put
+\[
+   A(t)=\int_0^t ((1-w)M'+wN')\,\dd q
+           =(1-w(t))M(t)+w(t)N(t)+o(t).
+\]
+The error follows by integration by parts since
+$\int_0^t q|w'(q)|\,\dd q=o(t)$. Thus $l(A)=a,u(A)=b$ and
+\eqref{sandwich} holds with $K=0$. Theorem~\ref{main} applies.
+\end{proof}
+
+\subsection{Which dimension suprema are attained?}
+For a real $m\times n$ matrix $A$, write $X_A(q)$ for the
+ordered logarithms of successive minima on $\Z^m\times\Z^n$
+for $\max(e^q\norm{u+Av}_\infty,\norm v_\infty)$.
+The variational principle \cite[Theorem 4.3]{dfsu}
+computes the Hausdorff and packing dimensions of
+$\{A:X_A-P=O(1)\}$ by taking the two suprema over
+$\mathcal S(P)$. By Theorem~\ref{main} we may use the
+primitives $C_{P,c}$ themselves, and no representative
+exceeds their limiting rates. This also recovers the
+bounded case of the formula in \cite{classes}.
+
+\begin{corollary}\label{attain}
+A given dimension supremum is attained by a representative
+precisely when the corresponding sequence
+$l(C_{P,j})$ or $u(C_{P,j})$ for $j=1,2,\ldots$ is
+eventually constant. If each is separately attained they
+are simultaneously attained by a single mesh template.
+\end{corollary}
+\begin{proof}
+Necessity follows from Lemma~\ref{delay}. Conversely take
+$A=C_{P,j}$ at a sufficiently large index in
+Theorem~\ref{main}. The same index works for both stabilized
+sequences.
+\end{proof}
+
+In particular the union in Theorem~\ref{spectrum} need not
+be closed. For an explicit example in size two take successive
+gap tents of amplitudes $a_i=1+v_2(i)$ for $i\ge1$ about
+the mean $q/2$, where $v_2$ is the exponent of two.
+The time proportion in tents of height $k$ tends to
+$k2^{-k}/2$, by counting $i\le N$ with each valuation
+and summing the errors for $k\le1+\log_2N$. Each resolution
+$j$ gives average
+\[
+    \frac12+\frac12\sum_{k\ge1}\frac{k2^{-k}}2
+                                  \min(1,j/k).
+\]
+The deficit occurs on the ascending part above the cutoff.
+These averages increase strictly to one and never reach it.
+The class has both dimensions one and no representative
+realizes even one of them as an upper average.
+
+\section{Preserving each moving group in rank one}\label{crossings}
+Assume $m=1$. At a regular time there is just one moving
+group $B$, a nonempty interval of indices. All its entries
+are equal and move at speed $1/|B|$. Write $M_B(P,t)$ for
+the amount of time through $t$ with moving group exactly $B$.
+
+There is also a statistic in the height variable. At a
+regular level $z$ record the collection $\pi_P(z)$ of
+groups crossing this level. These form a partition into
+intervals of the indices that cross it. Some indices may
+never cross the level. We exclude heights of vertices,
+initial and limiting heights and horizontal pieces, a
+countable exceptional set. Write $\Pi$ for the finite set
+of possible collections, including the empty one.
+
+\begin{theorem}[Simultaneous rounding]\label{rankround}
+If $P(0)=0$ there is a template $T$, affine on each
+unit time interval with integer heights at its motion
+changes, such that
+\[
+  \sup_t\norm{T(t)-P(t)}_\infty\le d+1,\qquad
+  \sup_t |M_B(T,t)-M_B(P,t)|\le |B|(|\Pi|+1)+d
+                                   \quad\text{for every }B.
+\]
+At every integer $N\ge0$, the amount of height in $[0,N]$
+with any one crossing collection differs by less than one.
+For arbitrary initial rows one may double the position
+and group error bounds, allowing a common translation
+of the integer heights. In both cases the height mesh
+at integer times can be taken to be $1/d!$.
+\end{theorem}
+
+\begin{proof}
+For each integer strip $[j,j+1)$ form the vector of lengths
+of its crossing collections. We choose a single regular
+level in the interior of each strip, in a collection of
+positive length there, so that, from strip zero onwards,
+each collection's count through every whole prefix is
+either the floor or the ceiling of its total length.
+
+Here are details of the simultaneous choice. On a finite
+horizon send one unit of flow from each strip into one of
+the labels of positive length. For each label use a chain
+of vertices indexed by strips, with the arc leaving vertex
+$j$ carrying the total selected for this label through $j$.
+The final arcs discharge into a common sink. Put the floor
+and ceiling of each desired cumulative total as the lower
+and upper capacities on the corresponding arc. The original
+lengths give a fractional flow. With integral supplies and
+bounds one can round to an integral flow. Indeed edges with
+nonintegral values have no vertex of degree one, so one
+can push around an undirected cycle, using signs according
+to orientation, until one more value is integral. Iterate.
+Now use finite branching for all prefixes. For negative
+strips apply the same procedure starting at zero and going
+left. In each selected collection fix a regular sample.
+
+Let $F$ send a height in $[j,j+1)$ to $j$ before its sample
+and $j+1$ afterwards, with $F(j)=j$. Map the endpoint rows
+of every linear piece entrywise by $F$. Join the new rows
+linearly, taking elapsed time equal to the sum of their
+increments. Delete moves of duration zero. Surviving moves
+raise the original group by a positive integer, passing
+exactly the sampled levels it formerly crossed, now one
+unit of height per sample. This procedure consumes infinite
+time since the total height differs by at most $d$ from
+the original at every old vertex. All rows stay ordered.
+For a strict cut at a new join, the original cut was
+strict at every corresponding vertex, including all
+collapsed intervening pieces, by monotonicity of $F$.
+It was strict between these vertices as well. Hence the
+prefix slopes at the join are in the required order. This
+proves admissibility. If the rounded initial sum is $s$,
+translate every entry by $-s/d$ for normalization.
+
+For comparison at any $t$, insert the current row as a
+vertex before mapping, breaking an exact sample tie by the
+upper choice. This only subdivides a straight move. If
+$t'$ is the resulting elapsed time, then $|t'-t|\le d+|s|$
+and the rows differ by at most $1+|s|/d$ before correcting
+time. This proves the position bounds. When the initial
+row is zero the crossing collection on every new open
+unit strip is the sampled collection. This gives the
+claimed height discrepancy.
+
+For the time estimate fix any $i\in B$. The original time
+divided by $|B|$ is the height occupied by labels containing
+$B$ as a part between $P_i(0)$ and $P_i(t)$. The new time
+through $t'$, divided by $|B|$, is the corresponding sample
+count, unaffected by the common translation. For zero
+initial row the error on whole strips is at most the
+number of such labels, and on a partial strip at most one.
+For general initial rows use two such estimates from
+zero. Finally charge the time correction $|t-t'|$ in
+addition to that error. All heights at integer times
+have denominator dividing $d!$ by the speeds and the
+normalizing translation.
+\end{proof}
+
+By applying the result to $q-P_{d+1-i}(q)$ one obtains
+the dual statement for $n=1$, recording the groups moving
+at speed less than one. The transformed prefixes are
+$(j-m)q+F_{d-j}$, so convexity and integrality are preserved.
+
+\begin{corollary}[Weighted occupations]
+In either one-direction shape every finite family of
+scores depending only on the velocity vector has a common
+discrete representative preserving all its primitives to
+bounded error. In particular for $m=1$ the path test in
+the next section can use the much smaller meshes
+$1,1/d!$, and one may add simultaneous tests of the
+lower and upper averages of any such scores.
+\end{corollary}
+\begin{proof}
+Apply the estimates to linear combinations of the $M_B$.
+Rounding preserves a zero start.
+\end{proof}
+
+\section{A finite path criterion at any growing accuracy}
+Here no restriction on the sizes of moving blocks is required.
+The price is an infinite sequence of finite feasibility tests.
+This section gives a criterion, not a terminating decision
+procedure for arbitrary input functions.
+
+Let $g\ge1$ be locally bounded with $g(q)\to\infty$.
+For $a\ge0$ consider
+\[
+     \mathcal T_a=\{T:\limsup_{q\to\infty}
+                \norm{T(q)-P(q)}_\infty/g(q)\le a\}.
+\]
+The following finite paths start at the zero row. At node
+$j\ge0$ use time $t_j=j\Delta$ and an ordered row $x_j$
+in $(\tau\Z)^d$ of sum $mt_j$. Connect successive nodes
+linearly. Check coordinate speeds in $[0,1]$ and integral
+prefix slopes for every cut strict in the open edge.
+At each common vertex require that for every strict cut
+the outgoing prefix slope is at least the incoming one.
+These finite rules are exactly the template conditions on
+the interpolant. An open-edge cut is strict if it is strict
+at either endpoint.
+
+Write $S_j$ for the cumulative score up to node $j$,
+adding $\Delta$ times the word score on each open edge.
+Let
+\[
+   g_j=\inf_{[t_j,t_{j+1}]}g,\qquad
+                  e_j=\norm{x_j-P(t_j)}_\infty/g_j .
+\]
+For an infinite such path the condition $\limsup e_j\le a$
+is exactly membership in $\mathcal T_a$. Indeed the numerator
+changes by at most $2\Delta$ on an edge, and the infimum
+may be approached arbitrarily closely. The node averages
+have the same two time limits as the full averages.
+
+\begin{theorem}\label{finitepaths}
+Let $0\le h\le p\le mn$. A template in $\mathcal T_a$ with
+lower average at least $h$ and upper average at least $p$
+exists if and only if there are integers
+$1\le N_1<N_2<\cdots$ with the following property.
+For every $R$ there is a path of $R$ edges obeying the finite
+rules and satisfying
+\begin{enumerate}
+\item $e_j\le a+1/i$ and $S_j/t_j\ge h-1/i$
+when $N_i\le j\le R$,
+\item for each $i$ with $N_{i+1}\le R$ there is
+$N_i\le j<N_{i+1}$ with $S_j/t_j\ge p-1/i$.
+\end{enumerate}
+One can instead prescribe the two averages exactly by adding
+$S_j/t_j\le p+1/i$ to the first test and requiring also a
+witness to $S_j/t_j\le h+1/i$ in each completed interval
+of the second test.
+\end{theorem}
+\begin{proof}
+A template may be made to start at zero by adding a bounded
+initial interval and translating the original path in time
+and by a common height. Here are details. From a sorted
+initial row $u$ with total speed $m$, raise the bottom $m$
+positions, sharing the remaining speed equally in a tie
+crossing position $m$. This levels the row after a bounded
+time. Indeed the motion has entries
+$\min(u_i+v,\max(u_i,z))$ at elapsed time $v$, where $z$
+gives the correct sum. When $v$ is at least $d$ times the
+width, the mean is an allowable common value. At a strict
+cut after $j$ entries the prefix speed is $\min(j,m)$.
+Reverse time, negate and reverse entries, and translate
+to start at zero. Applied to the negated reversed initial
+row, this gives a passage to the desired row up to common
+translation. At the final strict cuts its incoming prefix
+speeds are minimal, so the join is valid. The translated
+tail changes the row and cumulative score by bounded amounts.
+Thus membership and both averages are unchanged.
+
+Apply Theorem~\ref{round} to this modified path. Its rounding
+starts at zero since the shifted prefix hull at time zero
+is the zero chord when the input row is zero. Choose successive
+$N_i$ so that the tail bounds hold and each completed interval
+contains the required witnesses. Conversely the tests are
+prefix closed because a witness is required only for a
+completed interval. With the sequence fixed they define a
+finitely branching tree: every entry at node $j$ lies between
+zero and $t_j$. Arbitrarily long paths therefore give an
+infinite branch. Its tests imply the required limits.
+\end{proof}
+
+For the associated matrix set $\{A:\limsup\norm{X_A-P}_\infty/g
+\le a\}$, take the supremum of $h$ with $p=h$ for Hausdorff
+dimension, and of $p$ with $h=0$ for packing dimension.
+This follows from \cite[Theorem 4.3]{dfsu} since the family is
+stable under bounded perturbations. It is Borel by using countable
+tail starts and constants and intersecting the closed
+non-strict bounds over all real times in a tail. For fixed
+$R,N_i$ and given samples $P(t_j),g_j$, a dynamic program
+only needs the current row, the preceding slope vector,
+the accumulated integer score in units of $\Delta$, and
+witness flags for the current interval. In fixed shape
+the number of such states at level $j$ is $O_d((1+j)^d)$:
+the sum constraint leaves at most $d-1$ free entries, and
+the number of possible score totals is linear. The constants
+from the chosen meshes may be large.
+
+\section{Checks and limitations}
+The script \texttt{rounding.py} tests the discrete prefix
+construction on rational input, including changes of convex
+hull and both directions of the time-delay comparison.
+For efficiency the finite experiments use actual determinant
+events within a unit interval rather than every point of
+the universal mesh. The script \texttt{crossings.py}
+deliberately places constituent blocks close together and
+tests the sorted binary motion and its joins. The rank-one script \texttt{strips.py} tests
+the simultaneous flow selection and the resulting paths.
+The companion Lean lemma in \texttt{Tracking.lean}
+checks the discrete tracking argument under its specified
+increment and interval bounds.
+
+The mesh construction keeps bounded errors, without claiming
+a smallest possible mesh denominator or a smallest tracking
+constant. The finite path criterion retains the common
+schedule of witness times across all horizons. Dropping
+that quantifier would require a separate compactness argument.
+Prepared with OpenAI Codex for independent mathematical
+and priority review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435. Numbering follows the arXiv text.
+\bibitem{roy}
+D. Roy,
+\href{https://arxiv.org/abs/1406.3669}{On Schmidt and Summerer parametric geometry of numbers},
+arXiv:1406.3669.
+\bibitem{solan}
+O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707}{Parametric geometry of numbers with general flow},
+arXiv:2106.01707.
+\bibitem{classes}
+\emph{Dimensions of individual template classes for systems
+of linear forms}. Companion draft 17, 30 December 2026.
+\bibitem{profiles}
+\emph{Accuracy profiles at a prescribed trajectory of
+successive minima}. Companion draft 19, 30 December 2026.
+\end{thebibliography}
+\end{document}

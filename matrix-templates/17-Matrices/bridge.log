@@ -1,0 +1,17 @@
+2 {'rows': 16, 'forward_pieces': 15, 'independent_exits': 1, 'joined_pieces': 3}
+3 {'rows': 256, 'forward_pieces': 435, 'independent_exits': 29, 'joined_pieces': 128}
+4 {'rows': 1936, 'forward_pieces': 4488, 'independent_exits': 186, 'joined_pieces': 1095}
+5 {'rows': 9216, 'forward_pieces': 25900, 'independent_exits': 895, 'joined_pieces': 6342}
+6 {'rows': 31056, 'forward_pieces': 98947, 'independent_exits': 3058, 'joined_pieces': 24620}
+7 {'rows': 79104, 'forward_pieces': 273251, 'independent_exits': 7889, 'joined_pieces': 70102}
+8 {'rows': 159184, 'forward_pieces': 577060, 'independent_exits': 15921, 'joined_pieces': 150996}
+9 {'rows': 262144, 'forward_pieces': 972946, 'independent_exits': 26219, 'joined_pieces': 259315}
+10 {'rows': 365104, 'forward_pieces': 1362397, 'independent_exits': 36567, 'joined_pieces': 369869}
+11 {'rows': 445184, 'forward_pieces': 1651191, 'independent_exits': 44645, 'joined_pieces': 455492}
+12 {'rows': 493232, 'forward_pieces': 1810480, 'independent_exits': 49429, 'joined_pieces': 504197}
+13 {'rows': 515072, 'forward_pieces': 1873972, 'independent_exits': 51597, 'joined_pieces': 524395}
+14 {'rows': 522352, 'forward_pieces': 1891289, 'independent_exits': 52324, 'joined_pieces': 530232}
+15 {'rows': 524032, 'forward_pieces': 1894187, 'independent_exits': 52498, 'joined_pieces': 531315}
+16 {'rows': 524272, 'forward_pieces': 1894412, 'independent_exits': 52520, 'joined_pieces': 531399}
+17 {'rows': 524288, 'forward_pieces': 1894412, 'independent_exits': 52522, 'joined_pieces': 531404}
+Exhaustive forward checks and sampled joins passed. Namespace(side=17, exits=10, seed=121416)

@@ -1,0 +1,16 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+12047518a2d44b62d3132542837a554b1997fb212d5111cc4e5929a2b09f2201 Plateau.lean
+lean -j3 -DwarningAsError=true -o build\Plateau.olean Plateau.lean
+'FlatCoordinate.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatCoordinate.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.4 seconds
+leanchecker -v --fresh Plateau
+replaying Plateau with --fresh
+
+150.4 seconds
+Kernel replay passed.

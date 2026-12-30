@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Joint frequencies of successive minima}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Joint frequencies of successive minima}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Wins}{\mathcal W}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\HHd}{\dim_{\mathrm H}}
+\newcommand{\PPd}{\dim_{\mathrm P}}
+\newcommand{\ar}{\mathfrak a}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\St}{\mathcal S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ts}{\mathsf T}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Joint divergence frequencies\\[3pt] for windows of successive minima\par}
+\end{center}
+
+\begin{abstract}
+A window records whether one successive minimum is small
+while a later one is large. We prescribe the lower and upper asymptotic
+frequencies of any family of windows of a diagonal lattice orbit,
+allowing overlap and a growing threshold. For every matrix shape
+we give a feasibility criterion and compute Hausdorff and packing
+dimension by finite linear programs. The variables are time shares
+of intervals of cuts. Their lengths obey an arithmetic restriction
+coming from the speed of the middle group of minima. If the matrix
+sizes are coprime only single cuts are needed. Prescribing lower
+frequencies alone also needs only single cuts in every shape.
+The two dimensions can differ even when all lower frequencies
+are fixed. The largest possible separation depends on the greatest
+common divisor of the matrix sizes. At growing scales we also characterize compact families
+of limiting empirical laws supported on the resulting finite list
+of configurations.
+\end{abstract}
+
+\section{The spectrum and its two optimization problems}
+Let $m,n$ be positive integers, $d=m+n$, and let $A$ be a
+real $m\times n$ matrix. Write $h_i(q)$ in increasing order for
+the logarithms of the successive minima of
+\[
+  \operatorname{diag}(e^{nq/d}I_m,e^{-mq/d}I_n)
+      \begin{pmatrix}I_m&A\\0&I_n\end{pmatrix}\Z^d
+\]
+with respect to the unit cube. Our time is $q=dt/(mn)$ in the
+convention of \cite{dfsu,mirz}. Use a nondecreasing function
+$g:[1,\infty)\to[1,\infty)$ with $g(q)=o(q)$.
+An integer window $I=[a,b]\subseteq[1,d-1]$ is tested at depth
+$R$ by the simultaneous inequalities
+\[
+            h_a(q)\le -R g(q),\qquad h_{b+1}(q)\ge Rg(q).
+\]
+Write $P_{I,R}(h,Q)$ for the time spent in this event on $[1,Q]$
+divided by $Q$, and put
+\[
+     p_I^-(h)=\lim_{R\to\infty}\liminf_{Q\to\infty}P_{I,R}(h,Q),
+ \quad
+ p_I^+(h)=\lim_{R\to\infty}\limsup_{Q\to\infty}P_{I,R}(h,Q).
+\]
+The outer limits exist by monotonicity. The frequencies are
+unchanged by adding bounded errors to $h$, or multiplying $g$
+by a function bounded above and below by positive constants.
+
+For one fixed window and $g=1$, Mirzadeh
+\cite[Theorem 1.3]{mirz} finds that both dimensions are the
+same affine function of the prescribed lower frequency.
+We use his two-block cost. The joint problem requires retaining
+individual cuts and accounting for times when several central
+minima remain small in logarithmic magnitude.
+
+\subsection{The states}
+Set $\mu=m/d$, $\nu=n/d$ and $z_j=\mu j$. The finite list is
+\begin{equation}\label{states}
+ \St=\{[a,b]:1\le a\le b\le d-1,\quad \mu(b-a)\in\Z\}.
+\end{equation}
+State $[a,b]$ represents $a$ negative coordinates, $b-a$ middle
+coordinates and $d-b$ positive coordinates. It contributes to
+window $I$ exactly when $[a,b]\subseteq I$. We also allow unused
+mass, activating no window. The costs are
+\begin{equation}\label{weights}
+ e_a=\mu\nu a(d-a)+\{z_a\}(1-\{z_a\}),\quad
+ e_{ab}=e_a+\mu\nu(b-a)(d-b)=e_b+\mu\nu(b-a)a ,
+\end{equation}
+where braces denote fractional parts. For $a=b$ the cost $e_a$
+is $mn-F_{m,n}(a)$ in \cite[Eq.~1.2]{mirz}. Put
+\[
+ V=\{v\ge0:\sum_{J\in\St}v_J\le1\},\qquad
+ v(I)=\sum_{J\subseteq I}v_J,\qquad
+ C(v)=\sum_{[a,b]\in\St} e_{ab}v_{[a,b]} .
+\]
+All state sums run over $\St$.
+
+\subsection{The programs}
+Fix a collection $\Wins$ of windows. Choose $0\le L_I\le U_I\le1$
+and subcollections $\A_-,\A_+\subseteq\Wins$. Let $\Ex$ consist
+of matrices satisfying
+\[
+      L_I\le p_I^-(h)\le p_I^+(h)\le U_I\qquad(I\in\Wins),
+\]
+with equality on the left for $\A_-$ and on the right for $\A_+$.
+Form the polytope and the list of required faces
+\begin{align}
+  K&=\{v\in V:L_I\le v(I)\le U_I\ (I\in\Wins)\},\label{poly}\\
+  \mathcal K&=\{K\}
+      \cup\{K\cap\{v(I)=L_I\}:I\in\A_-\}
+      \cup\{K\cap\{v(I)=U_I\}:I\in\A_+\}.\nonumber
+\end{align}
+Write $c(S)=\min_{v\in S}C(v)$ for any nonempty member.
+
+\begin{theorem}\label{main}
+The set $\Ex$ is nonempty exactly when all members of
+$\mathcal K$ are nonempty. If feasible, then
+\begin{equation}\label{result}
+     \PPd\Ex=mn-c(K),\qquad
+     \HHd\Ex=mn-\max_{S\in\mathcal K}c(S).
+\end{equation}
+Both formulas still hold if we simultaneously require
+$h(q)=o(q)$ and exclude every matrix with some consecutive gap
+$h_{j+1}(q)-h_j(q)$ tending to infinity.
+\end{theorem}
+
+When $m,n$ are coprime, the divisibility in \eqref{states}
+forces $a=b$. For lower constraints alone one can always use
+only singleton states, as proved in Section~\ref{single}.
+For one lower frequency the cheapest cut carries the required
+mass, recovering the law of \cite{mirz} at $g=1$.
+For several equalities one must visit the indicated faces, and
+the most costly visit controls Hausdorff dimension.
+
+\begin{example}[A strict separation]\label{ex}
+Take $m=1,n=3$ and prescribe all six lower frequencies. Put
+$L_I=1$ if $I$ contains both $1$ and $2$, and zero otherwise,
+with all $U_I=1$. Abbreviate $v_{[j,j]}$ to $v_j$.
+Then $K$ is the segment $v_1+v_2=1$, $v_3=0$. Both endpoints
+are required, since each singleton has lower frequency zero.
+The three costs are $3/4,1,3/4$. Thus
+\[
+                 \HHd\Ex=2,\qquad \PPd\Ex=9/4 .
+\]
+In particular a single distribution having all the prescribed
+window masses would give the wrong feasibility test. For a
+different example, asking for lower frequencies one on both
+$[1,2]$ and $[2,3]$ forces lower frequency one at $[2,2]$,
+as follows either by intersection or from $K$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.2cm,y=3.1cm,font=\small]
+\draw[->,ink] (-.08,0)--(1.13,0) node[right] {$v_1$};
+\draw[->,ink] (0,-.08)--(0,1.15) node[above] {$v_2$};
+\fill[sea!7] (0,0)--(1,0)--(0,1)--cycle;
+\draw[ink,very thick] (1,0)--(0,1);
+\fill[sea] (1,0) circle (2pt) (0,1) circle (2pt);
+\node[above right,sea] at (0,1) {$C=1$};
+\node[above right,sea] at (1,0) {$C=3/4$};
+\node[above right] at (.51,.52) {$K$};
+\draw[->,ink] (.25,.16)--(.42,.52);
+\node[text width=5.8cm,align=left,anchor=west] at (1.42,.59)
+ {The full-frequency constraint places the limiting proportions
+ on the sloping edge. The zero lower frequencies force visits
+ to both ends of that edge.};
+\end{tikzpicture}
+\caption{The plane $v_3=0$ in Example~\ref{ex}.}
+\end{figure}
+
+\begin{example}[A middle group is necessary]\label{middle}
+For $m=n=2$, prescribe both frequencies equal to one for $[1,3]$
+and zero for every proper window. Only the state $[1,3]$ can
+carry mass and its weight must be one. The middle two coordinates
+can remain at zero since $2\mu=1$. The cost is $1+1/2=3/2$,
+and both dimensions are $5/2$. For $m=1,n=3$ these data are
+impossible. The same lower data without the upper prescriptions
+would allow alternation between the two extreme singleton states.
+\end{example}
+
+
+\section{A common bound for every admissible state}
+\subsection{The template convention}
+We use the variational principle of Das, Fishman, Simmons and
+Urbański \cite[Theorems 4.2 and 4.3]{dfsu}, with the change of
+time above. Thus $x(q)$ denotes an ordered balanced template
+in centered coordinates. Its entries sum to zero. Write
+\[
+           \mu=m/d,\qquad v_i=x_i'+\mu\in[0,1] .
+\]
+In this section $v_i$ is an instantaneous speed. On an interval
+where $x_j<x_{j+1}$, the sum of the first $j$ speeds is a
+nondecreasing integer on the open linear pieces. This is the
+strict prefix rule. In a block of $k$ tied entries the speed
+sum is an integer $p$, and we write $p$ pluses then $k-p$
+minuses. The rate $\delta$ is the number of ordered plus-before-minus
+pairs in the concatenated word, almost everywhere.
+
+Every matrix has a template within bounded error and conversely.
+For a family of templates closed under bounded perturbations, the
+two dimensions in the variational principle are the suprema of
+the lower and upper time averages of $\delta$, respectively.
+Here we may work with balanced templates, including their constant
+translates in the family. Borel measurability follows by integration
+of the threshold indicators and countable limits over integer
+$R,Q$. The latter suffice by monotonicity in $R$ and boundedness
+of the time integrands. All the imposed conditions are invariant
+under bounded errors, including the additional ones in
+Theorem~\ref{main}. This verifies the hypotheses. Our proof
+uses only this input from the variational principle and does
+not depend on the other project manuscripts.
+
+\subsection{The two-block cost}
+If $j$ is a strict cut with $p$ pluses to its left, the fully
+sorted two-block score is
+\[
+          \delta_j(p)=mn-(j-p)(m-p).
+\]
+Write $l_j=\lfloor z_j\rfloor$, $u_j=\lceil z_j\rceil$ and
+$\gamma_j=m+j-l_j-u_j$. As in \cite[Lemma 3.1]{mirz},
+\begin{equation}\label{secant}
+       mn-e_j+\gamma_j(p-z_j)-\delta_j(p)
+                     =(p-l_j)(p-u_j)\ge0
+\end{equation}
+for integer $p$. This follows by expansion and consecutiveness
+or equality of the two integers. In particular
+$|\gamma_{j+1}-\gamma_j|\le1$, since each rounding increases
+by zero or one, and $\gamma_j>0$, since
+$z_j<\min(m,j)$.
+
+For the simultaneous bound keep \emph{each} $\gamma_j$. Define
+two lists for $0\le j\le d$ by the formulas
+\[
+  A_j=m-\tfrac12(l_j+u_j),\qquad
+  B_j=\tfrac12(l_j+u_j)-j .
+\]
+Then $A_j\ge0\ge B_j$, $A_j-B_j=\gamma_j$ and
+$0\le A_j-A_{j+1}, B_j-B_{j+1}\le1$.
+Crucially, for $[a,b]\in\St$, $k=b-a$ and $u=\mu k$,
+\begin{equation}\label{cross}
+                 A_a-B_b=\gamma_a+k-u ,
+\end{equation}
+since both rounded counts increase by $u$. Put
+\[
+      a_i=iA_i-(i-1)A_{i-1},\qquad
+      b_i=(d-i+1)B_{i-1}-(d-i)B_i .
+\]
+These $a_i,b_i$ are independent of the window and of the state.
+Their prefix and suffix \emph{averages} have bounded increments.
+The individual coefficients need not be monotone.
+
+\begin{lemma}[Cost of unsorted blocks]\label{blocks}
+For a prefix of $j$ entries ending at a block boundary, let
+$L$ count the minus-before-plus pairs inside the prefix and let
+$p$ be its number of pluses. Then
+\[
+               L+\sum_{i\le j}a_i v_i\ \ge\ A_j p .
+\]
+For a suffix beginning immediately after $j$, the analogous
+inequality is $L'+\sum_{i>j}b_i v_i\ge B_j p'$ with its own
+counts $L',p'$.
+\end{lemma}
+\begin{proof}
+Append a final block of size $k$ and common speed $t$ to a prefix
+of length $i$ and plus count $p_0$. The new inversions number
+$(i-p_0)kt$. Subtracting the target average for $j=i+k$
+leaves, by induction, at least
+\[
+             (i-p_0)kt+(A_i-A_{i+k})(p_0-it).
+\]
+The first block gives equality. For $i>0$ the difference of
+averages is between zero and $k$. If $p_0\ge it$ the expression
+is nonnegative. Otherwise it is at least $kp_0(1-t)$.
+
+For the suffix prepend a block of size $k$ and speed $t$ to a
+suffix of length $l$ and plus count $r$, with new left boundary
+$j$. The corresponding expression is
+\[
+             k(1-t)r+(B_j-B_{j+k})(lt-r).
+\]
+For $l>0$ the difference of averages is between zero and $k$.
+When $lt<r$ the lower bound is $kt(l-r)$, and otherwise
+nonnegativity is immediate. The first block again gives equality.
+\end{proof}
+
+
+For $[a,b]\in\St$ define the linear functional
+\[
+             \Phi_{ab}(x)=\sum_{i\le a}a_i x_i+\sum_{i>b}b_i x_i .
+\]
+The potential is zero in the unused state.
+
+\begin{proposition}[Simultaneous inequality]\label{potential}
+For every ordered zero-sum row, all $\Phi_{ab}$ are nonpositive.
+Suppose both cuts $a,b$ are strict and the middle coordinates
+$(a,b]$ have centered speed sum zero. At differentiability times,
+\begin{equation}\label{pointwise}
+           \delta(x,q)\le mn-e_{ab}+\frac{\dd}{\dd q}\Phi_{ab}(x(q)).
+\end{equation}
+For $a=b$ only the one cut is needed.
+\end{proposition}
+\begin{proof}
+With $S_j=\sum_{i\le j}x_i\le0$, summation by parts gives
+\begin{align*}
+ \sum_{i\le a}a_i x_i-A_a S_a
+       &=\sum_{i<a}i(A_i-A_a)(x_i-x_{i+1})\le0,\\
+ \sum_{i>b}b_i x_i+B_b S_b
+       &=\sum_{b<i<d}(d-i)(B_i-B_b)(x_{i+1}-x_i)\le0 .
+\end{align*}
+The signs of $A_a,B_b$ give $\Phi_{ab}\le0$.
+
+Write $p$ for the left plus count and $u=\mu k$ for the middle
+plus count, where $k=b-a$. Sort each of the three parts
+internally. The sorted score is
+\[
+        \delta_{ab}(p)=\delta_a(p)-(k-u)(m-u-p)
+\]
+because the minus signs in the middle now precede the plus
+signs in the last part. By \eqref{secant} and \eqref{cross},
+\begin{equation}\label{three}
+ mn-e_{ab}+(A_a-B_b)(p-z_a)-\delta_{ab}(p)
+                   =(p-l_a)(p-u_a)\ge0 .
+\end{equation}
+The actual score loses at least the two outside inversion counts
+$L,L'$ of Lemma~\ref{blocks}. This lemma gives
+\[
+       L+L'+\frac{\dd}{\dd q}\Phi_{ab}(x(q))
+       \ge A_a(p-\mu a)+B_b(m-p-u-\mu(d-b))
+       =(A_a-B_b)(p-z_a).
+\]
+Combining proves \eqref{pointwise}.
+\end{proof}
+
+The correction in \cite[Theorem 1.3]{mirz} is adapted to one
+window. Here the two lists let us change both cuts without
+changing the coefficients of any coordinates remaining in the
+same group. This controls the cost of changing states in time.
+
+
+\section{Extracting the time shares}\label{select}
+By replacing $g$ by $2^{\lfloor\log_2g\rfloor}$ we may suppose
+that $g$ is dyadic valued. In particular its intervals of
+constancy on $[1,Q]$ have distinct heights $H$ with
+$\sum H\le2g(Q)$. Values at jump times are irrelevant to
+the averages. Write $\lambda=4d$.
+
+\begin{lemma}[One threshold for all windows]\label{choose}
+For $R\ge1$, an integer $N\ge1$ and $Q>1$, put
+\[
+           S=\lambda^N R,\qquad
+           \eta=\frac1N+\frac{Sg(Q)+\norm{x(1)}_\infty}{Q}.
+\]
+For every balanced template there is a vector $v\in V$ with
+\begin{align}
+  P_{I,S}(x,Q)-O_d(\eta)&\le v(I)\le P_{I,R}(x,Q)
+                          &&\text{for all windows } I,\label{bands}\\
+  \frac1Q\int_1^Q\delta(x,q)\,\dd q
+                  &\le mn-C(v)+O_d(\eta).                 \label{payoff}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $r=\lambda^h R$, $0\le h<N$, let
+\[
+   M_r=\sum_i\big|\{q\in[1,Q]:r g(q)\le |x_i(q)|\le\lambda r g(q)\}\big|.
+\]
+A point is counted at most twice per coordinate over these bands.
+Fix $r$ with $M_r\le2dQ/N$.
+
+\paragraph{Counting threshold crossings.}
+On an interval of constant height $H$ let $n_H(y)$ count
+crossings of $|x_i|=y H$ summed over all entries, ignoring
+vertices and endpoints. For almost every $y$ no vertex or
+constant segment is at this level. By change of variable on
+each nonconstant linear piece of $|x_i|$, using $|x_i'|\le1$,
+\[
+                 \int_r^{2r}\sum_H H n_H(y)\,\dd y\le M_r .
+\]
+Choose $y\in(r,2r)$ avoiding the exceptional levels with
+$\sum_H rH n_H(y)\le 2M_r$. Partition each interval at all
+these crossings. If $J$ denotes a resulting piece and $H_J$
+its height, then
+\begin{equation}\label{sum}
+               \sum_J rH_J\le 2r g(Q)+2M_r .
+\end{equation}
+
+\paragraph{Which middle groups can persist?}
+On the interior of a piece of height $H$, let $a$ be the
+number of entries below $-yH$ and $d-b$ the number above
+$yH$. If both outside groups are empty, assign unused mass.
+If just one is empty, the zero sum gives $|x_i|\le2drH$
+for all $i$ and at least one entry has magnitude above $rH$.
+This entire time is counted by $M_r$ and is also assigned
+unused mass.
+
+In the remaining case $1\le a\le b<d$, both boundary cuts
+are strict. Their prefix speeds are nondecreasing integers, so
+they have at most $2m+1$ joint constant pieces. The centered
+sum of the $k=b-a$ middle coordinates stays in $[-2krH,2krH]$.
+Its slope on each such piece is an integer minus $\mu k$.
+Whenever nonzero the absolute slope is at least $1/d$, costing
+only $O_d(rH)$ units of time in total on $J$. Assign these
+times unused mass. On every remaining piece $\mu k$ is an
+integer, and we record the state $[a,b]$.
+
+Divide the time of each recorded state by $Q$ to obtain $v$.
+At threshold $y$ a window is active exactly when it contains
+$[a,b]$ in the two-sided case, apart from crossing times.
+It is inactive if either outside group is empty. Therefore
+\eqref{sum} bounds the lost active time by $O_d(\eta Q)$.
+Since $R<y<S$, this proves \eqref{bands} simultaneously.
+
+\paragraph{Integrating the score.}
+Use the potential with coefficients $a_i$ on the entries
+below $-yH$, $b_i$ on those above $yH$, and zero on the
+middle entries. This definition applies even on pieces discarded
+above. Each coefficient list is fixed on $J$ and its derivative
+contribution is bounded by a constant depending on $d$.
+Use Proposition~\ref{potential} at recorded times. When all
+entries are in the middle use $\delta\le mn$ and the zero
+potential. The remaining exceptional times have length
+$O_d(\eta Q)$ and cost at most a constant per unit time.
+
+At a crossing or a change of $H$, every entry whose coefficient
+changes is bounded in absolute value by twice $r$ times the
+larger adjacent height. The total absolute jump is therefore
+$O_d(\sum_J rH_J)$. The final potential is nonpositive by
+the signs and summation by parts in Proposition~\ref{potential},
+which also works when either outer group is empty or the
+middle size is inadmissible. The initial absolute value is
+$O_d(\norm{x(1)}_\infty)$. Integration gives \eqref{payoff}.
+\end{proof}
+
+\subsection{Necessity and the upper bounds}
+Take a template meeting the prescribed data. Write $\delta_-,\delta_+$
+for its lower and upper average rates. For $N\to\infty$ choose
+$R\ge N$ so large that every upper time frequency at depth $R$
+is at most $U_I+1/N$. For each fixed $N,R$ we may take $Q$
+arbitrarily large with average within $1/N$ of $\delta_+$,
+$Sg(Q)/Q<1/N$, and
+\[
+      L_I-1/N\le P_{I,S}(x,Q)\le P_{I,R}(x,Q)\le U_I+2/N
+                       \quad(I\in\Wins).
+\]
+Indeed the scale and frequency conditions hold throughout a
+tail. Apply Lemma~\ref{choose} and pass to a limit in $V$.
+The resulting $v\in K$ satisfies $\delta_+\le mn-C(v)$.
+
+For $I_0\in\A_-$ choose $R$ also making the lower time
+frequency at $R$ for $I_0$ at most $L_{I_0}+1/N$.
+Take arbitrarily large $Q$ with $P_{I_0,R}(x,Q)\le L_{I_0}+2/N$
+instead of requiring proximity to $\delta_+$. For $I_0\in\A_+$
+instead take arbitrarily large $Q$ with
+$P_{I_0,S}(x,Q)\ge U_{I_0}-1/N$, which exist by the upper
+frequency prescription. In either case all tail conditions
+still hold and the average rate is at least $\delta_--1/N$.
+Thus there is a limiting vector in the corresponding face
+with $\delta_-\le mn-C(v)$. The vector can depend on the face.
+This proves all feasibility requirements and both dimension
+upper bounds.
+
+
+\section{Realizing the optimal visits}
+The two-block excursions in \cite{mirz} have a useful extension.
+A stationary middle group allows us to separate the two outer
+groups without activating smaller windows.
+
+\begin{lemma}\label{cycle}
+Fix $J=[a,b]\in\St$. On an interval of length $L$ with
+$1\le g\le G$ and $L/G\to\infty$ we can start and end at the
+zero row. The average score tends to $mn-e_{ab}$ and the time
+proportion in each window $I$ tends to $\mathbf1_{J\subseteq I}$
+at every fixed depth $R>0$. These choices are independent of $R$.
+\end{lemma}
+\begin{proof}
+Use a row with first $a$ entries $y/a$, next $k=b-a$ entries
+zero and last $d-b$ entries $-y/(d-b)$, where $y\le0$.
+A left plus count $p$ gives $y'=p-z_a$, with middle plus
+count $u=\mu k$ and right plus count $m-p-u$. While $y<0$
+the cut speeds are $p,p+u$, so $p$ must be nondecreasing.
+All integers
+\[
+            \max(0,m-u-(d-b))\le p\le\min(a,m-u)
+\]
+are allowed and $z_a$ lies strictly between those endpoints,
+since $0<\mu<1$ on both outside groups.
+
+If $z_a$ is nonintegral use $p=l_a$ and then $p=u_a$ with
+durations such that the path returns to zero at time $L$.
+Its mean is $mn-e_{ab}$ by equality in \eqref{three} and total
+increment zero. The time with $|y|\le dRG$ is $O_d(RG)$.
+
+If $z_a$ is integral, use $p=z_a-1,z_a,z_a+1$ successively,
+the two end pieces of duration $\sqrt{LG}$ each. This is possible
+once $L/G\ge4$. The end pieces have negligible total duration,
+and the middle plateau has $|y|/G=\sqrt{L/G}\to\infty$
+and score $mn-e_{ab}$. In both cases a window containing $J$
+is active whenever $|y|>dRG$. Other windows are never active
+at positive depth. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Choose one minimum-cost vector in every member of $\mathcal K$.
+Cycle through this finite list in successive
+epochs of dyadic shells, each epoch ending at a time whose ratio
+to the start tends to infinity as the epoch number increases.
+For example one may take boundaries $2^{k^2}$. Write $v$ for
+the vector currently used.
+
+On $[H,2H]$, $H$ a power of two, let $G=g(2H)$ and subdivide
+into $\max(1,\lfloor\sqrt{H/G}\rfloor)$ equal cells of length $L$.
+Then $L/H\to0$ and $L/G\to\infty$. Spend $v_J L$ of each
+cell on a cycle of Lemma~\ref{cycle} for each positive weight,
+and use the zero template on the rest. There are finitely many
+positive weights in the whole construction, so all cycles are
+available on all late shells. Use the zero path initially.
+Concatenation is legal since no interior cut is strict at the
+zero row. The path is $o(q)$ by the size of the cells and
+returns to zero at every cell end.
+
+For each fixed $R>0$, on every complete cell the frequency in
+$I$ is $v(I)+o(1)$ and the average score is $mn-C(v)+o(1)$,
+uniformly on the tail. The zero row has score $mn$. A final
+partial cell contributes $o(Q)$ through time $Q$. Consequently
+the empirical frequencies and average score approach the
+corresponding time-weighted averages of these finite lists.
+Every late accumulation value is in the convex hull of the
+list, and each list element occurs as a limit at epoch ends.
+All empirical
+limits satisfy the prescribed inequalities and each required
+face is visited in the limit. These statements hold for every
+fixed $R$, hence also in the outer limit. The upper and lower
+scores give exactly the right sides of \eqref{result}.
+The variational principle proves both lower bounds, also with
+the two additional restrictions since the constructed template
+has those properties.
+\end{proof}
+
+\section{Consequences}
+\subsection{When all the frequencies converge}
+Suppose both frequencies are prescribed and equal to $w(I)$
+for every window. Set $w([a,b])=0$ for an empty interval.
+The only possible weights on intervals are
+\[
+ v_{[a,b]}=w([a,b])-w([a+1,b])-w([a,b-1])+w([a+1,b-1]).
+\]
+Indeed the two finite differences invert the containment sums.
+So feasibility amounts to nonnegativity, vanishing on intervals
+outside $\St$ and $w([1,d-1])\le1$. When feasible both dimensions
+equal $mn-C(v)$. In the coprime case this implies that the
+frequency of every window is the sum of those of its singleton
+subwindows. Example~\ref{middle} shows why coprimality matters.
+
+\subsection{Prescribing only lower frequencies}\label{single}
+When all $U_I=1$ and $\A_+=\varnothing$ we can restrict
+\eqref{poly} and every required optimization to singleton
+states. Indeed replace the mass at $[a,b]$ by mass at a cut
+of that interval. This never decreases a containment sum and
+cannot increase cost by \eqref{weights} if we choose either
+endpoint. To preserve one required equality at $I_0$, choose
+an endpoint outside $I_0$ when $[a,b]\not\subseteq I_0$.
+This is possible since $I_0$ is an interval. Different faces
+may use different replacements.
+
+Abbreviate $v_{[j,j]}$ to $v_j$. Use vertices $0,\ldots,d-1$. Draw edges $j-1\to j$ of weight
+zero for $1\le j<d$, one edge $d-1\to0$ of weight $-1$ and
+an edge $a-1\to b$ of weight $L_{[a,b]}$ for each window.
+Keep parallel edges. Write $D(i,j)$ for the supremum of the
+weights of directed walks from $i$ to $j$.
+
+\begin{corollary}\label{graph}
+Feasibility is equivalent to absence of a positive-weight cycle
+and $D(a-1,b)=L_{[a,b]}$ for every $[a,b]\in\A_-$.
+\end{corollary}
+\begin{proof}
+Use $s_j=\sum_{i\le j}v_i$, $s_0=0$. Each edge $i\to j$
+requires $s_j\ge s_i+$ its weight. Summation around cycles
+and along walks proves necessity. Conversely the graph is
+strongly connected. Without positive cycles $D(i,j)$ is finite
+and attained, since loops can be removed. For fixed source $u$
+the heights $s_j=D(u,j)-D(u,0)$ satisfy all constraints by
+appending an edge. With $u=a-1$ they attain the required
+equality, since $D(u,u)=0$. Use separate sources for separate
+faces and apply Theorem~\ref{main}.
+\end{proof}
+
+The dimension programs are linear with rational coefficients
+whenever the data are rational. Integral edge weights after
+clearing denominators also give integral extremal heights in
+the scaled variables. Indeed at a vertex the tight edges must
+connect every vertex to zero when orientations are ignored.
+Otherwise a component can be translated slightly in either
+direction. Summing tight differences along paths proves the
+integrality assertion, also on the required faces in this lower-frequency case. This gives
+a simple finite grid check for small rational inputs.
+
+
+\subsection{Prescribing a family of empirical limits}
+Assume in addition that $g(q)\to\infty$. Use the compact ordered
+part of $[-\infty,\infty]^d$ with the product topology.
+For a path $h$ let $M(h)$ be the set of weak limits as
+$Q\to\infty$ of the probability measures
+\[
+             \frac1{Q-1}\int_1^Q \delta_{h(q)/g(q)}\,\dd q .
+\]
+Here $\delta_y$ denotes a point mass. Let $y_{ab}$ consist of
+$a$ copies of $-\infty$, then $b-a$ zeros and $d-b$ copies of
+$+\infty$, for $1\le a\le b<d$. We initially allow all such
+points even when $[a,b]$ fails \eqref{states}. For a subprobability
+vector $v$ on these intervals put
+\[
+            \sigma_v=(1-\sum_J v_J)\delta_0+
+                                  \sum_{[a,b]}v_{[a,b]}\delta_{y_{ab}} .
+\]
+
+\begin{theorem}\label{empirical}
+For a collection $K'$ of these vectors the condition
+$M(h)=\{\sigma_v:v\in K'\}$ is realizable exactly when $K'$ is
+a nonempty compact connected subset of $V$ (extended by zero on
+the inadmissible intervals). In this case the two dimensions are
+\[
+             mn-\max_{v\in K'} C(v),\qquad mn-\min_{v\in K'} C(v)
+\]
+in Hausdorff and packing order. They are unchanged under the
+extra restrictions of Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+The empirical measure varies continuously with its upper time
+endpoint. Its cluster set is therefore nonempty compact and
+connected by nested connected tail closures. The map
+$v\mapsto\sigma_v$ is a homeomorphism onto its compact image.
+Since $g\to\infty$, bounded perturbations of $h$ have the same
+empirical limits, by uniform continuity in compactified coordinates.
+The prescribed cluster-set condition is Borel. Indeed the
+empirical measures at integer times are Borel functions of
+the path and have the same cluster set as at all times. Test
+convergence in distance to the prescribed compact set and
+infinitely many visits to each basic open set meeting it.
+
+On a subsequence with empirical limit $\sigma_v$, the frequency
+at each fixed positive depth tends to
+$\sum_{J\subseteq I}v_J$ for every window. The threshold
+boundaries have zero mass. For fixed $N$ use Lemma~\ref{choose}
+with $R=1$ along this subsequence, and then let $N\to\infty$.
+More explicitly, first take a further subsequence attaining
+the limsup score along the given times. For each $N$ extract
+a limit vector in $V$ from the lemma on this further subsequence.
+Its containment sums differ from the target by $O_d(1/N)$,
+and the limsup score is bounded by $mn$ minus its cost plus
+$O_d(1/N)$. Inversion of the containment sums shows that the
+limit as $N\to\infty$ is precisely $v$. Thus $v$ is admissible
+and the score on this subsequence has limsup at most $mn-C(v)$.
+Use a maximizing cost vector for the Hausdorff upper bound and
+extract from times of upper average for the packing upper bound.
+
+Conversely choose $v_i\in K'$ with cluster set $K'$ and
+$\norm{v_{i+1}-v_i}\to0$. For instance successively visit
+finite $1/j$-nets by $1/j$-chains in $K'$. Such chains join
+any two points since their equivalence classes are both open
+and closed in $K'$. At epoch $i$ use $v_i$ in the construction
+of Theorem~\ref{main}. To handle very small positive weights,
+omit in a cell of length $L$ the cycles whose weights are
+smaller than $\sqrt{G/L}$, placing the omitted time on the
+zero path. This loses $o(1)$ in total proportion, while each
+retained duration divided by $G$ tends uniformly to infinity.
+Lemma~\ref{cycle} gives in each such cycle empirical measures
+approaching $\delta_{y_{ab}}$, since both outer groups exceed
+each fixed depth for a proportion tending to one and the middle
+group is exactly zero.
+
+Consequently, in a metric on measures from bounded Lipschitz
+tests on the compactification, complete cells approach
+$\sigma_{v_i}$ uniformly, and their mean scores approach
+$mn-C(v_i)$. A partial cell costs $o(Q)$ before normalization.
+At each epoch end the current vector dominates the history in
+time share. Throughout an epoch the empirical law and score
+are asymptotically convex combinations of the results at the
+previous epoch end and the current target. The two targets
+approach one another in distance, so the cluster set of the
+joint empirical law and score is exactly
+$\{(\sigma_v,mn-C(v)):v\in K'\}$. The variational principle
+finishes the proof.
+\end{proof}
+
+
+\subsection{One template already carries both dimensions}
+There is a stronger reading of the constructions. For every
+nonempty set in Theorem~\ref{main} there is one template $x$
+such that
+\[
+  \{A:\|h_A-x\|_\infty=O(1)\}
+       \ \subseteq\ \{A:\|h_A-x\|_\infty=O(g)\}
+       \ \subseteq\ \Ex
+\]
+and all three sets have identical Hausdorff and packing
+dimensions. The norms here are taken coordinatewise at time $q$
+and the order conditions are as $q\to\infty$.
+Indeed a displacement at most $Cg$ shifts the depth inequalities
+by at most $C$, hence preserves both outer limits. The innermost
+class has dimensions at least the two averages of the constructed
+template by \cite[Theorem 4.3]{dfsu}, which already attain the
+upper bounds. The bounded-distance class also satisfies the two
+additional restrictions. The same argument applies to
+Theorem~\ref{empirical} with $o(g)$ in place of $O(g)$, since
+such errors vanish after normalization.
+
+This explains why the empirical data can be quite restrictive
+while leaving both dimensions unchanged within the larger family.
+The exact resolution formula for general template classes in
+the companion draft \cite{classes} is not needed for this
+consequence.
+
+\subsection{The largest separation of the two dimensions}
+There is a closed form for the largest possible gap between
+packing and Hausdorff dimension across all feasible data in
+Theorem~\ref{main}. It sees the arithmetic of the matrix shape
+even at leading order.
+
+\begin{theorem}\label{maxgap}
+Let $g_0=\gcd(m,n)$, $h=d/g_0$, and choose
+\[
+           k=h\left\lfloor\frac{g_0+1}{3}\right\rfloor,\qquad
+           a=\left\lfloor\frac{d-k}{2}\right\rfloor .
+\]
+Then the largest gap is $e_{a,a+k}$. More explicitly, it equals
+\[
+   \frac{mn}{3}
+       -\mathbf1_{3\nmid g_0}\frac{mn}{12g_0^2}+\xi ,
+              \qquad 0\le \xi\le\frac14 .
+\]
+The bound is attained even prescribing both frequencies of
+every window. In particular along coprime shapes the leading
+term is $mn/4$, while when $3\mid g_0$ it is $mn/3$.
+\end{theorem}
+\begin{proof}
+The gap is at most the largest state cost since $0\le C(v)\le
+\max e_{ab}$. Any one state $J$ can force its own cost as a
+gap. Prescribe all lower frequencies zero and upper frequencies
+one precisely on windows containing $J$, zero elsewhere.
+The zero vector is feasible in $K$, and unit mass at $J$ attains
+all required upper equalities. On the face of upper equality at
+$J$ all mass must lie on $J$, since every proper subwindow has
+upper bound zero. This proves sharpness.
+
+Write the three sizes as $a,k,c$ with $a+k+c=d$. The middle
+size $k$ is a multiple of $h$. For fixed $k$ the cost
+\[
+                \mu\nu(ak+kc+ac)+\{\mu a\}(1-\{\mu a\})
+\]
+is symmetric in $a,c$ and discretely concave in $a$.
+Indeed with $x=\{\mu a\}$, the centered second difference of
+the fractional part term is
+\[
+            -2\mu^2+2(\mu-x)_++2(\mu+x-1)_+
+                         \le 2\mu(1-\mu).
+\]
+The quadratic part has second difference $-2\mu\nu$.
+Thus take $a=\lfloor(d-k)/2\rfloor$. Completing the square gives
+\[
+       \frac{mn}{3}-\frac34\mu\nu(k-d/3)^2+\xi_k,\qquad
+       \xi_k=\{\mu a\}(1-\{\mu a\})-\tfrac14\mu\nu(c-a)^2.
+\]
+If $d-k$ is even, $\xi_k$ is zero or $1/4$ since $\mu(d-k)$
+is integral. If it is odd, $\xi_k$ is $\mu/4$ or $\nu/4$ by
+the same integrality. The nearest multiple of $h$ to $d/3$
+is the stated $k$, which leaves $d-k\ge2$.
+Every other multiple increases the squared distance by at
+least $h^2/3$, costing at least $\mu\nu h^2/4\ge1/4$.
+This absorbs any possible gain in $\xi_k$. The formula follows
+since the nearest distance is zero or $h/3$.
+\end{proof}
+
+\paragraph{Limitations and verification.}
+The formulas use lower and upper time limits before sending
+the depth to infinity. Permanent divergence is a different
+requirement even when the lower frequency is one. The finite
+checks optimize over decorated partitions by dynamic programming.
+The file \texttt{windows.py} computes exact rational primal and dual certificates, including infeasibility certificates. The module \texttt{WindowCost.lean} proves the two list inequalities and the identity transferring the two-block support line to three blocks. The file \texttt{WindowGap.lean} checks the scalar concavity and rounding estimates of Theorem~\ref{maxgap}. These checks do not prove the passage to unbounded time.
+This manuscript was prepared with OpenAI Codex. Both priority
+and the written arguments require independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urbański,
+\href{https://arxiv.org/abs/1901.06602}{A variational principle
+in the parametric geometry of numbers}.
+\emph{Adv. Math.} 437 (2024), 109435.
+\bibitem{mirz}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2611.30847v2}{Exact dimensions for
+$k$-singularity and arbitrary windows of successive minima},
+arXiv:2611.30847v2, 2026.
+\bibitem{classes}
+\emph{Dimensions of individual template classes for systems of linear forms}.
+Companion research draft 17, 30 December 2026.
+\end{thebibliography}
+\end{document}

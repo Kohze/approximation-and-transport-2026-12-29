@@ -1,0 +1,56 @@
+1 {'cells': 3, 'multi': 0, 'examples': 3, 'sharp_positive': 0}
+2 {'cells': 116, 'multi': 18, 'examples': 30, 'sharp_positive': 6}
+3 {'cells': 1992, 'multi': 268, 'examples': 273, 'sharp_positive': 33}
+4 {'cells': 26384, 'multi': 3479, 'examples': 2460, 'sharp_positive': 65}
+5 {'cells': 319870, 'multi': 39587, 'examples': 22143, 'sharp_positive': 121}
+random 1000 {'cells': 398628, 'multi': 48785, 'examples': 23143, 'sharp_positive': 127}
+random 2000 {'cells': 477645, 'multi': 59194, 'examples': 24143, 'sharp_positive': 135}
+random 3000 {'cells': 552272, 'multi': 68415, 'examples': 25143, 'sharp_positive': 147}
+random 4000 {'cells': 627856, 'multi': 77530, 'examples': 26143, 'sharp_positive': 155}
+random 5000 {'cells': 704311, 'multi': 87267, 'examples': 27143, 'sharp_positive': 162}
+random 6000 {'cells': 783583, 'multi': 97218, 'examples': 28143, 'sharp_positive': 167}
+random 7000 {'cells': 862359, 'multi': 107776, 'examples': 29143, 'sharp_positive': 172}
+random 8000 {'cells': 937777, 'multi': 117565, 'examples': 30143, 'sharp_positive': 179}
+random 9000 {'cells': 1016327, 'multi': 127620, 'examples': 31143, 'sharp_positive': 183}
+random 10000 {'cells': 1093365, 'multi': 137082, 'examples': 32143, 'sharp_positive': 186}
+random 11000 {'cells': 1168258, 'multi': 147284, 'examples': 33143, 'sharp_positive': 194}
+random 12000 {'cells': 1245920, 'multi': 158042, 'examples': 34143, 'sharp_positive': 197}
+random 13000 {'cells': 1321724, 'multi': 168009, 'examples': 35143, 'sharp_positive': 202}
+random 14000 {'cells': 1396923, 'multi': 177110, 'examples': 36143, 'sharp_positive': 209}
+random 15000 {'cells': 1476051, 'multi': 187304, 'examples': 37143, 'sharp_positive': 211}
+random 16000 {'cells': 1555751, 'multi': 197649, 'examples': 38143, 'sharp_positive': 213}
+random 17000 {'cells': 1633541, 'multi': 207300, 'examples': 39143, 'sharp_positive': 218}
+random 18000 {'cells': 1711102, 'multi': 218364, 'examples': 40143, 'sharp_positive': 222}
+random 19000 {'cells': 1788377, 'multi': 228207, 'examples': 41143, 'sharp_positive': 227}
+random 20000 {'cells': 1865073, 'multi': 237892, 'examples': 42143, 'sharp_positive': 232}
+random 21000 {'cells': 1944492, 'multi': 247891, 'examples': 43143, 'sharp_positive': 235}
+random 22000 {'cells': 2021227, 'multi': 257494, 'examples': 44143, 'sharp_positive': 243}
+random 23000 {'cells': 2098516, 'multi': 267932, 'examples': 45143, 'sharp_positive': 252}
+random 24000 {'cells': 2178747, 'multi': 278102, 'examples': 46143, 'sharp_positive': 256}
+random 25000 {'cells': 2255052, 'multi': 288518, 'examples': 47143, 'sharp_positive': 262}
+random 26000 {'cells': 2331981, 'multi': 298361, 'examples': 48143, 'sharp_positive': 262}
+random 27000 {'cells': 2411573, 'multi': 308715, 'examples': 49143, 'sharp_positive': 268}
+random 28000 {'cells': 2491196, 'multi': 318820, 'examples': 50143, 'sharp_positive': 272}
+random 29000 {'cells': 2569957, 'multi': 329649, 'examples': 51143, 'sharp_positive': 279}
+random 30000 {'cells': 2648500, 'multi': 339791, 'examples': 52143, 'sharp_positive': 287}
+random 31000 {'cells': 2726368, 'multi': 350321, 'examples': 53143, 'sharp_positive': 298}
+random 32000 {'cells': 2806337, 'multi': 359659, 'examples': 54143, 'sharp_positive': 302}
+random 33000 {'cells': 2886774, 'multi': 370290, 'examples': 55143, 'sharp_positive': 312}
+random 34000 {'cells': 2964374, 'multi': 379111, 'examples': 56143, 'sharp_positive': 320}
+random 35000 {'cells': 3044476, 'multi': 389194, 'examples': 57143, 'sharp_positive': 323}
+random 36000 {'cells': 3120526, 'multi': 398589, 'examples': 58143, 'sharp_positive': 328}
+random 37000 {'cells': 3198341, 'multi': 408034, 'examples': 59143, 'sharp_positive': 337}
+random 38000 {'cells': 3274078, 'multi': 417992, 'examples': 60143, 'sharp_positive': 345}
+random 39000 {'cells': 3352911, 'multi': 427930, 'examples': 61143, 'sharp_positive': 347}
+random 40000 {'cells': 3430479, 'multi': 437289, 'examples': 62143, 'sharp_positive': 350}
+random 41000 {'cells': 3507843, 'multi': 446787, 'examples': 63143, 'sharp_positive': 352}
+random 42000 {'cells': 3586044, 'multi': 456712, 'examples': 64143, 'sharp_positive': 359}
+random 43000 {'cells': 3663767, 'multi': 466850, 'examples': 65143, 'sharp_positive': 365}
+random 44000 {'cells': 3738148, 'multi': 475937, 'examples': 66143, 'sharp_positive': 370}
+random 45000 {'cells': 3820159, 'multi': 486747, 'examples': 67143, 'sharp_positive': 379}
+random 46000 {'cells': 3895094, 'multi': 496157, 'examples': 68143, 'sharp_positive': 382}
+random 47000 {'cells': 3970005, 'multi': 505282, 'examples': 69143, 'sharp_positive': 386}
+random 48000 {'cells': 4048226, 'multi': 515360, 'examples': 70143, 'sharp_positive': 390}
+random 49000 {'cells': 4125066, 'multi': 525169, 'examples': 71143, 'sharp_positive': 395}
+random 50000 {'cells': 4204068, 'multi': 534059, 'examples': 72143, 'sharp_positive': 404}
+All checks passed. {'cells': 4204068, 'multi': 534059, 'examples': 72143, 'sharp_positive': 404} Namespace(half=5, choices=3, trials=50000, seed=210603)
