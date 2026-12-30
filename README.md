@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 37 · Failure of primitive counts without empty subsequences
+
+[PDF](contact-sets/37-ContactSets/Contact-Sets.pdf) · [Proof and verification notes](contact-sets/37-ContactSets/README.md) · [Immutable release v1.15.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.15.0)
+
+A proposed geometric dimension formula distinguishing pointwise and uniform exclusion of empty subsequences. Smooth hypersurfaces satisfy a rigidity condition on their normals. On one prime interval a single covering step can serve two ends of a gap, with every effective base between a and a squared possible.
+
 ## Draft 36 · A variational principle for critical counts on prime-divisible grids
 
 [PDF](peak-schedules/36-PeakSchedules/Peak-Schedules.pdf) · [Proof and verification notes](peak-schedules/36-PeakSchedules/README.md) · [Immutable release v1.14.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.14.0)
