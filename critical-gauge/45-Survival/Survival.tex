@@ -1,0 +1,570 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The critical gauge for rational avoidance}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The critical gauge for rational avoidance}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Jt}{J_n}
+\newcommand{\Ex}{\operatorname{Exact}}
+\newcommand{\Lamb}{\Lambda}
+\newcommand{\cube}{\mathcal C}
+\newcommand{\tor}{\mathbb T^n}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\voln}{\operatorname{vol}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The critical gauge for rational avoidance\\[3pt]and exact approximation\par}
+\end{center}
+
+\begin{abstract}
+For a class of slowly divergent rational approximation
+systems we give the Hausdorff measure test at the critical
+gauge. If $V$ is the cumulative volume of the primitive
+approximation cubes, eventual avoidance has threshold gauge
+$r^n e^V$ with a multiplicative test at equality. For exact
+approximation the threshold has the same leading term, but
+all factors $e^{o(V)}$ give infinite measure. More generally
+prescribing the entire limit set of normalized errors changes
+the exponent by the volume fraction forbidden. No monotonicity
+of the radii is required. In a regular special case the
+avoidance result treats part of the equality regime left
+undetermined by Simmons's Hausdorff measure theorem.
+\end{abstract}
+
+\section{Thresholds}
+Use the supremum norm on $\R^n$. Fix arbitrary radii
+$\psi(q)\ge0$. Call $(p,q)\in\Z^n\times\N$ primitive if
+$\gcd(p_1,\ldots,p_n,q)=1$, and successful if
+$|x-p/q|<\psi(q)$. Unless specified otherwise, only primitive
+pairs are counted. Consider the following sets.
+\begin{itemize}
+\item $B$ consists of points with only finitely many successes.
+\item $\Ex$ requires infinitely many successes, but only
+finitely many after any fixed contraction of the radii by a
+factor in $(0,1)$.
+\item $E_K$ requires infinitely many successes and prescribes
+a nonempty compact $K\subset[-1,1]^n$ as the full set of
+limits of $(x-p/q)/\psi(q)$ along successes as $q\to\infty$.
+\end{itemize}
+For $K$ on the unit sphere, $E_K\subset\Ex$.
+
+Put $A=16(n+1)^2$, $Q_j=2^{A^j}$, $j\ge1$, and
+\begin{align*}
+   \Jt(q)&=q^n\prod_{\substack{p\mid q\\p\ {\rm prime}}}(1-p^{-n}),
+   &v_j&=\sum_{Q_j\le q<Q_{j+1}}\Jt(q)(2\psi(q))^n,\\
+   V_j&=\sum_{i=1}^j v_i,
+   &V(r)&=V_{h(r)},\qquad Q_{h(r)}\le r^{-1}<Q_{h(r)+1}.
+\end{align*}
+Only small positive $r$ will be used. Our hypotheses are
+\begin{equation}\label{slow}
+         V_j\to\infty,\qquad
+         \sum_{j\ge1}e^{V_j}v_j^{1+\theta}<\infty
+\end{equation}
+for some $0<\theta<1$ in dimension one, or
+$0<\theta\le1$ in higher dimensions. In particular $v_j\to0$.
+Changing the denominator cutoff $1/r$ by any fixed positive
+power, or using the sum up to the cutoff itself, thus changes
+$V(r)$ by $o(1)$.
+
+
+A gauge $g$ is continuous, nondecreasing and positive off
+$g(0)=0$. Use Hausdorff measure in the supremum metric.
+All size assertions hold in each nonempty open set.
+
+\begin{theorem}\label{avoid}
+Under \eqref{slow} we have
+\[
+  \HH^g(B)=
+  \begin{cases}
+  0 &\text{if }\displaystyle\liminf_{r\downarrow0}
+                 \frac{g(r)}{r^n e^{V(r)}}=0,\\
+  \infty &\text{if this lower limit is positive}.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}\label{exact}
+Under \eqref{slow} let $K$ be a nonempty proper compact
+subset of $[-1,1]^n$, put $d=1-|K|/2^n$ using Lebesgue
+volume, and let
+\[
+         L=\liminf_{r\downarrow0}
+                \frac{\log(g(r)/r^n)}{V(r)} .
+\]
+Then $\HH^g(E_K)=0$ if $L<d$ and $\HH^g(E_K)=\infty$
+if $L\ge d$. The same assertion holds for $\Ex$ with $d=1$.
+For the entire closed cube as $K$, $E_K$ has full Lebesgue
+measure.
+\end{theorem}
+
+For example, the factor $e^{-\sqrt{V(r)}}$ multiplying the
+threshold $r^n e^{V(r)}$ gives zero measure for $B$ and
+infinite measure for $\Ex$, taking a continuous equivalent
+gauge. Such equivalents exist by interpolation on logarithmic
+scales since consecutive jumps in $V$ tend to zero.
+Both sets have full Hausdorff dimension because
+$V(r)=o(\log(1/r))$.
+
+\subsection{Comparison with earlier work}
+Simmons \cite[Theorem 1.4]{sim} gave a measure theorem
+for avoidance in systems of linear forms, under a
+monotonicity hypothesis relative to the Dirichlet rate.
+His theorem gives strict inequalities on either side of
+a threshold and leaves equality open in its statement.
+Section~\ref{regular} gives the translation for a slowly
+divergent subclass of simultaneous approximation.
+The hypotheses \eqref{slow} also allow large gaps and
+irregular radii, but exclude many faster divergent examples.
+For exact approximation under structural assumptions see
+\cite{ttww}. The volume convergence case is addressed in
+\cite{windows}. Our one-dimensional input for overlaps
+uses \cite[Proposition 7.2]{kmy} through that companion draft.
+
+
+\section{The survival estimate}
+Work on the unit torus $\tor$ with probability volume.
+Each primitive residue vector modulo $q$ gives a cube of
+radius $\psi(q)$ and the number of such vectors is $\Jt(q)$
+by inclusion-exclusion. By \eqref{slow} and
+$\Jt(q)=q^{n+o(1)}$, the radii tend to zero. Discard any
+fixed initial segment as necessary.
+
+At block $j$, for each $q$ in the block let $F_q$ be a
+forbidden region of normalized errors in $(-1,1)^n$,
+a union of at most $j^C$ axis-parallel boxes for a fixed
+$C$. Boundary conventions may be chosen arbitrarily on
+their faces, using Borel sets. Put
+\[
+  t_j=\sum_{Q_j\le q<Q_{j+1}}\Jt(q)\psi(q)^n|F_q|,
+  \qquad T_j=\sum_{i=1}^j t_i,\qquad 0\le t_j\le v_j .
+\]
+Zero radii give empty events. Write $N_j$ for the sum of
+indicators of forbidden events in block $j$, including
+multiplicities. Let $S_{m,j}$ denote the survivors avoiding
+all forbidden events from block $m$ through $j$, the whole
+space if $j<m$. Define
+\[
+  R_{m,j}=\prod_{i=m}^j(1-t_i)^{-1},\qquad
+  \mu_{m,j}=R_{m,j}\1_{S_{m,j}}\,\dd x .
+\]
+For large $m$ the factors are well defined,
+$R_{m,j}\asymp \exp(T_j-T_{m-1})$ uniformly, since
+$\sum v_i^2<\infty$.
+
+
+\begin{lemma}\label{variation}
+Let $\mathcal P_j$ be the dyadic partition into cubes of
+side $Q_{j-2}^{-1}$, $j\ge3$. There are summable numbers
+$b_j$, independent of $m$ and the forbidden regions with
+the given complexity bound, such that for $j\ge m$ large
+\begin{equation}\label{var}
+ \sum_{P\in\mathcal P_j}
+   |\mu_{m,j}(P)-\mu_{m,j-1}(P)|\le b_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, the total pairwise intersection volume for distinct
+primitive events from blocks $j-1,j$, even with the whole
+error cube allowed in counting the intersections, is
+\begin{equation}\label{pair}
+             \ll (v_{j-1}+v_j)^{1+\theta}.
+\end{equation}
+In dimension one apply the proof of
+\cite[Lemma 3]{windows} with the parameter $\epsilon=\theta$
+in \cite[Proposition 7.2]{kmy}. More explicitly, writing
+$S=(v_{j-1}+v_j)/2$, its bounded-loss part costs $O(S^2)$
+and the other part is bounded by a constant times
+\[
+  S^{1+\theta}
+  \sum_{a\ge0,\ k\ge6}
+       e^{2k+2}2^{a(1-\theta)}\exp(-2^{a/128}e^{k/2}).
+\]
+This covers distinct centres of the same denominator too.
+For $n\ge2$ fix two denominators $q,M$ and choose lifts
+of intersecting cubes with centres $z/q,j'/M$ close,
+the latter in the unit cube. Then
+\[
+           0<|qj'-Mz|\le H=qM(\psi(q)+\psi(M)).
+\]
+Indeed equal centres imply the same primitive pair.
+With $d'=\gcd(q,M)$ one has $d'\le H$ and each coordinate
+determinant has at most $1+2\lfloor H/d'\rfloor$
+possible values, each fixing the corresponding numerator
+coordinate modulo $M/d'$. At most $(3H)^n$ pairs result.
+Multiply by $(2\min(\psi(q),\psi(M)))^n$ and use
+$\Jt(q)\asymp q^n$ to get the square bound upon summation.
+
+Second, put $U=S_{m,j-2}$. The discrepancy satisfies
+\begin{equation}\label{dis}
+  \sum_{P\in\mathcal P_j}\left|
+          \int_{P\cap U}(N_j-t_j)\,\dd x\right|
+                  \ll Q_j^{-1/4}.
+\end{equation}
+Indeed, cut the torus along all coordinate faces defining
+$U$ and the partition. There are
+$O((j^{C+1}Q_{j-1}^{n+1})^n)$ resulting rectangles,
+as block $j-1$ is omitted. For any one rectangle and
+any translation, its primitive grid count at denominator
+$q$ differs from volume times $\Jt(q)$ by
+$O_n(d(q)q^{n-1})$, with $d(q)$ the divisor count.
+Invert common factors by M\"obius inversion and expand
+the product of the $n$ interval counts to see this.
+Integrate this discrepancy over the forbidden shifts
+$\psi(q)F_q$. The result per rectangle, summed over $q$
+in the block, is $O(t_j Q_j^{-1/2})$, using the divisor
+bound and $\Jt(q)=q^{n+o(1)}$. Our choice of $A$ proves
+\eqref{dis}.
+
+
+Write $W=S_{m,j-1}$. On each $P$, the actual loss of
+volume is $\int_{P\cap W}\1_{N_j>0}\,\dd x$.
+Replacing this by $\int_{P\cap U}N_j\,\dd x$ costs at
+most the integral on $P$ of
+$N_j N_{j-1}+N_j(N_j-1)$. The total cost is bounded
+by \eqref{pair}. Replacing the result by $t_j|P\cap U|$
+costs \eqref{dis} in sum, and using $W$ instead of $U$
+costs at most $t_j v_{j-1}$ in sum. Thus the loss equals
+$t_j|P\cap W|$ up to these errors. After multiplying by
+$R_{m,j}$ this gives \eqref{var} with
+\[
+      b_j=C'\,e^{V_j}
+          \big((v_j+v_{j-1})^{1+\theta}+Q_j^{-1/4}\big).
+\]
+These terms are summable by \eqref{slow} since
+$v_j\to0$, $V_j=o(j)$ and $V_j-V_{j-1}=v_j$.
+\end{proof}
+
+\subsection{A limit measure}
+Let $b_{\ge k}=\sum_{j\ge k} b_j$. Taking totals gives
+\begin{equation}\label{volume}
+        |S_{m,j}|=(1+O(b_{\ge m}))R_{m,j}^{-1}.
+\end{equation}
+For $m$ large the total mass stays between $1/2$ and $2$.
+Take a weak limit $\mu_m$ along a subsequence in $j$.
+It charges no coordinate hyperplane. Indeed, for any fixed
+$k\ge m$ an open strip about that hyperplane of width
+$Q_{k-2}^{-1}$ is covered by cells of $\mathcal P_k$ of
+total volume $\ll Q_{k-2}^{-1}$. By telescoping
+\eqref{var} its mass for all $j\ge k$ is at most
+\[
+          O(R_{m,k-1}Q_{k-2}^{-1})+b_{\ge k}.
+\]
+The same holds for the open strip in the limit, and the bound
+tends to zero. Consequently all fixed dyadic cells and finite
+survival sets are continuity sets. In particular $\mu_m$ is
+carried by $S_{m,\infty}=\bigcap_{j\ge m}S_{m,j}$. On
+any fixed dyadic cube $P$, $\mu_m(P)\to |P|$ as
+$m\to\infty$ by \eqref{var}.
+
+
+\begin{lemma}\label{density}
+For $\mu_m$-almost every $x$ and all sufficiently small
+dyadic cells $P$ containing $x$, of side $r$, one has
+\[
+                \mu_m(P)\ll |P|e^{T_{h(r)}-T_{m-1}}
+\]
+with a constant independent of $m$.
+\end{lemma}
+\begin{proof}
+Let $k(P)$ be the first $k\ge m$ such that $\mathcal P_k$
+refines $P$ in the dyadic grid. If $P$ is small enough,
+$h(r)+2\le k(P)\le h(r)+3$. For any disjoint collection
+of cells with $k(P)\ge l$,
+\[
+   \sum_P\big(\mu_m(P)-R_{m,k(P)-1}|P|\big)_+
+                       \le b_{\ge l}.
+\]
+Indeed at time $k(P)-1$ the mass is at most the subtracted
+quantity. Telescope each later change, use disjointness
+for the cells active at any one time and apply \eqref{var}.
+One may first use a finite collection and then pass to
+the supremum. The maximal cells with $k(P)\ge l$ violating
+$\mu_m(P)\le2R_{m,k(P)-1}|P|$ therefore cover mass at
+most $2b_{\ge l}$. Let $l\to\infty$. The difference of
+the indices in the exponent costs a bounded factor.
+\end{proof}
+
+In particular every full $\mu_m$-measure set in a fixed cube
+of positive mass contains a subset of at least half the mass
+on which the bound holds with a common small-scale cutoff.
+An arbitrary cube of side $r$ meets at most $4^n$ dyadic
+cubes of side in $(r/2,r]$ at a chosen such level.
+Applying the bound only to cells meeting that subset
+gives the corresponding estimate for the restricted measure.
+This step requires no doubling hypothesis on $g$.
+
+
+\section{An exact test for forbidden regions}
+\begin{proposition}\label{general}
+Suppose $T_j\to\infty$. Then the eventual survivors
+$\bigcup_m S_{m,\infty}$ have zero Hausdorff $g$-measure
+if
+\[
+           \liminf_{r\downarrow0} g(r)r^{-n}e^{-T_{h(r)}}=0,
+\]
+and infinite measure otherwise. For a fixed sufficiently
+late starting block $m$, a positive finite lower limit
+gives positive finite measure on the torus.
+\end{proposition}
+\begin{proof}
+Put $h=h(r)$. Cover $S_{m,\infty}$ using grid cubes of
+side $r$ meeting $S_{m,h-2}$. The volume of their union
+is at most
+\[
+    |S_{m,h-2}|+O\big(r h^{C+1} Q_{h-1}^{n+1}+r\big)
+           \ll_m e^{-T_h}.
+\]
+Indeed the boundary is contained in the defining coordinate
+hyperplanes, the grid may extend slightly beyond the unit
+cube and $r\le Q_h^{-1}$. Apply \eqref{volume} and use
+$T_h=o(h)$ and $t_j\to0$. This gives the upper conclusions
+by a sequence realizing the lower limit.
+
+If the lower limit is positive then $g(r)\ge c r^n
+e^{T_{h(r)}}$ for all small $r$ with $c>0$. In a fixed
+dyadic cube $P$ inside any prescribed open set take $m$
+large enough that $\mu_m(P)\ge |P|/2$. Apply
+Lemma~\ref{density} and its consequence to a subset of
+$S_{m,\infty}\cap P$ with mass at least $|P|/4$.
+Every small cube of side $r$ has restricted mass
+$\ll c^{-1}e^{-T_{m-1}} g(r)$. Summing over a cover
+gives Hausdorff measure $\gg c e^{T_{m-1}}|P|$ for
+the survivors in $P$. The constant is independent of
+$m$. This proves both lower conclusions.
+\end{proof}
+Theorem~\ref{avoid} follows by taking the whole open error
+cube forbidden at all denominators.
+
+
+\section{Exact accumulation sets}
+\begin{lemma}\label{extra}
+Under $\mu_m$, any additional sequence of forbidden boxes
+of polynomial complexity per denominator is hit infinitely
+often almost surely if the sum of its additional volumes,
+outside the original forbidden regions and counted with
+multiplicity, diverges.
+\end{lemma}
+\begin{proof}
+Fix $l\ge m$ and add these boxes only in blocks $l$ through
+$j$. For $k\ge j$ the $\mu_{m,k}$-mass avoiding the added
+boxes in that range is the volume surviving the combined
+restrictions through $k$, multiplied by $R_{m,k}$. With
+$t'_i$ the new costs, \eqref{volume} bounds this by
+\[
+           \ll\prod_{i=l}^j\frac{1-t'_i}{1-t_i}
+             \le\exp\left(-\sum_{i=l}^j(t'_i-t_i)\right).
+\]
+The implicit constant is uniform in $j,k$ since the
+complexity bound is uniform. If the combined bound requires
+starting later, \eqref{volume} from that later start
+changes only a fixed factor. For fixed $l,j$ the avoidance
+set is a continuity set, hence the bound passes to
+$\mu_m$. Let $j\to\infty$ and take the union over $l$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exact}]
+When $K$ is the whole cube, use no forbidden regions.
+Then $\mu_m$ is volume, and every open box of a countable
+basis inside the cube is hit infinitely often by
+Lemma~\ref{extra}. Now assume $K$ proper, so $d>0$.
+
+For $L<d$ choose a finite union of boxes outside a
+neighbourhood of $K$ of relative volume $d'>\max(L,0)$.
+Every point in $E_K$ eventually avoids this forbidden
+region by compactness. Apply Proposition~\ref{general}
+with $T_j=d'V_j$. For $\Ex$ with $L<1$ use instead
+a concentric open cube of relative volume strictly
+between $\max(L,0)$ and one.
+
+For $L\ge d$ put, for large $j$,
+\[
+   a_j=\sup_{h(r)=j}
+       \left(d-\frac{\log(g(r)/r^n)}{V_j}\right)_+.
+\]
+Then $a_j\to0$. Choose a positive nonincreasing sequence
+$\xi_j\to0$ with $\xi_j\ge2a_j$ eventually and
+$\sum_j \xi_j v_j=\infty$. One may use the maximum of
+$2\sup_{k\ge j}a_k$ and $(1+V_j)^{-1/2}$ at late stages.
+
+
+Take a sequence of finite unions $U_p$ of boxes in the
+open error cube, containing relative neighbourhoods of $K$
+there, with $\sup_{x\in U_p}\dist(x,K)\to0$. For example
+intersect the open cube with finite open box covers of $K$
+of shrinking mesh. Their relative volumes exceed $1-d$
+strictly, since $K$ is proper, closed and nonempty and the
+cube is connected. Each open box from a fixed countable
+ambient basis meeting $K$ also meets each $U_p$ in positive
+volume, even at boundary points of $K$.
+
+Use $U_{p(j)}$ as the allowed region in block $j$, with
+$p(j)\to\infty$ sufficiently slowly. In detail, list the
+basis boxes meeting $K$ as $D_1,D_2,\ldots$. Before
+switching to $p$, wait until the complement of $U_p$
+inside the error cube is a union of at most $j$ boxes
+and the following relative volumes satisfy
+\[
+  |U_p|/2^n\ge1-d+\xi_j,\qquad
+  |D_l\cap U_p|/2^n\ge \xi_j\quad(1\le l\le p).
+\]
+This is possible since $\xi_j\to0$, allowing arbitrary
+initial blocks. The forbidden regions have $T_j\to\infty$
+and for $h(r)=j$,
+\begin{align*}
+ \log(g(r)/r^n)-T_j
+   &\ge -a_j V_j+\sum_{i\le j}\xi_i v_i-O(1)\\
+   &\ge \tfrac12\sum_{i\le j}\xi_i v_i-O(1)\longrightarrow\infty .
+\end{align*}
+Here the second inequality uses monotonicity of $\xi_i$.
+Thus Lemma~\ref{density} and covering give infinite
+$g$-measure for any full $\mu_m$-measure subset in a cube
+of positive mass. Every $D_l$ has divergent additional cost
+so is hit infinitely often by Lemma~\ref{extra}. The
+surviving points have no other limit errors since the allowed
+regions approach $K$. This proves the assertion for $E_K$.
+Take a single point on the unit sphere to get the lower
+assertion for $\Ex$.
+\end{proof}
+
+
+\section{A regular class and the equality question}\label{regular}
+In the notation of \cite{sim}, take one denominator variable,
+$n$ output coordinates, supremum norms, and approximation
+function $q\psi(q)$ for the linear forms. For all sufficiently
+large $q$ take
+\[
+      \psi(q)^n=\frac{\gamma}{q^{n+1}\log q\,\log\log q},
+          \qquad 0<c=\frac{2^n\gamma}{\zeta(n+1)}<1 .
+\]
+This choice has decreasing ratio to the Dirichlet rate,
+tending to zero. Since $\psi$ is eventually decreasing,
+reduction of fractions gives the same eventual avoidance
+and exact approximation problems with all pairs as with
+primitive pairs, off the rational vectors. The choice of
+strict or weak inequalities affects at most countably many
+cube boundaries, null for the gauges considered below.
+
+For clarity, M\"obius inversion gives
+\[
+    \sum_{q\le X}\frac{\Jt(q)}{q^n}
+       =\sum_{d\le X}\frac{\mu(d)}{d^n}\lfloor X/d\rfloor
+       =X/\zeta(n+1)+O(\log(2X)).
+\]
+Partial summation against $1/(q\log q\log\log q)$ gives
+\[
+        V_j=c\log(j+1)+O(1),\qquad
+        v_j=c\log(1+1/j)+O(j^{-2})
+\]
+since $\log\log Q_j=j\log A+\log\log 2$.
+In the second formula the shift $\log\log 2$ in this
+identity contributes $O(j^{-2})$ and the partial
+summation error on the block is $O(A^{-j})$.
+Thus \eqref{slow} holds by taking $c<\theta<1$.
+Equivalently $V(r)=c\log\log\log(1/r)+O(1)$.
+
+For
+\[
+ g_0(r)=r^n(\log\log(1/r))^c,\qquad
+ g_1(r)=g_0(r)/\log\log\log(1/r)
+\]
+both logarithmic ratios in \cite[Theorem 1.4]{sim} are
+at equality. Indeed the denominator there is
+$\sum_{q\le r^{-n/(n+1)}}(q\psi(q))^n
+=\gamma\log\log\log(1/r)+O(1)$ and the threshold
+is $2^n/\zeta(n+1)$. Here we obtain
+\[
+\begin{array}{c|cc}
+     & B & \Ex\\ \hline
+ \HH^{g_0}&\infty &\infty\\
+ \HH^{g_1}&0&\infty
+\end{array}
+\]
+in every open set. This comparison concerns the indicated
+subclass. It leaves out, for example, the analogous family
+with just $\log q$ in place of $\log q\log\log q$.
+
+
+\paragraph{Verification scope.}
+Finite checks concern the recurrence, the disjoint-cell
+estimate and the arithmetic volume sum. The accompanying
+\texttt{Survival.lean} checks scalar steps only. The proof,
+dependencies and priority need independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885, especially Theorem 1.4.
+\bibitem{kmy} D. Koukoulopoulos, J. Maynard and D. Yang,
+\href{https://arxiv.org/abs/2404.14628}{An almost sharp quantitative version of the Duffin--Schaeffer conjecture},
+arXiv:2404.14628.
+\bibitem{ttww} B. Tan, C. Tian, B. Wang and J. Wu,
+\href{https://arxiv.org/abs/2511.02492}{Hausdorff measures of sets in Exact Diophantine approximation},
+arXiv:2511.02492.
+\bibitem{windows}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.22.0}{Exact rational approximation in the Duffin--Schaeffer convergence case}.
+Companion draft 44, 2026.
+\end{thebibliography}
+\end{document}

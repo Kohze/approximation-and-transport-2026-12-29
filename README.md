@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 45 · The critical gauge for rational avoidance and exact approximation
+
+[PDF](critical-gauge/45-Survival/Survival.pdf) · [Proof and verification notes](critical-gauge/45-Survival/README.md) · [Immutable release v1.23.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.23.0)
+
+For a slowly divergent class the draft proposes a sharp Hausdorff measure test for eventual avoidance, including a subclass of the equality regime in Simmons’s Theorem 1.4. At equality the answer for exact approximation can differ. The draft also prescribes the entire set of normalized limit errors.
+
 ## Draft 44 · Exact rational approximation in the Duffin–Schaeffer convergence case
 
 [PDF](exact-windows/44-ExactWindows/Exact-Windows.pdf) · [Proof and verification notes](exact-windows/44-ExactWindows/README.md) · [Immutable release v1.22.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.22.0)
