@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 40 · Sharp dimension bounds for fibres of mixed approximation profiles
+
+[PDF](mixed-fibers/40-Fibers/Mixed-Fibers.pdf) · [Proof and verification notes](mixed-fibers/40-Fibers/README.md) · [Immutable release v1.18.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0)
+
+A proposed sharp bound for every finite ordinary order t. The largest Hausdorff dimension for a single bounded-weight profile is 1/(1+t). At order one, even the sparse indicator tests give a sharp stability law of (1+δ)/2 for diameter at most δ.
+
 ## Draft 39 · Mixed exponents on the full prime weight cube and the largest extension of a profile
 
 [PDF](maximal-profiles/39-MaximalProfiles/Maximal-Profiles.pdf) · [Proof and verification notes](maximal-profiles/39-MaximalProfiles/README.md) · [Immutable release v1.17.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0)
