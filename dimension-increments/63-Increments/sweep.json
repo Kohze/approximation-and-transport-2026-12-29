@@ -1,0 +1,78 @@
+{
+  "bulk_limit": 0.18478768058431805,
+  "large_share_limit": 0.25,
+  "sweeps": [
+    {
+      "order": 128,
+      "step_power": 8,
+      "negative_fraction": 0.8522590973248869,
+      "scaled_positive": 0.38639429555878824,
+      "large_share": 0.9564747389427538,
+      "scaled_square": 25.025158689152985
+    },
+    {
+      "order": 256,
+      "step_power": 10,
+      "negative_fraction": 0.8648810430738435,
+      "scaled_positive": 0.3447901824683825,
+      "large_share": 0.946395055942601,
+      "scaled_square": 27.29487933670069
+    },
+    {
+      "order": 512,
+      "step_power": 12,
+      "negative_fraction": 0.8763035803371141,
+      "scaled_positive": 0.3148866003867905,
+      "large_share": 0.9292189221883067,
+      "scaled_square": 28.373980455489612
+    },
+    {
+      "order": 1024,
+      "step_power": 14,
+      "negative_fraction": 0.8971863677313666,
+      "scaled_positive": 0.29498160893997705,
+      "large_share": 0.9001108545025922,
+      "scaled_square": 28.87236093020939
+    },
+    {
+      "order": 2048,
+      "step_power": 16,
+      "negative_fraction": 0.9066964104668721,
+      "scaled_positive": 0.2800266983700423,
+      "large_share": 0.8679940091992623,
+      "scaled_square": 29.10245016084731
+    },
+    {
+      "order": 64,
+      "step_power": 12,
+      "negative_fraction": 0.90185546875,
+      "scaled_positive": 0.27437382259175547,
+      "large_share": 0.9343948206021374,
+      "scaled_square": 26.161341727071356
+    },
+    {
+      "order": 256,
+      "step_power": 16,
+      "negative_fraction": 0.927032470703125,
+      "scaled_positive": 0.25210629141327273,
+      "large_share": 0.8779119290890256,
+      "scaled_square": 28.32151672815216
+    },
+    {
+      "order": 1024,
+      "step_power": 20,
+      "negative_fraction": 0.9338569641113281,
+      "scaled_positive": 0.23756608703979556,
+      "large_share": 0.8171716884147486,
+      "scaled_square": 29.01710408605069
+    },
+    {
+      "order": 2048,
+      "step_power": 22,
+      "negative_fraction": 0.9383082389831543,
+      "scaled_positive": 0.23227223071544817,
+      "large_share": 0.785122712292292,
+      "scaled_square": 29.153555748878706
+    }
+  ]
+}

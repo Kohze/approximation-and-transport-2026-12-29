@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+64c3e7fcdb03729bd0aa1165af7b5c06ad649e97dd22a9c665491b007b9572b5 DimensionIncrements.lean
+lean -j3 -DwarningAsError=true -o build\DimensionIncrements.olean DimensionIncrements.lean
+
+6.1 seconds
+leanchecker -v --fresh DimensionIncrements
+replaying DimensionIncrements with --fresh
+
+128.5 seconds
+Kernel replay passed.

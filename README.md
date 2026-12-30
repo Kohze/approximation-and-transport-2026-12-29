@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 63 · Typical increments and rational spikes in the dimension at large Lagrange values
+
+[PDF](dimension-increments/63-Increments/Dimension-Increments.pdf) · [Proof and verification notes](dimension-increments/63-Increments/README.md) · [Immutable release v1.41.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0)
+
+A proposed fifth-order logarithmic refinement of draft 62. The paper derives different laws for typical and large increments of the normalized remainder, including a Gaussian law after recovering a rational denominator, a second term for positive change and an arithmetic formula for correlations.
+
 ## Draft 62 · Rational transitions in the dimension of badly approximable sets
 
 [PDF](rational-transitions/62-Oscillations/Rational-Transitions.pdf) · [Proof and verification notes](rational-transitions/62-Oscillations/README.md) · [Immutable release v1.40.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.40.0)
