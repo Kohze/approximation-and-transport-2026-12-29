@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 66 · Joint Lagrange ratios and approximation in congruence classes
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](joint-ratios/66-JointRatios/Joint-Ratios.pdf) · [Proof and verification notes](joint-ratios/66-JointRatios/README.md) · [Release v1.45.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.45.0) · [Paper index](PAPERS.md)
+
+The manuscript proposes a criterion for simultaneous Lagrange ratios, a prescription theorem on the inverse limit of projective residue classes and a uniform two-term asymptotic for the dimension deficit. It includes a direct proof of the dimension statements. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 65 · Analytic rigidity and exact cusps at large Lagrange values
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
