@@ -1,0 +1,11 @@
+{
+  "weight_lists": 42427,
+  "tied_speeds": 39943,
+  "wedges": 6438026,
+  "exceptional": 2178,
+  "zonotope_tests": 556556,
+  "exact_boundaries": 200,
+  "exact_steps": 6600,
+  "released_equations": 5935,
+  "pending_at_end": 665
+}

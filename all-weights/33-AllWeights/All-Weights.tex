@@ -1,0 +1,1248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Weighted singular matrices}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted singular matrices}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Eps}{\varepsilon}
+\newcommand{\logp}{\log^+}
+\newcommand{\be}{\mathbf e}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\gc}{\mathfrak c}
+\newcommand{\wtmin}{\omega_{\min}}
+\newcommand{\singav}{\mathcal S_{\rm av}}
+\newcommand{\Irr}{\mathcal I}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\detm}{\operatorname{det}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\la}{\lambda}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The Hausdorff and packing dimensions\\[3pt]of weighted singular matrices\par}
+\end{center}
+
+\begin{abstract}
+Let the two lists of positive weights each have sum
+one. Order the $mn$ speeds $a_i+b_j$ from largest to
+smallest, counting multiplicity. We obtain both
+dimensions of the weighted singular set by subtracting
+from $mn$ the number of speeds needed to reach total
+one, counting the last speed fractionally. The formula
+also holds for divergence on average and for arbitrarily
+slow divergence on the rectangular parameter space of
+any initial unimodular lattice. For the lower bound,
+we distribute one unit of precision among the rows.
+At each change of short vector a bounded list of
+previous equations is retained. The approach uses
+two opposite orderings of the speeds, one for
+constructing the measure and one for estimating its
+mass on ordinary balls.
+\end{abstract}
+
+\section{The formula}
+Let $m,n\ge1$, $d=m+n\ge3$, and let $a_i,b_j$ be
+positive with $\sum_i a_i=\sum_j b_j=1$. Put
+\[
+  \wt_{ij}=a_i+b_j,\qquad
+  D=\sum_{i,j}\wt_{ij}=m+n,\qquad
+   s_1\ge\cdots\ge s_{mn}
+          \quad\text{the decreasing list of the }\wt_{ij}.
+\]
+Let $k$ be least with $s_1+\cdots+s_k\ge1$ and define
+\begin{equation}\label{fill}
+          \Phi=k-1+\frac{1-\sum_{h<k}s_h}{s_k}.
+\end{equation}
+For $X\in\R^{m\times n}$ consider the trajectories
+\[
+ \Delta_t(X)=g_tu_X\Lambda,\qquad
+ g_t=\diag(e^{a_it},e^{-b_jt}),\qquad
+ u_X(p,q)=(p+Xq,q)
+\]
+for a fixed unimodular lattice $\Lambda$ in $\R^d$.
+Use Euclidean successive minima $\lambda_i$. Write
+$\Star$ for the divergent set
+$\{X:\lambda_1(\Delta_t(X))\to0\}$ and $\singav$ for
+divergence on average, meaning that the fraction of time
+up to $T$ in any fixed compact set tends to zero.
+For an arbitrary function $F(t)\to\infty$ put
+\[
+ \Star_F=\{X\in\Star:\max_i|\log\lambda_i(\Delta_t(X))|
+                      \le F(t)\ \text{eventually}\}.
+\]
+
+\begin{theorem}\label{all}
+For every such pair of weight lists, every $\Lambda$
+and every nonempty open parameter set $U$,
+\[
+     \dimH(\Star_F\cap U)=\dimP(\singav\cap U)=mn-\Phi .
+\]
+Thus all three sets have this Hausdorff and packing
+dimension in the ordinary metric, locally and globally.
+\end{theorem}
+
+For $\Lambda=\Z^d$, $\Star$ is the usual weighted
+singular set. For every $\delta>0$ and all sufficiently
+large $Q$ one asks for $p,q$ integral with $q\ne0$,
+\[
+   |q_j|\le Q^{b_j},\qquad |p_i+(Xq)_i|\le(\delta/Q)^{a_i}.
+\]
+Divergence gives this at $t=\log Q$. Conversely use
+$Q=\eps e^t$ and $\delta=\eps^2$ to make all coordinates
+of a nonzero lattice vector small, then let $\eps$
+decrease to zero.
+
+\begin{example}
+For equal weights, $\Phi=mn/(m+n)$. If one list
+is constant, its length times $s_1$ exceeds one and
+$\Phi=1/s_1$. For $m=n=3$ and both lists
+$(4/10,3/10,3/10)$ the two leading speeds are
+$8/10$ and $7/10$, giving dimension $9-9/7$.
+For $m=n=6$ and both lists $(5,4,4,4,4,3)/24$,
+the first three speeds are $10/24,9/24,9/24$,
+giving $\Phi=2+5/9$.
+\end{example}
+
+\paragraph{Context and proof dependencies.}
+For equal weights see Kadyrov, Kleinbock, Lindenstrauss
+and Margulis \cite{kklm} and Das, Fishman, Simmons and
+Urba\'nski \cite{dfsu}. For weighted vectors see
+Kim and Park \cite{kp}, Yang and Zhu \cite{yz} and
+Mirzadeh \cite{mir}. Aggarwal and Ghosh \cite{ag}
+give upper bounds for matrices including fractal
+intersections. Our setting is the ordinary rectangular
+space. Even when the diagonal flow has extra expanding
+directions between unequal weights of like sign we use
+only the matrix entries.
+
+This paper consolidates the height and slab ideas of
+\cite{slabs,drift} and the projection calculations in
+\cite{fibers,entries}. We include the height argument
+in the appendix so the proof can be read independently
+of those drafts. The main external dynamical input
+in the construction is quantitative nondivergence
+\cite{km}. The step beyond two rows is to control a
+finite history of short-vector equations. The number
+of equations depends on the weights, but is bounded
+by the number of columns.
+
+\paragraph{Upper bound.}
+We use the following estimate, proved in the appendix.
+For every $\delta>0$ the set $\singav$ can be covered
+by countably many sets each admitting, at every
+sufficiently large $T$ on a fixed arithmetic mesh,
+a cover by at most $e^{(D-1+\delta)T}$ rectangles
+of widths $O(e^{-\wt_{ij}T})$. To subdivide each
+rectangle at radius $e^{-s_kT}$ costs
+$O(\exp(\sum_h(s_k-s_h)_+T))$ balls. The identity
+\[
+       D-1+\sum_h(s_k-s_h)_+=(mn-\Phi)s_k
+\]
+gives the upper box bound $mn-\Phi+\delta/s_k$
+on each set. Successive radii have constant ratio.
+Use countable stability of packing dimension and
+let $\delta$ decrease to zero.
+
+For the lower bound assume $m\ge2$ by switched
+duality if necessary. Indeed the dual lattice after
+interchanging blocks evolves with lists $b,a$ and
+parameter $-X^{\mathsf T}$. The reversed and negated
+logarithmic minima differ by bounded amounts by
+transference. For the upper envelope one may first
+use $F/2$ on the switched side. Reorder the lists
+so that
+\begin{equation}\label{order}
+             a_1\ge\cdots\ge a_m,\qquad
+             b_1\le\cdots\le b_n.
+\end{equation}
+The negative coordinates are ordered from slowest
+to fastest contraction throughout the lower bound.
+
+\section{Row precision and time scales}
+Fill the speeds in order $s_1,s_2,\ldots$ up to
+total one. Give the first $k-1$ entries their full
+speed, the $k$th the remainder, and the rest zero.
+At ties use increasing row index and within a row
+decreasing column index. Denote the resulting array by
+$z_{ij}$ and its row sums by $c_i$. Then
+\begin{equation}\label{allocate}
+       \sum_i c_i=1,\qquad
+       \sum_{ij}\frac{z_{ij}}{\wt_{ij}}=\Phi,\qquad
+       c_1\ge\min(1,a_1+b_n)>a_1 .
+\end{equation}
+Within each row now fill the same amount $c_i$ in
+the \emph{opposite} order, from column 1 upwards.
+Write $t_{ij}$ for this second array. Define
+\[
+ P_{i,j}=\sum_{\ell=1}^j\wt_{i\ell},\qquad
+ r_i=\min\{j:P_{i,j}>c_i\}.
+\]
+Use $P_{i,0}=0$. These indices exist since
+$P_{i,n}=1+n a_i$. Thus $t_{ij}=\wt_{ij}$ for
+$j<r_i$, $t_{i,r_i}=c_i-P_{i,r_i-1}$, and all later
+entries are zero. The strict inequality defining
+$r_i$ allows the last amount to be zero.
+
+Take large times $T_{l+1}=T_l+L_l$ with integer
+lengths increasing to infinity by steps zero or one,
+satisfying
+\[
+         L_l=o(\min(T_l,\inf_{[T_l,2T_l]} F)).
+\]
+For example, begin at a sufficiently large length
+and a much larger $T_0$, and increase by one when
+the new length squared does not exceed
+$\min(T_l,\inf_{s\ge T_l}F(s))$. Put $\tau_l=\sqrt{L_l}$.
+For any bounded number of neighboring steps the
+lengths differ by $O(1)$. In a calculation at step
+$l$ write $T=T_l$, $L=L_l$, $\tau=\tau_l$.
+Constants can depend on fixed weights and dimensions.
+
+Use the determinant-one changes
+\begin{equation}\label{changes}
+   B_l=\diag(e^{(a_i-c_i)L_l},1,\ldots,1),\qquad
+   R_l=\diag(e^{100(m-1)\tau_l},e^{-100\tau_l},\ldots,
+                    e^{-100\tau_l},1,\ldots,1),
+\end{equation}
+where the last $n$ entries in each are one.
+The second change is only used to deal with a
+possible exceptional rank-$m$ subspace.
+For centers $X_l$ we maintain
+\begin{equation}\label{admissible}
+ \Gamma_l=B_lg_{T_l}u_{X_l}\Lambda,\qquad
+       \lambda_1(\Gamma_l),\ \lambda_1(R_l\Gamma_l)\ge\kappa
+\end{equation}
+for fixed small $\kappa>0$. Write $\mathcal D_l$
+for the diagonal change on parameter space
+\[
+             (\mathcal D_l Y)_{ij}
+                   =e^{-\wt_{ij}T_l-(a_i-c_i)L_l}Y_{ij}.
+\]
+Given a bounded increment $Y_l$ at step $l$, update by
+\begin{equation}\label{center}
+ X_{l+1}=X_l+\mathcal D_lY_l,\qquad
+ \Gamma_{l+1}=B_{l+1}B_l^{-1}g_Lu_{Y_l}\Gamma_l.
+\end{equation}
+The factor $B_{l+1}B_l^{-1}$ and its inverse are
+bounded. The path limit $X$ has
+\begin{equation}\label{relative}
+ U_l=\mathcal D_l^{-1}(X-X_l)=Y_l+
+                \mathcal D_l^{-1}\mathcal D_{l+1}U_{l+1}
+\end{equation}
+bounded uniformly, since the ratios are
+$O(e^{-\wt_{ij}L_l})$.
+
+At each step we will select a bounded nonzero
+$v_l=(p_l,q_l)\in\Gamma_l$. The essential requirements
+are
+\begin{equation}\label{aim}
+             |(p_l)_i+(U_l)_i q_l|
+                     \le e^{-c_iL_l-2\tau_l}\quad(1\le i\le m)
+\end{equation}
+where the subscript $i$ of a matrix selects a row.
+Indeed at $T_l+s$ the corresponding vector for $X$
+has positive entries bounded by
+$e^{a_i(s-L_l)-2\tau_l}$ and negative entries
+$O(e^{-b_1 s})$. It is uniformly small from
+$s=\tau_l$ through $s=L_l+\tau_{l+1}$, so successive
+intervals cover all late times. At $T_l$ the actual
+lattice is $B_l^{-1}u_{U_l}\Gamma_l$. By compactness
+in \eqref{admissible} its logarithmic minima are
+$O(1+L_l)$, and each changes by at most $L_l$ during
+the step. This gives membership in $\Star_F$.
+
+\section{The coefficient matrices}
+The vectors $v_l$ will be chosen from two alternatives
+at each step with the following properties.
+\begin{enumerate}
+\item All entries are bounded. The two projections onto
+the first positive and the negative axes span a
+parallelogram of area bounded below.
+\item Every square minor of the array of negative rows
+$q_l^{\mathsf T}$ on any $n$ consecutive steps is
+bounded away from zero in absolute value, for every
+combination of the alternatives.
+\end{enumerate}
+Here and below we regard $q_l$ as a column vector.
+These choices are available uniformly on the compact
+set in \eqref{admissible}. Take $2n$ distinct positive
+nodes, a pair per residue class of $l$ modulo $n$.
+Use target vectors with positive part $(x,0,\ldots,0)$
+and negative part $(1,x,\ldots,x^{n-1})$. Every
+indicated minor is nonzero by the generalized
+Vandermonde property. A polynomial with $k$ nonzero
+terms has at most $k-1$ distinct positive roots by
+Descartes' rule. Approximate a large fixed multiple
+of each target within a uniform covering radius.
+This preserves both properties, including when $n=1$.
+For missing initial indices down to $-n$ use the same
+target rule for formal negative rows.
+
+At step $l$, for row $i$ and age $h$ with $0\le h<n$
+put
+\begin{equation}\label{normal}
+ V^i_{hj}=(q_{l-h})_j
+       e^{-\wt_{ij}(T_l-T_{l-h})+(a_i-c_i)(L_{l-h}-L_l)} .
+\end{equation}
+Use lengths $L_0$ for formal earlier indices. We
+will also use age $n$ only when there are at most
+$n$ consecutive positive ages. Multiplying $V^i_h$
+by a nonzero scalar depending on $i,h$ removes
+the dependence on $i$. The row $V^i_0$ is
+$q_l^{\mathsf T}$.
+
+\begin{lemma}\label{minors}
+For $j_1<\cdots<j_s$ and $s$ consecutive ages
+$h_0,\ldots,h_0+s-1$ in the indicated ranges,
+the corresponding minor has absolute value
+\[
+          \asymp\exp\left(-L\sum_{\nu=1}^s
+                    (h_0+s-\nu)\wt_{i j_\nu}\right).
+\]
+For arbitrary increasing ages in the same range the
+corresponding reversed pairing gives an upper bound.
+\end{lemma}
+\begin{proof}
+Pair the largest age with the smallest speed, and
+so on. Rearrangement gives the upper estimate since
+$T_l-T_{l-h}=hL+O(1)$. Terms other than reversed
+pairings up to equal-speed permutations have a fixed
+positive additional exponential cost. Within each
+tie the exponential factor is identical, including
+the bounded corrections. The sum of leading terms
+therefore has coefficient, up to sign, a product
+of minors of the $q$ array on the corresponding
+blocks of ages and columns. These are bounded away
+from zero.
+\end{proof}
+
+Define row vectors $H_j$ supported on columns $1,\ldots,j$,
+with entry $j$ equal to one, annihilating the rows
+of ages $0,\ldots,j-2$ under the ordinary dot product.
+They do not depend on $i$. By Cramer's rule and
+Lemma~\ref{minors} they form a lower triangular
+matrix $H$ with bounded entries and bounded inverse.
+In fact replacing one of the first $j-1$ columns by
+column $j$ cannot increase the upper bound. The
+determinant ratio gives
+\begin{equation}\label{pivot}
+              |V^i_{j-1} H_j^{\mathsf T}|
+                         \asymp e^{-P_{i,j-1}L}.
+\end{equation}
+
+\section{Keeping the previous equations}
+For each row, at step $l$, consider the $r_i$ equations
+of ages $h=0,\ldots,r_i-1$ for an unknown row $y$ in
+the current parameter coordinates.
+\begin{equation}\label{equations}
+ (p_{l-h})_i+
+ \big(\mathcal D_{l-h}^{-1}(X_l-X_{l-h}+\mathcal D_l Y)\big)_i
+                                  q_{l-h}=0,\qquad Y_i=y.
+\end{equation}
+Their normals are $V^i_h$. For formal negative indices
+set the initial right sides so that at $l=0$ the
+older equations are solved by $y=0$. Subsequently
+transfer them by the same coordinate changes. They
+are discarded in finitely many steps.
+
+Maintain the invariant that the equations of ages
+$1,\ldots,r_i-1$ alone admit a solution of norm at
+most one. Initially this holds by definition. They
+can be solved together with the new equation by a
+row $y_i^0$ of uniformly bounded norm. Indeed start
+at the old solution and add a vector supported on
+the first $r_i$ entries that preserves the old
+equations and changes the new left side by one,
+times the required bounded correction. The coefficients
+of this vector are bounded because in Cramer's rule the
+numerators use ages $1,\ldots,r_i-1$ and the largest
+exponential size is attained on the first $r_i-1$
+columns, with the same exponent as the denominator
+using ages $0,\ldots,r_i-1$. This includes the case
+$r_i=1$.
+
+Take $Z$ in the unit ball of $\R^{m\times n}$, and
+allow
+\begin{equation}\label{transition}
+           Y_i=y_i^0+\sum_{j=1}^n
+                     e^{-t_{ij}L-4\tau}Z_{ij}H_j .
+\end{equation}
+This map has Jacobian $e^{-L-4mn\tau}$ by
+\eqref{allocate}. We shall only use a subset of
+at least half the ball. For now every such $Y$ is
+allowed. Notice that $Y$ stays bounded.
+
+\begin{lemma}\label{persist}
+The update \eqref{center} with any choice in
+\eqref{transition} preserves the invariant, and the
+limit of every infinite path so obtained satisfies
+\eqref{aim} for all sufficiently late indices.
+\end{lemma}
+\begin{proof}
+Fix $i$ and abbreviate $r=r_i$. In \eqref{transition}
+write the terms with $j<r$ as
+$(\mathcal D_l^{-1}\mathcal D_{l+1} W)_i$ for some
+row $W_i$ of norm $O(e^{-4\tau})$. This is possible
+because $H_j$ is supported on indices $k\le j$ with
+$\wt_{ik}\le\wt_{ij}=t_{ij}$. Terms $j\ge r$ preserve
+the equations of ages $0,\ldots,r-2$. Therefore the
+row $-W_i$ solves these equations in the next coordinates,
+where their ages are $1,\ldots,r-1$.
+
+At this next trial solution the remaining equation,
+now of age $r$, has error at most
+$C e^{-c_iL-4\tau}$ by \eqref{pivot}, since only
+the term $j=r$ contributes. To estimate its error
+at the actual limit, now use the matrix of normals
+at step $l+1$. Subtract a linear combination of ages
+$1,\ldots,r-1$ from age $r$ to annihilate the first
+$r-1$ columns. Every coefficient in this combination
+is $O(e^{-\wtmin L})$ with $\wtmin=\min_{ij}\wt_{ij}$.
+Indeed replacing an age by $r$ increases at least one
+age by one in the sorted list, and use the upper
+minor estimate and the lower estimate for the
+denominator. On each remaining column the residual
+is $O(e^{-P_{i,r}L})$ by the minor ratio using ages
+$1,\ldots,r$. These conclusions include $r=1$ with
+empty combination.
+
+Write $E_s$ for the absolute error of the original
+equation at index $s$ for this row at the path limit,
+and $M_s=\sup_{u\ge s}E_u<\infty$ by boundedness.
+Change the trial solution to $(U_{l+1})_i$, a bounded
+change. The younger equations were exact at the
+trial solution, so for $s=l-r+1\ge0$,
+\[
+  E_s\le C\big(e^{-c_iL-4\tau}+e^{-P_{i,r}L}
+                               +e^{-\wtmin L}M_s\big).
+\]
+Since $P_{i,r}>c_i$ and lengths are nondecreasing,
+the same right side bounds $M_s$. Absorb the last
+term. Using $L\ge L_s$ gives \eqref{aim} for large $s$.
+\end{proof}
+
+\begin{remark}
+A finite sequence can also be tested. At its final
+center add the increment in the final coordinates
+that exactly solves the still pending older equations,
+using the invariant. The same proof now works by
+backwards substitution with zero terminal errors
+on those pending equations. The uncorrected final
+center need not satisfy the accuracy conditions,
+even for a recently discarded equation.
+\end{remark}
+
+\section{Renewing compactness}
+We recall the quantitative nondivergence input. For an
+affine matrix function $G(Z)$ of determinant one on a
+unit ball and any unimodular lattice, suppose that
+for every primitive subgroup of rank $1\le r\le d$
+with basis wedge $\xi$ one has
+\begin{equation}\label{KM}
+             \sup_Z\norm{(\wedge^rG(Z))\xi}\ge 1/d .
+\end{equation}
+Then the shortest length after $G$ is at least
+$\kappa>0$ on at least $9/10$ of the ball, for
+$\kappa$ depending only on the dimensions. This follows
+from Kleinbock--Margulis \cite[Theorem 5.2]{km} after
+absorbing a basis matrix on the right, with a possible
+dimension factor in \eqref{KM} when comparing norms.
+The subgroup functions are uniformly good since their
+coordinates are polynomials of degree at most $d$.
+Indeed a real polynomial on a ball has sublevel volume
+at a fraction $\delta$ of its maximum absolute value
+at most $O(\delta^{1/d})$ times the volume. On each
+ray from a maximum point in the closure, interpolate
+at $d+1$ points of the sublevel set with separations
+proportional to its length on that ray. This bounds
+the length fraction by $O(\delta^{1/d})$ and polar
+integration gives the assertion. For a maximum of
+absolute coordinates use one attaining the supremum.
+The affine maps here extend with the same determinant
+to the enlarged ball of the cited theorem.
+
+Fix $\kappa$ accordingly. We verify \eqref{KM}
+simultaneously for $\Gamma_{l+1}$ and $R_{l+1}\Gamma_{l+1}$
+as functions of $Z$ after choosing one of the two
+possible $v_l$. Work in the input coordinates given by
+\[
+           P=\begin{pmatrix} I_m&Y^0\\0&H\end{pmatrix},
+                \qquad Y^0=(y_i^0)_{i=1}^m .
+\]
+This change and its inverse are uniformly bounded.
+With $W_{ij}=e^{-t_{ij}L-4\tau}Z_{ij}$ one has
+\[
+              u_Y=\diag(I_m,H^{-1})u_W P .
+\]
+The lower triangular $H^{-1}$ and its inverse stay
+bounded after conjugation by $\diag(e^{-b_jL})$ since
+\eqref{order} puts the slow coordinates first.
+The $B$ ratio in \eqref{center} costs a bounded
+factor. Thus we can estimate the exterior coefficients
+after $g_Lu_W$ in the new coordinates, allowing a
+further factor $e^{O(\tau)}$ for $R_{l+1}$.
+
+\begin{lemma}\label{assign}
+Let a proper nonempty input basis wedge have positive
+indices $I$ and negative indices $J$. Select distinct
+$j$ in $J$ and injectively match them to rows $i$
+outside $I$, using $\min(m-|I|,|J|)$ pairs. For some
+such matching the gain
+\begin{equation}\label{gain}
+       \sum_{i\in I}a_i+\sum_{(i,j)\ {\rm matched}}
+                  (a_i-t_{ij})-
+                      \sum_{j\in J\ {\rm unmatched}} b_j
+\end{equation}
+is strictly positive, with just one possible exception,
+$t_{11}=1$, $I=\{2,\ldots,m\}$ and $J=\{1\}$.
+In the exception it is zero.
+\end{lemma}
+\begin{proof}
+Write $p=m-|I|$, $q=|J|$. If $p=0$ the gain is the
+sum of omitted negative weights, positive since the
+rank is proper. If $q=0$ use nonemptiness.
+When $0<q\le p$ choose a uniform injection of the
+$q$ indices into the $p$ rows. Each edge occurs with
+probability $1/p$, and all the $t_{ij}$ sum to one.
+Writing $x=\sum_{i\in I}a_i$, the expected gain is
+at least
+\[
+                   x+\frac{q}{p}(1-x)-\frac1p .
+\]
+This is positive for $q>1$, or for $p>1$ and $x>0$.
+When $I$ is empty and $q=1$, some $a_i>t_{ij}$ in
+the given column since otherwise $c_i=a_i$ for all
+$i$, contradicting \eqref{allocate}. When $p=q=1$
+the gain is $1-t_{ij}$ and equality is just the
+indicated exception by the filling rule.
+
+When $0<p<q$ inject the $p$ rows into the $q$ indices.
+With $x=\sum_{j\notin J}b_j$ the expected gain is
+at least $x+(p/q)(1-x)-1/q$. This leaves only
+$p=1$ and $J$ all negative indices. For the one
+missing row $i$ there is some $b_j>t_{ij}$.
+Otherwise $c_i=1$ and all $t_{ij}=b_j$, whereas
+$t_{i1}=\min(1,a_i+b_1)>b_1$ since $n\ge2$ in
+this case.
+\end{proof}
+
+Each matching detects its input coefficient. Use
+the output coordinate with positive rows $I$ and
+the matched rows, and negative rows the unmatched
+indices. Extract the monomial of the matched $Z_{ij}$.
+The remaining input indices are forced. Its coefficient
+is the original input coefficient up to sign times
+$e^{L g-O(\tau)}$ with $g$ given by \eqref{gain}. The coefficient norm of
+these polynomials in $Z$ is bounded by a fixed multiple
+of their supremum on the unit ball.
+
+Since there are finitely many basis wedges, every
+nonexceptional coefficient has such a detection
+with gain at least some $\rho>0$. Nonzero integral
+exterior elements before the step have norm bounded
+away from zero by compactness, including after $P$.
+Consequently \eqref{KM} follows unless the exceptional
+case occurs and some primitive rank-$m$ wedge has
+all its nonexceptional coefficients smaller in
+absolute value than $e^{-\rho L/2}$. Its exceptional
+coefficient is detected with factor $e^{-4\tau}$
+in the all-positive minor. The factor $R_{l+1}$ acts
+with determinant one there, so we need only consider
+the case where this coefficient is also at most
+$e^{5\tau}$ in absolute value.
+
+\begin{lemma}\label{avoid}
+The two choices of $v_l$ cannot both have such a
+primitive rank-$m$ wedge for all sufficiently large $L$.
+\end{lemma}
+\begin{proof}
+Put $E_0=\Span(\be_2,\ldots,\be_m)$ on the positive
+axes. Since $H q_l$ is a multiple of the first negative
+axis and $p_l+Y^0q_l=0$, the exceptional coordinate
+plane in the original basis is
+$E(v_l)=E_0+\R v_l$. Suppose there are two offending
+wedges. Their planes $V_1,V_2$ have covolumes in
+$\Gamma_l$ at most $e^{6\tau}$ and are within
+$O(e^{-\rho L/2})$ of the two corresponding $E(v_l)$
+in projection distance. Indeed the norms of the
+wedges are bounded below and normalizing shows
+this first on the lines of their exterior products.
+For unit simple wedges the absolute inner product is
+the product of the cosines of the principal angles,
+giving the same order of distance for planes. The
+bounded coordinate changes cause only constant factors.
+
+The two target planes have a uniform angle apart from
+their common $E_0$ by selection of the alternatives.
+The $V_i$ are distinct. Their sum has dimension exactly
+$m+1$. To check the upper bound, each has an integral
+spanning set of lengths $e^{O(\tau)}$ by Minkowski's
+second theorem and the starting minimum bound.
+Any $m+2$ vectors of these sets have wedge norm
+$O(e^{-\rho L/2+O(\tau)})$ since the target sum has
+dimension $m+1$. A nonzero such wedge is impossible by
+compactness. When $m+1=d$ no upper estimate is needed.
+
+Hence $V_1\cap V_2$ has dimension $m-1$ and is
+within $O(e^{-\rho L/2})$ of $E_0$. A unit vector
+of the intersection is within that distance of both
+targets, whose extra directions in $E_0^\perp$ have
+angle bounded away from zero. The covolume of the
+intersection is $\ll e^{12\tau}$, by the covolume
+inequality for intersection and sum and the uniform
+lower bound on the covolume of the sum. For the
+inequality, extend an integral basis of the intersection
+on each side and compare volumes after orthogonal
+projection off the intersection. Saturation of the sum
+can only decrease its covolume.
+
+Under $R_l$ the intersection wedge therefore has norm
+\[
+  \ll e^{12\tau}\left(e^{-100(m-1)\tau}
+                          +e^{-\rho L/2+O(\tau)}\right)=o(1).
+\]
+This contradicts \eqref{admissible}.
+\end{proof}
+
+Take a choice with no such wedge. Full rank in
+\eqref{KM} uses determinant one. Thus by quantitative
+nondivergence both tests in \eqref{admissible} at the
+next step hold on a common subset of at least $4/5$
+of the parameter ball. Use normalized Lebesgue measure
+there. All selections can be made Borel. Carry a
+basis from the initial lattice, choose the first
+integer vectors meeting the approximation tests and
+use a countable search over integral wedges to define
+the bad alternatives. The linear systems use specified
+invertible minors and measurable right sides.
+The resulting transition densities are measurable
+by integration.
+
+For initialization take $X_0$ in a closed ball
+contained in the requested open set. On that ball
+apply \eqref{KM} with $g_{T_0}u_X$ and both
+diagonal changes of \eqref{admissible}. For the
+unrestricted shear the same coefficient argument
+with all costs zero has gain at least
+$\min(a_m,b_1)$ in every proper rank. The cost of
+either change is $e^{O(L_0)}$, absorbed by taking
+$T_0$ large with $L_0$ fixed. This yields an
+admissible start. By \eqref{relative} all limits
+remain in the desired open set for sufficiently
+large $T_0$. This completes the construction of
+the measure $\mu$ on the limits.
+
+\section{Counting ordinary balls}
+At index $l$ use a grid of half-open rectangles with
+widths
+\[
+             d_{ij,l}=e^{-\wt_{ij}T_l-(a_i-c_i)L_l}
+\]
+as in $\mathcal D_l$. The grids need not be nested.
+Any tile at index $s$ has $\mu$-mass at most
+\begin{equation}\label{full}
+                 e^{-(D-1)T_s+o(T_s)} .
+\end{equation}
+Indeed, for each $l<s$, given the past, membership
+of the limit in the tile restricts $Y_l$ to intervals
+of lengths $O(d_{ij,l+1}/d_{ij,l})=O(e^{-\wt_{ij}L_l})$
+by the tail in \eqref{relative}. Conditional volume
+is normalized on a set of volume at least
+$e^{-L_l-O(\tau_l)}$ by \eqref{transition}. Multiply
+these bounds, noting that the sum of $\tau_l+1$
+through these steps is $o(T_s)$.
+
+Fix an ordinary ball of radius $e^{-R}$. Stop at
+the first $s$ with $T_s\ge R/\wtmin$. We count
+tiles meeting the path limits in this ball. At step
+$l$ call an entry free when $\wt_{ij}T_l>R$ and
+denote by $J_i(l)$ the free columns of row $i$.
+The free columns are a terminal segment by \eqref{order}.
+A step with $l<n$ or
+$|\wt_{ij}T_l-R|\le 5(1+L_l)$ for some entry
+may be counted trivially, allowing $e^{O(L_l)}$
+children for every tile. The total lengths of such
+steps are $o(R)$. Indeed for each speed the times
+lie within $O(1+\max_{l\le s}L_l)=o(R)$ of its
+threshold, and one extra step costs $o(R)$.
+On the remaining steps the entries that are not
+free require only a bounded number of intervals at
+the next grid level by the radius of the ball.
+
+\begin{lemma}\label{children}
+On any remaining step, for each parent tile meeting
+the ball the number of child tiles containing limits
+in their intersection is at most
+\begin{equation}\label{branch}
+       C\exp\left(L_l\sum_i
+              \left(\sum_{j\in J_i(l)}\wt_{ij}-c_i\right)_+\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First separate the paths by the initial lattice vectors
+corresponding to $v_l,\ldots,v_{l-n+1}$. This costs a
+bounded factor. Indeed take any reference path in the
+parent. For each of these indices $j$, the centers of
+the two paths differ by $O(1)$ in the coordinates
+$\mathcal D_j^{-1}$ by \eqref{relative} and the
+parent widths. Thus after transfer to the reference
+$\Gamma_j$ the lattice vector has bounded norm,
+allowing only a bounded number by \eqref{admissible}.
+Within each class the negative coordinates are fixed,
+as the shear never changes those coordinates. For
+two limits in such a class the difference of the
+left sides inside the absolute values in \eqref{aim}
+at age $h$ is exactly
+\[
+            V^i_h\,x_i^{\mathsf T},\qquad
+              x=\mathcal D_l^{-1}(X-X'),
+\]
+since the same original integer combination of
+a basis of $\Lambda$ is used. This observation
+allows the centers along the two paths to differ.
+In these coordinates the parent has unit widths.
+
+Work row by row. Suppose the free entries in this
+row have speeds $v_1\le\cdots\le v_b$ in their
+column order, temporarily using $v_j$ for scalars.
+If $b=0$ nothing is required. Put
+$S_j=\sum_{\nu\le j}v_\nu$, $S_0=0$.
+Choose $p$ least with $S_p\ge c_i$ among
+$1,\ldots,b$, or $p=b$ if none. First fix child
+intervals on all entries except the first $p$
+free ones. On the other free entries this costs
+$O(e^{(S_b-S_p)L})$, with $L=L_l$. Let $B$ be the
+matrix on the selected $p$ columns of the normals
+\eqref{normal} at ages $0,\ldots,p-1$. Use the
+differences of \eqref{aim} for those ages.
+
+Write $Q$ for the union of occupied child boxes
+on these $p$ entries, translated by a common witness.
+A point of $Q$ may differ from a witnessing limit
+by a child width in every selected entry. Other free
+entries of the row have been fixed to child widths.
+On entries that are not free we use the much stronger
+bound supplied by the ball. The normalized differences
+are at most $2e^{-R}/d_{ij,l}\ll e^{-3L}$ since the
+threshold steps have been omitted. This distinction
+prevents an earlier, slower coordinate from widening
+the image estimate. Thus $BQ$ is contained in the
+sum of a cube of radius $O(e^{-c_iL})$ and the
+segments, one for each \emph{free} column $j$,
+\begin{equation}\label{segments}
+           [-C,C]\,e^{-\wt_{ij}L}(V^i_{hj})_{0\le h<p}.
+\end{equation}
+
+Write $V_t=\sum_{j=1}^t(t-j)v_j$ for $t\le p$
+and $V_{p+1}=V_p+S_p$. The matrix $B$ has
+$|\det B|\asymp e^{-V_p L}$ by Lemma~\ref{minors}.
+The volume of the sum of segments is bounded by the
+sum of the absolute determinants over choices of $p$
+generators, including the cube generators. Indeed
+adding one segment to a convex body adds its length
+times the volume of the orthogonal projection,
+giving this formula by induction. A determinant
+with $t$ generators of \eqref{segments} is
+\[
+           O\big(e^{-((p-t)c_i+V_{t+1})L}\big).
+\]
+To see this, expand on the coordinate generators.
+The smallest possible exponent uses the $t$ slowest
+free columns and ages $0,\ldots,t-1$ with one extra
+unit of speed per column. Apply the upper estimate
+of Lemma~\ref{minors}. For $0\le t\le p-1$ the
+exponents $(p-t)c_i+V_{t+1}$ decrease weakly since
+$S_{p-1}\le c_i$. The last two values are
+$c_i+V_p$ and $S_p+V_p$. Dividing by $|\det B|$
+gives
+\[
+                    |Q|\ll e^{-\min(c_i,S_p)L}.
+\]
+Each of its disjoint boxes has volume $\asymp e^{-S_p L}$.
+Including the already fixed entries gives at most
+$C\exp((S_b-\min(c_i,S_b))L)$ choices for this row.
+Multiply the upper bounds for the rows. No independence
+of the rows in the limit measure is being assumed.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{all}]
+Use \eqref{branch} and \eqref{full}, multiplying
+over steps and allowing the trivial bounds on the
+omitted steps. The logarithm of the ball probability
+is at most
+\[
+ -(D-1)T_s+\int_0^{T_s}
+          \sum_i\left(\sum_{j:\wt_{ij}t>R}\wt_{ij}
+                          -c_i\right)_+\,\dd t+o(R).
+\]
+Replacing the sums by the integral costs $o(R)$
+since there are only finitely many thresholds. For
+each row the free entries at any time form an initial
+segment of the \emph{decreasing} speed order up
+to whole ties. By construction of $z_{ij}$,
+\[
+   \left(\sum_{j:\wt_{ij}t>R}\wt_{ij}-c_i\right)_+
+             =\sum_{j:\wt_{ij}t>R}(\wt_{ij}-z_{ij}).
+\]
+All thresholds have been reached by $T_s$, so the
+integral is
+\[
+  \sum_{ij}(\wt_{ij}-z_{ij})(T_s-R/\wt_{ij})
+                  =(D-1)T_s-(mn-\Phi)R .
+\]
+This proves the required uniform ball bound and
+hence the lower dimension by mass distribution.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The proof concerns positive weights. It makes no
+assertion about restrictions to fractal parameter
+sets or to submanifolds. The program
+\texttt{allweights.py} tests speed assignments, minors
+in the presence of ties, the finite history and the
+ordinary subdivision identities. The file
+\texttt{AllWeights.lean} checks selected scalar steps.
+These checks do not certify the full proof, which
+requires independent review along with priority.
+Prepared with OpenAI Codex.
+
+\appendix
+\section{An upper estimate for divergent trajectories on average}
+We record the height argument of \cite{drift}, including
+the finite-time estimate that underlies the upper bound.
+The proof is independent of the lower construction.
+In this appendix the two lists can be in any order.
+Write $a_{\min}=\min a_i$, $b_{\max}=\max b_j$.
+
+\subsection{Two vector sums}
+Write $M=\max_{ij}\wt_{ij}$, $\lambda=\lambda_1$, and
+$A_{T,\delta}(X)=T^{-1}|\{t\in[0,T]:\lambda(\Delta_t(X))<\delta\}|$.
+Use Euclidean norms and the associated norms on
+exterior powers. Let $Y$ be uniform on $[-2,2]^{m n}$
+and $G=g_t u_Y$ for a large fixed $t$.
+All implied constants may depend on the weights and
+dimensions but are independent of $t$ unless indicated.
+For $v=(p,q)$ with $q\ne0$ define
+\[
+  \ph(v)=\prod_{i=1}^m \max(|p_i|,\norm q)^{-1},
+  \qquad
+  S_+(\Delta)=\sum_{\substack{v\in\Delta\\0<\norm v\le1}}\ph(v).
+\]
+Write $\Delta^\vee$ for the dual lattice with the two
+blocks interchanged. Let $S_-(\Delta)$ be the same sum
+on $\Delta^\vee$ with weights interchanged, and set
+$S=S_++S_-$. We use these sums on lattices having
+no nonzero horizontal vector of length $\le1$ either
+on $\Delta$ or on $\Delta^\vee$. This condition is
+preserved by $G$, since $q=0$ is invariant in both
+directions and the dual evolution in switched
+coordinates uses $-Y^{\mathsf T}$ with weights $b,a$.
+In particular
+\begin{equation}\label{dominates}
+       \lambda(\Delta)^{-m}\le 1+S_+(\Delta),\qquad
+       \lambda(\Delta^\vee)^{-n}\le1+S_-(\Delta).
+\end{equation}
+
+\begin{lemma}\label{vector}
+Uniformly in $v=(p,q)$ with $q\ne0$,
+\[
+       \E\,\ph(Gv)\ll (1+t)^m e^{-t}\ph(v).
+\]
+\end{lemma}
+\begin{proof}
+Put $R=\norm q$. The new contracting norm is at least
+$e^{-b_{\max}t}R$. Row $i$ contributes at most
+\[
+ e^{-a_i t}\max\big(|p_i+Y_iq|,
+                        e^{-(a_i+b_{\max})t}R\big)^{-1}.
+\]
+If $|p_i|>4\sqrt n R$ the first entry in the maximum
+is at least $|p_i|/2$. Otherwise $Y_iq$ has density
+$O(1/R)$ by conditioning on all but a largest coordinate
+of $q$. Integrating the truncated reciprocal over
+an interval of length $O(R)$ costs $O((1+t)/R)$.
+Multiply the bounds using independence of the rows
+and $\sum_i a_i=1$.
+\end{proof}
+
+For a $\Delta$-rational $k$-plane $V$ put
+$h_\Delta(V)=1/\vd(\Delta\cap V)$ in its Euclidean
+span. Write $\al_k(\Delta)$ for the maximum of
+$h_\Delta$ at rank $k$, using $\al_0=\al_d=1$.
+The maximum exists by discreteness of the exterior
+lattice. Denote the middle height $\al_m$ by $A$,
+where the middle refers to the block boundary and need
+not mean $d/2$.
+For $0<k<m$, Minkowski's theorem on $V$ and
+\eqref{dominates} imply
+\[
+             \al_k\ll \lambda(\Delta)^{-k}
+                        \le (1+S)^{k/m}.
+\]
+For $m<k<d$ one has
+$\al_k\ll(1+S)^{(d-k)/n}$ by duality. Indeed a
+primitive basis extends to a lattice basis, and the
+complementary dual basis vectors span the integral
+annihilator with the same covolume by the cofactor
+identity. Consequently, with $\gamma=1-1/\max(m,n)<1$,
+\begin{equation}\label{sub}
+          \max_{k\ne m}\al_k(\Delta)\ll (1+S)^\gamma.
+\end{equation}
+
+\begin{lemma}\label{entry}
+There are constants $C,c>0$ such that
+\[
+ \E S(G\Delta)\le C(1+t)^d e^{-t} S(\Delta)
+          + C e^{ct}\big(A(\Delta)+(1+S(\Delta))^\gamma\big).
+\]
+\end{lemma}
+\begin{proof}
+For terms already present, omit the terminal cutoff and
+use Lemma~\ref{vector} on each side. If $\norm v>1$
+and $\norm{Gv}\le1$, then $\norm v\ll e^t$ and
+$\norm{p+Yq}\le e^{-a_{\min} t}$. Thus $\norm q\gg1$,
+so $\ph(Gv)\ll e^{m b_{\max}t}$. The number of lattice
+points in a ball of radius $R\ge1$ is
+$\ll R^d\max_k\al_k$. To see this, in the $k$-dimensional
+span of those points a sublattice generated by $k$
+independent vectors from the ball has covering radius
+$O_d(R)$. The Voronoi cells of the full lattice in
+that span therefore fit in a ball of radius $O_d(R)$
+when centered at the counted points. The rank-zero
+case is immediate. Apply this bound, its dual with
+$\al_n(\Delta^\vee)=A(\Delta)$, and \eqref{sub}.
+\end{proof}
+
+\subsection{The middle rank}
+\begin{lemma}\label{det}
+For an orthonormal $m$-frame $\binom{P}{Q}$ with
+$P$ of size $m\times m$,
+\[
+   \E\left[\max\left(|\det(P+YQ)|,e^{-2t}\right)^{-1}\right]
+                      \ll (1+t)^m .
+\]
+\end{lemma}
+\begin{proof}
+Rotate the frame on the right so that $Q^{\mathsf T}Q$
+is diagonal. The positive columns are then mutually
+orthogonal, of lengths $\sqrt{1-s_i^2}$ where the
+negative columns have lengths $s_i$. After orthogonal
+changes in the two blocks the columns in the determinant
+are
+\[
+           \sqrt{1-s_i^2}\,e_i+s_i y_i ,
+\]
+where the $y_i$ with $s_i>0$ are distinct columns of a
+rotated matrix variable. Orthogonal transformations
+preserve Lebesgue measure. Bound the density above by
+a constant times uniform product measure on a fixed
+larger cube, so these variables may be taken independent.
+
+Put the columns with $s_i$ smaller than a fixed sufficiently
+small constant first. Their volume is bounded below
+uniformly by perturbation of an orthonormal family.
+Condition on them. Each remaining column has bounded
+density and bounded support in $\R^m$. Conditional on
+the earlier columns, its distance $D_i$ from their
+span satisfies $\pr(D_i<x)\ll x$ for $0<x\le1$,
+by projecting onto any unit normal. Hence the conditional
+expectation of $\max(D_i,e^{-2t})^{-1}$ is $O(1+t)$.
+By Gram--Schmidt the determinant is the product of the
+distances and the initial volume in absolute value.
+Since all distances are bounded above, the product of
+the truncated distances is at most a fixed multiple of
+$\max(|\det(P+YQ)|,e^{-2t})$. Iterated integration proves
+the lemma.
+\end{proof}
+
+\begin{lemma}\label{mid}
+With constants of the same kind as before,
+\[
+             \E A(G\Delta)
+               \le C(1+t)^m e^{-t} A(\Delta)
+                        + C e^{ct}(1+S(\Delta))^\gamma.
+\]
+\end{lemma}
+\begin{proof}
+For a fixed $m$-plane $V$ take the frame in
+Lemma~\ref{det} to span $V$. The volume expansion by
+$G$ is at least $e^t|\det(P+YQ)|$ from its all-positive
+minor, and at least $c_0 e^{-t}$ since the sum of all
+negative weights is $-1$ and the shear and its inverse
+are bounded. Thus
+\[
+       \E h_{G\Delta}(GV)\ll(1+t)^m e^{-t}h_\Delta(V).
+\]
+To take the maximum, fix a maximizing plane $V_0$
+before the step. Heights change by factors between
+$K^{-1}$ and $K$ with $K=C_0 e^t$.
+If $V_0$ remains maximizing for all $Y$, we are done.
+Otherwise there is a distinct $V$ with
+$h_\Delta(V)\ge K^{-2}A(\Delta)$. The covolume inequality
+gives
+\[
+ K^{-2}A(\Delta)^2
+ \le h_\Delta(V_0)h_\Delta(V)
+ \le h_\Delta(V_0\cap V)h_\Delta(V_0+V).
+\]
+Indeed extend an integral basis of the intersection
+separately on both sides. After projecting off the
+intersection the combined volume is at most the product
+of the two projected volumes, and taking the saturated
+lattice in the sum can only decrease covolume. Both
+ranks on the right differ from $m$, so \eqref{sub}
+and the bound $A(G\Delta)\le K A(\Delta)$ give the
+second term.
+\end{proof}
+
+\begin{proposition}\label{drift}
+For all large $t$ there is $1\le k_t\le e^{O(t)}$
+such that $H=S+k_t A$ satisfies
+\[
+              \E H(G\Delta)\le u_t H(\Delta)+C_t,\qquad
+        u_t=C(1+t)^d e^{-t},\qquad 1\le C_t\le e^{O(t)}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $k_t$ exponential in $t$, large enough that
+the $A$ term from Lemma~\ref{entry} is bounded by
+$e^{-t}k_t A$. Add the two inequalities with this
+coefficient on Lemma~\ref{mid}. The combined remainder
+is at most $e^{C't}(1+S)^\gamma$. It is bounded by
+$e^{-t}S+e^{C''t}$ for a sufficiently large $C''$
+since $\gamma<1$. This gives the claim.
+\end{proof}
+
+The proof uses the critical exponent one for the middle
+height. Using a power strictly below one there would
+leave a linear term from entering vectors uncontrolled
+by this argument.
+
+\subsection{Independent increments and coverings}
+We may assume there are no short horizontal vectors
+as stipulated above. Indeed, replacing the
+initial lattice by $g_{s_0}\Lambda$ achieves this
+on both sides for large fixed $s_0$. Simultaneously
+change the parameter by the fixed invertible map
+$X_{ij}\mapsto e^{\wt_{ij}s_0}X_{ij}$. This shifts time
+and preserves dimensions. By translating the parameter
+and changing the initial lattice by a fixed shear we
+may work on $[-1,1]^{mn}$. Translation preserves the
+condition on horizontal vectors. We state a finite-time
+bound in these coordinates.
+
+\begin{proposition}\label{finite}
+There are positive constants $c,C$ depending only on
+the weights and dimensions such that the following holds
+for all sufficiently large $t$, $T=Nt$, $N\in\N$.
+For $0\le \rho\le1$, $z\ge0$, let $E$ in the unit cube
+$[-1,1]^{mn}$ be given by
+\[
+ A_{T,e^{-ct}}(X)\ge\rho,\qquad
+                  \lambda(\Delta_T(X))\le e^{-zT}.
+\]
+It can be covered by at most
+\begin{equation}\label{boxes}
+ C_{\Lambda,t}\exp\left((m+n-\rho-mz+
+                        C\log(1+t)/t)T\right)
+\end{equation}
+rectangles of side lengths $e^{-\wt_{ij}T}$, and
+by at most
+\begin{equation}\label{balls}
+ C'_{\Lambda,t}\exp\left((mnM-\rho-mz+
+                        C\log(1+t)/t)T\right)
+\end{equation}
+balls of radius $e^{-MT}$. For $z=0$ the terminal
+condition may be omitted. For a terminal bound on
+$\lambda(\Delta_T(X)^\vee)$ use $nz$ in place of
+$mz$. The occupation condition can independently
+use the dual shortest length.
+\end{proposition}
+\begin{proof}
+Let $Y_k$ be independent copies of $Y$, and let
+$(D_sY)_{ij}=e^{-\wt_{ij}s}Y_{ij}$. Set
+\[
+ X_0=0,\quad X_k=\sum_{\ell<k}D_{\ell t}Y_\ell,\qquad
+ \Delta_k'=\Delta_{kt}(X_k).
+\]
+Then $\Delta_{k+1}'=g_tu_{Y_k}\Delta_k'$. Put
+$F=H+C_t$ from Proposition~\ref{drift}, with $u_t<1$.
+Given the past, the expectation of $F(\Delta_{k+1}')$
+is at most $2 F(\Delta_k')$, and at most
+$2u_t F(\Delta_k')$ if $H(\Delta_k')\ge2C_t/u_t$.
+For a fixed set of indices $I\subset\{0,\ldots,N-1\}$
+the resulting estimate is
+\begin{equation}\label{iterate}
+ \E\left[F(\Delta_N')
+   \prod_{k\in I}\1_{\{H(\Delta_k')\ge 2C_t/u_t\}}\right]
+        \le 2^N u_t^{|I|} F(\Lambda).
+\end{equation}
+This follows by conditioning at the last step and
+iterating backwards. No upper bound on the height at
+missed visits was used.
+
+Tile parameter space by half-open rectangles of the
+sizes in \eqref{boxes}, and take the union of those
+meeting $E$. The distribution of $X_N$ has density
+bounded below by $4^{-mn}$ throughout this union for
+large $t$. Indeed $Y_0$ is uniform on the doubled cube
+and the sum of all later increments has norm
+$O(e^{-\min\wt_{ij}t})$. If $X_N$ belongs to the union,
+choose a witness $X\in E$ in its tile. For $0\le k\le N$,
+\[
+           |(X-X_k)_{ij}|\ll e^{-\wt_{ij}kt}
+\]
+by the geometric tail and the tile size. Hence
+$\Delta_{kt}(X)$ differs from $\Delta_k'$ by a bounded
+shear, also on the dual side. In any interval
+$[kt,(k+1)t]$ with a visit below $e^{-ct}$ the
+corresponding minimum at $\Delta_k'$ is $\ll e^{t-ct}$.
+Choose $c$ large enough, using \eqref{dominates} and
+$C_t\le e^{O(t)}$, to force $H(\Delta_k')\ge 2C_t/u_t$.
+At least $\rho N$ intervals are needed. The endpoint
+gives $F(\Delta_N')\gg e^{mzT}$, or $e^{nzT}$ on the
+dual side.
+
+Sum \eqref{iterate} over at most $2^N$ choices of
+visit indices of size at least $\rho N$. This bounds
+the volume of the union by
+$O(F(\Lambda)4^N u_t^{\rho N}e^{-mzT})$ in the primal
+terminal case. Each tile has volume $e^{-(m+n)T}$
+since $\sum_{ij}\wt_{ij}=m+n$. This proves
+\eqref{boxes}. A tile costs $O(\exp((mnM-m-n)T))$
+ordinary balls at the stated radius, proving
+\eqref{balls}.
+\end{proof}
+
+To obtain the estimate used in Section 1 take
+$\rho$ sufficiently close to one, omit the terminal
+bound and fix $t$ sufficiently large. Every orbit
+divergent on average satisfies the occupation condition
+for every sufficiently large integer $N$. Partition
+by starting index and use \eqref{boxes}, absorbing the
+fixed prefactor for large $N$. The fixed initial time
+shift and translations change the rectangle widths
+only by fixed factors. Countably many cubes suffice.
+
+\begin{thebibliography}{99}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{kklm}
+S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems
+of linear forms and non-escape of mass in the space of
+lattices}, J. Anal. Math. 133 (2017), 253--277.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{slabs}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0}{Slow divergence and thin slabs for weighted
+singular matrices}, companion draft 28, 30 December 2026.
+\bibitem{yz}
+B. Yang and T. Zhu,
+\href{https://arxiv.org/abs/2609.35009v1}{Hausdorff Dimension
+of Weighted Singular Vectors}, arXiv:2609.35009v1.
+\bibitem{kp}
+T. Kim and J. Park,
+On a lower bound of Hausdorff dimension of weighted
+singular vectors, Mathematika 70 (2024), e12252.
+\bibitem{km}
+D. Kleinbock and G. Margulis,
+\href{https://arxiv.org/abs/math/9810036}{Flows on
+homogeneous spaces and Diophantine approximation on
+manifolds}, Ann. of Math. 148 (1998), 339--360.
+\bibitem{drift}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0}{Escape of mass for weighted matrices by a
+middle-rank height estimate}, draft 29, 30 December 2026.
+\bibitem{fibers}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0}{The dimension of weighted singular two-by-two
+matrices}, draft 31, 30 December 2026.
+\bibitem{entries}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.10.0}{Weighted singular matrices with two rows or two
+columns}, draft 32, 30 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 33 · The Hausdorff and packing dimensions of weighted singular matrices
+
+[PDF](all-weights/33-AllWeights/All-Weights.pdf) · [Proof and verification notes](all-weights/33-AllWeights/README.md) · [Immutable release v1.11.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.11.0)
+
+For arbitrary positive weights and every nontrivial matrix size, the proposed dimension loss is the fractional number of largest expansion speeds needed to reach total one. The manuscript includes the upper estimate and a construction with a bounded history of approximation equations. It covers both ordinary dimensions, arbitrary initial lattices, divergence on average and arbitrarily slow divergence.
+
 ## Draft 32 · Weighted singular matrices with two rows or two columns
 
 [PDF](two-row-spectrum/32-TwoEntries/Two-Row-Spectrum.pdf) · [Proof and verification notes](two-row-spectrum/32-TwoEntries/README.md) · [Immutable release v1.10.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.10.0)

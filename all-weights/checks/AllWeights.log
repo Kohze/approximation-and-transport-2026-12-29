@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+e65c5df2061d249ad89529f37164d01ae1ffa3b4040285de32bb1488fd9fa175 AllWeights.lean
+lean -j3 -DwarningAsError=true -o build\AllWeights.olean AllWeights.lean
+
+5.7 seconds
+leanchecker -v --fresh AllWeights
+replaying AllWeights with --fresh
+
+132.9 seconds
+Kernel replay passed.
