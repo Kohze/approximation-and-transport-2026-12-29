@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+d600c1ea2eecc5e8c70cfe4310ffa12313d23c76501711dc94ccc61ff20c54f9 CoverRates.lean
+lean -j3 -DwarningAsError=true -o build\CoverRates.olean CoverRates.lean
+
+5.9 seconds
+leanchecker -v --fresh CoverRates
+replaying CoverRates with --fresh
+
+132.8 seconds
+Kernel replay passed.

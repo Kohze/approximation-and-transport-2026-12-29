@@ -1,0 +1,7 @@
+{
+  "cell_intersections": 48800,
+  "determinants": 525050,
+  "gcd_splits": 91309,
+  "history_steps": 120000,
+  "local_boxes": 5000
+}

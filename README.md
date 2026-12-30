@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 35 · Exponential covers and the dimension of exact prescriptions on prime grids
+
+[PDF](cover-rates/35-CoverRates/Cover-Rates.pdf) · [Proof and verification notes](cover-rates/35-CoverRates/README.md) · [Immutable release v1.13.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.13.0)
+
+A proposed answer to the smaller-family question of draft 16. For exponential covering base R greater than 64 the Hausdorff dimension is (R−2)/(2R−2) and the packing dimension is one. Every such base occurs. Below 13/5 there are no realizations.
+
 ## Draft 34 · Escape spectra of weighted matrices and the distribution of depth
 
 [PDF](escape-spectrum/34-EscapeSpectrum/Escape-Spectrum.pdf) · [Proof and verification notes](escape-spectrum/34-EscapeSpectrum/README.md) · [Immutable release v1.12.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.12.0)

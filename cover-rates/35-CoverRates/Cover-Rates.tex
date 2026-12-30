@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Exponential covers and critical directions}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exponential covers and critical directions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\U}{\mathcal U}
+\newcommand{\toprow}{\pi}
+\newcommand{\X}{\mathcal X}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Exponential covers and the dimension of\\[3pt]exact prescriptions on prime grids\par}
+\end{center}
+
+\begin{abstract}
+A critical prime-grid prescription with two irrationality restrictions
+and a compact third parameter has a continuous range of possible
+dimensions. We measure the compact set by the fastest geometric
+decay of side lengths allowing arbitrarily small covers, one
+cube per slot. If the base $R$ of this decay exceeds $64$, the
+Hausdorff dimension of the exact realizations is
+$(R-2)/(2R-2)$, with packing dimension one. Every such base occurs
+on a compact set of dimension zero. This answers a question left
+open by the microscopic-set criterion. The upper bound counts entire
+histories. The lower bound needs local equidistribution of reduced
+approximations at bounded ratios of successive logarithmic scales.
+We combine a divisor estimate with the classical modular hyperbola
+bound.
+\end{abstract}
+
+\section{The covering invariant and the prescription}
+For a nonempty compact $F\subset[0,1]^b$, $b\ge1$ put
+\[
+ R(F)=\sup\big\{r>1:\ \forall\delta>0,\quad
+ F\subset\bigcup_{k\ge1}J_k,\quad |J_k|\le\delta r^{-k}\big\},
+\]
+where the $J_k$ are maximum-norm cubes chosen after $\delta$, and an empty
+supremum is one. Scaling by a nonzero constant leaves the base
+unchanged. One can equivalently use finite strings of open balls
+centred on $F$ with these radius bounds. First decrease $\delta$,
+recenter, take a finite subcover and move used slots earlier.
+The case $R(F)=\infty$ is precisely microscopicity
+\cite{micro}. The case $R(F)>1$ implies $\dimH F=0$ by summing
+any positive power of the lengths.
+
+Write $\B=\{d\in\ell^1(\PP):d_p\ge0,\ |d|\le1\}$, with $\PP$
+the primes and $|\cdot|$ the sum norm. For irrational $x$ put
+$v=n\log 2$ and
+\[
+ P=\prod_p p^{\lfloor d_p v/\log p\rfloor},\quad
+ B_v=(e^v/P)^{1/2},
+\]
+\[
+ H_x(d)=\limsup_{n\to\infty}
+   \frac{-2}{v}\log\min_{(r,j)\in\Z^2\setminus\{0\}}
+       \max\{|r|/B_v,B_v|Prx-j|\}.
+\]
+Fix a profile $H$, and consider $x$ with $H_x=H$.
+At a finitely supported $d$ with $0<H(d)<1-|d|$,
+set $a=(1-|d|-H(d))/2$, $E=e^{-av}$ and $R_v=e^{(1-a)v}/P$.
+These are the critical parameters. For $\gcd(r,j)=1$ consider
+\begin{equation}\label{points}
+                   (r/R_v,(Prx-j)/E).
+\end{equation}
+An empty subsequence avoids every fixed compact set away from
+zero eventually. The full count means that on the whole sequence,
+in any bounded open rectangle $W$ and any class $b\bmod k$
+with $\gcd(b_1,b_2,k)=1$, the count divided by $R_v E$ tends to
+\[
+                \frac{\vol(W)}{k^2\zeta(2)}
+                          \prod_{p\mid k}(1-p^{-2})^{-1}.
+\]
+Let $\U$ be the set of critical directions above and
+$Z_x\subset\U$ the directions admitting an empty subsequence.
+
+
+Take $m=b+2$ and $2m$ distinct primes. Group their coordinates
+into $m$ ordered pairs. Put $C=1/2$, $\ell=1/(8m)$, $I=[0,\ell]$,
+and define
+\[
+ \toprow(t)=(t_1,\ell-t_1,\ldots,t_m,\ell-t_m),\quad
+ K=\toprow(I^m),\qquad H(d)=(C-\dist(d,K))_+ .
+\]
+Extend displayed vectors by zeros at other primes. Thus every
+point of $K$ has norm $1/8$ and lies in $\U$.
+For $d$ with $i$th pair $(a_i,b_i)$ let
+\[
+ J_i(d)=I\cap[\min(a_i,\ell-b_i),\max(a_i,\ell-b_i)] .
+\]
+It is nonempty since $a_i\ge0$ and $\ell-b_i\le\ell$.
+
+Set $A=(I\setminus\Q)^2\times \ell F$ and
+\[
+  Z(F)=\{d\in\U:A\cap\prod_{j=1}^m J_j(d)\ne\varnothing\},
+ \qquad
+  \X(F)=\{x\notin\Q:H_x=H,\ Z_x=Z(F)\}.
+\]
+Thus we prescribe all critical directions, including primes
+outside the initial list. No full count is imposed off $Z(F)$.
+Such an additional requirement is impossible already by the two
+irrationality restrictions \cite{barriers}.
+
+\begin{theorem}\label{main}
+Let $R=R(F)$. In every nonempty open interval the following hold.
+\begin{enumerate}
+\item If $R<13/5$, then $\X(F)$ is empty. Otherwise
+\[
+          \dimH\X(F)\le D(R):=\frac12-\frac1{2(R-1)} .
+\]
+\item If $R>64$, then $\dimH\X(F)=D(R)$ and
+$\dimP\X(F)=1$. Here $D(\infty)=1/2$.
+\item Every $1<R<\infty$ occurs, already with $b=1$.
+\end{enumerate}
+\end{theorem}
+For six primes the earlier microscopic criterion \cite{barriers}
+gives maximal dimension precisely for $R=\infty$. It leaves open
+whether a smaller nonempty set occurs. Here all dimensions strictly
+between $31/63$ and $1/2$ occur. We do not know the optimal
+threshold for the dimension formula. Allowing $b>1$ permits
+arbitrary correlations among the remaining coordinates.
+
+
+\section{How many levels must occur?}
+
+For reduced denominators $q$ of $x$ put
+\[
+ L_q=\log(q/\|qx\|),\quad u_p(q)=\nu_p(q)\log p/L_q,
+\]
+\[
+ S_q(d)=1-\frac{\log q}{L_q}-|u(q)-d|,\qquad
+ B_q(d)=L_q(S_q(d)-H(d)).
+\]
+Reduced means the nearest numerator is coprime to $q$.
+The sum of the $u_p(q)$ is $\log q/L_q$, so these are the
+scores of \cite[Section 2]{gauge}. Its Lemma 2 gives
+\begin{equation}\label{critical}
+ d\in Z_x \ \Longleftrightarrow\ \limsup_q B_q(d)=+\infty,\qquad
+ \text{full count at }d\ \Longleftrightarrow\
+                         \limsup_q B_q(d)=-\infty .
+\end{equation}
+All $q$ limits here and below are taken over reduced denominators.
+
+Also $H_x=\max(0,\limsup_q S_q)$ on $\B$. The same distance
+calculation as in \cite{barriers} gives
+\[
+ |d-\toprow(t)|+H(d)-C=2\sum_j\dist(t_j,J_j(d))
+                   \qquad(d\in\U).
+\]
+Since $S_q$ is $1$-Lipschitz, emptiness on $\toprow(A)$ thus
+forces emptiness throughout $Z(F)$.
+
+Fix $x\in\X(F)$. List in increasing order of $L=L_q$ the
+reduced denominators with $B_q(\toprow(t))\ge0$ somewhere
+on the cube. This list is infinite. For the set $S$ of the
+$2m$ primes write $q_S$ for the part of $q$ supported there.
+Every listed denominator satisfies
+\begin{equation}\label{use}
+  \log q\le 5L/16,\qquad
+ 2\log q-\log q_S\le L/2.
+\end{equation}
+Indeed $S_q(d)\le1+|d|-2\log q/L$ and, for $d$ supported in $S$,
+\[
+ LS_q(d)=L-2\log q+\log q_S-L|u_S(q)-d|.
+\]
+Two distinct fractions are separated by at least $1/(qq')$.
+Comparing with $2e^{-L}$ shows
+$L'\ge(11/5)L-O(1)$ for successive levels.
+
+For $i=1,2$ and rational $r\in I$ use the tests with pair $i$
+equal to $(r,\ell-r)$ and the other pairs all zero or all
+$(\ell,\ell)$. Both lie in $\U\setminus Z(F)$, so their $B_q$
+are eventually at most $\log L$. As in \cite{barriers}, resetting
+$t_i$ to $r$ costs at most $2L|t_i-r|$. From the reset point
+the gain of the two test scores, averaged, is at least
+$L|z_j(q)-t_j|$ for each $j\ge3$, where $z_j$ is the first
+entry of pair $j$ in $u(q)$ clipped to $I$. Indeed each changed
+entry $a$ moved to $e$ contributes
+$L(|e-a|+|v-a|-|v-e|)$ for the corresponding $v$ in $u(q)$,
+and averaging over $e=0,\ell$ gives the clipped distance times $L$.
+
+Choose two fixed irrational $t_i$ so that for every sufficiently
+large $L$ one of them is within $1/L$ of a rational marker
+whose tests already obey these bounds. To see this, alternate
+coordinates, choosing a rational in the interior of its current
+interval avoiding the first $n$ rationals at step $n$. Choose
+$T_n>2T_{n-1}$ past its test threshold. After choosing $T_{n+1}$
+on the other coordinate, shrink the step $n$ interval around its
+marker to a closed neighbourhood of radius at most $1/T_{n+1}$
+still avoiding those rationals. The limit points have the desired
+property on $[T_n,T_{n+1})$.
+
+Consequently every tail of the listed levels covers $\ell F$ by
+cubes of radii $(2+\log L)/L$ about $(z_j(q))_{j\ge3}$. Indeed
+each point combined with our two irrationals needs infinitely
+many positive scores. In fact $R(F)\ge13/5$. To see this,
+$S_q(d)\le C+o(1)$ uniformly for $d\in\B$ supported in $S$,
+by compactness, the pointwise upper limit and the common
+Lipschitz bound. At each hit $u_S(q)\in\B$, and
+$S_q(u_S(q))\ge C+|u_S(q)-\toprow(t)|$, so this distance
+is uniformly $o(1)$.
+
+Cover $\ell F$ by finitely many compact pieces of
+diameter at most $\delta$ (overlaps allowed). On one piece
+keep only the levels with a hit there for our fixed first two
+coordinates. For consecutive retained hits,
+\[
+  \log\gcd(q,q')\ge L\sum_{p\in S}\min(u_p(q),u_p(q'))
+           \ge L(1/8-2b\delta-o(1)).
+\]
+Using $\gcd(q,q')/(qq')$ for the separation now yields
+$L'/L\ge13/5-O_b(\delta)-o(1)$. For any fixed base strictly
+below $13/5$, take $\delta$ small and use sufficiently late
+tails of this cover on each piece. Finite open subcovers
+with slightly enlarged radii can be placed consecutively,
+since any initial prefactor is available on each piece. This
+proves the assertion for their union.
+
+Return to the full list and write $n_i=\lfloor L_i\rfloor$ on the list.
+For any $r>R(F)$, infinitely often
+\begin{equation}\label{hist}
+                 \sum_{j<i}n_j\ge n_i/(r-1).
+\end{equation}
+Otherwise the partial sums grow by a factor at least $r$ at
+each late step, and $n_i$ itself grows at least as a constant
+times $r^i$. Every base below $r$ would be available by taking
+a late tail, a contradiction.
+
+\paragraph{Counting histories.}
+On $[0,1]$ assume the history starts late enough that
+$n_{i+1}\ge 2n_i$, discarding a fixed finite prefix if necessary.
+One can also take a universal cutoff in $n$ and use the tail
+starting there throughout the preceding argument.
+For fixed $n$ there are polynomially many $q_S$ by \eqref{use}.
+For the same $q_S$ distinct reduced fractions are separated by
+at least $q_S/(qq')\ge e^{-(n+1)/2}$. After level $k$ there
+are thus at most $(1+n)^{O_m(1)}e^{n/2-k}$ choices at level $n$,
+including the first step with $k=0$. Each new centre must lie
+within $2e^{-k}$ of the previous one. There are only
+$\exp(O((\log n)^2))$ lists of levels ending at $n$.
+Multiplication gives a total of at most
+\[
+  \exp\left(\tfrac12 n-\tfrac12\sum_{j<i}n_j+
+                    O_m((\log n)^2)\right)
+\]
+for a fixed history of levels. The final intervals of radius
+$e^{-n}$ on histories satisfying \eqref{hist} are summable
+in every power above $D(r)$. Let $r\downarrow R(F)$. For
+infinite base just use the count at one level. Integer translation
+gives the assertion on every interval.
+
+
+\section{A bounded-ratio realization lemma}
+\begin{lemma}\label{construct}
+Let $T_{i+1}\ge rT_i$ with $r>64$, and suppose the ratios
+are unbounded. Prescribe arbitrary $t(i)\in I^m$ and
+$\eta_i\to0$. In each open interval there is a probability
+measure such that every set of full measure has Hausdorff
+dimension at least $D(r)$ and packing dimension one.
+Almost surely $x$ is irrational and there are reduced $M_i$
+at all sufficiently late indices, with $L_{M_i}=T_i+O(1)$ and
+\begin{equation}\label{forced}
+ S_{M_i}(d)=C+\eta_i-|d-\toprow(t(i))|+O_d(T_i^{-1})
+\end{equation}
+for every fixed finite-support direction $d$. Along all other
+reduced denominators $\limsup S_q(d)\le0$ simultaneously
+for these directions.
+\end{lemma}
+
+The construction follows \cite[Lemma 4]{gauge}, where ratios
+tending to infinity were used. We give details of the new local
+estimate since an absolute count of pairs would lose a factor
+$e^{T_{i-1}}$, too expensive when testing arbitrarily small
+positive excesses.
+
+\begin{proof}[Construction and mass bounds]
+In a closed subinterval of $(0,1)$, after translation, discard
+a finite prefix and at each step abbreviate
+\[
+ T=T_i,\quad u=\toprow(t(i)),\quad
+ P=\prod_{p\in S}p^{\lfloor u_p T/\log p\rfloor},\quad
+ Q=\exp((5/16-\eta_i/2)T),\quad Y=Q/P.
+\]
+Use denominators $M=Pa\in[Q,2Q)$ with $a$ squarefree.
+Put $b_i=e^{-T}$ and $d_i=P/(4Q^2)$.
+In the middle half of each parent $J$ of length $B=b_{i-1}$
+take every reduced centre $j/M$ and retain
+$[j/M+b_i,j/M+2b_i]$. The first parent has fixed length.
+Separation is at least $d_i$ by divisibility. The exponents of
+$Q,Y,d_i^{-1}$ relative to $T$ are $5/16,3/16,1/2$ up to $o(1)$.
+
+Uniformly there are $\asymp BQY$ choices. Indeed a positive
+proportion of $a\in[Y,2Y)$ are squarefree with
+$\sum_{p\mid a}1/p\le8$, by excluding at most
+$Y\sum_{k\ge2} k^{-2}+O(\sqrt Y)$ nonsquarefree integers and
+using the first moment for the sum, at most
+$Y\sum_{k\ge2} k^{-2}+O(\log Y)$. For these $a$,
+$\varphi(M)\gg_S M$ and inclusion--exclusion counts
+$B\varphi(M)/2+O(\sqrt M)$ numerators. This suffices since
+$B\ge e^{-T/r}$ at late steps. The other bound is by separation.
+
+Split mass equally within each parent. A subinterval of length
+$h$ receives relative mass at most
+\begin{equation}\label{local}
+               \min(1,O((h+d_i)/B)).
+\end{equation}
+At depth $i$ the logarithm of each mass is at most
+\[
+    -T_i/2+\tfrac12\sum_{j<i}T_j+o(T_i)
+                   \le -D(r)T_i+o(T_i)
+\]
+by geometric growth. For $b_i\le h<B$ at most one parent is
+met at late steps. If $h\ge d_i$, use \eqref{local} and its
+parent mass to bound by $O(h^s)$ for any $0<s<D(r)$.
+For $h<d_i$ use the bounded number of children met and their
+mass. This proves the Hausdorff assertion. On steps where
+$T_{i-1}/T_i\to0$ every interval of length $d_i$ has mass
+at most $d_i^{1-o(1)}$. Every set of positive outer mass
+has upper box dimension one, proving the packing assertion
+by the countable covering characterization.
+
+On every path the nonzero nearest numerator errors tend to
+zero, excluding rational $x$. We have $L_{M_i}=T_i+O(1)$
+and $\nu_p(M_i)\log p=u_pT_i+O_p(1)$ for every fixed prime by
+squarefreeness. Substitution gives \eqref{forced}.
+\end{proof}
+
+
+\section{Excluding all other denominators}
+\begin{proof}[Conclusion of Lemma~\ref{construct}]
+Fix a finite prime set $E$ containing $S$, and $0<\epsilon<1/4$.
+Consider reduced $z/q$ with
+\[
+ |x-z/q|\le\rho=q^{-2-\epsilon}q_E,\qquad
+                   T_i/5\le\log q<T_{i+1}/5.
+\]
+Use the preceding notation at step $i$. We only count $z/q$
+distinct from the step centre $j/M$ on the path. Write
+$w=b_i+\rho$. For an intersection we need
+\begin{equation}\label{det}
+                0<|qj-Mz|\le 2qMw .
+\end{equation}
+Each such pair inside a fixed parent costs relative mass
+\begin{equation}\label{weight}
+         \ll (BQY)^{-1}\min(1,\rho/b_i),
+\end{equation}
+using \eqref{local} at the next step since $d_{i+1}<\rho$.
+In particular $w\min(1,\rho/b_i)\le2\rho$.
+
+\paragraph{Very large denominators.}
+If $\log q>T/\epsilon$ use the unrestricted determinant
+bound. For fixed $M,q$ there are $O(qMw)$ pairs, since
+the determinant is a nonzero multiple of $\gcd(q,M)$ and
+each value gives at most $O(\gcd(q,M))$ solutions in the unit
+interval. Thus the cost per $q$ is
+$\ll q\rho/B\ll q^{-1-\epsilon/2}q_E$, summable over $q$
+by factoring out the $E$-part and summing geometric series.
+
+\paragraph{The local range.}
+Now $\log q\in[T/5,T/\epsilon]$. Group by $U=q_E$ and
+$H\le h=q/U<2H$ with $H$ a power of two. There are polynomially
+many groups in $T$, with constants allowed to depend on
+$E,\epsilon$. Write $X=UH$, $\rho_0=U X^{-2-\epsilon}$,
+and $w_0=b_i+\rho_0$. All respective quantities in the group
+are comparable with these. We show a relative mass bound
+$\ll\exp(-cT)$ per group, for some $c=c(r,\epsilon)>0$.
+
+\smallskip
+\noindent\emph{Short free part, $H\le\exp(11T/64)$.}
+For fixed $q$ the number of triples $(M,j,z)$ in \eqref{det}
+with $j/M\in J$ is
+\begin{equation}\label{fourier}
+       \ll BQY q w+Q\exp(o(T)).
+\end{equation}
+If $qw\ge1/8$, count the possible $z$ directly. Otherwise count
+$j$ with $\|qj/M\|\le2qw$, dropping coprimality. On the cyclic
+group modulo $M$, the normalized Fourier coefficients of the
+indicator of the residue interval are $O(qw+1/M)$ at zero and
+$O(1/|k|)$ at $0<|k|\le M/2$ by geometric summation.
+The zero term suffices up to an error $O(BY)$.
+For fixed $0<|k|\le Q$, the exponential sum over $j\in MJ$
+has size
+\[
+            \ll Q/(1+|l|),\qquad l\equiv kq\pmod M,\quad
+                               |l|\le M/2.
+\]
+When $l\ne kq$, each possible $l$ arises for at most
+$\exp(o(T))$ moduli because $M$ divides the nonzero integer
+$kq-l$ of size $\exp(O_\epsilon(T))$, by the elementary
+divisor bound. Their total is $Q\exp(o(T))$ after summing
+the harmonic weights in $l,k$. For $l=kq$ the bound instead
+sums to $O(QY/q)$. This is $O(Q)$ since $q\ge e^{T/5}$
+and $Y=\exp((3/16+o(1))T)$. This proves \eqref{fourier}.
+After multiplication by \eqref{weight} and summation over $h$
+we obtain
+\[
+      \ll HX\rho_0 + \frac{H}{BY}\exp(o(T)).
+\]
+The first term is $X^{-\epsilon}$, and the exponent of the
+second is at most $11/64+1/r-3/16+o(1)<0$.
+
+\smallskip
+\noindent\emph{Long free part, $H>\exp(11T/64)$.}
+Fix $M$. If $G=\gcd(q,M)\ge B^{-1}$, every nonzero
+determinant in \eqref{det} divisible by $G$ gives at most
+$BM/(M/G)+1\le 2BG$ numerators in $MJ$. Thus these $q$
+contribute $O(BHXQw_0)$ pairs in total.
+
+Otherwise group further by $G\mid M$ with $G<B^{-1}$.
+Put $G_1=\gcd(U,M)$, $G_2=G/G_1$, $N=M/G$. Then
+$G_2\mid h$ and
+\[
+     (U/G_1)(h/G_2)j\equiv l\pmod N,\qquad
+       0<|l|\ll XQw_0/G .
+\]
+Here $G_1\mid G$ and $\gcd(U/G_1,M/G_1)=1$.
+Both $q/G$ and $j$ are units modulo $N$ by the gcd condition
+and reduction of the centre. Thus only units $l$ occur.
+After inverting $U/G_1$ this is a modular hyperbola in
+$h/G_2$ and $j$.
+
+For intervals of lengths $W=H/G_2$ and $V=BM<N$, the
+ordinary rectangle bound from the Weil estimate
+\cite[Theorem 13, constant second interval]{shpar}
+gives per $l$
+\[
+       O\big(WV/N+N^{1/2+o(1)}\big).
+\]
+If $W\ge N$, remove whole periods first, each costing $O(V)$.
+Rounding endpoints makes no difference since both lengths
+grow exponentially. Now $WV/N=HBG/G_2\ge HB$ has exponent
+at least $11/64-1/r>5/32$, whereas $N^{1/2+o(1)}$ has
+exponent at most $5/32+o(1)$. For given $l,j,h$ the
+numerator $z$ is determined. Summing over $l$ and the
+$\exp(o(T))$ possible divisors $G$ gives at most
+\[
+                 BHXQw_0\exp(o(T))
+\]
+pairs per $M$. Summing over $M$ and applying \eqref{weight}
+costs $HX\rho_0\exp(o(T))=X^{-\epsilon}\exp(o(T))$.
+This proves the claimed summability uniformly in the parent.
+
+\paragraph{Conclusion.}
+Average the conditional estimates over parents. Borel--Cantelli
+for all finite $E\supset S$ and rational $0<\epsilon<1/4$
+excludes infinitely many such distinct approximations.
+Indeed if $S_q(d)\ge\epsilon$ with $d$ supported in $E$,
+then $(1-\epsilon)L_q\ge 2\log q-\log q_E$ and
+$L_q\ge\log q$, forcing the radius bound above.
+Coincidence of two reduced fractions requires $q=M_i$.
+This gives the simultaneous assertion of the lemma.
+\end{proof}
+
+
+\section{Placing the directions without wasting slots}
+Take $64<r<R(F)$. Within each finite block choose consecutive
+$T_i$ in ratio exactly $r$. Between blocks increase by any
+factor at least $r$, making these factors tend to infinity.
+An arbitrary starting time permits a finite cover of $\ell F$
+by balls of radii $1/T_i$ in consecutive slots, by the definition
+of $R(F)$. In particular no positive density of slots is
+reserved for other tasks inside such a block.
+
+Enumerate the rationals of $I$ as $(s_k)_{k\ge1}$ without
+repetition. Put $D_n=\{s_1,\ldots,s_n\}$, and write $\Delta_n$
+for their minimum separation for $n\ge2$.
+Process every ordered pair $(k,l)$ exactly once in order of
+$N=\max(k,l)$. Give the pair a fresh finite cover as above,
+centres $t(i)=(s_k,s_l,z_i)$ with $z_i\in\ell F$, and
+$\eta_i=\min(k,l)/T_i$. Start sufficiently late that
+$T_i\ge N^2$ and $T_i\Delta_N\ge 4N$ when $N\ge2$.
+
+After processing rank $n+1$, choose $\epsilon_n\downarrow0$
+with $\epsilon_n<\Delta_{n+1}/4$ and $4\epsilon_n T_i\le1$
+at all pair slots used so far. Before the next rank use a
+finite $\epsilon_n/(16m)$-net in maximum norm with centres
+in the compact set
+\[
+  \{t\in I^2:\dist(t_j,D_n)\ge\epsilon_n\ (j=1,2)\}
+                                          \times\ell F .
+\]
+Skip an empty set. Give each net point one slot with
+$\eta_i=\epsilon_n$ and $T_i\epsilon_n\ge 4n$.
+Also insert a single slot with $\eta_i=-1/n$ and $T_i\ge n^2$
+at each stage, running through a sequence whose tails are dense
+in the whole cube.
+
+Apply Lemma~\ref{construct}. The dense slots, the bound for all
+other denominators and $\eta_i\to0$ give $H_x=H$ on finite
+supports and hence everywhere by continuity. For $d\in\U$,
+\begin{equation}\label{topscore}
+ B_{M_i}(d)=T_i\left(\eta_i-2\sum_j
+                \dist(t_j(i),J_j(d))\right)+O_d(1).
+\end{equation}
+All other reduced denominators have $B_q(d)\to-\infty$.
+
+For $t\in A$, if infinitely many net stages contain $t$ in
+the compact set being covered, \eqref{topscore} diverges
+upwards along the corresponding hits at $d=\toprow(t)$.
+Otherwise at every late $n$ choose one of the first two
+coordinates within $\epsilon_n$ of $D_n$. As in the switch
+argument of \cite{barriers}, while the same coordinate is chosen
+at successive stages, the nearby rational cannot change.
+An eventual constant choice would contradict irrationality.
+At each switch both coordinates are within $\epsilon_n$ of
+rationals $s_k,s_l$ with $k,l\le n+1$. The corresponding pair
+block has already occurred. A covering hit for the remaining
+coordinates yields score at least
+$\min(k,l)-1-2b+O_t(1)$, tending to infinity along switches
+since each rank tends to infinity. This gives emptiness on
+$\toprow(A)$ and hence on $Z(F)$.
+
+If $d\notin Z(F)$ is critical, either its last $b$ intervals
+form a box missing $\ell F$ by a positive distance, or one
+of its first two intervals is a singleton $\{s_k\}$. In the
+first case all positive slots give scores tending to minus
+infinity. In the second the late nets stay at least $\epsilon_n$
+away, and the pair slots at rank $N>k$ either match that
+rational with $T_i\eta_i\le k$ or miss by at least $\Delta_N$.
+All scores are bounded above. Negative slots always give a
+negative main term. Thus almost every path belongs to $\X(F)$.
+Lemma~\ref{construct} and $r\uparrow R(F)$ prove part 2.
+
+
+\section{Compact sets of prescribed finite base}
+Fix $a>1$. Start with $[0,1]$ labelled $0$. Process nodes
+in breadth-first order. At a node labelled $k$, of length
+$a^{-k}$, use fresh consecutive labels $N,\ldots,N^2$, larger
+than all those already used. Choose $N$ so large that
+$N>2k+2$ and $N^2 a^{k-N}<1/N$. Divide the node into
+$M=N^2-N+1$ equal cells. In each cell centre a closed interval
+of length $a^{-l}$ with its assigned label $l$. Let $F$ be
+the intersection of the successive generation unions.
+
+Every late generation covers $F$ with distinct slots of lengths
+$a^{-l}$, giving $R(F)\ge a$ by using bases strictly below $a$.
+For the reverse fix $s>a$ and set $\theta=\log a/\log s<1$.
+Suppose one is given arbitrary intervals $J_j$ of lengths
+at most $\delta s^{-j}$ for $j\ge1$. Start at a fixed sufficiently late node with label $k_0$.
+At a descendant of label $k$ (including the starting node)
+maintain disjointness from every $J_j$ with $j\le\theta(k-k_0)$.
+The remaining total length is at most
+$C_s\delta a^{k_0-k}$. Up to index $\theta N^2$, at most
+$\theta N^2$ new intervals must be avoided to keep the
+invariant at any child. An interval of length $u$ meets
+at most
+\[
+                  1+1/N+Mu a^k
+\]
+children, by the spacing of their centres. Thus the number
+removed is at most
+$\theta N^2(1+1/N)+C_s\delta a^{k_0}M<M$ for small enough $\delta$
+and all sufficiently large $N$.
+Indeed choose $k_0$ so late that the first summand is below
+$(1+\theta)M/2$ throughout its subtree, and then choose
+$\delta$ accordingly. The invariant is vacuous at the start.
+Following a surviving child forever gives a point of $F$
+outside every $J_j$. Hence $R(F)=a$, proving part 3.
+
+
+\paragraph{Verification scope.}
+The accompanying \texttt{CoverRates.lean} checks the history
+recurrence, the numerical overlap of the two estimates and a
+mass inequality. The finite arithmetic tests check selected
+counts and congruences. The analytic estimates, construction,
+dimension theorem and novelty need independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{gauge} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.1.0}{A zero--infinity law for simultaneous failures of primitive lattice counts}.
+Companion draft 15, 2026.
+\bibitem{barriers} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.1.0}{Which critical directions can have empty subsequences of primitive points?}
+Companion draft 16, 2026.
+\bibitem{shpar} I. E. Shparlinski,
+\href{https://arxiv.org/abs/1103.2879}{Modular hyperbolas},
+arXiv:1103.2879, Theorem 13.
+\bibitem{micro} O. Zindulka,
+\href{https://im.p.lodz.pl/semwa/pliki/seminar_abstracts/seminar_O_Zindulka_26kwi2021.pdf}{Microscopic sets in metric spaces and Polish groups}.
+Seminar abstract, 2021.
+\end{thebibliography}
+\end{document}
