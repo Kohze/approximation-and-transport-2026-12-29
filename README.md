@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 25 · Returning trajectories and the standard dimension conjecture
+
+[PDF](returning-classes/25-Returns/Returning-Classes.pdf) · [Proof and verification notes](returning-classes/25-Returns/README.md) · [Immutable release v1.3.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0)
+
+A proposed classification for the upper comparison in Solan’s Conjecture 3.2. With three or more distinct weights a single class can give strict inequality even with a positive lower frequency of compact returns. The exact ordinary dimensions of these examples remain open.
+
 ## Draft 24 · Standard dimension of trajectory sets
 
 [PDF](standard-dimension/24-Standard/Standard-Dimension.pdf) · [Proof and verification notes](standard-dimension/24-Standard/README.md) · [Immutable release v1.2.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.2.0)

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+f0ceaee28d812d7b562f7e84857f1c2c988151fc4fdd8caa845da7d5ea7cc1a7 ReturningFlags.lean
+lean -j3 -DwarningAsError=true -o build\ReturningFlags.olean ReturningFlags.lean
+
+6.0 seconds
+leanchecker -v --fresh ReturningFlags
+replaying ReturningFlags with --fresh
+
+133.6 seconds
+Kernel replay passed.

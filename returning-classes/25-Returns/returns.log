@@ -1,0 +1,12 @@
+3 {'flows': 8, 'directions': 8, 'dual': 4}
+4 {'flows': 60, 'directions': 88, 'dual': 42, 'repeated': 24, 'zero': 4}
+5 {'flows': 276, 'directions': 528, 'dual': 256, 'repeated': 184, 'zero': 16}
+6 {'flows': 986, 'directions': 2288, 'dual': 1114, 'repeated': 824, 'zero': 60}
+7 {'flows': 2982, 'directions': 8008, 'dual': 3915, 'repeated': 2764, 'zero': 178}
+8 {'flows': 7980, 'directions': 24024, 'dual': 11780, 'repeated': 7734, 'zero': 464}
+9 {'flows': 19412, 'directions': 64064, 'dual': 31490, 'repeated': 19158, 'zero': 1084}
+10 {'flows': 43713, 'directions': 155584, 'dual': 76613, 'repeated': 43458, 'zero': 2358}
+11 {'flows': 92323, 'directions': 350064, 'dual': 172641, 'repeated': 92068, 'zero': 4782}
+12 {'flows': 184690, 'directions': 739024, 'dual': 364911, 'repeated': 184435, 'zero': 9202}
+{'repaired': 140802}
+All checks passed. {'flows': 184690, 'directions': 739024, 'dual': 364911, 'repeated': 184435, 'zero': 9202} Namespace(max_d=12, height=9, trials=19500, seed=250127)
