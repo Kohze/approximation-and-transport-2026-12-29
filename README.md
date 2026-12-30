@@ -8,7 +8,7 @@ This collection contains 46 preprints and one supplement. The ten newly included
 
 Each paper describes the authors’ use of OpenAI Codex. The computational checks and Lean modules cover selected steps. The results await independent mathematical review.
 
-[Read the papers and download the sources](preprints/README.md) · [Download the complete collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.52.1/Approximation-and-Transport.zip) · [DOI index](DOIS.md) · [BibTeX](citations.bib)
+[Read the papers and download the sources](preprints/README.md) · [Download the complete collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.52.2/Approximation-and-Transport.zip) · [DOI index](DOIS.md) · [BibTeX](citations.bib)
 
 ## Release history
 

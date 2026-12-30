@@ -2,7 +2,7 @@
 
 Robin Gounder and Samuel Schmidt · 30 December 2026
 
-[PDF](Equilibrium-States.pdf) · [LaTeX](Equilibrium-States.tex) · [Initial archive](https://github.com/Kohze/approximation-and-transport-2026-12-29/tree/v1.52.0/preprints/60) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[PDF](Equilibrium-States.pdf) · [LaTeX](Equilibrium-States.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Compile the source with XeLaTeX three times using Times New Roman and newtxmath. See the [collection](../README.md) for publication and licensing details.
 
