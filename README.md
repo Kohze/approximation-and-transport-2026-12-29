@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 39 · Mixed exponents on the full prime weight cube and the largest extension of a profile
+
+[PDF](maximal-profiles/39-MaximalProfiles/Maximal-Profiles.pdf) · [Proof and verification notes](maximal-profiles/39-MaximalProfiles/README.md) · [Immutable release v1.17.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0)
+
+A proposed largest extension formula for all profiles on prime weights tending to zero. At ordinary order t, every realizable profile attaining t+1 on all infinite prime sets has Hausdorff dimension 1/(1+t) and packing dimension one. This gives a positive-dimensional exception to the rigidity in draft 38.
+
 ## Draft 38 · Sparse prime sets determine almost every real number up to rational affine maps
 
 [PDF](sparse-primes/38-SparsePrimes/Sparse-Primes.pdf) · [Proof and verification notes](sparse-primes/38-SparsePrimes/README.md) · [Immutable release v1.16.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0)
