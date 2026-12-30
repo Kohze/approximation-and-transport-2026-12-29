@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 63 supplement · A disjoint-arc approximation for positive dimension increments
+
+[PDF](increments-supplement/63-ArcSupplement/Disjoint-Arcs.pdf) · [Proof and verification notes](increments-supplement/63-ArcSupplement/README.md) · [Immutable release v1.41.1](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.1)
+
+Supplement to [draft 63](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0) with a quantitative approximation for the positive increment law and a finite computation through denominator 16,777,216. The parent release remains unchanged.
+
 ## Draft 63 · Typical increments and rational spikes in the dimension at large Lagrange values
 
 [PDF](dimension-increments/63-Increments/Dimension-Increments.pdf) · [Proof and verification notes](dimension-increments/63-Increments/README.md) · [Immutable release v1.41.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0)

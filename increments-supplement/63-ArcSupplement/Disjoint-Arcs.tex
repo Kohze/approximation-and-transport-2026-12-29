@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={A disjoint-arc approximation for positive dimension increments}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A disjoint-arc approximation for positive dimension increments}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} A disjoint-arc approximation for positive\\[3pt]dimension increments\par}
+\end{center}
+
+\begin{center}\small Supplement to draft 63\end{center}
+\begin{abstract}
+We reduce the positive part of the dimension increment
+in draft 63 to a sum on disjoint rational arcs with
+relative $L^1$ error $O(1/\log(1/h))$ at step $h$.
+This also gives a total variation estimate for sampling
+in proportion to positive change. For steps of the form
+$1/Q^2$ the approximating law can be evaluated without
+sorting or enumerating the individual fractions.
+\end{abstract}
+
+\section{A finite law}
+Use $A=1/\zeta(2)$, $u=1/N$ and $0<h<1$ tending to
+zero with $h\ge c u$ for fixed $c>0$. Write
+$B=\log(1/h)$ and $Q=\lfloor h^{-1/2}\rfloor$.
+As in \cite{inc}, take
+\[
+  Y_N(t)=\frac{N^4}{A}(d(N+t)-s_*(N+t)),\qquad
+  W(t)=Y_N(t+h)-Y_N(t)
+\]
+with periodic extension from $0\le t<1$. Here $d(T)$
+is the Hausdorff dimension for Lagrange value exactly $T$
+and $s_*(T)$ is the root near one of
+$-\zeta(2s)/(2\zeta(2s-1))=T^{1-2s}/(2s-1)$.
+The other dimensions covered by \cite{inc} work as well.
+
+Let $F_q$ denote the fractions of exact denominator $q$
+modulo one, including zero for $q=1$. Put
+$a=\mu_{\rm ar}*\sigma_{-1}^2$ with M\"obius function
+$\mu_{\rm ar}$, Dirichlet convolution and pointwise
+square of $\sigma_{-1}(m)=\sum_{d\mid m}1/d$. Define
+\begin{align*}
+ H_R(q)&=4A^2\sum_{l\le R/q}\frac{a(ql)}{ql},
+ &D_R&=4A^2h\sum_{n\le R}a(n),\\
+ V_R(t)&=\sum_{q\le R}H_R(q)\sum_{\xi\in F_q}
+                 \1_{(\xi-h,\xi)}(t)-D_R .
+\end{align*}
+This is the increment of the unsmoothed Davenport series
+truncated at $R$, except at finitely many endpoints.
+At $R=Q$ the arcs have disjoint interiors by reduced
+fraction separation.
+
+\begin{theorem}\label{positive}
+With Lebesgue measure on the circle and $x_+=\max(x,0)$,
+\[
+    \|W_+-(V_Q)_+\|_1=O_c(h B).
+\]
+In particular the probability measures obtained by
+normalizing these two positive densities have total
+variation distance $O_c(1/B)$. The estimate concerns
+the positive part. Discarding all higher denominators in
+the signed increment requires a separate error analysis.
+\end{theorem}
+
+
+\begin{proof}
+Put $X=h^{-1/2}B^{40}$. We use three bounds from
+\cite[Sections 4 and 6]{inc}. To specify the precision
+needed we give their derivations from the estimates there.
+
+First $\|W-V_X\|_1\ll_c hB$. Indeed the uniform dimension
+estimate and removal of the smoothing cost
+$O(u\log(2/u))$ in $L^1$, which is $O_c(hB)$.
+Dyadic blocks beyond $X$ have total $L^2$ cost
+$O(\sqrt h(\log(2X))^{32}/X)=O(hB^{-8})$.
+
+Second, for $R=Q,X$ we have
+\begin{equation}\label{old}
+ D_R\sim (A^2/2)h B^2,\qquad
+ 0\le D_X-D_Q\ll h B\log B,\qquad
+ \sum_{q\le Q}\ph(q)(H_X(q)-H_Q(q))\ll B
+\end{equation}
+with $\ph$ the totient. The first two estimates follow
+from $\sum_{n\le R}a(n)=\tfrac12\log^2 R+O(\log(2R))$.
+For the third, $\sum_{q\le Q}\ph(q)H_Q(q)=D_Q/h$ by
+summing first over $ql$, and the same expression with
+$H_X$ is $2A^2\log^2 Q+O(\log(2Q))$ by the reduced
+fraction sum in \cite[Section 6]{inc}.
+
+Third, put $\gamma=2\log 2+1/20<3/2$.
+In the range $Q B^{-1/4}<q\le X$ the exceptional set
+\[
+           \mathcal E=\{q:q^2 H_X(q)>B^\gamma\}
+\]
+has total weight $\sum_{\mathcal E}\ph(q)H_X(q)=O(B)$.
+Indeed each dyadic block there contributes
+$O(B^{1-\delta})$ for some $\delta>0$ by the block
+concentration estimate of \cite[Section 6]{inc}.
+The number of blocks is $O(\log B)$.
+This estimate uses the upper tail for the number of
+distinct prime factors under the weights $q a(q)$.
+
+Delete the exceptional terms from both sums, leaving
+their subtracted constants unchanged. This costs $O(hB)$
+in $L^1$ since $H_Q\le H_X$. In the longer sum replace
+$H_X$ by $H_Q$ on the retained $q\le Q$, at cost $O(hB)$
+by \eqref{old}. Taking positive parts increases none of
+these error bounds. The two remaining expressions are
+\[
+            P-D_Q,\qquad P+R_1-D_X,
+\]
+where $P$ is the common retained crossing sum through
+$Q$ and $R_1$ comes from the retained larger denominators.
+In a block $Y<q\le 2Y$ above $Q$, spacing gives at most
+$1+4hY^2$ crossing arcs at a point. Hence
+\[
+               0\le R_1\ll hB^\gamma\log B .
+\]
+Outside the union of arcs with $q\le Q B^{-1/4}$, we
+also have $P\ll h B^{\gamma+1/2}$ by disjointness.
+These two bounds are $o(h B^2)$. Thus both positive
+parts vanish outside this union for small enough $h$.
+Inside, their difference is bounded by
+$R_1+D_X-D_Q$, and the union has length $O(B^{-1/2})$.
+The resulting $L^1$ cost is
+\[
+ O\left(h B^{\gamma-1/2}\log B+h B^{1/2}\log B\right)
+                      =O(hB).
+\]
+This proves the first assertion. Divide by the total
+positive mass, asymptotic to $(A^2/2)hB^2$ by
+\cite[Theorem 6]{inc}, to obtain the probability bound.
+\end{proof}
+
+In particular the finite positive mass captures the
+second term in \cite[Theorem 6]{inc}, of order
+$h B\log B$. It can also be used for bounded Lipschitz
+tests on the phase and logarithmic amplitude with
+normalized error $O_c(1/B)$. Indeed for such a test
+$\psi$ the function $x\mapsto x\psi(t,\log(1/x)/B)$,
+extended by zero at zero, is uniformly Lipschitz for
+$B\ge1$. A sharp amplitude threshold needs extra control.
+The proof of \cite[Theorem 6]{inc} applies to $V_Q$ as
+well by taking $X=Q$ there, with no overlapping arcs or
+Fourier tail. In particular at threshold $\sqrt h$
+the limiting share is $1/4$ with the same second term
+$(1+\log 2)(\log B)/B$.
+
+
+\section{Evaluation without enumerating fractions}
+Set $h=Q^{-2}$. The increment on an arc of denominator
+$q$ is $v_q=H_Q(q)-D_Q$. Its probability weight is
+$h\ph(q)$ summed over all arcs with this denominator.
+Off these arcs the increment is $-D_Q$. Thus the share
+of positive mass contributed by increments at least
+$\sqrt h$ is
+\begin{equation}\label{fraction}
+  \frac{\sum_{q\le Q}\ph(q)v_q\1_{\{v_q\ge 1/Q\}}}
+       {\sum_{q\le Q}\ph(q)(v_q)_+}.
+\end{equation}
+The formulas use $O(Q)$ storage. Compute the totient
+and the multiplicative function $b(n)=na(n)$ by a
+prime sieve. At prime powers use
+\[
+  b(p^j)=2\frac{1-p^{-j}}{1-1/p}+p^{-j},\qquad j\ge1.
+\]
+To form $H_Q$ accumulate the values $b(ql)/(ql)^2$.
+For $l\le\lfloor\sqrt Q\rfloor$ add all multiples in a
+single array operation for each $l$. The rest need only
+$q\le\sqrt Q$. Thus there are $O(Q\log Q)$ arithmetic
+operations and $O(\sqrt Q)$ vector additions or sums
+in this accumulation.
+
+The program \texttt{large\_arc.py} checks the mass
+identity $\sum\ph(q)H_Q(q)=D_Q/h$ and individual divisor
+sums, then compares the disjoint-arc cases of the
+endpoint sweep from draft 63 for $Q=64,256,1024,2048$.
+Both the negative fraction and \eqref{fraction} agree
+within $10^{-9}$ there. Selected larger runs follow.
+The prediction column includes the second term.
+\[
+\begin{array}{rrrrr}
+\toprule
+ Q&\Pr(V_Q<0)&\text{share in (2)}
+        &\text{prediction}&\text{gap}\\
+\midrule
+ 2^{11}&0.93831&0.78512&0.55251&0.23261\\
+ 2^{14}&0.94851&0.69705&0.50872&0.18832\\
+ 2^{16}&0.95342&0.64982&0.48658&0.16325\\
+ 2^{18}&0.95843&0.61029&0.46828&0.14200\\
+ 2^{20}&0.96193&0.57771&0.45289&0.12482\\
+ 2^{22}&0.96376&0.55010&0.43974&0.11037\\
+ 2^{24}&0.96625&0.52684&0.42835&0.09849\\
+\bottomrule
+\end{array}
+\]
+The remaining gap is substantial. These floating point
+calculations evaluate a finite series. Theorem~\ref{positive}
+does not supply a numerical error bar for the dimension
+at the tested sizes. The count of arcs needs a wide
+accumulator. The program uses 64-bit counts and checks
+the nonnegative arc count against Python integer sums.
+
+\paragraph{Scope.}
+The argument depends on the estimates in drafts 62 and
+63. The proofs, numerical methods and priority require
+independent review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{inc}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0}{Typical increments and rational spikes in the dimension
+at large Lagrange values}. Draft 63, 2026.
+\end{thebibliography}
+\end{document}
