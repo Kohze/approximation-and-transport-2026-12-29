@@ -1,0 +1,610 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Strict decrease at small approximation constants}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Strict decrease at small approximation constants}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Strict decrease of badly approximable dimensions\\[3pt]and a local power bound\par}
+\end{center}
+
+\begin{abstract}
+We propose a strict monotonicity theorem for the dimension
+of badly approximable systems of linear forms at small
+positive constants, with a locally Hölder inverse.
+More generally we treat radial changes in a positive
+Lipschitz threshold on pairs of projective directions.
+A uniform count of orbit segments with usable endpoints
+gives enough choices of length to compensate for the cost
+of connecting the segments. An isolated short vector
+marks the junctions so that the lengths can be recovered
+from the orbit. The argument relies on the compact
+connections and survivor results of companion drafts.
+\end{abstract}
+
+\section{Statement}
+Fix $m,n\ge1$, $D=m+n$, $N=mn$.
+Let $g$ be a positive Lipschitz function on
+$\Theta=\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}$
+with maximum one, using the quotient spherical metrics.
+Write $f_g(u)$ for the Hausdorff dimension of matrices
+$X\in\Mat_{m,n}(\R)$ satisfying
+\[
+  |Xq-b|^m|q|^n>u\,g([Xq-b],[q])
+\]
+for all but finitely many integer pairs $(b,q)$ with
+$q\ne0$, excluding exact relations. The reference
+lengths are Euclidean.
+
+\begin{theorem}\label{main}
+There is $u_*>0$ such that $f_g$ is continuous and
+strictly decreasing on $(0,u_*)$. On every compact
+subinterval there are $c,A>0$ such that
+\[
+             f_g(u)-f_g(v)\ge c(v-u)^A\qquad (u<v).
+\]
+The same result holds for the local Hausdorff and packing
+dimensions in any nonempty open set.
+\end{theorem}
+
+
+Taking $g$ proportional to $1/(\mu(w)^m\nu(z)^n)$ on
+Euclidean unit representatives, and rescaling $u$,
+covers arbitrary norms $\mu,\nu$. In that case the same
+estimate also holds for the dimensions of the exact
+liminf levels by \cite[Theorem 1]{ray}. For the classical
+one-dimensional problem Moreira and Silva Villamil
+\cite{mv} proved strict increase in the interior in
+the reciprocal convention. Our main objective is a
+power bound in every matrix size. We make no claim of
+an optimal exponent.
+
+\section{Setting and inputs}
+Work on $\cL=\slg_D(\R)/\slg_D(\Z)$ with
+$a_t=\diag(e^{nt}I_m,e^{-mt}I_n)$ and $F=a_1$.
+Write $U_B,S_Z$ for upper and lower unipotent block
+translations with off-diagonal entries $B,Z$,
+respectively. Let $H$ be the identity component of the
+block diagonal subgroup. Use a distance on $\cL$ from
+a right invariant Riemannian metric upstairs. Put
+\begin{align*}
+ G(w,z)&=\max\left(|w|,|z|,
+  \left(\frac{|w|^m|z|^n}{g([w],[z])}\right)^{1/D}\right),
+ &\lambda(x)&=\min_{v\in x\setminus\{0\}} G(v),\\
+ K_s&=\{x:\lambda(a_t x)\ge s\text{ for all }t\in\R\},
+ &h(s)&=\Ent(F|_{K_s}).
+\end{align*}
+The fraction is zero on the axes.
+By \cite[Proposition 6]{norm}, $f_g(s^D)=h(s)/D$
+is continuous for small $s>0$ and gives the local
+dimensions. The same entropy is obtained with the
+forward condition only. We have $h(s)\to DN$ as
+$s\to0$, and $G$ is homogeneous, Lipschitz and comparable
+to Euclidean length. A group perturbation within $\rho$
+of the identity has relative effect $O(\rho)$ on $G$.
+
+
+Take $s_*>0$ sufficiently small, to be fixed in stages.
+The choices of the compact regions, minimum clearance
+length and plaque radius below are independent of
+any positive lower cutoff on $s$. We shall work with
+\[
+           0<s_0\le r<s\le s_*,\quad
+           \Delta=s-r,\qquad
+           J=\left\lceil D^{-1}\log(1/\Delta)\right\rceil .
+\]
+We may assume $\Delta$ sufficiently small depending on
+$s_0$ when proving the estimate. Constants outside
+the initial uniform choices may depend on $s_0$.
+In particular $K=K_{s_0}$ is a fixed compact space
+by Mahler's criterion.
+
+For $x\in K_s$ define
+\[
+             d_i(x)=\min_{0\le t\le1}\lambda(a_{i+t}x)/s-1 .
+\]
+Choose an open relatively compact set $Q$ containing
+the compact set of \cite[Theorem 1.3]{kklm} for error
+$N/40$. Every invariant probability $\omega$ with
+$\omega(Q)\le1/2$ then has entropy at most $DN-N/3$.
+For a large fixed integer $K_0$, take $J\ge K_0$.
+Call a point a usable start if
+\[
+           x\in Q,\qquad d_k(x)>e^{-Dk}
+                                  \quad(K_0\le k\le J).
+\]
+Call it a usable end if the reversed test holds, using
+$d_{-k-1}$. These finite tests will be enough because
+the new target is strictly below $s$.
+
+
+\section{Counting unusable runs}
+Use Bowen separation at a fixed small scale $b>0$
+on times $0,\ldots,l-1$. Write $B_l^+$ for the maximal
+cardinality of a separated subset of $K_s$ with none
+of these times a usable start. Define $B_l^-$ using
+times $1,\ldots,l$ for the unusable end test, with
+separation still on $0,\ldots,l-1$. At length zero
+put $B_0^\pm=1$.
+
+\begin{lemma}\label{bad}
+There are $K_0$ and $\tau>0$ depending only on the
+block sizes and $g$ such that, for sufficiently small
+$s_*$, one has for each fixed small $b$,
+\[
+           B_l^\pm\le C e^{C J}\exp((h(s)-\tau)l)
+                    \quad(l\ge0).
+\]
+Here $C$ may depend on $s_0,b$, but is independent of
+$r,s,l,J$.
+\end{lemma}
+\begin{proof}
+It suffices to treat the forward case. For the other,
+reverse the flow, exchanging the blocks and the
+arguments of $g$. Moving the observation range by one
+time changes separation by a bounded factor using
+Lipschitz continuity on $K$.
+
+First consider orbits outside $Q$ for at least half the
+times. The exponential growth rate of separated sets of
+these orbits in $K$ is at most $DN-N/3$. Indeed let $\pi_l$
+be uniform on such a separated set and take an invariant
+subsequential limit $\omega$ of the time averages of
+$\pi_l$ on compact $K$. Then $\omega(Q)\le1/2$ by
+openness. For a finite partition $\mathcal P$ of mesh
+smaller than $b$ with $\omega$-null boundaries, the
+logarithm of the cardinality equals the length-$l$
+name entropy for $\pi_l$.
+
+ For fixed $q$ bound this
+entropy by sums over disjoint $q$-blocks and the two
+remainders, averaging the $q$ offsets. Concavity bounds
+the result divided by $l$ by the $q$-name entropy of
+the averaged measure divided by $q$, plus
+$2q\log|\mathcal P|/l$. Pass to the limit then let
+$q\to\infty$ to bound the growth by $h_\omega(F)$.
+Use a subsequence realizing the upper growth rate.
+
+For the other orbits, more than $l/2$ starts $i$
+have a witness $d_{i+k}\le e^{-Dk}$ with
+$K_0\le k\le J$. As in \cite[Lemma 6]{cont}, select
+disjoint intervals $[i,i+2k)$ greedily in decreasing
+order of length. Their triples cover the union, hence
+\[
+      \sum k\ge l/12,\qquad
+      p\le M/(2K_0),\qquad M=l+2J ,
+\]
+where $p$ is the number chosen.
+
+We give details on the cost in the nonexpanding
+coordinates, since here we count the whole set rather
+than a single expanding leaf. Use finitely many product
+boxes $P U_Y x_0$ covering $K$, with $P$ block lower
+triangular near $I_D$ and $Y$ bounded. Partition $P$
+at mesh $c_b e^{-DJ}$, costing $O_b(e^{C J})$ cells,
+where $c_b$ is a sufficiently small constant.
+
+
+Within one cell and a $Y$-ball of radius $e^{-Dj}$
+at an observation time $j=i+k$, take a constrained
+centre $(P_0,Y_0)$. For any other constrained point,
+changing $P$ to $P_0$ changes the height by a relative
+$O(c_b e^{-DJ})$ at all nonnegative times, since
+$a_t P_0 P^{-1}a_{-t}$ remains that close to the identity.
+At time $j$ the resulting point differs from the centre
+by
+\[
+  (a_jP_0 a_{-j}) U_{e^{Dj}(Y-Y_0)}
+                       (a_jP_0 a_{-j})^{-1}.
+\]
+To work in genuinely expanding coordinates, remove
+$a_jP_0a_{-j}$ on the left. Its stable part is
+$O(e^{-Dj})=O(e^{-Dk})$ because $j\ge k$. Keep its
+block diagonal part $h_0$, removing only the lower
+unipotent on the left, still a relative $O(e^{-Dk})$
+change during the observation period. In these coordinates
+the variation is the expanding translation with matrix
+$e^{Dj}(Y-Y_0)$ conjugated by $h_0$, an invertible linear
+change with uniformly bounded distortion.
+
+For the shell estimate we need a lower bound for
+the balanced product of the witness after these changes.
+Here the original centre and each original constrained
+point belong to $K_s$. At its witnessing time the
+original short vector has $G$ between $s$ and
+$(1+e^{-Dk})s$. Its two component lengths are comparable
+to $s$, since the quantity
+\[
+              R(w,z)=\left(|w|^m |z|^n/
+                         g([w],[z])\right)^{1/D}
+\]
+is at least $s$ throughout the original orbit, by
+balancing. Thus the changed vector still has components
+comparable to $s$ and $R=s(1+O(e^{-Dk}))$, by
+Lipschitz continuity on the region in question.
+The same estimates hold on moving back to time $j$
+because $R$ is flow invariant and the observation takes
+at most one unit. Choose $K_0$ large enough throughout.
+
+
+At the modified centre in this chart there are $O(1)$
+candidate vectors of length $O(s)$ by the minimum length
+bound and packing. For each, the condition on $R$ confines
+the expanding coordinate, in a bounded ball, to a set
+whose $e^{-Dk}$-neighbourhood has volume $O(e^{-Dk})$.
+Indeed in one column with denominator component
+$\gg s$ in absolute value, slice radially in the error
+vector divided by $s$. On each ray the permitted radii
+occupy length $O(e^{-Dk})$. Thickening preserves this
+bound by the Lipschitz hypothesis, as in
+\cite[Proposition 6]{norm}. Hence $C_1 e^{D(N-1)k}$
+balls in $Y$ of radius $e^{-D(j+k)}$ suffice.
+Crucially $C_1$ is uniform in $s_0,b$, since the group
+boxes are taken inside fixed small coordinate ranges.
+Their number at the initial scale may depend on $s_0$.
+
+For a fixed family of selected intervals, use this
+saving in each second half, with the trivial Euclidean
+covering number $C_1 e^{DNk}$ in first halves and the
+analogous bound in the gaps. At the final radius
+$e^{-DM}$ subdivide by a fixed factor depending on $b$
+so that each cell has Bowen diameter below $b$ through
+time $l-1$. This follows from the same conjugation
+formula, now used at every observation with bounded
+block lower triangular factors. Thus for this family
+the number is at most
+\[
+           C e^{C J} C_1^{3p+1}
+                   \exp(DNM-D\textstyle\sum k).
+\]
+
+
+Summing the factor $C_1^{3p+1}$ over families costs at
+most $\sum_{p\le M/(2K_0)}C_1^{3p+1}\binom{M+2p}{2p}$
+by listing endpoints with repetitions. Choose $K_0$
+so large that this is $O(e^{DM/48})$, using the
+binomial bound. This yields
+$C e^{C J}\exp((DN-D/16)l)$ for the second class.
+The two classes together give the result by taking
+$\tau$ sufficiently small and $h(s)$ close enough
+to $DN$, uniformly for $s\le s_*$.
+\end{proof}
+
+\section{A supply of variable lengths}
+For each $l\ge1$ let $G_l$ be the maximal $b$-separated
+cardinality for segments with initial point $y\in K_s$
+a usable start and $F^l y$ a usable end. Put $G_0=1$.
+For $l=0$ no endpoint conditions are imposed.
+\begin{lemma}\label{mass}
+For fixed sufficiently small $b>0$, any fixed integer
+$l_0\ge1$ and all $M\ge l_0$,
+\[
+           \sum_{l=l_0}^M G_l e^{-h(s)l}
+                            \ge c_1 M e^{-C J}-C_2 .
+\]
+Constants may depend on $s_0,b,l_0$.
+\end{lemma}
+\begin{proof}
+Choose $b$ so small that the maximal $4b$-separated
+cardinality of $K_s$ over length $n$ is at least
+$e^{h(s)n}$ for every $n$. Indeed choose a finite
+open cover of $K$ of sufficiently small mesh so that
+it computes entropy on every $K_s\subset K$ by the
+uniform tracking argument of \cite[Lemma 2]{cont}.
+Take $4b$ below its Lebesgue number. The spanning
+balls around a maximal separated set each fit in one
+member of the iterated cover, whose subcover numbers
+have normalized logarithms at least $h(s)$.
+
+
+Cut at the first usable start in times $0,\ldots,n-1$
+(or $n$ if absent), then at the last usable end in
+times $1,\ldots,n$ if later than the cut. If there is
+no later end take middle length zero. This yields
+lengths $i,l,k$ summing to $n$ with an unusable initial
+run, a usable middle or empty word, and an unusable
+terminal run. Cover each piece by the corresponding
+$b$-spanning balls given by maximal separated sets.
+The intersection after shifting back has Bowen diameter
+at most $2b$. Hence
+\[
+           e^{h(s)n}\le\sum_{i+l+k=n} B_i^+ G_l B_k^- .
+\]
+Multiply by $e^{-h(s)n}$ and sum through $M$.
+Both outer sums are $O(e^{C J})$ by Lemma~\ref{bad}.
+For $l<l_0$, the $G_l$ are bounded by compactness of
+$K$ independently of $\Delta$. Rearrangement proves
+the lemma.
+\end{proof}
+
+
+\section{Reading the lengths from an orbit}
+We use two kinds of segments. Every concatenation is
+implemented using \cite[Theorem 1]{con}, as in
+\cite[Section 4]{ray}. The permitted perturbation
+during a segment $a_t y$, $0\le t\le l$, is
+\begin{equation}\label{error}
+      U_{e^{-D(l-t)}V}\,h_0 S_{e^{-Dt} Z}\,a_t y,
+          \qquad |V|\le2c,\quad |Z|\le c,\quad
+          d(h_0,I_D)\le c\Delta ,
+\end{equation}
+with $h_0\in H$ and $c>0$ fixed sufficiently small.
+We use the same letter $c$ for this auxiliary radius
+only in the construction.
+
+\paragraph{Data segments.}
+Each of the $G_l$ segments stays, even with
+\eqref{error}, above the height $s-\Delta/8$.
+To see this consider $i\le t\le i+1$ and put
+$k=\min(i,l-1-i)$. If $k<K_0$ the lower bound follows
+from compactness of $a_{[-K_0,K_0]}\overline Q$ by
+taking $s_*$ small. Otherwise the relative error is
+at most $C c(\Delta+e^{-Dk})$.
+When $k\le J$ the height before perturbation is at least
+$s(1+e^{-Dk})$. Thus for small enough $c$ the loss
+due to the exponential term is absorbed by the available
+clearance and the remaining loss in the lower bound is
+at most $\Delta/8$, using $s_*\le1$. When $k>J$
+use $e^{-Dk}\le\Delta$ and the original lower bound $s$.
+
+
+After discarding a bounded factor from $G_l$ for
+$l\ge l_0$ we can ensure that distinct choices at
+the same length remain separated by at least $b/10$
+at some integer time after such perturbations.
+Choose $q$ so large that away from the first and last
+$q$ times the displacement is at most $b/10$ for small
+$\Delta$, using $O(c(e^{-Dq}+\Delta))$. Use
+$l_0>2q+1$ and a maximal $b/3$-separated family on these
+middle times. Each centre represents boundedly many
+original choices because initial and terminal $q$-names
+have a fixed finite cover of diameter below $b/4$
+on $K$ and the original separation is $b$. Write $A_l$
+for the retained cardinality.
+
+\paragraph{Marker segments.}
+Choose a pair of unit directions $(w,z)$ where $g$
+equals one. Use Proposition 3 of \cite{ray} for the
+Euclidean pair to obtain a lattice containing
+$v=(r+\Delta/2)(w,z)$ as a primitive vector, with
+all vectors off its line bounded below in star length
+$\max(|w'|,|z'|)$ by a fixed positive number along
+the whole flow. Take the segment from time $-p$ to $p$
+on this lattice, where $p$ is an integer with
+\[
+           e^{-Dp}\le\Delta,\qquad
+           p=O_{s_0}(1+\log(1/\Delta))
+\]
+large enough for both endpoints to lie in a fixed
+compact set independent of $s_0$. This is possible
+since the distinguished vector grows in both directions.
+
+
+At the middle integer time the height is
+$r+\Delta/2$ before perturbation. Under \eqref{error}
+with length $2p$ it is between $r+3\Delta/8$ and
+$r+5\Delta/8$ by the choice of $p$ and small $c$.
+Throughout the segment it stays above $r$.
+Indeed within one time unit of the middle, the
+relative error is at most $C c(1+e^D)\Delta$ and the
+unperturbed height is at least $r+\Delta/2$.
+Outside this window the distinguished length grows
+by a factor at least $e$ and the star length of off-line
+vectors is uniformly bounded below. For small $s_*,c$
+and $\Delta\le r/2$, the perturbed height is therefore
+above $s$ whenever at least one unit from the middle.
+Here $G$ is at least star length and equals the
+balanced star length for the distinguished vector at the
+middle. These bounds apply to every nonzero multiple
+by homogeneity.
+
+\paragraph{Connections.}
+Put the two compact endpoint regions inside a fixed
+compact neighbourhood $Q'$. Take $c$ sufficiently
+small that perturbations by central and contracting
+elements as above preserve membership in $Q'$ at
+the original endpoints. From any current point in
+$Q'$ connect to the desired next initial point in
+a common integer time $T\le B\log(1/(c\Delta))$
+with plaque radius $c$ and central accuracy $c\Delta$.
+All such connections lie in a fixed compact set even
+after a left expanding perturbation of size $2c$ at
+their ends pulled back under the flow.
+Take $s_*$ sufficiently small so their heights are above
+$2s_*$. These choices involve no lower cutoff $s_0$
+or Bowen separation radius $b$.
+
+
+For completeness, if the connection from $x$ to $y$
+ends at $a_T U_W x=h_0 S_Z y$, use the next current
+point $h_0 S_{e^{-Dl}Z} F^l y\in Q'$. Repeat
+recursively. For an infinite sequence with connection
+shifts $W_i$ at absolute starting times $t_i$, start
+the orbit instead at $U_{\sum_i e^{-Dt_i}W_i}x$.
+Later shifts produce at most $c/(1-e^{-D})<2c$ of
+expanding displacement at each segment's end, exactly
+of the form allowed in \eqref{error} by conjugation.
+This realizes every requested sequence in the forward
+survivor at $r$.
+
+\section{The gain in entropy}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use letters consisting of a connection, a retained data
+segment of length $l$, a connection and a marker segment.
+The duration is $l+R$, with
+\[
+           R=2T+2p\le C(1+\log(1/\Delta)).
+\]
+Keep lengths $l_0\le l\le M$.
+Two words that first differ in length at a letter
+after identical letters can be distinguished at the
+earlier marker centre. At this time the other orbit is
+outside its marker centre, so the two heights differ by
+at least $\Delta/4$. The same applies if earlier letters
+have different data but equal lengths and we use the
+first length disagreement. If data differ at the same
+aligned length, their middle separation suffices.
+All paths are inside a compact set bounded away from
+zero at scale $s_0$. Thus for fixed $r,s$ there is
+positive metric separation independent of word length
+by uniform continuity of $\lambda$ there.
+
+
+By Lemma~\ref{mass} and the bounded thinning factor,
+\[
+   \sum_{l=l_0}^M A_l e^{-h(s)(l+R)}
+      \ge e^{-h(s)R}(c_2 M e^{-C J}-C_3).
+\]
+Since $h(s)\le DN$ and both $J,R$ are
+$O(1+\log(1/\Delta))$, choose $M=\lceil C_4\Delta^{-A}\rceil$
+with fixed sufficiently large $A,C_4$ so the right side is
+at least two. The sum of weights $e^{-h(s)t}$ of all
+words with $k$ letters and respective durations $t$
+is at least $2^k$. For some integer duration
+$t_k\le k(M+R)$ the number of such words is therefore
+at least
+\[
+           \frac{2^k e^{h(s)t_k}}{1+k(M+R)} .
+\]
+Extend the words arbitrarily to infinite sequences.
+Their paths are separated by time $t_k$ by the preceding
+argument. As $k\to\infty$ this yields
+\[
+             h(r)\ge h(s)+\frac{\log 2}{M+R}.
+\]
+Thus $h(r)-h(s)\gg_{s_0}\Delta^A$, increasing $A$ if
+needed. For larger separations use monotonicity and a
+fixed sufficiently small separation on the same compact
+interval. The map $s\mapsto s^D$ is bi-Lipschitz there.
+The entropy comparisons in Section 2 prove the theorem.
+\end{proof}
+
+
+\paragraph{Limitations and checks.}
+The exponent is not evaluated. This gives a lower
+bound on variation and does not assert an upper Hölder
+estimate for the dimension function. Finite tests
+check the cutting rule, recovery of marker positions
+and weighted word counts. The file \texttt{Markers.lean}
+checks selected scalar implications. The argument
+and its dependencies need independent mathematical
+and priority review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{kklm} S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. A. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems of linear forms and non-escape of mass in the space of lattices},
+arXiv:1407.5310.
+\bibitem{mv} C. G. Moreira and C. C. Silva Villamil,
+\href{https://arxiv.org/abs/2309.14646}{Concentration of dimension in extremal points of left-half lines in the Lagrange spectrum},
+arXiv:2309.14646.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{ray}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0}{Exact levels and directions in matrix Lagrange spectra}.
+Companion draft 54, 2026.
+\bibitem{norm}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0}{Joint Lagrange spectra across norms and directional lower bounds}.
+Companion draft 55, 2026.
+\end{thebibliography}
+\end{document}

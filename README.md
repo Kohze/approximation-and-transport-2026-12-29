@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 56 · Strict decrease of badly approximable dimensions and a local power bound
+
+[PDF](strict-decrease/56-StrictDecrease/Strict-Decrease.pdf) · [Proof and verification notes](strict-decrease/56-StrictDecrease/README.md) · [Immutable release v1.34.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0)
+
+A proposed strict decrease theorem at small positive thresholds with locally Hölder inverse for matrix approximation dimensions. Includes positive Lipschitz directional constraints. Uses a count of segments with usable endpoints, variable lengths and a short-vector marker. Depends on drafts 52 to 55.
+
 ## Draft 55 · Joint Lagrange spectra across norms and directional lower bounds
 
 [PDF](norm-profiles/55-NormProfiles/Norm-Profiles.pdf) · [Proof and verification notes](norm-profiles/55-NormProfiles/README.md) · [Immutable release v1.33.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0)
