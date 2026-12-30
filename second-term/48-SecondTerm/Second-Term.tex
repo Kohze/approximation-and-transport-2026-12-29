@@ -1,0 +1,401 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The second term in rational avoidance}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The second term in rational avoidance}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ex}{\operatorname{Exact}}
+\newcommand{\Gg}{\operatorname{SL}}
+\newcommand{\zv}{\zeta(2)}
+\newcommand{\ec}{\gamma_{\rm E}}
+\newcommand{\Hist}{\mathcal T}
+\newcommand{\Haar}{\mathfrak m}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The second term in the Hausdorff gauge\\[3pt]for rational avoidance\par}
+\end{center}
+
+\begin{abstract}
+Let $h(t)$ decrease to zero with $h(t)=O(t^{-p})$ for
+some $p>1/3$ and divergent integral. Under block Lipschitz
+regularity, we compute the second term of the critical
+Hausdorff gauge for eventual avoidance of reduced fractions
+of radius $h(\log q)/q^2$. The correction in logarithmic
+time has density
+$(12/\pi^2)^2h^2(\log(1/h)+1-\gamma_{\rm E}+\zeta'(2)/\zeta(2))$.
+The remainder in the exponent is bounded. At
+$h(t)=c/\sqrt t$ the correction changes the measure
+classification at the integrated-volume gauge. We use
+finite histories of hits, unfold a marked primitive vector
+and bound triple intersections by a second rational
+approximation problem on the shear parameter.
+\end{abstract}
+
+\section{The measure test}
+Assume $h\colon[1,\infty)\to(0,\infty)$ is nonincreasing,
+uniformly Lipschitz on the separate unit intervals
+$[j,j+1)$ and satisfies
+\[
+        h(t)\ll t^{-p},\qquad 1/3<p\le1,\qquad
+                  \int_1^\infty h(t)\,\dd t=\infty .
+\]
+Let $B_h$ consist of real numbers with only finitely many
+reduced pairs $(a,q)$, $q\ge3$, satisfying
+\[
+                     |x-a/q|<h(\log q)/q^2 .
+\]
+Using all pairs changes this set at most on the rationals
+by reduction. Use any continuous nondecreasing gauge $g$
+positive off $g(0)=0$. Write $\ec$ for Euler's constant and
+put
+\[
+ \kappa=2/\zv=12/\pi^2,\qquad
+ C_*=1-\ec+\frac{\zeta'(2)}{\zv},\qquad
+ T=\tfrac12\log(1/r).
+\]
+
+
+\begin{theorem}\label{main}
+Put
+\[
+  G_h(r)=r\exp\left(\int_1^T
+           \left[\kappa h(t)+\kappa^2 h(t)^2
+                  \left(\log\frac1{h(t)}+C_*\right)\right]\dd t\right).
+\]
+In any nonempty open interval the Hausdorff $g$-measure
+of $B_h$ is determined by the lower limit
+\[
+           L=\liminf_{r\downarrow0} g(r)/G_h(r).
+\]
+It is zero if $L=0$ and infinite otherwise.
+\end{theorem}
+
+For $h(t)=c/\sqrt{t}$, $c>0$, this gives the critical
+gauge up to constant factors as
+\begin{equation}\label{example}
+   r\exp\left(2\kappa c\sqrt T+
+        \frac{\kappa^2 c^2}{4}(\log T)^2\right)
+                    T^{\kappa^2 c^2(C_*-\log c)} .
+\end{equation}
+In particular the integrated-volume gauge $r\exp(2\kappa
+c\sqrt T)$ gives zero measure. Retaining the log-square
+term but omitting the power of $T$ gives zero measure for
+$c<e^{C_*}$ and infinite measure for $c\ge e^{C_*}$.
+All these gauges are used near zero.
+
+\paragraph{Context.}
+Simmons \cite[Theorem 1.4]{sim} gives a logarithmic test
+away from equality in a more general setting. Both
+\eqref{example} and the integrated-volume gauge lie at
+equality there. For related expansions in a different
+problem, dimension under a fixed continued fraction digit
+cutoff, see \cite{hen,dfsu}. Our parameter varies with the
+denominator and the test concerns Hausdorff measure.
+We use the finite-history criterion of \cite{recent}, so
+the proof depends on that draft. Our task here is to
+evaluate its conditional probabilities to summable error.
+
+
+\section{Freezing the recent history}
+Write $A_j$ for at least one success with $j\le\log q<j+1$.
+Let $w=w_j=\lceil(\log j)^2\rceil$ and let $z_j$ denote
+the probability of $A_j$ under uniform $x$ modulo one
+given no success in the preceding $w$ blocks. By
+\cite[Theorem 1]{recent} it suffices to show
+\begin{equation}\label{goal}
+ \sum_{j_0\le j\le \lfloor T\rfloor}-\log(1-z_j)
+                      =\log(G_h(r)/r)+O(1)
+\end{equation}
+for a fixed large $j_0$.
+
+For each $j$ replace $h$ throughout these $w+1$ blocks by
+$H=h(j)$, separately for this calculation. The union
+of the changed events has measure
+\[
+             \ll (w+1)\big(h(j-w)-h(j+1)\big)
+\]
+by summing the changed interval lengths, since
+$\sum_{e^i\le q<e^{i+1}}\varphi(q)/q^2=O(1)$.
+The errors are summable. Indeed each difference
+$h(k)-h(k+1)$ enters with total weight $O((1+\log k)^4)$
+and summation by parts uses $h(k)\ll k^{-p}$.
+All conditioning probabilities tend to one since
+$w j^{-p}\to0$, and the hit probabilities tend to zero.
+Thus the replacement costs $O(1)$ in \eqref{goal}.
+
+We can also replace the whole frozen history by its Haar
+version with summable errors. Explicitly at time $j$ the
+lattice is
+\[
+  \operatorname{diag}(e^j,e^{-j})
+       \begin{pmatrix}1&x\\0&1\end{pmatrix}\Z^2 .
+\]
+Each frozen success corresponds to a primitive vector
+$(y,v)$ with $|yv|<H$. The present and past use,
+respectively,
+\[
+            1\le v<e,\qquad e^{-w}\le v<1 .
+\]
+Use Haar probability on $\Gg_2(\R)/\Gg_2(\Z)$ in place
+of the distribution of this lattice. The error for either
+Boolean test defining the conditional probability is
+$O(j^{-10})$ by the unconditioned averaging argument in
+\cite[Sections 2 and 4.2]{recent}. To specify the uniformity,
+base the test at time $j-w$, smooth its $w+1$ unit windows
+to Haar error $O(j^{-12})$ with derivative cost
+$\exp(O(w+\log j))$, and average expanding shifts at
+$\lfloor j/2\rfloor$. The bump radius can be
+$\exp(-C(w+\log j))$ with $C$ sufficiently large. The
+short-vector exception there costs $O(j^{-12})$, and
+the remaining exponential mixing error dominates the
+derivative cost since $w=o(j)$. There is no past mask to
+move. The conditional probability changes by $O(j^{-10})$
+since the denominator stays bounded below.
+
+
+\section{Marking the current hit}
+Put $\lambda=\kappa H$. Let $N$ be the number of primitive
+vectors in the past window on a Haar lattice and $A$ the
+present hit event. Siegel's formula gives $\E N=\lambda w$
+and $\Pr(A)=\lambda$. Indeed each unit window has at most
+one hit for small $H$: the determinant of two such vectors
+has absolute value $\le2eH<1$ and different primitive
+vectors of positive second coordinate cannot be parallel.
+
+Conditionally on $A$ the marked vector $z=(x,u)$ has
+density $\dd x\,\dd u/(2H)$ on $1\le u<e$, $|x|<H/u$.
+In particular $\log u$ is uniform on $[0,1]$. Complete it
+by $z'=(-1/u,0)$, so $\det(z,z')=1$. The lattice basis
+is $z,z'+\alpha z$ with a uniform shear $\alpha$ modulo
+one, by disintegration of the primitive Siegel formula
+as in \cite[Lemma 3]{matrix}. Other primitive vectors
+are
+\[
+             k z'+(l+k\alpha)z,\qquad
+                   k\ne0,\quad\gcd(k,l)=1,
+\]
+apart from $\pm z$. For such a vector $(y,v)$,
+\[
+           v=u(l+k\alpha),\qquad y=(xv-k)/u .
+\]
+Averaging over $\alpha$ and summing $l$ at fixed $k$
+gives the measure $\varphi(|k|)\dd v/(|k|u)$, since in
+each run of $|k|$ consecutive integers exactly $\varphi(|k|)$
+are eligible. Thus
+\begin{equation}\label{integral}
+  \E(N\mid z)=\frac1u\sum_{k\ne0}\frac{\varphi(|k|)}{|k|}
+     \int_{e^{-w}}^1 \1_{\{|k-xv|v<Hu\}}\,\dd v .
+\end{equation}
+
+Write $b=|k|$. Replacing $|k-xv|$ by $b$ costs $O(H^3)$
+in total. Indeed, wherever the conditions differ,
+$v\le2Hu/b$ for small $H$, as $|x|\le H/u$.
+Consequently $|bv-Hu|\le |x|v^2\ll H^3/b^2$, costing
+$O(H^3/b^3)$ per sign. The frozen upper endpoint $Hu/b$
+is less than one for all $b\ge1$. With $Y=Hu e^w$
+we get
+\begin{equation}\label{sum}
+ \E(N\mid z)=
+       2H\left(\sum_{b\le Y}\frac{\varphi(b)}{b^2}
+                   -Y^{-1}\sum_{b\le Y}\frac{\varphi(b)}{b}\right)
+                      +O(H^3).
+\end{equation}
+
+
+By M\"obius inversion, for $Y\ge1$,
+\begin{align*}
+ \sum_{b\le Y}\frac{\varphi(b)}{b}
+     &= Y/\zv+O(\log(2Y)),\\
+ \sum_{b\le Y}\frac{\varphi(b)}{b^2}
+     &=\frac{\log Y+\ec}{\zv}
+              -\frac{\zeta'(2)}{\zv^2}
+                        +O(\log(2Y)/Y).
+\end{align*}
+For the second identity sum $\mu(d)/d^2$ times the harmonic
+sum to $Y/d$, and use
+\[\sum_d\mu(d)\log d/d^2=\zeta'(2)/\zv^2.\]
+Since $H/Y=e^{-w}/u$, the errors after multiplication by
+$H$ are $O((1+w)e^{-w})$. For $Y<1$ the sums are empty
+and $H(1+|\log Y|)\ll e^{-w}$, so the resulting expansion
+still holds. Substitute $\log Y=w+\log H+\log u$ and
+average over $z$ to obtain
+\begin{equation}\label{marked}
+    \E(N\mid A)
+      =\lambda\left(w-\log(1/H)+\tfrac12-C_*\right)
+                  +O(H^3+(1+w)e^{-w}).
+\end{equation}
+
+\section{Controlling triple hits}
+\begin{lemma}\label{triple}
+Uniformly over the marked vector in the present window,
+\[
+                 \E(N(N-1)\mid z)\ll H^2(1+w)^2 .
+\]
+The unconditioned bound $\E(N(N-1))\ll H^2(1+w)^2$
+also holds.
+\end{lemma}
+\begin{proof}
+Every counted past vector gives $1\le b\le 2eH e^w$
+and
+\[
+           0<l+k\alpha\le2H/b,\qquad
+           |\alpha-(-l/k)|\le 2H/b^2.
+\]
+Thus $\alpha$ lies in an interval about a reduced fraction.
+Two different such vectors have distinct rational centres
+modulo one. Indeed equal reduced centres force the same
+$b$. With equal signs, $l$ could differ only by a multiple
+of $b$, impossible for two numbers $l+k\alpha$ in this
+short range. With opposite signs, their sum would be a
+positive multiple of $b$, also impossible.
+
+
+For two denominators $b,c$ the number of ordered distinct
+centres on the circle at distance at most
+$2H(b^{-2}+c^{-2})$ is
+$\ll Hbc(b^{-2}+c^{-2})$. Lift the second numerator
+near the first centre in the unit interval. The nonzero
+integer determinant has absolute value at most
+$D=2Hbc(b^{-2}+c^{-2})$ and is a multiple of
+$d=\gcd(b,c)$. Each value fixes the first numerator
+modulo $b/d$, hence at most $d$ choices. There are at most
+$2D/d$ nonzero values. The length per intersection is
+$\ll H/\max(b,c)^2$. Including the bounded choices of
+signs gives $O(H^2/(bc))$. Sum this over both denominators
+to get the first bound.
+
+For the second, count the earlier companions of each
+primitive hit in the past window, in order of increasing
+second coordinate. More precisely, for each unit block
+condition on a hit there and count hits in the preceding
+blocks in the past window. By diagonal invariance move
+the marked block to the present position, with preceding
+length at most $w$. The estimate $v\le 2Hu/b$ in
+\eqref{integral} gives $O(H(1+w))$ for the conditional
+expectation. Sum over $w$ choices, each of probability
+$\lambda$, and double for ordering. No pair lies in
+one block.
+\end{proof}
+
+
+\section{Returning to the survival probability}
+Let $z^*=\Pr(A\mid N=0)$ in the frozen Haar model. For
+integer $N\ge0$ the difference between $N$ and the
+indicator of $N>0$ is at most $N(N-1)/2$. Hence
+Lemma~\ref{triple} gives
+\[
+  z^*=\lambda\,\frac{1-\E(N\mid A)+O(H^2(1+w)^2)}
+                       {1-\lambda w+O(H^2(1+w)^2)} .
+\]
+Since $\E(N\mid A)=O(H(1+w))$ by \eqref{integral},
+expanding this quotient and using \eqref{marked} gives
+\[
+ z^*=\lambda+\lambda^2\left(\log(1/H)+C_*-\tfrac12\right)
+                      +O(H^3(1+w)^2+(1+w)e^{-w}).
+\]
+The remaining half is contributed by the logarithm.
+Indeed $z^*=\lambda+O(H^2(1+w))$ by the quotient, so
+\begin{equation}\label{expansion}
+ -\log(1-z^*)=\lambda+\lambda^2\left(\log(1/H)+C_*\right)
+                  +O(H^3(1+w)^2+(1+w)e^{-w}).
+\end{equation}
+The errors are summable since $3p>1$. Section 2 adds
+only a summable change over the blocks. Finally
+$h(t)$ and $h(t)^2(\log(1/h(t))+C_*)$ are eventually
+nonincreasing, so replacing their sums by the integrals
+to $T$ costs $O(1)$. This proves \eqref{goal}, and
+Theorem~\ref{main} follows.
+
+\paragraph{Limitations.}
+The triple estimate here is a bound only. At $p=1/3$
+the argument no longer gives a bounded remainder. In
+higher dimension a pair of linearly independent primitive
+vectors can occur even inside a single thin unit window.
+The reduction to one marked shear then needs replacement.
+
+
+\paragraph{Verification scope.}
+Finite checks cover the shear count, coprime summation
+and expansion of the conditional probability. The accompanying
+\texttt{SecondTerm.lean} checks selected scalar implications.
+The proof, earlier inputs and priority need independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{hen} D. Hensley,
+\href{https://www.sciencedirect.com/science/article/pii/0022314X9290006B}{Continued fraction Cantor sets, Hausdorff dimension, and functional analysis},
+\emph{J. Number Theory} \textbf{40} (1992), 336--358.
+\bibitem{dfsu} T. Das, L. Fishman, D. Simmons and
+M. Urba\'nski,
+\href{https://arxiv.org/abs/2007.10554}{Hausdorff dimensions of perturbations of a conformal iterated function system via thermodynamic formalism},
+arXiv:2007.10554.
+\bibitem{matrix}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0}{Critical Hausdorff gauges for avoidance in systems of linear forms}.
+Companion draft 46, 2026.
+\bibitem{recent}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0}{A local test at the critical Hausdorff gauge for systems of linear forms}.
+Companion draft 47, 2026.
+\end{thebibliography}
+\end{document}

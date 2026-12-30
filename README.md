@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 48 · The second term in the Hausdorff gauge for rational avoidance
+
+[PDF](second-term/48-SecondTerm/Second-Term.pdf) · [Proof and verification notes](second-term/48-SecondTerm/README.md) · [Immutable release v1.26.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.26.0)
+
+In dimension one the draft computes the second-order correction to the critical Hausdorff gauge for eventual avoidance, with bounded total error in the exponent for the stated rates above power 1/3. At inverse square-root decay the correction changes the measure at the integrated-volume gauge.
+
 ## Draft 47 · A local test at the critical Hausdorff gauge for systems of linear forms
 
 [PDF](recent-history/47-RecentHistory/Recent-History.pdf) · [Proof and verification notes](recent-history/47-RecentHistory/README.md) · [Immutable release v1.25.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0)
