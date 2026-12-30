@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Fine variation of the dimension of badly approximable sets}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fine variation of the dimension of badly approximable sets}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gg}{\operatorname{SL}}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\hx}{\mathfrak h}
+\newcommand{\osc}{\operatorname{osc}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Fine variation of the dimension of\\[3pt]badly approximable sets near zero\par}
+\end{center}
+
+\begin{abstract}
+Let $f(u)$ denote the Hausdorff dimension of systems of
+linear forms with approximation product greater than $u$
+outside finitely many integer pairs. For $a\le u<v\le2a$
+we estimate $f(u)-f(v)$ by the first-order coefficient
+times $v-u$, with error
+$O(a^{1-\delta}(v-u)+\exp(-c_\delta\log^2(1/a)))$
+for every fixed $0<\delta<1$. This gives a uniform slope
+asymptotic even over intervals shorter than any fixed power
+of $a$, down to a specified scale. It bounds possible jumps
+and intervals of constancy without proving continuity.
+The argument compares dimension with the probability of a
+new hit after a finite history of stationary observations.
+We also obtain an approximation to the dimension deficit
+with error smaller than any power.
+\end{abstract}
+
+\section{Dimensions and increments}
+Fix $m,n\ge1$ and norms $\mu$ on $\R^m$ and $\nu$ on
+$\R^n$, with unit ball volumes $V_\mu,V_\nu$. Put
+\[
+  D=m+n,\quad N=mn,\quad \beta=1+n/m,\qquad
+  \kappa=\frac{n V_\mu V_\nu}{2\zeta(D)},\quad
+  \theta=\kappa/\beta .
+\]
+Let $\BadM(u)$ consist of matrices $X\in\Mat_{m,n}(\R)$
+with
+\[
+    \mu(Xq-b)^m\nu(q)^n>u\quad\text{for all but finitely many }
+                 (b,q)\in\Z^m\times(\Z^n\setminus\{0\}).
+\]
+Write $f(u)=\dimH \BadM(u)$. Simmons
+\cite[Theorem 1.3 and subsequent remark]{sim} proved
+$f(u)=N-\theta u+o(u)$ and discussed the question of
+continuity. Even an expansion to a fixed high order
+cannot give a slope estimate when the separation is
+smaller than its error.
+
+
+\begin{theorem}\label{main}
+Fix $0<\delta<1$. There are $c,C>0$ depending only on
+the fixed data and $\delta$ such that, for all sufficiently
+small $a>0$ and all $a\le u<v\le2a$,
+\begin{equation}\label{slope}
+   |f(u)-f(v)-\theta(v-u)|
+       \le C\big(a^{1-\delta}(v-u)+e^{-c\log^2(1/a)}\big).
+\end{equation}
+The assertion holds also for packing dimension, and in
+every nonempty open subset of matrix space.
+\end{theorem}
+
+\begin{corollary}\label{gaps}
+For some $c'>0$ and every sufficiently small $a$, every
+jump of $f$ in $[a,2a]$ and every interval of constancy
+there has size at most $e^{-c'\log^2(1/a)}$.
+When $a\le u<v\le2a$ and $v-u\ge e^{-c'\log^2(1/a)}$,
+the set
+\[
+  \left\{X:\ u\le\liminf_{\nu(q)\to\infty}
+            \min_{b\in\Z^m}\mu(Xq-b)^m\nu(q)^n\le v\right\}
+\]
+has Hausdorff dimension at least $f(u+)$ and at most
+$f(u-)$, in every nonempty open set. In particular
+there is an approximation constant in every such interval.
+\end{corollary}
+\begin{proof}
+Take one fixed $\delta$, use slightly shifted dyadic
+ranges at endpoints, and reduce $c'$ as needed.
+The jump bound follows by taking one-sided limits.
+The separation assumption forces strict decrease
+between the endpoints of the interval. Locally,
+$\BadM(u)\setminus\BadM(v)$ has Hausdorff dimension
+equal to the local dimension at $u$ since that at $v$
+is strictly smaller. The local dimension at $u$ is at least $f(u+)$
+by Lemma~\ref{local} below. The displayed set
+contains this difference and is contained in every
+$\BadM(u-\epsilon)$ for $0<\epsilon<u$.
+\end{proof}
+
+
+\section{Local comparison}
+Use the norm $|(w,v)|_*=\max(\mu(w),\nu(v))$ on
+$\R^D$, and put
+\[
+  U_X=\begin{pmatrix}I_m&X\\0&I_n\end{pmatrix},\qquad
+  g_t=\operatorname{diag}(e^{nt/m}I_m,e^{-t}I_n),\qquad
+  \Lambda_t(X)=g_t U_X\Z^D .
+\]
+Let $\lambda_1$ be shortest length in this norm.
+We use probability Haar measure $\Haar$ on the unimodular
+lattice space $\cL=\Gg_D(\R)/\Gg_D(\Z)$.
+
+\begin{lemma}\label{local}
+For an open ball $I$ in matrix space and $0<u<v$,
+\[
+              \dimH(\BadM(u)\cap I)\ge\dimH\BadM(v).
+\]
+The same holds for packing dimension.
+\end{lemma}
+\begin{proof}
+Every $X\in\BadM(v)$ satisfies
+$\lambda_1(\Lambda_t(X))\ge v^{1/D}$ for all sufficiently
+large $t$. Indeed a shorter vector would give a product
+below $v$. The finitely many exceptional pairs have
+nonzero errors, since an exact relation gives infinitely
+many via multiples. Their expanding components eventually
+exceed the bound, as do vectors with zero denominator.
+
+Fix an integer $T$ from which the bound holds. The lattices
+$\Lambda_T(X)$ lie in a compact set by Mahler's criterion.
+Use finitely many coordinate charts
+\[
+        (P,Z)\longmapsto P U_Z\Lambda_R(Y)
+\]
+covering it, where $P$ ranges over the block lower triangular
+subgroup near the identity, $Z$ is small, $R>0$ and $Y$
+lies in a smaller ball inside $I$. Indeed multiplication
+gives local coordinates by complementary tangent spaces,
+and chart sizes can be uniform near a compact set by the
+uniform injectivity radius. Centres of the indicated form
+are dense by expanding translate equidistribution
+\cite[Theorem 2.3]{km}, using a smooth positive test in any
+desired open neighbourhood and a sufficiently small bump
+in the smaller ball, as in \cite[Lemma 8]{fixed}.
+
+
+Since $g_t P g_{-t}$ stays uniformly near the identity
+for all $t\ge0$, at any point in question
+$U_Z\Lambda_R(Y)=\Lambda_R(Y+e^{-\beta R}Z)$ stays
+above shortest length $b^{1/D}$ under forward evolution,
+with $u<b<v$, taking the chart small enough.
+Thus $Y+e^{-\beta R}Z\in\BadM(u)\cap I$: a large
+denominator with product at most $u$ violates that length
+at time $\log(\nu(q)/b^{1/D})+\epsilon$ for a fixed small
+$\epsilon>0$.
+
+For fixed $T$, the coordinate map $X\mapsto Z$ is a
+local diffeomorphism. Indeed the variation of $\Lambda_T(X)$
+is by left multiplication by the expanding group. In the
+chart the kernel of projection to $Z$ is exactly the
+tangent to the left action of the block lower triangular
+subgroup. These tangent spaces are complementary at
+every point because the lattice stabilizers are discrete.
+Thus the map to $Y+e^{-\beta R}Z$ is locally bi-Lipschitz.
+Use countably many restrictions and the countable union
+over $T$ to prove the lemma.
+\end{proof}
+
+\section{Stationary estimate and reduction}
+For $0<x<1$ let $A_i(x)$ be a hit by a primitive vector
+of $g_i\Lambda$ in
+\[
+  W(x)=\{(w,z):1\le\nu(z)<e,\ z>_{\rm lex}0,\
+                                  \mu(w)^m\nu(z)^n<x\}.
+\]
+Define
+\begin{align*}
+   \pi_L(x)&=\Haar\left(A_L(x)\,\middle|\,
+                                \bigcap_{i=0}^{L-1}A_i(x)^c\right),
+       & H_L(x)&=-\log(1-\pi_L(x)).
+\end{align*}
+We will use
+\[
+    b=\log(1/a),\qquad L=\lceil a^{-\delta}\rceil,
+                        \qquad a/2\le x\le 3a .
+\]
+The mean hit count per observation is $\kappa x$ by
+Siegel's formula. In particular all these histories have
+survival probability tending uniformly to one.
+
+
+\begin{lemma}\label{strip}
+For $a/2\le u<v\le3a$,
+\[
+   H_L(v)-H_L(u)=\kappa(v-u)+O(La(v-u)).
+\]
+\end{lemma}
+\begin{proof}
+A marked hit in the strip $W(v)\setminus W(u)$ has
+mean count $\kappa(v-u)$. The expected number of ordered
+pairs consisting of such a mark and a distinct hit at
+threshold $v$ at any one specified time is $O(a(v-u))$,
+including the time of the mark. Distinct vectors in the
+same block are independent because they are primitive
+with a sign choice. Across different blocks this follows
+from disjoint denominator shells. For $D\ge3$ use the
+independent pair formula \cite[Lemma 3]{rank} on the two
+sets, moving both windows to the same observation time
+by determinant-one maps. For $D=2$ unfold the mark.
+The other window lies in a centred rectangle of half-sides
+$R,S$ with $RS=O(a)$. Given mark $z$, after averaging
+the shear the mean count of independent vectors is at most
+\[
+           2(|z_1|S+|z_2|R)\cdot
+                 2\min(R/|z_1|,S/|z_2|)=O(a)
+\]
+by the integral determinant calculation of
+\cite[Lemma 3]{matrix}, with the convention that a
+quotient by zero here is infinite.
+
+Let $B(x)$ denote the Haar probability of a final hit and
+no preceding hit and $D(x)$ that of no preceding hit.
+The change in $B$ contains the new marked hits except
+for multiple marks, simultaneous old hits and earlier
+hits. Their total error is $O(La(v-u))$ by the pair
+bound. A lost old final hit requires a mark at a preceding
+time, with the same total bound. Thus
+\[
+ B(v)-B(u)=\kappa(v-u)+O(La(v-u)),\qquad
+ |D(v)-D(u)|\le L\kappa(v-u).
+\]
+Since $D(x)=1+O(La)$ and $B(x)=O(a)$, division and
+the mean value theorem for $-\log(1-y)$ prove the lemma.
+\end{proof}
+
+
+\begin{theorem}\label{approx}
+For some $c>0$ and all $a\le x\le2a$,
+\begin{equation}\label{approximation}
+        f(x)=N-\beta^{-1}H_L(x)+O(e^{-c b^2}).
+\end{equation}
+This holds also for packing dimension and locally.
+\end{theorem}
+Together with Lemma~\ref{strip} this proves
+Theorem~\ref{main}. We prove the approximation by tracking
+the dependence on the number of intervals in the
+fixed-threshold comparison of \cite{fixed}.
+
+Write $\Pr$ for volume on the matrix torus, meaning the
+events $A_i(x)$ are now evaluated at $\Lambda=U_X\Z^D$.
+Normalize the shortest nonzero integer denominator to
+have norm one by scaling $\nu$ and compensating with
+$\mu$. This shifts stationary observations by a fixed
+real time and preserves $H_L$. Put
+\[
+  S_{l,j}=\bigcap_{i=l}^{j-1}A_i(x)^c,\qquad
+  P_{l,j}=\Pr(S_{l,j}),\qquad
+  u_{l,j}=\Pr(A_j(x)\mid S_{l,j}).
+\]
+Here and below $j\ge l\ge0$. The estimates in
+\cite[Section 3.2]{fixed} give $u_{l,j}\ll a$
+uniformly. Hence
+\begin{equation}\label{ratios}
+    P_{l,i}/P_{l,j}\le\exp(O(La))\le2
+             \quad(l\le i\le j,\ j-i\le L)
+\end{equation}
+for small $a$. The same bounds hold for Haar histories
+of length at most $L$ by the union bound.
+
+
+\section{Keeping the constants uniform}
+\begin{lemma}\label{linear}
+There is a constant $K$ independent of $a,B,M$ with
+the following property. Let $E$ be any Boolean test of
+events at consecutive times $i$ through $i+B$, with
+$0\le B\le L$. Let $G$ depend on observations at times
+$t$ through $s$, $l\le t\le s$. If $M\ge M_0$ and
+$i-s\ge K(B+M)$, then
+\[
+  \left|\Pr(G\cap E\mid S_{l,t})
+         -\Pr(G\mid S_{l,t})\Haar(E)\right|\ll e^{-M}.
+\]
+The same conclusion holds for Haar probability with
+conditioning through a history of length at most $L$.
+\end{lemma}
+\begin{proof}
+We detail the growth of the delay in
+\cite[Lemma 6]{fixed}. Put $R=B+M$. Thicken and erode
+each future window by $e^{-5R}$ at its own time and
+take the maximum and minimum of the Boolean function
+over uncertain observations. Ambiguity costs
+$O((B+1)e^{-5R})$ in Haar probability by the boundary
+estimate and Siegel. Smooth by group convolution at the
+start of the test with radius $e^{-C_1R}$. The adjoint
+expansion over $B$ steps is at most exponential in $B$,
+so a fixed $C_1$ suffices for pointwise bounds. A fixed
+number of derivatives costs at most $e^{C_2 R}$, since
+they fall on the bump. There is no factor counting Boolean
+patterns.
+
+Average expanding shifts at time $s$ with radius
+$r=e^{-C_3R}$. Outside shortest length below $e^{-9R}$
+the chart is injective to radius $\gg e^{-9DR}$.
+The exceptional conditional probability is $\le e^{-3R}$
+by \cite[Lemma 5]{fixed}. By Kleinbock and Margulis
+\cite[Theorem 2.3 and proof]{km} the averaging error
+for either smooth bound is
+\[
+       \ll e^{C_2 R}(r+r^{-c_0} e^{-c_1(i-s)})
+\]
+with fixed $c_0,c_1>0$. First choose $C_3$ sufficiently
+large and then $K$ to make this $O(e^{-2R})$.
+
+To undo the shift use the same boundary lemma at each
+earlier time $d\le s$ with parameter
+$C_3R+\beta(s-d)$ up to a fixed additive constant.
+For $d\ge t$ condition through $S_{l,t}$. For $d<t$
+take the first changed observation of $S_{l,t}$, so
+$S_{l,d}$ holds, and pay the ratio
+$P_{l,d}/P_{l,t}\le\exp(O(a(t-d)))$.
+The sum of the relative boundary costs is
+\[
+  \ll\sum_{d=l}^s
+       \exp\big(O(a(s-d))-(C_3R+\beta(s-d))/3\big)
+           \ll e^{-2R}.
+\]
+For Haar probability use unconditioned Haar boundary
+estimates and divide by a survival probability at least
+$1/2$. This proves the claimed uniformity.
+\end{proof}
+
+
+\section{An increasing number of intervals}
+We prove uniformly for $j-l\ge L$ that
+\begin{equation}\label{claim}
+           |u_{l,j}-\pi_L(x)|\ll e^{-c b^2}.
+\end{equation}
+Take $M=10b^2$, $k=\lfloor\alpha b\rfloor$ with
+$\alpha>0$ sufficiently small depending on $K,\delta$.
+Place $2k$ consecutive intervals $I_1,\ldots,I_{2k}$
+immediately before time $j$ in reverse order. With
+$R_0=0$ take lengths
+\[
+         |I_d|=\lceil 2(K+1)(M+R_{d-1})\rceil,\qquad
+         R_d=R_{d-1}+|I_d|.
+\]
+For a constant $C_4$ this gives
+$R=R_{2k}\le M C_4^{2k}$. Choose $\alpha<1$ so small
+that $2\alpha\log C_4<\delta/3$. For large $b$ we have
+$R\le e^{\delta b/2}$ and $kR<L$.
+
+Write $s_d=j-R_d$, let $H_d$ mean at least one hit in
+$I_d$, and put $E_d=A_j(x)\cap H_1\cap\cdots\cap H_d$,
+$E_0=A_j(x)$. Expand successively:
+\[
+  \1_{S_{l,j}}\1_{A_j(x)}
+    =\sum_{d=1}^{2k}(-1)^{d-1}
+            \1_{S_{l,s_d}}\1_{E_{d-1}}
+                 +\1_{S_{l,s_{2k}}}\1_{E_{2k}} .
+\]
+The last probability divided by $P_{l,j}$ is at most
+\begin{equation}\label{tail}
+                 O\left(R^k\left((C_5a)^k+C_5 e^{-M}\right)\right)
+\end{equation}
+with a constant independent of $k$. Indeed condition
+through $S_{l,s_{2k}}$, using \eqref{ratios}. Pick a hit
+in each odd interval. For each of at most $R^k$ choices,
+remove the latest specified single hit using Lemma~\ref{linear},
+with $G$ specifying the earlier chosen ones and with the
+same conditioning throughout. The intervening even intervals
+supply the gaps, also before the first hit. The probability
+at each step is bounded by $C_5 a$ times the preceding one
+plus $O(e^{-M})$, a geometric sum with ratio below $1/2$.
+The same reasoning applies to a Haar history.
+
+
+Apply Lemma~\ref{linear} on each main term with
+$G$ trivial. The separation is at least $|I_d|$ and
+the observation length is at most $R_{d-1}+1$.
+After division by $P_{l,j}$ we get
+\[
+ u_{l,j}=\sum_{d=1}^{2k} c_d
+       \prod_{i=s_d}^{j-1}(1-u_{l,i})^{-1}+O(e^{-c_6 b^2}),
+             \qquad c_d=(-1)^{d-1}\Haar(E_{d-1}).
+\]
+Indeed the total mixing error is $O(k e^{-M})$ and
+\eqref{tail} has the stated bound because
+$\log R\le \delta b/2$, $k\sim\alpha b$ and $M=10b^2$.
+All $|c_d|\le 3\kappa a$.
+
+Use exactly the same expansion for the Haar history
+beginning at $j-L$. At earlier steps keep this starting
+point fixed. The coefficients are identical by stationarity.
+Telescoping the products using \eqref{ratios}, the absolute
+difference at the final index is bounded by
+\[
+   C_7 kRa\ \max_{j-R\le i<j}
+           |u_{l,i}-\pi_{i-(j-L)}(x)|+O(e^{-c_6 b^2}).
+\]
+The same estimate applies at earlier steps with the
+corresponding shifted maximum and unchanged starts.
+The factor $C_7 kRa$ is at most $e^{-b/3}$ for large $b$.
+Iterate $k$ times. The condition $kR<L$ allows all
+expansions. Bounding the final differences by one
+proves \eqref{claim} with a possibly smaller $c$.
+
+\section{Transfer to dimension}
+\begin{proof}[Proof of Theorem~\ref{approx}]
+The logarithm of the complementary probability preserves the
+error in \eqref{claim} up to a constant by the uniform small
+hit bounds. Consequently
+\begin{equation}\label{volume}
+      -\log P_{l,j}
+         =(j-l)\big(H_L(x)+O(e^{-c b^2})\big)+O_a(1)
+\end{equation}
+for all $j\ge l$, uniformly on $a/2\le x\le3a$.
+The initial $L$ steps are included in $O_a(1)$.
+
+
+For clarity, we spell out how the errors pass through the
+cover argument of \cite[Sections 4 and 5]{fixed}. Fix
+$a\le u\le2a$. For $x<u$ in the comparison range, every
+matrix avoiding hits at $u$ from time $l$ onwards has a
+neighbourhood of radius $c(x,u)e^{-\beta j}$ in $S_{l,j}$
+at threshold $x$. This follows by the triangle inequality
+applied to the normalized error. By \eqref{volume} each
+fixed-start set has upper box dimension at most
+$N-H_L(x)/\beta+O(e^{-c b^2})$. Take a countable union
+and let $x\uparrow u$, using Lemma~\ref{strip}. This
+gives the packing upper bound.
+
+Conversely, for $x>u$, avoidance at $x$ from time zero
+through $j-1$ keeps the orbit above shortest length $x^{1/D}$
+through time $j$ after the normalization of the denominator
+norm. A shorter vector would have a denominator below $e^j$
+and product below $x$, so would its primitive reduction.
+For any $s>\dimH(\BadM(u)\cap I)$ the variable-duration
+cover in \cite[Lemmas 7 and 8 and Section 5.1]{fixed}
+therefore gives $P_{0,j}\ll_{a,x,u,I,s} e^{-\beta(N-s)j}$.
+In detail, cover the infinite compact survivor set in
+lattice space by open sets of orbit diameters below the
+compact injectivity scale for lengths $d_i$ with
+$\sum_i e^{-\beta s d_i}<1$, using the small projections
+in Lemma~\ref{local}. Compactness covers sufficiently long
+finite survivors too. Concatenation up to bounded terminal
+length costs at most $e^{\beta sj}$ words and each word
+covers matrix volume $O(e^{-\beta Nj})$. Thus
+\eqref{volume} gives $\beta(N-s)\le H_L(x)+O(e^{-c b^2})$.
+Let $s$ decrease to the local dimension and then let
+$x\downarrow u$. The constants lost in these covers
+were outside the exponential rate. This proves
+\eqref{approximation}.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+The residual error is positive at each fixed $a$, so
+the estimates alone decide neither continuity nor strict
+monotonicity there. Finite tests check the expansion and
+its growth bounds, and compare conditional probabilities
+on small rational interval systems. The accompanying
+\texttt{Resolution.lean} checks selected scalar implications.
+The full proof, its inputs and priority need independent
+review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/abs/math/0702433}{On effective equidistribution of expanding translates of certain orbits in the space of lattices},
+arXiv:math/0702433.
+\bibitem{matrix}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0}{Critical Hausdorff gauges for avoidance in systems of linear forms}.
+Companion draft 46, 2026.
+\bibitem{rank}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.27.0}{Rank corrections to the Hausdorff gauge for rational avoidance}.
+Companion draft 49, 2026.
+\bibitem{fixed}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0}{Higher-order dimension asymptotics for badly approximable matrices at a fixed constant}.
+Companion draft 50, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 51 · Fine variation of the dimension of badly approximable sets near zero
+
+[PDF](resolution/51-Resolution/Resolution.pdf) · [Proof and verification notes](resolution/51-Resolution/README.md) · [Immutable release v1.29.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.29.0)
+
+A finite Haar history estimates the dimension of fixed-constant badly approximable matrices with error smaller than any power of the threshold. Includes a two-point slope estimate, bounds on jumps and intervals of constancy and a consequence for attainable approximation constants. Continuity at positive thresholds remains open here.
+
 ## Draft 50 · Higher-order dimension asymptotics for badly approximable matrices at a fixed constant
 
 [PDF](fixed-constant/50-FixedConstant/Fixed-Constant.pdf) · [Proof and verification notes](fixed-constant/50-FixedConstant/README.md) · [Immutable release v1.28.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0)
