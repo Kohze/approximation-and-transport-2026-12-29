@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Restricted denominators above the Dirichlet threshold}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Restricted denominators above the Dirichlet threshold}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Dset}{\mathcal Q}
+\newcommand{\Jt}{J_n}
+\newcommand{\dirt}{\tau_0}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\diam}{\operatorname{diam}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Liminf sets in simultaneous approximation\\[3pt]above the Dirichlet threshold\par}
+\end{center}
+
+\begin{abstract}
+Let $\Dset$ be any infinite set of positive integers, with
+exponent of convergence $\nu$. For every $\tau>1+1/n$ we
+obtain Hausdorff dimension $(n+\nu)/\tau$ and packing
+dimension $n$ for vectors with infinitely many simultaneous
+rational approximations of error less than $q^{-\tau}$
+but only finitely many with denominator outside $\Dset$.
+This extends the range $\tau>2+1/n$ in Adiceam's theorem.
+We give a Hausdorff measure test involving the Jordan totient.
+It remains valid on prescribing the entire accumulation set
+of normalized error vectors in a closed annulus. A nonzero
+determinant in one coordinate bounds the gcd contribution
+in every coordinate. Conditioning on the denominator scales
+then excludes all other very good rational approximations.
+\end{abstract}
+
+\section{The liminf problem}
+Use the supremum norm $|\cdot|$ on $\R^n$, $n\ge1$.
+For infinite $\Dset\subset\N$ let
+\[
+ W_{\tau,n}(\Dset)=
+ \{x:|x-p/q|<q^{-\tau}\text{ for infinitely many }
+                          (p,q)\in\Z^n\times\Dset\}.
+\]
+There is no coprimality condition. Following Adiceam
+\cite{adi} put
+\[
+ W_{\tau,n}^*(\Dset)=W_{\tau,n}(\Dset)\setminus
+                         W_{\tau,n}(\N\setminus\Dset),\qquad
+ \nu=\inf\{v>0:\sum_{q\in\Dset}q^{-v}<\infty\}.
+\]
+The same definition of $W$ applies to finite sets.
+Write $\dirt=1+1/n$.
+Borosh and Fraenkel \cite{bf} gave the dimension
+$(n+\nu)/\tau$ for $W_{\tau,n}(\Dset)$ when
+$\tau>1+\nu/n$. Adiceam obtained this value for the
+liminf set when $\tau>2+1/n$ and discussed a possible
+change in the answer below that point
+\cite[discussion following Proposition 2 in the preprint]{adi}.
+
+\begin{theorem}\label{dim}
+For every $\tau>\dirt$ and every infinite $\Dset$, in each
+nonempty open subset of $\R^n$,
+\[
+   \dimH W_{\tau,n}^*(\Dset)=\frac{n+\nu}{\tau},\qquad
+   \dimP W_{\tau,n}^*(\Dset)=n .
+\]
+\end{theorem}
+Thus the suggested transition at $2+1/n$ does not occur.
+The range at and below $\dirt$ is not addressed here.
+
+
+\subsection{The measure test}
+Write
+\[
+  \Jt(q)=q^n\prod_{\ell\mid q,\ \ell\ {\rm prime}}(1-\ell^{-n}).
+\]
+Call a pair primitive if $\gcd(p_1,\ldots,p_n,q)=1$.
+There are $\Jt(q)$ primitive points in the unit half-open
+cube at denominator $q$. In particular $J_1=\varphi$.
+
+Let $g$ be a continuous increasing gauge with $g(0)=0$
+and $g(r)>0$ for $r>0$. Suppose that for some
+$0<a\le b<n$ and all $0<r\le R$ sufficiently small,
+\begin{equation}\label{reg}
+       (r/R)^b\ll g(r)/g(R)\ll(r/R)^a .
+\end{equation}
+This includes every power strictly between zero and $n$,
+also with logarithmic factors.
+
+\begin{theorem}\label{gauge}
+For $\tau>\dirt$ the Hausdorff $g$-measure of
+$W_{\tau,n}^*(\Dset)$ in every nonempty open set is zero
+or infinite according as
+\begin{equation}\label{series}
+                      \sum_{q\in\Dset}\Jt(q)g(q^{-\tau})
+\end{equation}
+converges or diverges. In the divergent case one may prescribe
+any nonempty compact subset of
+\[
+             \{v\in\R^n:2^{-\tau}\le |v|\le1\}
+\]
+as the full accumulation set of $q^\tau(x-p/q)$ over
+\emph{all} successful pairs. Moreover all late successful
+pairs can be required to be primitive, with every other
+primitive pair satisfying
+\[
+          |x-p/q|\ge q^{-\dirt-\epsilon}
+\]
+for each fixed $\epsilon>0$ and all sufficiently large $q$.
+The dimensions in Theorem~\ref{dim} hold under the same
+additional requirements.
+\end{theorem}
+
+
+\paragraph{Consequences and convergence.}
+For convergence work in a bounded cube. For irrational vectors
+(here meaning $x\notin\Q^n$), reducing infinitely many
+successful pairs gives infinitely many different primitive
+pairs, still successful at their smaller denominators.
+All but finitely many reduced denominators belong to $\Dset$
+for $x\in W_{\tau,n}^*(\Dset)$. Cover by the corresponding
+primitive cubes and use \eqref{reg}. Rational vectors are
+countable. This explains why $\Jt(q)$, rather than the
+number of all numerators, enters the test.
+
+Since $\Jt(q)=q^{n+o(1)}$, the series for $g(r)=r^s$
+converges when $s>(n+\nu)/\tau$ and diverges when
+$s<(n+\nu)/\tau$, $0<s<n$. For the estimate one can use
+$\prod_{\ell\mid q}(1-\ell^{-n})^{-1}\le2^{\omega(q)}=q^{o(1)}$
+by the elementary divisor bound, with $\omega(q)$ counting
+distinct prime factors. Thus the measure conclusions imply
+the Hausdorff dimension formula. At the critical power the
+actual series is needed. The packing lower bound will follow
+from the same construction at any smaller positive power.
+
+\section{Two elementary counts}
+Use the half-open unit cube for rational centres. For
+$M\ge2$ and an axis-parallel cube of side $u$ inside it,
+the number of primitive $j/M$ there is
+\begin{equation}\label{local}
+     u^n\Jt(M)+O_n\left(d(M)(1+uM)^{n-1}\right),
+\end{equation}
+where $d(M)$ is the divisor count. This follows by
+M\"obius inversion on common factors dividing $M$,
+expanding the product of $n$ counts $uM/l+O(1)$ for
+each $l\mid M$. Thus for $Q\le M<2Q$ and $u\ge Q^{-1/2}$
+the error is $o(u^n\Jt(M))$ uniformly. For arbitrary cubes
+of that size meeting the unit cube use the resulting upper
+bound, by translating or enlarging inside the unit cube.
+
+\begin{lemma}\label{det}
+For integers $q,M\ge1$ the number of ordered pairs $j/M,z/q$,
+the first in the half-open unit cube and $z\in\Z^n$, with
+\[
+           0<|qj-Mz|\le H
+\]
+is at most $(3H)^n$.
+\end{lemma}
+\begin{proof}
+Put $d=\gcd(q,M)$. There are no pairs if $H<d$.
+Otherwise each coordinate determinant is a multiple of $d$
+with at most $1+2\lfloor H/d\rfloor$ possibilities, including
+zero. Each fixes one coordinate of $j$ modulo $M/d$, so
+there are at most $d$ choices there and $z$ is determined.
+Now $d+2H\le3H$. This step uses noncoincidence of the vectors
+only once, allowing individual coordinates to coincide.
+\end{proof}
+
+
+\section{Many denominator scales in one generation}
+Assume divergence in \eqref{series}. Start inside any small
+closed cube in the open unit cube. Integer translation gives
+the assertion for arbitrary open sets. Choose $v_i$ in the
+open annulus $2^{-\tau}<|v|<1$ with precisely the given
+accumulation set, by successive finite nets and small inward
+perturbations at either boundary. Take $0<\gamma_i<1$ tending
+to zero so the closed cube of radius $2^\tau\gamma_i$ about
+$v_i$ stays in the open annulus.
+
+At generation $i$ there are finitely many parents. Write
+$B$ for a parent side and $B_*$ for their minimum. Put
+\[
+  \lambda=n\tau-n-1>0,\quad
+  0<\eta_i<\frac{\min(n-b,\lambda)}{8n},\qquad \eta_i\to0 .
+\]
+Use any finite interval of dyadic scales $Q$ starting at
+$Q_*$, chosen sufficiently large in terms of all previous
+choices and current parameters. We take $Q_*$ greater than
+twice the preceding largest scale. At scale $Q$ use
+\[
+   I_Q=\Dset\cap[Q,2Q),\quad N_Q=\#I_Q,\quad
+   P_Q=\sum_{M\in I_Q}\Jt(M)=N_Q Q^{n+o(1)} .
+\]
+Omit empty scales. In each parent use primitive $j/M$ in
+the concentric cube of half its side, $M\in I_Q$. By
+\eqref{local} there are $\asymp B^n P_Q$ candidates.
+The proposed closed children are given by
+\begin{equation}\label{child}
+      \text{centre } j/M+v_i M^{-\tau},\qquad
+      \text{side } L_Q=\gamma_i Q^{-\tau}.
+\end{equation}
+These lie in the interior of their parent and every point
+$x$ therein satisfies $|M^\tau(x-j/M)-v_i|\le2^\tau\gamma_i$.
+
+\begin{lemma}\label{thin}
+Uniformly in the end of the interval one can keep
+$\asymp B^n P_Q$ children at each scale in each parent.
+The distance between any two siblings is at least four
+times their larger side. At the same scale their underlying
+rational points are separated by at least
+\[
+                   \Delta_Q=Q^{-1-\eta_i}N_Q^{-1/n}.
+\]
+\end{lemma}
+\begin{proof}
+Delete candidates whose rational points are within
+$20H^{-\tau}$ of one at any earlier scale $H<Q$ in this
+generation. Fix $0<\kappa<1/(2\tau)$. For $H<Q^\kappa$,
+\eqref{local} applies at scale $Q$ in every such exclusion
+cube. There are $O(H^{n+1})$ earlier points at scale $H$.
+This costs at most
+\[
+       O\left(P_Q\sum_{Q_*\le H<Q^\kappa} H^{-\lambda}\right)
+                 \ll P_Q Q_*^{-\lambda}
+\]
+over dyadic $H$, even summed over all parents. For larger $H$
+the rational points are necessarily distinct by primitivity.
+Lemma~\ref{det} applied for each pair of denominators bounds
+the cost at $H$ by
+\[
+       O\left(N_Q H(QH H^{-\tau})^n\right)
+          \ll P_Q Q^{o(1)}H^{-\lambda}.
+\]
+The sum is $o(P_Q)$ since $H\ge Q^\kappa$.
+
+Finally discard both endpoints of any distinct pair at $Q$
+within $\Delta_Q$. The same lemma, including equal
+denominators, bounds this loss by
+\[
+   O(N_Q^2(Q^2\Delta_Q)^n)=O(N_Q Q^{n-n\eta_i})=o(P_Q)
+\]
+for fixed $i$. Make all losses small compared with $B_*^n P_Q$
+by increasing $Q_*$. As $\Delta_Q/Q^{-\tau}\ge
+Q^{\lambda/n-\eta_i}$, the stated gaps follow after shifting.
+\end{proof}
+
+
+\section{Distributing mass}
+At each step choose the end of the interval so
+\begin{equation}\label{mass}
+             W_i=\sum_Q P_Q g(L_Q)\ge i^2 B_*^{-n}.
+\end{equation}
+This is possible by divergence, since for fixed $i$,
+$g(L_Q)\asymp_i g(M^{-\tau})$ throughout $I_Q$ by
+\eqref{reg}. The choice of scale in every parent has law
+\[
+                        \pi_i(Q)=P_Q g(L_Q)/W_i .
+\]
+Conditionally on the scale, distribute mass equally among the
+retained children of that scale. This defines a probability
+$\mu$ on the nested intersection. Every child has mass
+\begin{equation}\label{single}
+            \ll\mu(\text{parent}) g(L_Q)/(B^n W_i)
+                     \le g(L_Q)/i^2
+\end{equation}
+up to a fixed factor. We may choose all lower cutoffs as
+large as needed before fixing the upper ones.
+
+Let $U$ be a cube of side $u\ge L_Q$. Given the parent
+and scale, the probability of hitting $U$ is bounded above
+by the fraction of these children meeting it. If
+$u\ge Q^{-1/2}$, \eqref{local} gives
+\begin{equation}\label{large}
+                               \ll B^{-n}u^n .
+\end{equation}
+For $u<Q^{-1/2}$ use the gap, counting the shifted centres
+in a cube of side $2u$. Since they are separated by
+$\Delta_Q/2$, the bound is
+\begin{equation}\label{small}
+  \ll \frac{1+(u/\Delta_Q)^n}{B^n P_Q}
+  \ll B^{-n}\big(P_Q^{-1}+u^{n-4n\eta_i}\big).
+\end{equation}
+Indeed use $P_Q\ge N_Q Q^{n-n\eta_i}$ by increasing $Q_*$,
+then $Q^{2n\eta_i}\le u^{-4n\eta_i}$. Both bounds hold
+for all future refinements, also given any future scales.
+
+\subsection{Hausdorff and packing estimates}
+For a small cube $U$ of positive mass, descend the tree
+while it meets a child of side at least $u$. This child
+is unique among meeting children by the gaps. At stopping
+we have a parent of side $B\ge u$, all meeting children
+smaller than $u$, and generation $i\to\infty$ uniformly
+as $u\to0$, by finiteness of each level.
+
+The contribution of \eqref{large} after averaging is
+$\ll\mu(\text{parent})(u/B)^n\ll g(u)/(i-1)^2$ by
+\eqref{single} and \eqref{reg}. The first term of
+\eqref{small} contributes at most a constant times
+\[
+       B^{-n}W_i^{-1}\sum_{Q:L_Q<u} g(L_Q)
+                 \ll i^{-2}g(u),
+\]
+using geometric decay on dyadic scales from \eqref{reg}.
+For its second term take $Q_*$ so large that
+\[
+        B_*^{-n} u^{n-4n\eta_i}\le i^{-2}g(u)
+                       \qquad(0<u\le Q_*^{-1/2}),
+\]
+possible since $n-4n\eta_i>b$ and $g(u)\gg u^b$.
+Thus $\mu(U)=o(g(u))$ uniformly. Summing over any fine
+cover shows that every set of positive outer mass has
+infinite Hausdorff $g$-measure.
+
+Require also $(B_* \gamma_i)^{-n}\le Q_*^{1/i}$
+and $Q_*^{-1/2}< B_*$. At the common side $u_i=Q_*^{-1/2}$
+only one parent can meet $U$ by the gaps at all previous
+levels. Estimate \eqref{large} applies at every scale.
+Thus $\mu(U)\ll u_i^{n-2/i}$. Any set of positive outer
+mass has upper box dimension $n$. In any countable cover
+of a full measure subset at least one member has positive
+outer mass. The upper box characterization of packing
+dimension gives packing dimension $n$.
+
+
+\section{Excluding other approximations}
+The scale probabilities are independent of the chosen parent.
+Sample first the independent scales $(Q_i)$, then the
+uniform children at those scales. On each fixed scale sequence
+this second experiment has the same bounds \eqref{large}
+and \eqref{small} conditionally at every step. We use a
+version of the conditioning argument in \cite{limits}.
+
+Fix $0<\eps<\min(1,\tau-\dirt)$ and write
+$\rho=q^{-\dirt-\eps}$. For any sufficiently large
+integer $q$, take the unique $i$ with
+\[
+                        Q_i\le q^8<Q_{i+1}
+\]
+and put $Q=Q_i$. Consider an approximation $z/q$ of error
+less than $\rho$ distinct as a point from the selected
+generation $i$ rational $j/M$. Necessarily
+\[
+              0<|qj-Mz|\ll qQ(Q^{-\tau}+\rho).
+\]
+Each generation $i$ rational occurs in at most one parent.
+Thus Lemma~\ref{det} bounds the number of possible pairs
+of a child and $z$ in the entire tree at the chosen scales
+by $O(N_Q(qQ)^n(Q^{-\tau}+\rho)^n)$. Each child has
+conditional probability at most $C B_*^{-n} P_Q^{-1}$,
+where $B_*$ is the minimum parent side at this step.
+Within that child the probability of hitting the cube
+about $z/q$ is
+\[
+                \ll \min\big(1,(\rho/L_Q)^n\big)
+\]
+by \eqref{large} at the next step, since
+$Q_{i+1}^{-1/2}<q^{-4}<\rho$. Combining yields the bound
+\begin{align*}
+ &\ll B_*^{-n}\frac{N_Q Q^n}{P_Q}q^n
+      (Q^{-\tau}+\rho)^n\min(1,\rho/L_Q)^n\\
+ &\ll (B_*\gamma_i)^{-n} Q^{o(1)}q^n\rho^n
+ \le q^{-1-n\eps+o(1)} .
+\end{align*}
+Here $(D+r)\min(1,r/D)\le2r$ for $D,r>0$,
+$Q\le q^8$ and $i\to\infty$. The exponent saving
+is independent of the number of allowed denominators.
+This is why the determinant estimate is used after fixing
+the scales, while the gauge bound is used before fixing them.
+
+By summability and Borel--Cantelli, for each fixed sequence
+there are almost surely only finitely many such events.
+Integrate over the scale sequences and take countably
+many $\eps$ decreasing to zero. The events are measurable,
+being specified by the selected children and the limit point.
+Consequently every sufficiently late success at exponent
+$\tau$ coincides with the assigned rational for its index
+$i$. If $z/q=j/M$, primitivity implies $q=kM$ and $z=kj$
+for an integer $k\ge1$. For $k\ge2$,
+\[
+               |x-j/M|> 2^{-\tau}M^{-\tau}\ge q^{-\tau}
+\]
+by \eqref{child}, excluding success. If the competing pair
+was primitive, coincidence already implies equality of pairs.
+All selected children do give successes with denominators
+in $\Dset$. Their normalized errors approach the prescribed
+sequence term by term. This gives exactly the conclusions of
+Theorem~\ref{gauge} on a set of full $\mu$-measure and
+finishes both proofs.
+
+
+\section{Two critical measures at one dimension}
+In dimension one the totient in \eqref{series} can change
+the answer even when the ordinary count of denominators at
+each occupied scale is fixed. Fix $0<\nu<1$ and $\tau>2$,
+and put $s=(1+\nu)/\tau$. Choose squarefree $D_i$ so that
+$\varphi(D_i)/D_i\le i^{-2}$, possible by divergence of
+the sum of reciprocals of the primes. In disjoint dyadic
+blocks $[Q_i,2Q_i)$, with $Q_i$ sufficiently large after
+$D_i$, select exactly $\lfloor Q_i^\nu\rfloor$ multiples
+of $D_i$. This is possible since $\nu<1$. The resulting
+set has exponent of convergence $\nu$. Although the
+series with $q$ in place of $\varphi(q)$ diverges at $s$,
+the actual contribution of block $i$ is $O(i^{-2})$.
+The liminf set has zero Hausdorff $s$-measure.
+
+Using the same blocks and counts, choose primes instead,
+possible by the prime number theorem after enlarging the
+scales at the outset. Now the Hausdorff $s$-measure is
+infinite even after the error prescription. For $n\ge2$,
+$\Jt(q)/q^n\ge1/\zeta(n)$ precludes this particular contrast.
+
+
+\paragraph{Verification scope.}
+The accompanying \texttt{LiminfSets.lean} checks scalar
+inequalities, including absorption of the gcd term and the
+two-scale minimum estimate. The finite computations test the
+arithmetic counts. The full proof, literature comparison and
+priority need independent review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{adi} F. Adiceam,
+\href{https://www.numdam.org/item/JTNB_2016__28_2_461_0/}{Liminf sets in simultaneous Diophantine approximation},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{28} (2016), 461--483.
+\href{https://arxiv.org/abs/1308.3806}{Preprint}.
+\bibitem{bf} I. Borosh and A. S. Fraenkel,
+A generalization of Jarn\'ik's theorem on Diophantine approximations,
+\emph{Nederl. Akad. Wetensch. Proc. Ser. A} \textbf{75} (1972), 193--201.
+\bibitem{limits}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.0.0}{All limits of rational approximation counts with congruence conditions}.
+Companion draft 10, 2026.
+\end{thebibliography}
+\end{document}

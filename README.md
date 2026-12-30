@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 42 · Liminf sets in simultaneous approximation above the Dirichlet threshold
+
+[PDF](liminf-sets/42-LiminfSets/Liminf-Sets.pdf) · [Proof and verification notes](liminf-sets/42-LiminfSets/README.md) · [Immutable release v1.20.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.20.0)
+
+For any infinite set of denominators, the proposed extension of Adiceam’s liminf dimension formula covers every τ > 1+1/n. A Jordan totient series tests Hausdorff measure, even after prescribing the accumulation set of normalized errors in an annulus.
+
 ## Draft 41 · How much do prime-subset tests determine? Sharp dimension bounds at every finite order
 
 [PDF](prime-subsets/41-Indicators/Indicator-Rigidity.pdf) · [Proof and verification notes](prime-subsets/41-Indicators/README.md) · [Immutable release v1.19.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.19.0)

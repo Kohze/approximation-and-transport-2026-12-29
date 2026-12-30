@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+c2892e8f2429ffd0aef7326aa0888da24ae9be0f8821298140b73244dcd01bd7 LiminfSets.lean
+lean -j3 -DwarningAsError=true -o build\LiminfSets.olean LiminfSets.lean
+
+5.8 seconds
+leanchecker -v --fresh LiminfSets
+replaying LiminfSets with --fresh
+
+130.0 seconds
+Kernel replay passed.

@@ -1,0 +1,6 @@
+{
+  "determinant_counts": 327360,
+  "local_primitive_counts": 552,
+  "two_scale_comparisons": 332800,
+  "with_zero_coordinates_allowed": 219459
+}
