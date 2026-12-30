@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 32 · Weighted singular matrices with two rows or two columns
+
+[PDF](two-row-spectrum/32-TwoEntries/Two-Row-Spectrum.pdf) · [Proof and verification notes](two-row-spectrum/32-TwoEntries/README.md) · [Immutable release v1.10.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.10.0)
+
+For all weights with two rows or two columns, this draft proposes an exact dimension formula involving the two largest expansion speeds. When the largest speed falls below one the second speed enters the loss. The proof includes arbitrarily slow divergence.
+
 ## Draft 31 · The dimension of weighted singular two-by-two matrices
 
 [PDF](fast-fibers/31-Fibers/Fast-Fibers.pdf) · [Proof and verification notes](fast-fibers/31-Fibers/README.md) · [Immutable release v1.9.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0)

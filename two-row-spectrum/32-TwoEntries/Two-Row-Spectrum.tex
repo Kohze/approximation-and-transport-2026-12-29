@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Weighted singular two-row matrices}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted singular two-row matrices}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\al}{\alpha}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\CM}{\mathcal C}
+\newcommand{\vd}{\operatorname{covol}}
+\newcommand{\dt}{\operatorname{det}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Eps}{\varepsilon}
+\newcommand{\logp}{\log^+}
+\newcommand{\be}{\mathbf e}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Weighted singular matrices with two rows\\[3pt]or two columns\par}
+\end{center}
+
+\begin{abstract}
+Let $M,N$ be the two largest expansion speeds $a_i+b_j$
+with multiplicity. For matrices with two rows and at
+least two columns we obtain a dimension loss of $1/M$
+if $M\ge1$ and $1+(1-M)/N$ otherwise. Both Hausdorff
+and packing dimension have this loss, including with
+an arbitrary slow upper envelope on divergence. When
+$M<1$ we first delete one entry and then two. If the
+second entry shares a row with the first, the argument
+uses the angle between successive short-vector equations
+in the two remaining coordinates.
+\end{abstract}
+
+\section{A second speed}
+Let $n\ge2$ and let $A\ge a>0$ and $b=b_1\ge\cdots
+\ge b_n>0$ with $A+a=\sum b_j=1$. Set $(a_1,a_2)=(A,a)$ and put
+\[
+ \wt_{ij}=a_i+b_j,\quad
+ M=A+b,\quad N=\max(A+b_2,a+b),\qquad D=\sum\wt_{ij}=n+2 .
+\]
+Thus $M,N$ are the largest and second largest speeds,
+allowing ties. For any unimodular lattice $\Lambda$
+and $X\in\R^{2\times n}$ use
+\[
+ \Delta_t(X)=g_tu_X\Lambda,\quad
+ g_t=\diag(e^{At},e^{at},e^{-b_jt}),\qquad
+ u_X(p,q)=(p+Xq,q).
+\]
+Call $X$ divergent when $\lambda_1(\Delta_t(X))\to0$,
+and divergent on average when the proportion of time
+up to $T$ in every fixed compact set tends to zero.
+Here $\lambda_i$ denote Euclidean successive minima.
+
+\begin{theorem}\label{main}
+Let $F(t)\to\infty$ be arbitrary. In every nonempty
+open subset of the parameter space the divergent set,
+the divergent-on-average set, and the divergent set
+subject to
+$\max_i|\log\lambda_i(\Delta_t(X))|\le F(t)$ eventually
+all have ordinary Hausdorff and packing dimension
+\[
+            2n-
+            \begin{cases}
+                1/M,&M\ge1,\\
+                1+(1-M)/N,&M<1.
+            \end{cases}
+\]
+The same result holds for two columns by transposition
+and exchange of the weight lists.
+\end{theorem}
+
+For $\Lambda=\Z^{n+2}$ this gives the dimensions of
+weighted singular and singular-on-average matrices.
+Transposition follows from taking the dual lattice
+and switching the blocks. In the slow case first use
+$F/2$ and then transference, which changes the reversed
+and negated logarithmic minima by bounded amounts.
+For $M\ge1$ the result is \cite[Theorem 1]{fibers}.
+We treat $M<1$, equivalently $b<a$.
+
+\begin{example}
+Take $(A,a)=(11/20,9/20)$ and $b_j$ equal to
+$8/20,7/20,5/20$. Then $M=19/20$ and $N=18/20$
+come from the first row. The dimension is $5-1/18$.
+For $(A,a)=(51/100,49/100)$ and $b_j$ equal to
+$40/100,31/100,29/100$ the first column gives
+$M=91/100$, $N=89/100$, and the dimension is $5-9/89$.
+\end{example}
+
+For general background see \cite{dfsu,ag}. Our upper
+bound uses the finite-time estimate of \cite{drift}.
+For the lower bound we use the auxiliary compactness
+and slab calculations of \cite{slabs,fibers}. We give
+the precise variation needed below. In particular we
+separate the parameter controlling a lattice count from
+the rate $b$ of the first contracting coordinate.
+
+\paragraph{Upper bound.}
+By \cite[Proposition 8]{drift}, for every $\delta>0$
+the divergent-on-average set admits a countable cover
+by sets with the following property. At all sufficiently
+large times $T$ on a fixed arithmetic mesh each set can
+be covered by $\le\exp((D-1+\delta)T)$ rectangles
+of widths $e^{-\wt_{ij}T}$, up to fixed factors.
+Indeed take the occupation proportion sufficiently
+close to one and the step sufficiently large, and
+separate the starting indices of eventual occupation.
+Any initial shift of time only changes the widths
+by constants. At radius $e^{-NT}$ each rectangle
+costs at most
+\[
+             O\left(\exp\left(((2n-1)N-(D-M))T\right)\right)
+\]
+balls, since one can ignore the fastest entry in
+subdivision. The resulting upper box bound on each
+set is $2n-1-(1-M-\delta)/N$. Use countable stability
+of packing dimension and let $\delta$ decrease to zero.
+
+\section{The construction used for the lower bound}
+Fix $0<\eps<a$. Use block times $T_k$ with lengths
+$L_k=T_{k+1}-T_k\to\infty$ such that
+\[
+     L_{k+1}/L_k\to1,\qquad
+     L_k=o\big(\min(T_k,\inf_{[T_k,2T_k]}F)\big).
+\]
+One may increase an initial large integer by one
+whenever the square of the new length is at most
+$\min(T_k,\inf_{s\ge T_k}F(s))$.
+Write $(D_t Y)_{ij}=e^{-\wt_{ij}t}Y_{ij}$.
+At a step use $L=L_k$, $L'=L_{k+1}$,
+$\tau=\sqrt L$, $\tau'=\sqrt{L'}$. We give the
+properties of the path measure, with all sublinear
+errors uniform in the paths.
+
+\begin{lemma}\label{paths}
+There is a probability on paths with centers
+$X_{k+1}=X_k+D_{T_k}Y_k$, $\norm{Y_k}\ll1$, whose
+limits are divergent with the required upper envelope
+and lie inside any prescribed open parameter ball.
+The following hold.
+\begin{enumerate}
+\item Every grid tile with widths $e^{-\wt_{ij}T_s}$
+has limit probability at most $e^{-(D-1)T_s+o(T_s)}$.
+\item At a center $\Delta=\Delta_{T_k}(X_k)$ there
+is a chosen $v=(p,q)\in\Delta$ with
+$\norm{q}\le e^{o(L)}$, $|q_1|\gg1$,
+$\norm{g_Lu_{Y_k} v}\ll1$. Write $c_k=q_2/q_1$.
+We may ensure
+\begin{equation}\label{angle}
+ |c_k|\ll 1,\qquad
+ |e^{(b-b_2)L_{k-1}} c_{k-1}-c_k|
+                     \ge e^{(b-b_2)L_{k-1}-o(L_k)}
+                      \qquad(k\ge1).
+\end{equation}
+\item For $H=b$ or $H=M$, the number of
+$(p',q')\in\Delta$ with
+\begin{equation}\label{box}
+  |p'_1|\le e^{HL+o(L)},\quad
+  |p'_2+(Y_k)_2 q'|\le e^{-aL+o(L)},\quad
+  \norm{q'}\le e^{o(L)}
+\end{equation}
+is at most
+\[
+           \exp\big(((H-a)_++2d\eps)L+o(L)\big),
+                       \qquad d=n+2 ,
+\]
+for any fixed uniform sublinear errors.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the two admissibility tests of \cite[Section 2]{fibers}
+with
+\[
+ \begin{split}
+ R_L&=\diag(e^{-(h+u)L},e^{uL},e^{z_j L}),\quad
+ h=a-\eps,\qquad z_j=h b_j,\quad u=z_1,\\
+ B_\tau&=\diag(1,e^{\sigma\tau},e^{-\sigma b_j\tau}),
+                  \qquad a<\sigma<1.
+ \end{split}
+\]
+Both transformed lattices must have minimum at least
+a fixed small $\kappa$. The initialization of
+\cite[Section 4]{fibers} is unchanged. Choose a primitive
+$v$ by first choosing a bounded vector of $B_\tau\Delta$
+with its first two negative coordinates bounded away
+from zero. If $b=b_2$, require their second-to-first
+ratio to stay a fixed distance from the preceding ratio.
+This can be done uniformly by compactness. In more
+detail, a bounded covering radius permits approximation
+of a large fixed multiple of either $(1,1)$ or $(1,-1)$
+in these two coordinates, with target zero elsewhere.
+Choose the ratio farther from the old ratio, and
+divide by the common integer factor in the lattice.
+This factor is uniformly bounded by the minimum
+condition. Thus $|c_k|\asymp e^{-(b-b_2)\sigma\tau}$,
+which also gives \eqref{angle} if $b>b_2$.
+
+Take $Y=Y_k$ with last $n-1$ columns and $Z$ varying
+on the unit ball, solving
+\[
+       p_1+Y_1q=e^{-AL-2\tau'}Z_1,\qquad
+       p_2+Y_2q=e^{-aL-\sigma\tau'}Z_2 .
+\]
+The renewal proof of \cite[Lemma 2]{fibers} is valid
+without $b\ge a$. Specifically the positive gains
+needed in rank one are $A-u,a-u$. In rank two one
+uses $1-h,a-h$. Higher proper ranks use positive
+sums of $b_j-z_j$. All are strictly positive. Each
+endpoint test therefore holds on at least $9/10$
+of the ball by quantitative nondivergence.
+
+For the third test replace the counting map by
+\[
+               P=\diag(e^{-aL},e^{aL},1,\ldots,1).
+\]
+In \cite[Lemma 3]{fibers} the first exponent of
+this map was $-bL$. In its dual test the coefficient
+on the first axis is now $e^{aL}$. To check the
+change, write a dual exterior element as
+$\be_1^*\wedge\xi_1+\xi_0$. On the remaining axes
+the dual map is $(y,r)\mapsto(e^{-aL}y,r-Y_2^{\mathsf T}y)$.
+Below degree $n$ its negative projections detect
+all coefficients up to $e^{o(L)}$ as $Y_2$ varies
+over a translate of $q^\perp$ at $Z=0$. Indeed the
+variable terms wedge the coefficient of $y$ with each
+of $n-1$ independent directions, and this coefficient
+has degree below $n-1$. The first-axis part can
+be estimated separately since $Y_1$ is bounded.
+In degree $n$ the output supremum is at least
+\[
+ e^{-o(L)}\max(e^{aL}\norm{\xi_1},e^{-aL}\norm{\xi_0}),
+ \qquad
+ 1\ll e^{2uL}\norm{\xi_1}+e^{-hL}\norm{\xi_0}
+\]
+for a nonzero lattice element, the second inequality
+by the starting $R_L$ test on the dual. Now $2u=2hb<a$
+since $b<a\le1/2$. The supremum is at least
+$e^{-\eps L-o(L)}$. In degree $n+1$ contract with
+$v$ and use the degree $n$ bound when nonzero,
+since $\norm{Pu_Yv}\le e^{o(L)}$. For zero contraction
+the determinant factor is one and $\norm{Pu_Yv}\gg1$,
+as required. This verifies all proper ranks.
+
+Consequently the dual minimum of $Pu_Y\Delta$ is
+at least $e^{-2\eps L}$ on at least $9/10$ of the
+ball. Its primal Voronoi cells have radius
+$O(e^{2\eps L})$ by transference. Under $Pu_Y$ the
+window \eqref{box} has widths $e^{o(L)}$ except
+for the first one bounded by $e^{(H-a)_+L+o(L)}$.
+Enlarging by the cell radius and using determinant
+one gives part 3.
+
+Choose uniformly on the intersection of the three
+good sets with the Borel choices as in \cite{fibers}.
+The volume in $Y$ is $\ge e^{-L-o(L)}$. For a
+final tile as in part 1, each earlier increment must
+lie in intervals of lengths $O(e^{-\wt_{ij}L})$
+given the past, since the remaining tail is bounded
+entrywise by $O(e^{-\wt_{ij}T_{k+1}})$. Multiplying
+gives part 1. Divergence and the upper envelope
+follow as in \cite[Section 4]{fibers}. In particular
+the previous vector, with exponentially small negative
+coordinates at the endpoint, stays small until
+$\theta\tau$ units into the next block for any fixed
+$\sigma<\theta<1$. The current vector is small from
+then on. The altered counting map has no effect on
+this argument.
+\end{proof}
+
+\section{Deletion of one entry}
+Fix a ball of radius $e^{-r}$. Put $w=\min\wt_{ij}$ and
+let $i_0,i_1$ be the last indices with $T_k$ at
+most $r/M,r/N$, respectively. Let $s$ be the first
+index with $T_s\ge r/w$. All three time differences
+from their thresholds are $o(r)$. Fix a grid tile at $T_s$ on all entries except
+the two selected ones, which are $(1,1)$ and an entry
+of speed $N$ sharing its row or column. Require all
+candidates to be path limits in this tile and ball.
+
+In the following counts use coordinates at $T_k$:
+for a reference path through $X_k$ and a candidate
+$\widetilde X$ write
+\[
+               U_{ij}=e^{\wt_{ij}T_k}(\widetilde X-X_k)_{ij}.
+\]
+Transfer the chosen vector of the candidate to
+$\Delta=\Delta_{T_k}(X_k)$, using its same initial
+lattice vector, and call it $(p',q')$. This preserves
+$q'$. With $Y=Y_k$ from the reference path,
+\begin{align}
+  |p'_i+U_iq'|&\ll e^{-a_iL_k},\quad
+      |q'_1|\gg1,\quad \norm{q'}\le e^{o(L_k)},\label{endpoint}\\
+  |U_{ij}-Y_{ij}|&\ll e^{-\wt_{ij}L_k}
+                   \quad\text{on all fixed entries}.\label{ref}
+\end{align}
+The first bound uses the endpoint and bounded tail
+shear, the second line the fixed tile and the
+reference tail. For $k<i_1$ the second selected
+entry satisfies \eqref{ref} as well by the ball
+radius and $NT_{k+1}\le r$.
+
+At $i_0$ cover the first entry by intervals of length
+$e^{-M T_{i_0}+b L_{i_0}}$. A bounded number suffice.
+At $i_0\le k<i_1$ use one reference in each occupied
+interval of length $e^{-MT_k+bL_k}$. Thus
+$|U_{11}|\ll e^{bL_k}$ and \eqref{box} holds with
+$H=b$ by \eqref{endpoint}--\eqref{ref}. There are at
+most $e^{2d\eps L_k+o(L_k)}$ vectors as $b<a$.
+Each vector confines $U_{11}$ to an interval of
+length $e^{-AL_k+o(L_k)}$ by the first-row equation.
+Returning to original coordinates produces length
+\[
+ e^{-MT_{k+1}+bL_k+o(L_k)}
+                      =e^{-MT_{k+1}+bL_{k+1}+o(L_k)}.
+\]
+At $i_1$ the first entry can therefore be covered by
+$\exp(2d\eps(T_{i_1}-T_{i_0})+o(r))$ intervals of
+unit scaled length. The change to unit length costs
+only $e^{o(r)}$. The second selected entry also lies
+in a bounded number of unit intervals in scaled
+coordinates at $i_1$ by the original ball. This
+includes the case $i_0=i_1$.
+
+\section{Deletion of two entries}
+We claim that from $i_1$ to $s$ each starting square
+in the two scaled coordinates needs at most
+\begin{equation}\label{total}
+    \exp\big((M+N-1+2d\eps)(T_s-T_{i_1})+o(r)\big)
+\end{equation}
+final grid squares. These squares have unit side in
+each of the two relevant scaled coordinates, so their
+unscaled sides may differ.
+
+\paragraph{One column.}
+If $N=a+b$, use the two entries of the first column.
+Group the paths in unit scaled squares at each step.
+In each square choose a reference as above. All of
+$U$ is bounded, so the possible transferred vectors
+in \eqref{endpoint} have norm $e^{o(L_k)}$. There
+are only $e^{o(L_k)}$ such vectors by the condition
+on $B_\tau\Delta$. Each equation restricts its own
+free entry to an interval of length $e^{-a_iL_k+o(L_k)}$
+by \eqref{ref}. After scaling to $T_{k+1}$ these
+intervals have lengths at most $e^{bL_k+o(L_k)}$.
+This costs $e^{2bL_k+o(L_k)}$ squares. Since
+$2b=M+N-1$ this gives \eqref{total}.
+
+\paragraph{One row.}
+Suppose $N=A+b_2$ and take entries $(1,1),(1,2)$.
+Write $x,y$ for their scaled coordinates at $T_k$,
+up to common translation within any one group of paths.
+The following bounds on pairwise differences specify
+the groups passed from $k-1$ to $k$. The old ratio
+$c_{k-1}$ in \eqref{angle} is the same in each group,
+and, writing $l=L_{k-1}$, the bounds are
+\begin{align}
+  |\Delta y|&\le e^{Nl+o(l)},\qquad
+  |\Delta x|\le e^{Ml+o(l)},\label{outer}\\
+  |\Delta x+d_k\Delta y|&\le e^{bl+o(l)},\qquad
+            d_k=e^{(b-b_2)l} c_{k-1}.\label{strip}
+\end{align}
+At $k=i_1$ just use the starting unit square, without
+an old ratio or strip.
+
+Choose one reference path in each occupied group.
+By \eqref{outer}, the two free entries of $U$ are
+bounded by $e^{M L_k+o(L_k)}$ since $l/L_k\to1$.
+The entire second row is fixed to \eqref{ref}.
+Thus \eqref{box} holds with $H=M$, giving at most
+$e^{(M-a+2d\eps)L_k+o(L_k)}$ possible vectors, since
+$M>a$. Group candidates by the transferred vector.
+Within each resulting class the new ratio
+$c_k=q'_2/q'_1$ is fixed. Subtracting the first-row
+equations of \eqref{endpoint} gives
+\begin{equation}\label{newstrip}
+             |\Delta x+c_k\Delta y|\le e^{-A L_k+o(L_k)}
+\end{equation}
+by \eqref{ref}. Combining \eqref{newstrip} and
+\eqref{strip}, and using \eqref{angle}, gives
+\[
+           |\Delta y|\le e^{b_2l+o(l)}
+                              =e^{b_2L_k+o(L_k)}.
+\]
+At the first step this follows from the unit square
+itself. Subdivide $y$ at unit scale, giving at most
+$e^{b_2L_k+o(L_k)}$ further groups. Inside each group
+$\Delta x$ is now bounded by \eqref{newstrip} and
+boundedness of $c_k$. Multiplication of the coordinates
+by $e^{M L_k},e^{N L_k}$ gives \eqref{outer} at
+the next step. Multiplication of \eqref{newstrip}
+by $e^{M L_k}$ gives \eqref{strip} there with the
+required common ratio. This proves the induction.
+The combined exponent per unit length is
+\[
+             M-a+b_2+2d\eps=M+N-1+2d\eps .
+\]
+At the end, \eqref{outer} costs at most $e^{o(r)}$
+to subdivide down to unit scaled squares. This proves
+\eqref{total}. In particular the loss in this count
+would be different if the two consecutive strip
+directions were allowed to coincide.
+
+\section{Ordinary balls}
+For the fixed entries the number of grid tiles at $T_s$
+meeting the original ball is at most
+\[
+           O\big(\exp((D-M-N)T_s-(2n-2)r)\big).
+\]
+Use Lemma~\ref{paths}, the count through $i_1$ and
+\eqref{total}. The logarithm of the ball probability
+is at most
+\begin{align*}
+ &-(D-1)T_s+(D-M-N)T_s-(2n-2)r\\
+ &\hspace{12mm} +(M+N-1)(T_s-T_{i_1})+2d\eps T_s+o(r)\\
+ &\qquad=-\left(2n-1-\frac{1-M}{N}\right)r
+                                  +2d\eps T_s+o(r).
+\end{align*}
+The estimate is uniform and $T_s/r\to1/w$.
+Mass distribution and then $\eps\downarrow0$
+prove Theorem~\ref{main}.
+
+\paragraph{Evidence and scope.}
+The program \texttt{entries.py} tests finite strip
+intersections, the speed order and the covering
+exponents. \texttt{TwoEntries.lean} checks selected
+scalar inequalities. The proof uses the companion
+manuscripts and requires independent review, including
+the geometric construction and priority. Prepared
+with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{slabs}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0}{Slow divergence and thin slabs for weighted
+singular matrices}, companion draft 28, 30 December 2026.
+\bibitem{drift}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0}{Escape of mass for weighted matrices by a
+middle-rank height estimate}, companion draft 29,
+30 December 2026.
+\bibitem{fibers}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0}{The dimension of weighted singular two-by-two
+matrices}, companion draft 31, 30 December 2026.
+\end{thebibliography}
+\end{document}
