@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 8 · Revision 2 · Rare perturbations of quadratic transport recover the law of a summand
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](rare-shifts-r2/08-Rare-R2/Rare-Shifts.pdf) · [Proof and verification notes](rare-shifts-r2/08-Rare-R2/README.md) · [Release v1.49.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.49.0) · [Paper index](PAPERS.md)
+
+Revision 2 of draft 8 gives a test for a prescribed polynomial and logarithmic tail bound using two rare shifts per sign. Changing the sample size recovers normalized excess moments below the tail exponent. A second probability cancels the leading logarithmic bias. The application to cancellation across Wasserstein orders uses the earlier transport expansion. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 7 · Revision 2 · Recovering lattice orbits from two transport costs in the central limit theorem
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
