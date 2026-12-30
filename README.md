@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 67 · An entropy formula for the dimension cost of congruence restrictions
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](congruence-entropy/67-Entropy/Entropy-and-Congruences.pdf) · [Proof and verification notes](congruence-entropy/67-Entropy/README.md) · [Release v1.46.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.46.0) · [Paper index](PAPERS.md)
+
+The manuscript proposes a dimension expansion uniform in the modulus, a sharp entropy stability inequality on prime trees and a local averaging law. Near high integer thresholds the dimension comparison can reverse even modulo two. The arithmetic applications relate exact profiles to sparse prime tests and matrix weights to Gál sums. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 66 · Joint Lagrange ratios and approximation in congruence classes
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)

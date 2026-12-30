@@ -1,0 +1,62 @@
+[
+  {
+    "group": 6,
+    "m": 2,
+    "multiple_ambiguous_sites": 25171,
+    "n": 7,
+    "negative_coefficients": 1358,
+    "nonzero_coefficients": 2901,
+    "single_ambiguous_site": 29513,
+    "states_times_words": 468750
+  },
+  {
+    "group": 48,
+    "m": 3,
+    "multiple_ambiguous_sites": 5385,
+    "n": 6,
+    "negative_coefficients": 6228,
+    "nonzero_coefficients": 9604,
+    "single_ambiguous_site": 6144,
+    "states_times_words": 750000
+  },
+  {
+    "group": 96,
+    "m": 4,
+    "multiple_ambiguous_sites": 5385,
+    "n": 6,
+    "negative_coefficients": 10728,
+    "nonzero_coefficients": 18848,
+    "single_ambiguous_site": 6144,
+    "states_times_words": 1500000
+  },
+  {
+    "group": 240,
+    "m": 5,
+    "multiple_ambiguous_sites": 821,
+    "n": 5,
+    "negative_coefficients": 8824,
+    "nonzero_coefficients": 19392,
+    "single_ambiguous_site": 1280,
+    "states_times_words": 750000
+  },
+  {
+    "group": 288,
+    "m": 6,
+    "multiple_ambiguous_sites": 821,
+    "n": 5,
+    "negative_coefficients": 12736,
+    "nonzero_coefficients": 25556,
+    "single_ambiguous_site": 1280,
+    "states_times_words": 900000
+  },
+  {
+    "group": 768,
+    "m": 8,
+    "multiple_ambiguous_sites": 113,
+    "n": 4,
+    "negative_coefficients": 14144,
+    "nonzero_coefficients": 24112,
+    "single_ambiguous_site": 256,
+    "states_times_words": 480000
+  }
+]

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+87c246d95880063b561a5fcf322aa4ea5f56c393732015e715b1f80838d92bf7 PrimeEnergy.lean
+lean -j3 -DwarningAsError=true -o build\PrimeEnergy.olean PrimeEnergy.lean
+
+6.4 seconds
+leanchecker -v --fresh PrimeEnergy
+replaying PrimeEnergy with --fresh
+
+150.6 seconds
+Kernel replay passed.

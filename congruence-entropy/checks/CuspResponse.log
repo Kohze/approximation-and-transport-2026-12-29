@@ -1,0 +1,17 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+99a5c3b19ac1aff2aecb5f583d9e2d4f7f188ce007a80a8a3183b6ac87417d61 CuspResponse.lean
+lean -j3 -DwarningAsError=true -o build\CuspResponse.olean CuspResponse.lean
+'CuspResponse.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspResponse.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspResponse.extremal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+8.7 seconds
+leanchecker -v --fresh CuspResponse
+replaying CuspResponse with --fresh
+
+190.3 seconds
+Kernel replay passed.

@@ -1,0 +1,290 @@
+[
+  {
+    "correlations": 4,
+    "group": 6,
+    "m": 2,
+    "n": 3,
+    "ordered_cells": 36,
+    "pair_samples": 36
+  },
+  {
+    "correlations": 6,
+    "group": 24,
+    "m": 3,
+    "n": 4,
+    "ordered_cells": 96,
+    "pair_samples": 288
+  },
+  {
+    "correlations": 8,
+    "group": 48,
+    "m": 4,
+    "n": 6,
+    "ordered_cells": 288,
+    "pair_samples": 1056
+  },
+  {
+    "correlations": 10,
+    "group": 120,
+    "m": 5,
+    "n": 6,
+    "ordered_cells": 360,
+    "pair_samples": 3840
+  },
+  {
+    "correlations": 12,
+    "group": 144,
+    "m": 6,
+    "n": 12,
+    "ordered_cells": 1728,
+    "pair_samples": 6624
+  },
+  {
+    "correlations": 14,
+    "group": 336,
+    "m": 7,
+    "n": 8,
+    "ordered_cells": 896,
+    "pair_samples": 21504
+  },
+  {
+    "correlations": 16,
+    "group": 384,
+    "m": 8,
+    "n": 12,
+    "ordered_cells": 2304,
+    "pair_samples": 30720
+  },
+  {
+    "correlations": 18,
+    "group": 648,
+    "m": 9,
+    "n": 12,
+    "ordered_cells": 2592,
+    "pair_samples": 66096
+  },
+  {
+    "correlations": 20,
+    "group": 720,
+    "m": 10,
+    "n": 18,
+    "ordered_cells": 6480,
+    "pair_samples": 92160
+  },
+  {
+    "correlations": 22,
+    "group": 1320,
+    "m": 11,
+    "n": 12,
+    "ordered_cells": 3168,
+    "pair_samples": 198000
+  },
+  {
+    "correlations": 24,
+    "group": 1152,
+    "m": 12,
+    "n": 24,
+    "ordered_cells": 13824,
+    "pair_samples": 207360
+  },
+  {
+    "correlations": 26,
+    "group": 2184,
+    "m": 13,
+    "n": 14,
+    "ordered_cells": 5096,
+    "pair_samples": 463008
+  },
+  {
+    "correlations": 28,
+    "group": 2016,
+    "m": 14,
+    "n": 24,
+    "ordered_cells": 16128,
+    "pair_samples": 487872
+  },
+  {
+    "correlations": 30,
+    "group": 2880,
+    "m": 15,
+    "n": 24,
+    "ordered_cells": 17280,
+    "pair_samples": 800640
+  },
+  {
+    "correlations": 32,
+    "group": 3072,
+    "m": 16,
+    "n": 24,
+    "ordered_cells": 18432,
+    "pair_samples": 995328
+  },
+  {
+    "correlations": 34,
+    "group": 4896,
+    "m": 17,
+    "n": 18,
+    "ordered_cells": 11016,
+    "pair_samples": 1762560
+  },
+  {
+    "correlations": 36,
+    "group": 3888,
+    "m": 18,
+    "n": 36,
+    "ordered_cells": 46656,
+    "pair_samples": 1539648
+  },
+  {
+    "correlations": 38,
+    "group": 6840,
+    "m": 19,
+    "n": 20,
+    "ordered_cells": 15200,
+    "pair_samples": 3078000
+  },
+  {
+    "correlations": 40,
+    "group": 5760,
+    "m": 20,
+    "n": 36,
+    "ordered_cells": 51840,
+    "pair_samples": 2822400
+  },
+  {
+    "correlations": 42,
+    "group": 8064,
+    "m": 21,
+    "n": 32,
+    "ordered_cells": 43008,
+    "pair_samples": 4370688
+  },
+  {
+    "correlations": 44,
+    "group": 7920,
+    "m": 22,
+    "n": 36,
+    "ordered_cells": 57024,
+    "pair_samples": 4783680
+  },
+  {
+    "correlations": 46,
+    "group": 12144,
+    "m": 23,
+    "n": 24,
+    "ordered_cells": 26496,
+    "pair_samples": 7893600
+  },
+  {
+    "correlations": 48,
+    "group": 9216,
+    "m": 24,
+    "n": 48,
+    "ordered_cells": 110592,
+    "pair_samples": 6561792
+  },
+  {
+    "correlations": 50,
+    "group": 15000,
+    "m": 25,
+    "n": 30,
+    "ordered_cells": 45000,
+    "pair_samples": 11610000
+  },
+  {
+    "correlations": 52,
+    "group": 13104,
+    "m": 26,
+    "n": 42,
+    "ordered_cells": 91728,
+    "pair_samples": 10876320
+  },
+  {
+    "correlations": 54,
+    "group": 17496,
+    "m": 27,
+    "n": 36,
+    "ordered_cells": 69984,
+    "pair_samples": 15746400
+  },
+  {
+    "correlations": 56,
+    "group": 16128,
+    "m": 28,
+    "n": 48,
+    "ordered_cells": 129024,
+    "pair_samples": 15547392
+  },
+  {
+    "correlations": 58,
+    "group": 24360,
+    "m": 29,
+    "n": 30,
+    "ordered_cells": 52200,
+    "pair_samples": 25042080
+  },
+  {
+    "correlations": 60,
+    "group": 17280,
+    "m": 30,
+    "n": 72,
+    "ordered_cells": 311040,
+    "pair_samples": 19042560
+  },
+  {
+    "correlations": 64,
+    "group": 24576,
+    "m": 32,
+    "n": 48,
+    "ordered_cells": 147456,
+    "pair_samples": 30965760
+  },
+  {
+    "correlations": 72,
+    "group": 31104,
+    "m": 36,
+    "n": 72,
+    "ordered_cells": 373248,
+    "pair_samples": 49393152
+  },
+  {
+    "correlations": 80,
+    "group": 46080,
+    "m": 40,
+    "n": 72,
+    "ordered_cells": 414720,
+    "pair_samples": 90593280
+  },
+  {
+    "correlations": 84,
+    "group": 48384,
+    "m": 42,
+    "n": 96,
+    "ordered_cells": 774144,
+    "pair_samples": 104799744
+  },
+  {
+    "correlations": 90,
+    "group": 77760,
+    "m": 45,
+    "n": 72,
+    "ordered_cells": 466560,
+    "pair_samples": 192844800
+  },
+  {
+    "correlations": 96,
+    "group": 73728,
+    "m": 48,
+    "n": 96,
+    "ordered_cells": 884736,
+    "pair_samples": 206880768
+  },
+  {
+    "correlations": 120,
+    "group": 138240,
+    "m": 60,
+    "n": 144,
+    "ordered_cells": 2488320,
+    "pair_samples": 606320640
+  }
+]

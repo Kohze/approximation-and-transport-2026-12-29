@@ -1,0 +1,1714 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={An entropy formula for the dimension cost of congruence restrictions}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Entropy and congruence restrictions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ga}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tv}{\operatorname{TV}}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\wt}{\widehat}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} An entropy formula for the dimension cost\\[4pt]of congruence restrictions\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
+\end{center}
+\begin{abstract}
+We compare simultaneous bounds on rational approximation in
+projective residue classes with a common bound having the same
+mean reciprocal threshold. At large height the difference of
+the two Hausdorff dimensions is asymptotic, at scale $T^{-2}$,
+to a constant times a relative entropy minus a sum of
+quadratic expressions in the individual prime marginals.
+The error is uniform in the modulus. The difference of
+functionals is nonnegative. It vanishes precisely at the
+weights induced by single rational fractional linear maps,
+up to null sets. In fact the difference is comparable to
+the minimum relative entropy to such a weight, with
+sharp universal constants. At finer scales around an integer
+height the actual dimension difference can have either sign,
+even modulo two. We derive a uniform local averaging formula
+and a sharp limiting range for these perturbations.
+The dimension arguments use the results on joint Lagrange
+ratios specified below. The sign reversal also uses the
+scalar cusp estimates of two companion drafts.
+\end{abstract}
+
+\section{The comparison}
+For $m\ge1$ let $P_m$ be the set of primitive columns
+modulo $m$ up to multiplication by units. Write
+$[p:q]_m$ for the class of $(p,q)^t$, where
+$\gcd(p,q,m)=1$. Write $\nu$ for uniform probability on
+$P_m$ or for the compatible probability on the inverse
+limit $P=\varprojlim P_m$, according to context.
+For irrational $x$ put
+\[
+ L_m(x,c)=\limsup_{\substack{q\to\infty,\ (p,q)=1\\{[p:q]_m=c}}}
+ \frac1{q^2|x-p/q|},\qquad k(x)=L_1(x,*).
+\]
+Here $P_1=\{*\}$. Use zero for empty upper limits of
+nonnegative values. The usual dimension function is
+$D(T)=\dimH\{x:k(x)\le T\}$.
+
+Let $f$ on $P_m$ satisfy
+\begin{equation}\label{normal}
+ 0<a\le f\le b<\infty,\qquad \int f\,\dd\nu=1 .
+\end{equation}
+Write $d_T(f)$ for the Hausdorff dimension of
+\[
+ \left\{x:L_m(x,c)\le T/f(c)\quad(c\in P_m)\right\}.
+\]
+Thus $1/T$ is the mean of the reciprocal thresholds.
+For each prime $p$ and $k\ge1$ put
+$f_{p,k}=\E_\nu(f\mid P_{p^k})$ after lifting $f$ to $P$,
+and $f_{p,0}=1$. In particular the conditioning specifies
+no data at other primes. Set
+\begin{align}
+ \mathcal E(f)&=\sum_{p}\sum_{k\ge1}
+   \frac{p^{-k}\log p}{1-p^{-2}}
+       \|f_{p,k}-f_{p,k-1}\|_2^2,\label{energy}\\
+ \mathcal J(f)&=\int f\log f\,\dd\nu-\mathcal E(f).
+ \label{deficit}
+\end{align}
+The sum is finite for a finite modulus and converges
+for bounded functions on $P$ by orthogonality.
+For a primitive nonsingular integral two-by-two matrix
+$B$ put $m_B=|\det B|$ and
+\[
+ w_B([v])=\frac{\gcd((Bv)_1,(Bv)_2,m_B)^2}{m_B}
+\]
+using reduction modulo $m_B$. Here primitive means that
+the four entries have greatest common divisor one.
+
+\begin{theorem}\label{main}
+Put $A_0=6/\pi^2$. Uniformly for all finite moduli and
+all $f$ satisfying \eqref{normal},
+\begin{equation}\label{comparison}
+ d_T(f)-D(T)=
+      \frac{2 A_0^2}{T^2}\mathcal J(f)
+        +O_{a,b}\big(T^{-3}\log^2 T\big)
+\end{equation}
+as $T\to\infty$. Moreover
+\begin{equation}\label{positive}
+ \mathcal J(f)\ge0,\qquad
+ \mathcal J(f)=0\quad\Longleftrightarrow\quad
+ f=w_B\ \text{almost everywhere for some }B.
+\end{equation}
+For a finite modulus and $\mathcal J(f)=0$, one has
+$d_T(f)=D(T)$ at every height.
+\end{theorem}
+
+For example, consider the three classes modulo two. The
+weights $(2,1/2,1/2)$ and their permutations give exact
+equality, as does $(1,1,1)$. Every other positive mean-one
+triple gives a strictly larger dimension for all sufficiently
+large $T$ depending on the triple. Interactions between
+primes behave differently. If $f$ on $P_6=P_2\times P_3$
+is nonconstant with both marginals equal to one, then the
+coefficient in \eqref{comparison} uses the full relative
+entropy with no quadratic subtraction.
+
+The result extends to every lower semicontinuous $f$ on
+$P$ satisfying \eqref{normal}. In this case set
+\[
+ L_x(\xi)=\inf_m L_m(x,\pi_m\xi),\qquad
+ d_T(f)=\dimH\{x:L_x(\xi)\le T/f(\xi)\ \forall\xi\in P\}
+\]
+where $\pi_m$ is reduction modulo $m$. Then
+\eqref{comparison} and \eqref{positive} hold, with the
+almost everywhere qualification essential when identifying
+functions by their integrals. In both settings the same
+dimension expansion applies to equality in every prescribed
+class and to packing dimension on any open interval, by
+\cite{joint}. Theorem~\ref{distance} shows that at sufficiently large
+height the dimension itself depends only on the almost
+everywhere class of the threshold function within this
+regularity class.
+
+\paragraph{Two scales.}
+For a fixed density at positive $L^1$ distance from each $w_B$, the
+comparison is eventually strict. Section~\ref{averagesec}
+shows what happens when the density approaches one as the
+height increases. For thresholds confined to an interval
+of length $h\le1$ the dimension is the average of the
+scalar dimensions up to an error of order strictly higher
+than one in $h$, uniformly in the modulus. At integer
+heights $N$, if $f=1+(h/N)\phi$ with $\phi$ of mean zero
+and $|\phi|\le1$, then for sufficiently rapidly decreasing
+$h=h_N$,
+\[
+ d_N(f)-D(N)=\frac{h^{D(N)}}{N^3}
+ \left(A_0^2\int\phi\log|\phi|\,\dd\nu+o(1)\right).
+\]
+Here and below $0\log0=0$. The signed coefficient can
+be negative. Theorem~\ref{sign} gives its exact range
+and the transition as the common height moves off the
+integer.
+
+\paragraph{Dependencies.}
+The large-height expansion uses \cite{joint}, and the
+sharp entropy inequality in Theorem~\ref{stability}
+is independent of the dimension arguments.
+The averaging law additionally uses \cite{ac} and the
+integer-scale formula uses \cite{cusp}. Corollary~\ref{spike}
+relates changes on null sets to the sparse tests of
+\cite{sparse}. The relative packing bound also applies to the levels
+in \cite{mixed,grids}. A final application
+to distances between equality profiles in
+Section~\ref{galsec} uses a result of \cite{weighted}
+only for the limiting ratio \eqref{affinity}.
+
+
+\section{Finite windows and operators}
+We specify our inputs from the unreviewed companion
+manuscript \cite{joint}. First, the finite congruence
+sublevel dimension equals the zero of the pressure defined
+there by tests with two minimum tails, for all thresholds
+above an absolute constant. For upper semicontinuous
+thresholds on $P$ it is the decreasing limit for the
+maxima on factorial cylinders. We also use the uniform
+spectral gap for the unrestricted operator in its section
+on estimates independent of the modulus. That gap uses
+Selberg's congruence expansion in the form of
+\cite[Corollary 2.13]{lub}. We give the additional estimates
+here. The signed expansion of overlapping words uses the
+cluster method \cite{ges}. The scalar cancellation is
+related to the approximation in \cite{ac}, although the proof
+of \eqref{comparison} needs no estimate from that paper.
+
+Fix a finite modulus. Write $G$ for the group generated
+modulo $m$ by
+$P_j=\left(\begin{smallmatrix}0&1\\1&j\end{smallmatrix}\right)$,
+$j\ge1$. Thus it consists of matrices of determinant
+$1$ or $-1$, by the elementary shears. Let
+$c_+(g)=[ge_2]$, $c_-(g)=[ge_1]$ be the two column classes,
+and put $R_c=T/f(c)$. For a word $w$, use the ordered
+product $P_w$, continued fraction map $V_w$ given by
+composition of $V_j(x)=1/(j+x)$, cylinder $I_w=V_w([0,1])$,
+and continuant $q_w$ (the bottom right entry before
+reduction). With $v_w=V_w(0)$ and $t_w=v_{\rev w}$,
+\begin{equation}\label{mat}
+ |V_w'(x)|=q_w^{-2}(1+t_w x)^{-2},\qquad
+ q_{uv}=q_u q_v(1+t_u v_v),\qquad
+ |I_w|\le q_w^{-2}\ll\rho^{|w|}.
+\end{equation}
+Here $\rev w$ denotes reversal and $\rho<1$ is absolute.
+
+From state $g$ a digit $j$ moves to $gP_j$. Require
+$j\le D_g=\lfloor R_{c_+(g)}\rfloor$ at every step.
+In addition take $l=\lceil K\log T\rceil$ with fixed $K$
+large enough that $\rho^l\le T^{-5}$.
+On every consecutive word $u j v$ with $|u|=|v|=l$,
+test
+\begin{equation}\label{window}
+ j+\min I_{\rev u}+\min I_v\le R_{c_+(g)}
+\end{equation}
+with $g$ the state immediately before $j$.
+This defines the upper language. For the lower language
+replace both minima by maxima. Use $A_g(w)$ for either
+word indicator with $g$ now the state at the start of $w$.
+Only full windows inside $w$ are tested. The upper language
+contains the full minimum-test language of \cite{joint}.
+For the lower language any infinite accepted sequence,
+from the correct state, obeys the required limsup constraints:
+all positions after the first $l$ pass with the actual
+continued fraction tails, and nonconvergents have reciprocal
+error at most two.
+
+Use the Banach space $\mathcal X=C^1([0,1],\ell^2(G))$
+with normalized counting measure on $G$, and the sum of
+the uniform norms of the value and derivative. Put
+\[
+ L_{s,w} h(g,x)=|V_w'(x)|^s h(gP_w^{-1},V_w x),
+ \qquad \mathcal L_s=\sum_{j\ge1} L_{s,j}.
+\]
+Thus a word starting at $g$ ends at $gP_w$ and contributes
+to that output state. An initial-state mask multiplies
+$h$ before applying $L_{s,w}$. Products of words act
+in reverse operator order. At $s=1$, $\mathcal L_1$
+fixes $g_0(x)=1/(1+x)$, constant in the group variable,
+and preserves the functional $\mathcal I$ of Lebesgue
+integration and group averaging. Its eigenvalue one is
+simple with spectral projection $g_0\otimes\mathcal I/\ell$,
+$\ell=\log2$. When the determinant sign is nontrivial
+there is also a simple eigenvalue minus one. The remaining
+powers decay exponentially with uniform bounds by
+\cite{joint}. Derivatives of $\mathcal L_s$ are uniformly
+bounded on a fixed neighborhood of one by summing
+the digit estimates from \eqref{mat}.
+
+\subsection{The signed expansion}
+Write $\mathcal B_s(z)$ for the following operator:
+start with $z\mathcal L_s$, subtract $z$ times the
+forbidden digit tail, and add the contributions of
+clusters described next. A cluster of $k\ge1$ marks
+consists of $k$ failing windows of length $r=2l+1$
+at specified starts. The first starts at one, consecutive
+starts differ by at least one and at most $r-1$, and the
+last window ends at the end of the word. All digits must
+pass the digit bound. Sum $(-1)^k z^{|w|} L_{s,w}$ with
+the initial-state mask for these requirements. Other
+windows are unrestricted.
+With
+$\mathcal P_{n,s}=\sum_{|w|=n} L_{s,w} A_{\cdot}(w)$,
+where the indicator means multiplication, one has
+\begin{equation}\label{generating}
+ \sum_{n\ge0} z^n\mathcal P_{n,s}=(I-\mathcal B_s(z))^{-1}
+\end{equation}
+as formal series. Indeed perform inclusion-exclusion on
+the failing windows of a digitally allowed word. Group
+the selected windows into connected components under
+overlap. These components and the uncovered single digits
+give the unique decomposition for each selection.
+The state is updated at every cut.
+
+
+\begin{lemma}\label{clusters}
+Take $|s-1|\le c/\log T$ with $c>0$ fixed and small.
+For each fixed arrangement of $k$ overlapping windows
+the norm of its operator at $z=1$ is at most
+$(C T^{-2})^k$. For a sufficiently small fixed $\epsilon>0$
+the entire perturbation of $z\mathcal L_s$ has norm
+$O(T^{-1})$ on $|z|\le1+\epsilon$. At $z=1$ the part
+from $k\ge2$ has norm $O(T^{-4}\log T)$.
+\end{lemma}
+\begin{proof}
+Put $\sigma=\Rea s$. For an unrestricted gap of length
+$n$ the scalar sum of $q_w^{-2\sigma}$ is
+$O(\exp(C|s-1|n))$ by the scalar spectral gap and analytic
+perturbation, or by interpolation between the bound two
+at $\sigma=1$ and the unrestricted digit sum at $3/4$.
+A marked center must have digit $D_g$ or $D_g-1$.
+For any starting state the sum of absolute scalar weights
+over the masked words is bounded by $(C T^{-2})^k$.
+Indeed drop the window tests after imposing these necessary
+conditions. Split at the marks by \eqref{mat}; for every
+preceding digit string the next marked digit has at most
+two choices, both of size comparable to $T$. Sum the gaps
+freely, taking the worst bound for subsequent choices.
+Their total length is at most $kr=O(k\log T)$.
+
+Exactly the same bound holds for every fixed ending state.
+Sum backwards: once the suffix after the mark is fixed,
+the state $g'$ immediately after its digit is known.
+Since $P_j^{-1}e_2=e_1$,
+$c_+(g' P_j^{-1})=c_-(g')$, independently of $j$.
+Thus there are again at most two choices. This step
+prevents a loss depending on the modulus.
+
+The nonnegative matrix with entries given by these
+absolute scalar sums between pairs of states has all
+row and column sums bounded by $(CT^{-2})^k$. Its
+$\ell^2$ norm satisfies the same bound by Cauchy--Schwarz.
+Apply it to the vector $(\sup_x|h(g,x)|)_g$, whose
+$\ell^2$ norm is at most $\|h\|_{\mathcal X}$ by the
+fundamental theorem of calculus. This controls the values
+and the terms where a derivative falls on the weight,
+since the logarithmic derivatives are bounded.
+For terms differentiating $h$ there is an extra factor
+$q_w^{-2}$. Here sum operator norms over words, requiring
+only $j\gg T$ at each mark. The scalar sum with exponent
+$2\sigma+2$ costs $O(T^{-3})$ per mark and bounded
+factors per gap. This proves the norm estimate also
+for the derivative.
+
+There are at most $r^{k-1}$ arrangements. For $|z|\le
+1+\epsilon$, take $\epsilon$ so small that
+$(1+\epsilon)^r\le T^{1/2}$ for large $T$.
+Summing the geometric estimates and adding the digit
+tail $O(T^{-1})$ proves the assertions, including the
+sharper sum at $z=1$.
+\end{proof}
+
+\subsection{Locating the pressure}
+The following details justify reading a dimension from
+\eqref{generating}. For either language and
+$|s-1|\le c/\log T$ the inverse is meromorphic on a
+fixed disk $|z|\le1+\epsilon'$ with simple pole
+$z=1/\lambda_T(s)$ near one. When the sign is nontrivial
+there is also its negative, and no other poles occur.
+Indeed use the decomposition of $\mathcal L_1$ given
+above and invert on the complementary block near one.
+Elimination leaves a scalar analytic function close to
+$1-z$ in value and derivative by Lemma~\ref{clusters}
+and the resolvent identity. Rouch\'e's theorem gives
+the simple zero. Away from the two small neighborhoods
+the inverse is bounded by perturbation. Conjugation
+by the determinant sign takes $\mathcal B_s(z)$ to
+$\mathcal B_s(-z)$ when the sign is present, proving
+the assertion there as well.
+
+By contour integration the coefficient operators are
+$\lambda_T(s)^n$ times the sum of a bounded rank-one
+amplitude and, when present, $(-1)^n$ times the negative
+pole amplitude, with an exponentially small remainder.
+The amplitudes are uniformly close to their unperturbed
+values. In particular for real $s$ in this range, applying
+to one, evaluating at zero and averaging over $G$ gives
+a result comparable to $\lambda_T(s)^n$ for large $n$.
+At the unperturbed operator the positive coefficient
+in this evaluation is $1/\ell$ and the other is zero.
+The result is the averaged word sum over initial states,
+so the maximum over states is between it and $|G|$ times
+it. This identifies the exponential growth rate at fixed
+modulus. It is strictly decreasing in real $s$ by
+\eqref{mat}. Its crossing of one lies within $O(1/T)$
+of one in $s$, since the pole parameter differs from
+the unrestricted eigenvalue by $O(1/T)$ and the latter
+has derivative $-1/(A_0\ell)$ at one by direct integration.
+
+At the crossing $s=d_{\rm win}$ the maximal word sums
+are bounded above and bounded away from zero in length,
+allowing constants depending on $m,T$. For the lower
+language, take a fixed initial state along a subsequence
+with sums bounded below. A weak limit of the weighted
+words padded in the finite alphabet has prefix masses
+$\ll_{m,T} q_u^{-2d_{\rm win}}$ by splitting at the
+prefix, since the windows entirely within either part
+still pass. The limit is supported on infinite accepted
+words. Stop at first cylinder of length at most a given
+scale. The lengths are comparable to that scale by
+bounded digits, so the mass estimate gives Hausdorff
+dimension at least $d_{\rm win}$. A finite prefix can
+realize the chosen state and preserves dimension. Hence
+this crossing is a lower bound for $d_T(f)$. For the
+upper language the pressure comparison with the full
+minimum-test language gives the upper bound. In particular
+it suffices to obtain the same expansion for the two
+solutions of the singularity condition at $z=1$.
+
+
+\section{An effective scalar equation}
+Set $u=\mathbf1$ and let $\eta$ evaluate at zero and
+average over $G$. On a fixed punctured neighborhood
+of one put
+\[
+ X_s=(I-\mathcal L_s)^{-1},\qquad
+ Z_s=\eta X_s u=\frac{2\zeta(2s-1)}{\zeta(2s)}.
+\]
+Indeed for real $s>1$ near one the inverse has the
+unrestricted word expansion. Interior reduced rationals
+have two finite continued fraction expansions. Count
+the empty word and $(1)$ at denominator one.
+The displayed formula follows from the Dirichlet series
+of Euler's totient and then continuation.
+Define
+\[
+ h_s=X_s u/Z_s,\qquad l_s=\eta X_s/Z_s,\qquad
+ H_s=X_s-Z_s h_s\otimes l_s .
+\]
+These are uniformly bounded analytic families across one.
+In fact the pole of $X_s$ has rank-one residue and that
+of $Z_s$ has residue $A_0$. Thus the poles cancel in
+$H_s$, with uniform bounds by integration on a small
+fixed circle. Also $\eta h_s=l_s u=1$, $h_1=g_0$,
+$l_1=\mathcal I$. The vector $h_s$ is scalar in the
+group variable and $l_s$ factors through group average.
+
+Write $Q_s=\mathcal L_s-\mathcal B_s(1)$. For
+$|s-1|\ll 1/T$, $s\ne1$, the equation for the crossing
+is
+\begin{equation}\label{root}
+ Z_s^{-1}+l_s Q_s(I+H_s Q_s)^{-1}h_s=0.
+\end{equation}
+Indeed multiply $I-\mathcal L_s+Q_s$ on the left by
+$X_s$, factor the invertible $I+H_s Q_s$ and test
+the remaining rank-one perturbation. Both crossings
+are below one by the finite digit bound. It suffices to
+expand the second term as
+\[
+ l_s Q_s h_s-l_s Q_s H_s Q_s h_s+O(T^{-3})
+\]
+by Lemma~\ref{clusters}.
+
+\subsection{The single deletion}
+\begin{lemma}\label{smooth}
+Uniformly for $|s-1|\ll 1/T$,
+\begin{equation}\label{single}
+ l_s Q_s h_s
+ =\int \frac{(T/f)^{1-2s}}{2s-1}\,\dd\nu
+       +O(T^{-3}\log T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First work on the larger disk $|s-1|\le c/\log T$.
+For the digit tail, replace $h_s(V_j x)$ by $h_s(0)=1$
+and $(j+x)^{-2s}$ by $j^{-2s}$. The error is
+$O(T^{-2})$ in $\mathcal X$ by direct differentiation
+and summation. The output of this replacement is constant
+in $x$, so $l_s$ simply averages it over $G$. Each
+permutation preserves averaging, and the classes are
+uniform. Replacing the sum above $D_g$ by the integral
+from $R_{c_+(g)}$ costs $O(T^{-2})$. All clusters cost
+$O(T^{-2})$ on the disk. Thus the difference in
+\eqref{single} is analytic and $O(T^{-2})$ there.
+
+At $s=1$, only single marks and the digit tail matter
+to within $O(T^{-3}\log T)$. In the single-mark sum,
+drop the digit restriction at all other positions.
+The cost is $O(r T^{-3})$: the mark has two choices
+of size comparable to $T$ for each threshold and another
+digit exceeding its cutoff costs $O(1/T)$.
+More explicitly, after fixing the indicated additional
+position, sum the upper bound with a marked digit and
+one other digit $\gg T$, freely summing the three
+remaining gaps by \eqref{mat}. For each fixed starting
+state use the known threshold when reaching the mark.
+The sign of this single-mark sum in $Q_1$ is positive.
+
+Now average over the group. For every fixed digit string
+the pre-mark state is uniform. Integrating a word weight
+against $g_0$ gives precisely its cylinder mass for
+$\dd x/(1+x)$, by the branch change of variables.
+Under this unnormalized invariant measure the infinite
+past $x$, digit $j$ and future $y$ at a site have joint
+density
+\[
+ \frac{\dd x\,\dd y}{(j+x+y)^2}.
+\]
+Indeed the two-coordinate measure with density
+$(1+x z)^{-2}$ projects to $\dd z/(1+z)$. On writing
+$z=1/(j+y)$ it gives the displayed expression. Updating
+$(x,z)$ to $(1/(j+x),y)$ restores the original density
+on the new branch, so the finite past digits have the
+required joint distribution with the digit and future.
+
+Replacing the truncated minima or maxima by the actual
+past and future thus costs $O(\rho^l T^{-2})$: only
+the two possible boundary digits and a strip of width
+$O(\rho^l)$ are involved. Including the removed tail, the
+test is just $j+x+y>R_c$. The exact integral is
+\begin{equation}\label{cancel}
+ \sum_{j\ge1}\int_0^1\int_0^1
+ \frac{\1_{\{j+x+y>R_c\}}}{(j+x+y)^2}\,\dd x\,\dd y
+ =\frac1{R_c},
+\end{equation}
+by integrating $j+x$ continuously at fixed $y$.
+This agrees with the proposed main term at one, to within
+the stated errors after averaging. Cauchy's derivative
+estimate on the larger disk bounds the variation of the
+difference over $|s-1|\ll1/T$ by $O(T^{-3}\log T)$.
+\end{proof}
+
+\subsection{Two deletions}
+Set $h_f(g,x)=f(c_-(g))$ and
+$\eta_f(H)=|G|^{-1}\sum_g f(c_+(g))H(g,0)$.
+For $|s-1|\ll1/T$,
+\begin{equation}\label{double}
+ l_s Q_s H_s Q_s h_s=T^{-2}\eta_f H_1 h_f+O(T^{-3}\log T).
+\end{equation}
+Indeed $\|Q_s-Q_1\|\ll T^{-2}\log T$ by the larger
+disk bound. At one the clusters are $O(T^{-2})$, and
+the digit tail gives
+\[
+ Q_1 h_1=T^{-1} h_f+O_{\mathcal X}(T^{-2}),\qquad
+ l_1 Q_1=T^{-1}\eta_f+O_{\mathcal X^*}(T^{-2}).
+\]
+For the first identity fix the output state and use
+$c_+(gP_j^{-1})=c_-(g)$. For the second, average in
+the starting state and replace $H(g,V_j x)$ by $H(g,0)$.
+The error after averaging is controlled by integrating
+the derivative on $[0,1/j]$ and using Cauchy--Schwarz
+in $G$ at each point. Both tail sums have the integral
+approximation used above. This proves \eqref{double}.
+
+
+\section{Evaluation of the quadratic term}
+\begin{proposition}\label{arith}
+For every finite modulus,
+\begin{equation}\label{evaluation}
+ \eta_f H_1 h_f=-2A_0\mathcal E(f).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the unrestricted inverse first for real $s>1$ near
+one. We have
+\[
+ \eta_f X_s h_f=\sum_w q_w^{-2s}
+  \E_g\, f([ge_2]) f([gP_w^{-1}e_1]),
+\]
+where $g$ is uniform on $G$. Up to sign the second input
+column before applying $g$ is $(q,-q')^t$, where
+$q=q_w$ and $q'/q=t_w$. Reversing the words shows that
+at each $q>1$ every reduced $q'$ modulo $q$ occurs twice.
+At $q=1$ the two possibilities $0,1$ give equal averages
+by a shear fixing $e_2$.
+
+For each prime power $p^a\Vert m$ set $t=v_p(q)$.
+Given the first projective point $[ge_2]$, the second
+point, averaged also over reduced $q'$ modulo $q$, is
+uniform over the points agreeing with it to depth $t$
+and differing at the next level. For $t\ge a$ it agrees
+entirely in this factor. These choices are conditionally
+independent over primes. Here depth zero imposes no
+congruence, and depth $j$ means equality in $P_{p^j}$.
+
+We justify this assertion, including the possible
+determinant sign. Condition on the actual second column
+$ge_2$ and the determinant. The first column is a fixed
+choice plus a uniform multiple of $ge_2$, independently
+in each prime power by the Chinese remainder theorem.
+In the corresponding basis, the second projective point
+has coordinates $(q,q u-q')$ with $u$ uniform.
+For $t=0$ it is uniform in the chart with first entry
+a unit. For $0<t<a$ the second entry is uniform among
+units: $q'$ supplies a uniform unit modulo $p^t$ and
+$qu$ supplies all lifts. Normalizing the second entry
+to one, the first is uniform of valuation $t$. The
+local laws so obtained depend only on the first projective
+point, proving the assertion.
+
+On $P_{p^a}$ decompose functions orthogonally into constants
+and successive differences of the averages at levels
+$k=1,\ldots,a$. The averaging operator just described
+on the difference space of level $k$ has eigenvalue
+\begin{equation}\label{shell}
+ e_{p,k}(t)=
+ \begin{cases}
+ 1 & t\ge k,\\
+ -1/p & t=k-1=0,\\
+ -1/(p-1) & t=k-1\ge1,\\
+ 0 & t<k-1 .
+ \end{cases}
+\end{equation}
+Indeed a cell at level zero has $p+1$ children, all later
+cells have $p$, and the difference has zero average on
+the parent. Use eigenvalue one for the constant space.
+Tensor these decompositions over the prime powers in
+$m$. Under normalized weights $\varphi(q)q^{-2s}$ the
+valuations of $q$ are independent by the Euler product.
+Putting $x=p^{1-2s}$, their unnormalized local weights
+are $1$ at zero and $(1-1/p)x^t$ at $t>0$. Averaging
+\eqref{shell} and dividing by $(1-x/p)/(1-x)$ gives
+\begin{equation}\label{multiplier}
+ b_{p,k}(s)=x^{k-1}\frac{x-1/p}{1-x/p},\qquad k\ge1.
+\end{equation}
+
+Thus $\eta_f X_s h_f$ is $Z_s$ times a sum of squared
+norms of orthogonal components of $f$, each multiplied
+by the product of \eqref{multiplier} over its nonconstant
+factors. The constant component contributes $Z_s$ by
+\eqref{normal}. This is exactly the term removed in
+$\eta_f H_s h_f$ since $\eta_f h_s=l_s h_f=1$.
+Every nonconstant factor vanishes at one, and $Z_s$ has
+only a simple pole. Hence all terms involving at least
+two distinct primes disappear in the limit. The remaining
+norms are those of $f_{p,k}-f_{p,k-1}$, and
+\[
+ b_{p,k}'(1)=-2p^{-k}\log p/(1-p^{-2}).
+\]
+The residue $A_0$ of $Z_s$ proves \eqref{evaluation}.
+No estimate uniform in a truncated Euler product is
+needed here. We have evaluated an operator coefficient
+exactly at each modulus.
+\end{proof}
+
+\begin{proof}[Proof of the expansion in Theorem~\ref{main}]
+Put $s=1-\alpha$ with $\alpha=O(1/T)$.
+The effective equation \eqref{root}, Lemma~\ref{smooth}
+and \eqref{evaluation} give
+\begin{align*}
+ 0&=V_T(1-\alpha)
+  -\frac{2\alpha}{T}\int f\log f\,\dd\nu
+  +\frac{2A_0}{T^2}\mathcal E(f)
+  +O_{a,b}(T^{-3}\log^2 T),\\
+ V_T(s)&=\frac{\zeta(2s)}{2\zeta(2s-1)}
+                 +\frac{T^{1-2s}}{2s-1}.
+\end{align*}
+Indeed the single term contains $\int f^{1-2\alpha}\dd\nu$.
+All the quantities in \eqref{deficit} are bounded uniformly
+by \eqref{normal} and orthogonality. Since $V_T(1)=1/T$
+and $V_T'(s)=1/A_0+O(T^{-1}\log T)$ in this range, both
+crossings have $\alpha=A_0/T+O(T^{-2}\log T)$.
+Comparing with the crossings for $f=1$ by the mean value
+theorem proves \eqref{comparison} by the two pressure
+bounds. In particular with $s_*(T)$ the nearby zero of
+$V_T$, it also gives $D(T)=s_*(T)+O(T^{-3}\log^2 T)$.
+
+For the inverse limit take the cylinder minima $f_n$
+on $P_{n!}$. They increase to $f$ by compactness and
+lower semicontinuity. Their means $a_n$ tend to one.
+Use the finite result for $f_n/a_n$ at height $T/a_n$,
+so the thresholds are the maxima of $T/f$ on the
+cylinders. The dimension converges by \cite{joint}
+and $D(T/a_n)\to D(T)$ by continuity from above there.
+The entropy converges by bounded convergence and the
+quadratic form is continuous in $L^2$ by orthogonality
+and bounded weights. The error stays uniform.
+\end{proof}
+
+
+\section{Entropy on a regular tree}
+We prove a stronger statement than the sign in
+\eqref{positive}. For probability densities $f,g$ on $P$
+write $D_{\rm KL}(f\Vert g)=\int f\log(f/g)\,\dd\nu$.
+This section is independent of the dimension inputs from
+\cite{joint}.
+
+\begin{theorem}\label{stability}
+Put
+\[
+ K_*=\frac{6\log(9/8)}{\log2},\qquad \delta=1-1/K_*.
+\]
+For every probability density $f$ of finite relative entropy on $P$,
+\begin{equation}\label{stable}
+ \delta\min_B D_{\rm KL}(f\Vert w_B)
+     \ \le\ \mathcal J(f)\ \le\
+                 \min_B D_{\rm KL}(f\Vert w_B).
+\end{equation}
+The minimum is attained and both constants are sharp.
+Apart from the zero case, equality on the left holds
+precisely for the arithmetic means of two weights
+whose roots agree at all odd primes and are adjacent
+in the tree at two, in the description below.
+The series in \eqref{energy}
+converges even without a boundedness hypothesis.
+In particular
+$\mathcal J(f)\ge(\delta/2)\min_B\|f-w_B\|_1^2$.
+\end{theorem}
+
+We first give the elementary finite-dimensional estimate
+needed at a vertex. The sharp coefficient and equality
+cases in the unrestricted simplex also follow from the
+critical zero-field Curie--Weiss--Potts minimizers
+\cite[Theorem 2.3]{potts}. We include the proof and the
+uniform improvement used below.
+\begin{lemma}\label{simplex}
+For a probability vector $z$ of length $n\ge2$,
+\[
+ D_n(z):=\sum_i z_i\log(nz_i)
+ \ge c_n\left(\sum_i z_i^2-\frac1n\right),\qquad
+ c_2=1,\quad c_n=\frac{n-1}{n-2}\log(n-1)\quad(n>2).
+\]
+Apart from the uniform distribution, equality occurs
+only for permutations of
+$((n-1)/n,1/(n(n-1)),\ldots,1/(n(n-1)))$ when $n>2$.
+If $n\ge3$ and $\max z_i\le1/2$, the coefficient may
+be multiplied by $K_*$. The only nonuniform equality
+cases for this strengthened bound are permutations of
+$(1/2,1/4,1/4)$ at $n=3$.
+\end{lemma}
+\begin{proof}
+A minimum of the difference lies in the interior since
+moving a small mass $h$ to a zero coordinate changes
+the difference by $h\log h+O(h)$. At a stationary point
+all $\log z_i-2c_n z_i$ agree. There are at most two
+distinct values of $z_i$, and the larger, if present,
+can occur only once at a minimum. Indeed the second
+derivative $1/z_i-2c_n$ is negative there so varying
+two such entries oppositely decreases the difference.
+It suffices to check a large coordinate $x\ge1/n$ and
+$n-1$ equal remaining coordinates. The difference becomes
+\[
+ F(x)=x\log(nx)+(1-x)\log\frac{n(1-x)}{n-1}
+         -\frac{n c_n}{n-1}(x-1/n)^2 .
+\]
+For $n=2$ the second derivative is nonnegative, vanishing
+only at $1/2$, giving the result. For $n>2$, $F'$ vanishes
+at $1/n,1/2,(n-1)/n$ and $F$ is zero at the first and
+last. Since
+$F''=1/(x(1-x))-2nc_n/(n-1)$ has at most two zeros,
+these are all the critical points and they are simple
+zeros of $F'$. The first and last are minima, since $F'$
+is positive near one. This proves the claimed inequality
+and equality cases.
+
+Now set $n=p+1$, $p\ge2$ an integer, and impose the
+cap $1/2$. For the vector with one entry $1/2$ and the
+others equal, the ratio of the two sides of the original
+inequality is
+\[
+ K(p)=\frac{4(p+1)}{(p-1)\log p}\log\frac{p+1}{2\sqrt p}
+      =\frac{2\log\cosh x}{x\tanh x},\qquad x=\tfrac12\log p .
+\]
+This increases strictly with $p$. Indeed the ratio of
+the derivatives of $\log\cosh x$ and $x\tanh x$ is
+$(1+2x/\sinh(2x))^{-1}$, strictly increasing for $x>0$,
+and both functions vanish at zero. Thus
+$K(p)\ge K(2)=K_*>1$.
+
+Minimize the difference with the coefficient now
+$K_*c_{p+1}$. On a face with one entry $1/2$, normalizing
+the rest to sum one gives the extra difference over the
+equal remainder as
+\[
+ \tfrac12 D_p(y)-\tfrac14 K_* c_{p+1}
+                    \left(\sum_i y_i^2-1/p\right)\ge0,
+\]
+strict except at the equal remainder. Indeed
+$K_* c_{p+1}<2c_p$. Use $K_*<6/5$ from $(9/8)^5<2$,
+$\log 2<5/6$ at $p=2$, and for $p\ge3$ use
+$p(p-2)<(p-1)^2$ and
+$\log p/\log(p-1)\le\log3/\log2<5/3$.
+At an interior minimum with no capped coordinate,
+zeros are excluded as before. The same stationary point
+argument reduces nonuniform candidates to one larger
+entry $x$ and equal remainder. On $[1/n,1/2]$ the second
+derivative of this new $F$ is strictly decreasing,
+and $F'(1/n)=0$. Thus an interior critical point can
+only be a strict maximum. Both endpoints have already
+been checked. This proves the strengthened inequality.
+\end{proof}
+
+\subsection{One prime}
+For a prime $p$, the inverse limit of the $P_{p^k}$
+is the boundary of the tree with root $o$ and vertices
+at depth $k$ the classes in $P_{p^k}$. Edges are given
+by reduction. The unrooted tree has degree $p+1$ everywhere.
+The uniform boundary probability $\nu_o$ gives equal
+mass to each of $n_k=(p+1)p^{k-1}$ depth-$k$ cells for
+$k\ge1$. Write $\nu_v$ for the analogous probability
+seen from any vertex $v$.
+
+Let $\sigma$ be a probability on the boundary of finite
+relative entropy with respect to $\nu_o$, in particular
+nonatomic. For any root $v$ let $S_k(v)$ be the sum of
+squares of its depth-$k$ cell masses under $\sigma$.
+Set
+\[
+ E_v=(\log p)\left(\sum_{k\ge1} S_k(v)
+                        -\frac{p}{p^2-1}\right).
+\]
+At $v=o$ this is precisely the contribution of the prime
+to \eqref{energy} for the marginal $\sigma$. Indeed the
+squared norm of the conditional mean of its density at
+level $k$ is $n_k S_k(o)$ for $k\ge1$ and one at level
+zero. Taking weighted differences through level $k$
+gives
+\[
+ \log p\left(\sum_{j=1}^k S_j(o)+\frac{S_k(o)}{p-1}
+                              -\frac{p}{p^2-1}\right).
+\]
+The last variable term tends to zero by nonatomicity.
+The formula holds at every root, allowing infinity for
+now, and $E_v\ge0$.
+
+Move the root along an edge into a branch of mass $u$.
+The new uniform probability has density $p$ on that
+branch and $1/p$ elsewhere relative to the old one.
+Thus relative entropy changes by $(1-2u)\log p$.
+The sum of the $S_k$ is the expected length of common
+initial path of two independent boundary points. It
+increases by one when both are outside the branch,
+decreases by one when both are inside, and is unchanged
+otherwise. Thus $E_v$ has exactly the same change.
+This comparison holds whenever one energy is finite.
+
+There is a vertex $v_*$ with every incident branch of
+mass at most $1/2$. Walk into any branch of larger mass,
+if present. The walk cannot reverse direction and cannot
+continue indefinitely since nested branches along a ray
+have masses tending to zero. This vertex minimizes the
+entropy with respect to $\nu_v$, by the same edge formula
+on paths starting at $v_*$.
+
+At $v_*$ entropy is the sum of $a D_n(z)$ over vertices,
+where $a$ is the mass reaching the vertex and $z$ the
+conditional proportions of the outgoing branches. Ignore
+vertices of zero mass. Here $n=p+1$ at the root and
+$n=p$ afterwards. This is the finite chain rule followed
+by convergence of entropy of refining partitions, by
+conditional Jensen and Fatou's lemma. The weighted
+differences above show that the contribution to $E_{v_*}$
+at each vertex is
+\begin{equation}\label{vertex}
+ \frac{p\log p}{p-1}\,a^2\left(\sum_i z_i^2-1/n\right).
+\end{equation}
+At the root its coefficient is $c_{p+1}$ and all
+proportions are at most $1/2$. Use Lemma~\ref{simplex}
+with its strict improvement. At other vertices $a\le1/2$, so the strict comparison
+$K_*c_{p+1}<2c_p$ in the proof of Lemma~\ref{simplex}
+applies with $c_{p+1}=p\log p/(p-1)$. It follows that
+\begin{equation}\label{localineq}
+ E_{v_*}\le(1-\delta)D_{\rm KL}(\sigma\Vert\nu_{v_*}).
+\end{equation}
+Here the notation for relative entropy is also used for
+probabilities. The energy is now finite at every vertex.
+The difference of entropy and energy is independent of
+the root, bounded below by $\delta$ times the minimum
+entropy and above by that minimum.
+
+
+\subsection{Combining primes}
+\begin{proof}[Proof of Theorem~\ref{stability}]
+By the Chinese remainder theorem $(P,\nu)$ is the product
+of the prime boundaries with their original uniform
+probabilities. The measures $w_B\nu$ are exactly the
+products obtained by changing the root at finitely many
+primes. To see this, at a prime with $p^k\Vert m_B$
+the matrix has Smith factors $1,p^k$ up to units.
+The common divisor exponent in $w_B$ is the common depth
+$j\le k$ with the kernel class of $B$ modulo $p^k$.
+Indeed in diagonal coordinates it is the valuation
+of the first coordinate, truncated at $k$. The factor
+$p^{2j-k}$ is precisely the product of the $k$ changes
+of density along the path to that class. Conversely for
+any prescribed finite list of vertices, put
+$m=\prod p^{k_p}$ and take $B=\operatorname{diag}(1,m)U$
+with $U\in\mathrm{SL}_2(\Z)$ sending the prescribed
+classes to the second coordinate line. Such a $U$ exists
+by the Chinese remainder theorem and elementary shears.
+
+Write $\sigma_p$ for the prime marginals of $f\nu$.
+The sum of their entropies relative to the original
+roots is at most the total entropy, by the product
+inequality for every finite subcollection. This inequality
+follows by taking relative entropy to the product of
+the corresponding marginals and using the chain rule.
+Denote the nonnegative difference by $I$. If roots at
+finitely many primes change, both total and summed
+marginal entropies change by the same amount, leaving
+$I$ fixed. The same reasoning and \eqref{localineq} give
+convergence of the energy sum by comparison to the
+original marginal entropies.
+
+Only finitely many primes need a change of root to
+achieve the individual minima. Indeed if a branch has
+mass greater than $1/2$ at the original root, its uniform
+mass is $1/(p+1)\le1/3$. The binary entropy lower bound,
+or Pinsker's inequality, gives an absolute positive
+lower bound on that marginal entropy. Thus the product
+of minimizing roots is realized by a matrix $B$. We have
+\[
+ \min_B D_{\rm KL}(f\Vert w_B)
+     = I+\sum_p\min_v D_{\rm KL}(\sigma_p\Vert\nu_v).
+\]
+Adding the one-prime inequalities and using $I\ge0$
+proves \eqref{stable}. The last assertion follows by
+Pinsker's inequality.
+
+Equality on the left with positive minimum requires
+$I=0$. Hence the measure is the product of its marginals:
+every finite subcollection has zero excess entropy.
+Every split below a minimizing root of positive incoming
+mass must be uniform by the strict comparison there.
+At the minimizing roots only $p=2$ permits nonuniformity,
+and there the three masses are $1/2,1/4,1/4$.
+This is exactly the average of the two uniform boundary
+laws seen from the root and its neighbor in the heavy
+branch. Conversely this measure gives equality by
+\eqref{vertex}. This proves sharpness on the left.
+A nonconstant density on $P_6$ with uniform marginals
+has positive $I$ and no energy, giving equality on the right.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The equality characterization follows from
+Theorem~\ref{stability}. For data on a finite modulus,
+both $f$ and $w_B$ are locally constant, so almost
+everywhere equality is pointwise equality. By the
+projective transformation formula in \cite{joint},
+\[
+ k(Bx)=\max_{\xi\in P} w_B(\xi)L_x(\xi).
+\]
+Consequently the sublevel condition for $w_B$ is
+$k(Bx)\le T$. This use of the formula needs only the
+elementary reduction of rational approximants, valid at
+all heights. The transformation and its inverse are
+locally bi-Lipschitz away from their poles, so the
+dimension is $D(T)$.
+\end{proof}
+
+\begin{corollary}\label{nearly}
+Let $f_T$ vary with $T$ subject to the same bounds
+\eqref{normal}. If $d_T(f_T)-D(T)=o(T^{-2})$, then there
+are primitive matrices $B_T$ with
+$\|f_T-w_{B_T}\|_1\to0$. More quantitatively
+\[
+ \min_B\|f-w_B\|_1^2\ll_{a,b}
+       T^2|d_T(f)-D(T)|+T^{-1}\log^2 T.
+\]
+\end{corollary}
+\begin{proof}
+Combine \eqref{comparison} and \eqref{stable}.
+\end{proof}
+
+
+\section{Changing the thresholds on small sets}\label{fullsec}
+For a finite array or a finite upper semicontinuous
+function $R$ on $P$ let $d(R)$ be the dimension for
+upper bounds $R$, with no normalization. Put $U=\min
+(\inf R,\inf S)$ when comparing two such functions.
+We continue to require a sufficiently large lower bound.
+This section uses the identification and gap in \cite{joint}
+but does not use either scalar cusp result.
+
+\begin{theorem}\label{distance}
+With absolute constants, uniformly even when the ratio of
+the largest and smallest thresholds is unbounded,
+\[
+ |d(R)-d(S)|\ll
+ \left(\int_P |R^{-1}-S^{-1}|\,\dd\nu\right)^{1-C/U}.
+\]
+In particular changing thresholds on a $\nu$-null set
+preserves the dimension, provided both functions are upper
+semicontinuous. If $f=w_B$ almost everywhere in the
+inverse-limit setting of Theorem~\ref{main}, then
+$d_T(f)=D(T)$ at all sufficiently large heights.
+\end{theorem}
+
+We need a uniform estimate for the actual language,
+including tests at both ends of a finite word. We supply
+details since a one-sided estimate for a fixed state
+can lose uniformity if a long prefix determines the
+threshold.
+
+\begin{lemma}\label{fullpole}
+For a finite array $R\ge U$, test at every split $w=u j v$
+the inequality
+\[
+ j+\min I_{\rev u}+\min I_v\le R_{c_+(gP_u)}
+\]
+from starting state $g$. Denote the resulting indicator
+by $A^R_g(w)$. For even $n$ put
+$Z_n(R,s)=\E_g\sum_{|w|=n} A^R_g(w)q_w^{-2s}$.
+On a fixed complex neighborhood of one,
+\begin{equation}\label{full}
+ Z_n(R,s)=a_R(s)\lambda_R(s)^n+O(\theta^n)
+\end{equation}
+with absolute $\theta<1$, bounded analytic coefficients
+and uniformly bounded first two derivatives on a smaller
+neighborhood. For real $s$ near one, $a_R,\lambda_R$
+and $-\lambda_R'$ are bounded away from zero.
+Moreover $\lambda_R(d(R))=1$ and $1-d(R)\ll 1/U$.
+\end{lemma}
+\begin{proof}
+A forbidden occurrence is minimal if every proper factor
+passes with its induced state. Define a coefficient $C_g(w)$
+by summing over all partitions of the word into nonempty
+admissible blocks, with sign $(-1)^{k-1}$ for $k$ blocks,
+updating states at cuts. Thus the series identity
+\eqref{generating} holds with these coefficients in
+$\mathcal B$ and the present full tests on the left.
+As in \cite{ges,ac}, $|C_g(w)|\le1$. In fact the sum of
+the coefficients over nonempty prefixes up to position
+$i$ is one if the length-$i$ prefix passes. Otherwise it
+equals the sum up to $j-1$, where $j$ is the rightmost
+start of any minimal forbidden occurrence within that
+prefix. This follows by splitting off the first block in
+the inverse series, since precisely the cuts at or after
+$j$ leave an admissible suffix. Starting with zero proves
+the bound by differences. If a cut is crossed by no
+minimal forbidden occurrence, toggling it cancels the
+partitions. For length at least two with nonzero
+coefficient, the occurrences therefore cover the word.
+
+For an event on words of length $r$ with starting state,
+form the nonnegative matrix of total weights
+$q_w^{-2\sigma}$ from initial to final states, where
+$\sigma=\Rea s$ is close to one. We claim that for
+minimal forbidden words with $r\ge2$ its $\ell^2$ norm
+is
+\begin{equation}\label{minfor}
+ \ll U^{-2\sigma}e^{-\gamma r}
+\end{equation}
+with absolute $\gamma>0$. Split by the failing position.
+The digit there is one of at most two choices of size
+$\ge U-2$ once the class is known, since the single
+digit passed. At a fixed initial state, fixing the left
+arm fixes the class. At a fixed final state, fixing the
+right arm does the same by $P_j^{-1}e_2=e_1$.
+Consequently either sum is $\ll U^{-2\sigma}
+e^{C|\sigma-1|r}$ by unrestricted summation of the arms.
+
+If the right arm is longer or equal, fix the initial state,
+left arm and digit. Deleting the last letter restores
+admissibility. The right cylinder must therefore lie
+within $O(\rho^{(r-1)/2})$ of the value of the threshold
+minus the digit and the left minimum. At exponent one
+this gives exponential saving in the right arm by the
+disjoint cylinder interiors and $q_v^{-2}\le2|I_v|$.
+Interpolation with the unrestricted bound at $3/4$
+retains exponential saving near one. When the left arm
+is longer, fix the final state and right arm and use the
+same argument with reversed cylinders. In either case
+one of the two sums has exponential saving. Taking the
+geometric mean of the row and column bounds, shrinking
+the neighborhood, and summing over positions proves
+\eqref{minfor}.
+
+For a contributing word of length $r\ge2$ choose disjoint
+minimal forbidden intervals by successively taking a
+longest remaining interval and discarding all those
+meeting it. Their lengths sum to at least $r/3$, since
+each chosen interval of length $k$ accounts for at most
+$3k$ letters. For any prescribed positions of the chosen
+intervals the nonnegative matrix is bounded entrywise by
+the product for the intervals and unrestricted gaps,
+using \eqref{mat}. Sum products of norms. For clarity,
+give each letter a factor $e^{-2\epsilon}$ and each
+selected letter an additional $e^{\gamma/2}$, where
+$0<\epsilon<\gamma/20$. Shrink the neighborhood so
+that unrestricted sums grow at most as $O(e^{\epsilon r})$.
+Summed over lengths, each gap costs $O_\epsilon(1)$ and
+each chosen interval $O(U^{-2\sigma})$. Sum the geometric
+series with at least one such interval, then remove the
+factors. This gives
+$O(U^{-2\sigma}e^{-\gamma' r})$ with $\gamma'>0$
+for the absolute coefficient matrix.
+
+This bound controls values and derivatives on the weights
+as in Lemma~\ref{clusters}. For a derivative on the input
+function, sum the operator norms for each word with the
+extra $q_w^{-2}$. There must be a digit at least $U-2$.
+Splitting there and using the unrestricted sums at one
+and Fibonacci growth gives
+$O(U^{-1-2\sigma}e^{-\gamma''r})$ for some $\gamma''>0$.
+Indeed $q_w^{-2\sigma-2}$ costs $O(U^{-1-2\sigma})$
+summed on that digit, and the extra inverse powers beyond
+two on the two arms give exponential decay. Absorb the
+choice of digit position. The one-letter part differs
+from the unrestricted part by $O(U^{1-2\sigma})$.
+This proves smallness on fixed disks in $s,z$ about
+$s=1$, $|z|\le1$, respectively, with room to spare.
+
+The pole argument following Lemma~\ref{clusters} now gives
+\eqref{full}, using even $n$ to combine the two amplitudes
+if needed. At $s=1$ their sum tends uniformly to $1/\ell$,
+and $\lambda_R'(1)$ tends to $-1/(A_0\ell)$, by the
+operator bound on a fixed neighborhood. The perturbation
+at one is $O(1/U)$. Since maximum and average over starting
+states have the same exponential growth at fixed modulus,
+the pressure identification in \cite{joint} proves the last
+assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{distance}]
+First take a common finite modulus. Write
+$\tau=\int |R^{-1}-S^{-1}|\,\dd\nu$ and assume $\tau>0$.
+When the two indicators differ, some position has minimum
+test value between the two bounds for its class.
+For fixed word and position the class is uniform under
+the starting-state average. At $s=1$ the unrestricted
+weight for that position and two given bounds $a\le b$
+is
+\[
+ \ll 1/a-1/b+U^{-2}\rho^{(n-1)/2}.
+\]
+Indeed fix the shorter arm, sum the longer one by disjoint
+cylinder interiors, and use that its diameter is
+$O(\rho^{(n-1)/2})$. The digit and the variable on that
+arm range over successive unit intervals, with weight
+$\ll j^{-2}$. The allowed interval is $[a,b]$ translated
+by at most one and enlarged by the diameter. Integrating
+the inverse square and summing the fixed arm proves the
+bound. Average over classes before interpolating with
+the unrestricted bound $\zeta(3/2)^n$ at $3/4$.
+For $s=d(R)=1-O(1/U)$ this yields
+\[
+ |Z_n(R,s)-Z_n(S,s)|\ll
+ n e^{C_1 n/U}\big(\tau+e^{-c_1 n}\big)^{1-C_2/U}
+\]
+with absolute positive constants. Choose even
+$n\asymp\log(2/\tau)$ with a sufficiently large absolute
+multiplier so that $e^{-c_1 n},\theta^n\le\tau$.
+The bound at $n,2n$ is then $O(n\tau^{1-C/U})$,
+uniformly small as $U\to\infty$ since $\tau\le1/U$.
+The two sums for $R$ are bounded away from zero by
+\eqref{full}, hence so are those for $S$. Take logarithms
+of their ratios at $2n$ and $n$ and divide by $n$.
+The amplitudes cancel, giving
+$|\log\lambda_S(s)|\ll\tau^{1-C/U}$. The derivative
+bound gives the result. For upper semicontinuous data
+take maxima on factorial cylinders on both sides. These
+decrease pointwise to the respective bounds, so bounded
+convergence and \cite{joint} complete the proof, including
+the case $\tau=0$.
+\end{proof}
+
+\subsection{Changing exact profiles without changing dimension}
+The next consequence distinguishes dimension from recovery
+of individual numbers. It uses the sparse prime theorem
+of \cite{sparse} only in the second assertion.
+
+\begin{corollary}\label{spike}
+Let $T$ be sufficiently large and $F\subset P$ a closed
+$\nu$-null set. Prescribe any bounded upper semicontinuous
+$R\ge T$ equal to $T$ off $F$. Then in every nonempty open
+interval the set $\{x:L_x=R\}$ has Hausdorff and packing
+dimensions $D(T)$ and infinite Hausdorff measure at that
+dimension.
+
+Suppose further that $\max R<2T$. In $(0,1/2)$, after
+removing a single exceptional set of Hausdorff dimension
+at most $0.9999$, every point of this exact set is
+determined among all irrationals of $(0,1/2)$ by
+the following binary tests:
+\[
+ k(x)<2T,\qquad
+ \limsup_{q\to\infty}
+ \frac{\log(q_S/\|qx\|)}{\log q}>1.039
+ \quad\text{for each allowed }S .
+\]
+Here $\|\cdot\|$ denotes distance to the nearest integer,
+$q_S$ is the part of $q$ supported on the prime set $S$,
+and for any prescribed $g: \N\to\N$ one may use just the
+infinite $S=\{p_1<p_2<\cdots\}$ with $p_{j+1}>g(p_j)$
+and $\sum_{p\in S}p^{-\epsilon}<\infty$ for all
+$\epsilon>0$. The factor two is sharp for this test
+against unrestricted competitors.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Theorem~\ref{distance}
+and the exact-set and critical-measure results of
+\cite{joint}. Since $D(T)\to1$, the exceptional set
+of \cite{sparse} costs zero measure at this dimension.
+Its orbit theorem implies that every competitor passing
+the same sparse tests is $y=ax+b$ for rationals $a\ne0,b$.
+Represent this map by a primitive integral matrix $B$.
+Since $\max_P w_B=m_B$ and $L_x\ge T$, one has
+$k(y)\ge m_BT$. The first test forces $m_B=1$.
+A unimodular affine map is $x\mapsto\pm x+n$ with
+$n\in\Z$, so both points in $(0,1/2)$ must coincide.
+
+For sharpness take $B=\operatorname{diag}(2,1)$, fix a
+single $\xi$ outside its kernel class modulo two, and
+put $R(\xi)=2T$, $R=T$ elsewhere. Choose $x\in(0,1/4)$
+outside the exceptional set with $L_x=R$.
+Then $k(x)=k(2x)=2T$ by the same weight formula, and
+$x$ and $2x$ have identical sparse tests by affine
+invariance. Thus raising the cutoff beyond $2T$ even
+slightly, or admitting the endpoint, permits ambiguity
+even if the exact scalar value is supplied.
+\end{proof}
+
+\paragraph{Why the whole family of tests matters.}
+In contrast, every countable list of the preceding sparse
+tests gives identical answers on a subset of infinite
+critical measure of each of these exact sets. This follows
+from a relative version of the upper bound in \cite{mixed}.
+It applies to arbitrary target sets, including those with
+zero Lebesgue measure.
+
+\begin{proposition}\label{pack}
+Let $X$ be any set of irrationals. For a fixed prime set
+$S$ with $\sum_{p\in S}p^{-\epsilon}<\infty$ for all
+$\epsilon>0$ put
+\[
+ A_q=-\log\|qx\|/\log q,\quad B_S(q)=\log q_S/\log q,\quad
+ C_S(x)=\liminf_{q\to\infty}\frac{2-B_S(q)}{1+A_q}.
+\]
+For $0\le z\le1$,
+\begin{equation}\label{packcost}
+ \dimH\{x\in X:C_S(x)\le z\}\le z\dimP X.
+\end{equation}
+In particular, writing $\tau_S=\limsup_q(A_q+B_S(q))$,
+if $\tau_\varnothing\le t<\infty$ on $X$ then
+for $0\le\alpha\le1$,
+\begin{equation}\label{packing}
+ \dimH\{x\in X:\tau_S(x)\ge t+\alpha\}
+ \le \frac{2-\alpha}{1+t}\,\dimP X .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The case $z=1$ is immediate. Take $z<z'<1$ and
+$s>\dimP X$. By the countable-cover characterization of
+packing dimension cover $X$ by countably many bounded
+sets each coverable by $O(r^{-s})$ intervals of length
+$r$. Work on one such set. At a point with $C_S(x)\le z$
+there are infinitely many $q$ such that
+\[
+ \frac{\|qx\|}q<\left(\frac{u}{q^2}\right)^{1/z'},
+ \qquad u=q_S .
+\]
+In $Q\le q<2Q$, $Q$ dyadic, the number of possible
+$u$ is $O_{\epsilon,S}(Q^\epsilon)$ for every
+$\epsilon>0$ by summing $u^{-\epsilon}$ over integers
+supported on $S$, using the convergent Euler product.
+For fixed $u$ distinct centers $a/q$ are separated by
+at least $u/(4Q^2)$, since $u$ divides both denominators.
+Their relevant radii are at most $(u/Q^2)^{1/z'}$.
+Covering at the separation scale thus gives at most
+$O((Q^2/u)^s)$ relevant centers. For $v>sz'$ the sum
+of $v$-powers of diameters in the block is
+\[
+ \ll Q^\epsilon\max_{u\le2Q}
+       (u/Q^2)^{v/z'-s}\ll Q^{\epsilon-v/z'+s}.
+\]
+Take $\epsilon$ small, sum over dyadic blocks and use
+countable stability. Let $s\downarrow\dimP X$ and
+$z'\downarrow z$ to conclude. Finally
+$(2-B_S)/(1+A_q)=1-(A_q+B_S-1)/(1+A_q)$.
+Along a subsequence giving $\tau_S\ge t+\alpha$ we have
+$\limsup A_q\le t$, which gives \eqref{packing}.
+\end{proof}
+
+All exact profiles above have bounded $k$, hence ordinary
+order one. The two dimensions agree by \cite{joint}, so
+\eqref{packing} at each positive rational $\alpha$
+and countable subadditivity show that any prescribed
+countable list of these orders equals one simultaneously
+off a set of zero critical measure. This exceptional
+set may depend on the list. In particular every finite
+product of prime norms gives order one simultaneously.
+A second consequence concerns the all-prime exact levels
+of \cite{mixed}. For a gap $\alpha_p$ at each prime,
+every subset $Y$ of that level satisfies
+\[
+ \dimH Y\le\frac{2-\sup_p\alpha_p}{1+t}\dimP Y
+\]
+by applying \eqref{packing} one prime at a time.
+Thus every subset retaining the full Hausdorff dimension
+given there necessarily has packing dimension one.
+
+The same relative bound holds with the respective
+dimension formulas for two larger families. More
+precisely, every subset $Y$ of a fixed profile level
+of either type below satisfies
+\[
+                  \dimH Y\le D_{\rm level}\,\dimP Y .
+\]
+Here are the details to make clear which data are
+retained by the covering argument. By countability,
+\eqref{packcost} applies also with $\inf_{S\ \mathrm{finite}}C_S$
+in place of $C_S$: increase the cutoff slightly, then
+take the countable union and let the increase tend to zero.
+
+\begin{itemize}
+\item For the prime-grid profile $H$ of \cite{grids},
+$D_{\rm level}=1-\sup H$. In the extraction formula there,
+a limit $(a,c)$ consists of a subsequential limit of $A_q$
+and the coordinatewise limits
+$c_p=\lim v_p(q)\log p/\log q$ along reduced
+approximations, with $v_p$ denoting prime valuation. Its cone has height
+$1-(2-\sum_p c_p)/(1+a)$ at $c/(1+a)$.
+Thus $\inf_{S\ \mathrm{finite}} C_S$ is at most one minus
+this height by taking finite partial sums. Taking the
+supremum of the cones gives the bound. If the ordinary
+order is infinite, $C_\varnothing=0$ already.
+\item For the weighted profile $F$ of \cite{mixed},
+restrict to a finite set $S$, and take a weight $w$
+there with $F_S(w)>1$. Along a subsequence realizing
+this upper limit, pass to limits $a,c_p$ as above
+for $p\in S$, now allowing all denominators.
+The affine function $a+\sum_{p\in S}c_p y_p$ lies below
+$F_S(y)$ and touches it at $w$. Thus $C_S$ is at most
+the maximum of $(2-\sum_{p\in S} c_p)/(1+a)$ over
+nonnegative touching data with $\sum c_p\le1$.
+Taking the infimum over $S,w$ gives exactly the dimension
+formula of \cite{mixed}. The constant profile one needs
+no argument.
+\end{itemize}
+
+\section{A local averaging law}\label{averagesec}
+When the thresholds lie in a short interval, we can
+resolve differences much smaller than the error in
+\eqref{comparison}. The scalar function in the next
+result is the actual $D$, including its singularities.
+
+\begin{theorem}\label{mean}
+Let $R$ be finite upper semicontinuous on $P$ with
+$U\le R\le U+h$, where $U$ is sufficiently large and
+$0<h\le1$. Put $d=D(U+h)$ and $\Lambda=\log(2U/h)$.
+Then, with an absolute constant,
+\begin{equation}\label{average}
+ d(R)=\int_P D(R(\xi))\,\dd\nu(\xi)
+       +O\big(U^{-4}\Lambda^2 h^{2d}\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices by \cite{joint} and scalar continuity to work
+on a finite modulus. Write $b=U+h$, $e=U^{-2}h^d$.
+The scalar inputs here are the interval estimate on
+admissible words, the fixed-prefix estimate and the
+upper bound on increments in \cite{ac}. We spell out
+the use of each. In particular
+\[
+ 0\le d-d(R)\le D(b)-D(U)\ll e
+\]
+by monotonicity and the scalar upper estimate. If the
+interval crosses an integer, split there and use
+$D(t)\le d$ together with
+$D(b)-D(U)\ll U^{-2}h^{9/10}$ first, so that
+$h^{D(t)}\asymp h^d$ on the interval. Use
+$L=\lceil K\Lambda\rceil$ with $K$ sufficiently large
+and $n=12L,24L$. We compare at the common argument $d$.
+Let $Z_n(t,d)$ denote the scalar sum with constant bound
+$t$, and let $\E_c$ average over $P_m$.
+
+\paragraph{Counting sites.}
+Retain only words admissible at $b$. Mark a position
+when its full minimum exceeds $U$. Its digit is in
+$[U-2,b]$. By the scalar interval estimate of \cite{ac},
+for admissible words of length $k$ at $b$ with minimum
+of their cylinder in an interval of length $r$, the sum
+of $q_w^{-2d}$ is $O(r^d+\rho_1^k)$ for some $\rho_1<1$.
+This also holds for reversed words since scalar
+admissibility is reversal invariant. Unrestricted in
+location, the admissible sum is $O(1)$. For any given
+mark, one arm has length at least $L$. Fix the other
+one and use the interval estimate on the long arm.
+Including the digit, the cost is $O(e)$.
+
+Group positions into the first $4L$, the last $4L$ and
+one group for each interior position separately.
+Two positions in different groups cost $O(e^2)$
+together. For separation greater than $2L$, truncate
+each arm at length $L$, retaining shorter arms intact.
+The centered blocks are disjoint, the minima change by
+$O(\rho^L)$, and each block has a full arm of length $L$.
+Use the preceding estimate on each and bounded scalar
+sums on the intervening pieces. At shorter separations
+one position is interior, so the two exterior arms have
+length at least $L$. If the digits are $j,k$ with
+intervening word $w$, their tests impose
+\[
+ j+x+V_w(1/(k+y))=b+O(h),\qquad
+ k+y+V_{\rev w}(1/(j+x))=b+O(h)
+\]
+on the exterior continued fractions $x,y$ evaluated
+at zero, reading outwards. For fixed $w,j,k$ both
+off-diagonal terms have Lipschitz constant less than
+$1/2$. Subtracting the relations for any two possible
+pairs shows that each coordinate is confined to an
+interval of length $O(h)$. The interval estimate on
+the exterior arms and summation over admissible $w$
+prove the claimed cost. In these bounds we discard
+constraints crossing each cut and use \eqref{mat}.
+
+\paragraph{Averaging and the two ends.}
+Let $B_n(R)=Z_n(b,d)-Z_n(R,d)$. On words admissible
+at $b$ this counts a union of failures of the tests at
+$R$. Replacing that union by the sum of the group
+indicators costs $O(L^2 e^2)$ by the preceding bounds.
+Do the same for $\E_c B_n(R_c)$. At every interior
+position the two single-event counts agree exactly:
+for fixed word the state immediately before the digit
+is uniform, hence its class is uniform.
+
+Each end group has a cost independent of the choice of
+$n$ up to $O((h/U)^{10})$. For the left group compute
+its tests from the first $6L$ letters only, retaining
+full admissibility at $b$ as the exterior weight.
+A discrepancy requires a minimum within $O(\rho^{2L})$
+of the assigned threshold. Average first over starting
+states for each individual site, then apply the scalar
+interval estimate to the long arm, giving the indicated
+error on increasing $K$. After averaging over states
+the truncated group indicator is a bounded function
+of the first $6L$ letters. For the right group the
+state entering the last $6L$ letters is also uniform
+for each fixed word. Thus its averaged indicator depends
+only on the suffix, and scalar reversal reduces the
+weight calculation to the same prefix estimate.
+Specifically \cite{ac} shows for any such bounded
+prefix function that its weighted sum at $b,d$ differs
+from its limit by $O(\rho_2^{n-6L})$, $\rho_2<1$,
+uniformly over functions bounded by one. The argument
+applies also to each scalar bound $R_c$.
+The two end costs need not equal each other. Subtracting
+lengths with $n=12L$ yields
+\begin{equation}\label{twolength}
+ B_{2n}(R)-B_n(R)=
+ \E_c\big(B_{2n}(R_c)-B_n(R_c)\big)+O(L^2 e^2).
+\end{equation}
+
+\paragraph{A common conversion to dimension.}
+Write $\Delta_R=d-d(R)$ and
+$W_R=-a_R(d)\lambda_R'(d)$ with \eqref{full}.
+Taylor expansion at $d$ gives
+\[
+ B_{2n}(R)-B_n(R)=n W_R\Delta_R+O(n^2 e^2+\theta^n)
+\]
+since $\lambda_R(d(R))=1$ and $n e\ll1$.
+The same estimates apply to scalar arrays.
+At lengths $n,2n$ the $s$-derivatives of the partition
+sums at $d$ for $R$ and $b$ differ by
+$O(n^2 e\log(2U))$. Indeed the single-mark bound gives
+total changed weight $O(ne)$ and $\log q_w\le
+2n\log(b+1)$. On the other hand
+\[
+ \frac{\partial_s Z_n(R,d)-\partial_s Z_{2n}(R,d)}n
+       =W_R+O(ne+\theta_1^n)
+\]
+by \eqref{full}, with $\theta_1<1$ by Cauchy's estimate.
+Hence $W_R=W_b+O(ne\log(2U))$. Use this for all
+arrays in \eqref{twolength}, divide by $n W_b$ and
+absorb the exponential errors. This proves \eqref{average}.
+\end{proof}
+
+\subsection{Reversal of the comparison at integer heights}
+Write $\psi(t)=t\log|t|$ for $t\ne0$, $\psi(0)=0$.
+We now use the uniform integer cusp formula of \cite{cusp}.
+It depends in turn on \cite{ac}.
+
+\begin{theorem}\label{sign}
+For integers $N\to\infty$ put $d_N=D(N)$. Let $h=h_N>0$
+satisfy $N h^{\eta_0}\to0$ with the absolute exponent
+$0<\eta_0<1$ in the cusp estimate below. Take any bounded
+real $r$ and any lower semicontinuous $\phi$ on $P$ with
+$\int\phi\,\dd\nu=0$, $\|\phi\|_\infty\le1$ pointwise.
+Put $T=N+rh$, $f=1+(h/T)\phi$. Uniformly for these
+profiles and $r$ in bounded intervals,
+\begin{equation}\label{reversal}
+ \frac{N^3}{h^{d_N}}\big(d_T(f)-D(T)\big)
+ =A_0^2\left(\psi(r)-\int_P\psi(r-\phi)\,\dd\nu\right)+o(1).
+\end{equation}
+At $r=0$ the sharp limiting range on the right is
+$[-A_0^2 u,A_0^2 u]$, where $u>0$ solves
+$\log u+1+u=0$. Both signs occur already modulo two.
+For any fixed profile of positive variance, the difference
+is eventually negative for fixed $r>1$ and positive for
+fixed $r<-1$.
+\end{theorem}
+\begin{proof}
+The scalar inputs from \cite{cusp,ac} are
+\[
+ D(N+y)=d_N+C(N)\operatorname{sgn}(y)|y|^{d_N}
+            +O(N^{-2}|y|^{d_N+\eta_0}),
+ \quad N^2 C(N)\to A_0,\quad N(1-d_N)\to A_0
+\]
+uniformly for $|y|\le1$ in the first estimate.
+We have $T/f=N+h(r-\phi/f)$.
+Apply Theorem~\ref{mean} on an interval of length
+$O(h)$ centered at $N$ containing these thresholds.
+After normalization its error tends to zero since it
+is bounded by a constant times
+$N^{-1}\log^2(2N/h)h^{d_N}$.
+The scalar remainder gives $O(N h^{\eta_0})$.
+Uniformly on bounded intervals,
+\[
+ \operatorname{sgn}(z)|z|^{d_N}
+ =z-(1-d_N)\psi(z)+O((1-d_N)^2),
+\]
+by the boundedness of $|z|^{9/10}\log^2|z|$ near zero.
+The integral of the linear difference is
+$-\int\phi/f\,\dd\nu=O(h/N)$ by mean zero.
+Use uniform continuity of $\psi$ to replace $\phi/f$
+by $\phi$ in the next term. This proves \eqref{reversal}.
+
+At $r=0$ we obtain $A_0^2\int\psi(\phi)\,\dd\nu$.
+The affine function $u(1-t)$ majorizes $\psi(t)$ on
+$[-1,1]$. It is tangent at $-u$ on the concave part
+and dominates the nonpositive function on $[0,1]$.
+Equality in the mean is attained by placing mass
+$u/(1+u)$ at $1$ and the rest at $-u$. Such a profile
+can use an open set of that measure for the higher value:
+use successive subdivisions into equal cylinders, taking
+as many as possible at each level inside the unselected
+part. Alternatively use finite equal cells with the
+proportion rounded down and adjust the negative value
+to retain zero mean. Negating the finite examples gives
+the lower endpoint in the limit. Intermediate values
+follow by scaling since $\int\phi=0$. Modulo two take
+$(1/2,1/2,-1)$ or its negative, giving respectively
+$-(\log 2)/3$ and $(\log 2)/3$ before multiplication
+by $A_0^2$. For the remaining assertions use strict
+convexity of $\psi$ on the positive half-line and
+strict concavity on the negative one.
+\end{proof}
+
+For the negative example at $r=0$, fixing the same
+nonzero sufficiently small perturbation of the density
+and letting the height grow eventually gives a positive
+difference by Theorem~\ref{main}. Thus the two limits
+probe different features of the dimension. The sign
+of the entropy coefficient cannot give a uniform
+finite-height minimization principle, even with three classes.
+
+\section{Distances between equality profiles}\label{galsec}
+We close with a connection to G\'al sums
+\cite{gal,weighted}. It concerns the geometry of the
+zero set of $\mathcal J$ and uses no dimension estimate.
+Set $w_m=w_{\operatorname{diag}(1,m)}$ for positive
+integers $m$. Let
+\[
+ K(m,n)=D_{\rm KL}(w_m\Vert w_n),\qquad
+ H(m,n)=\int\sqrt{w_m w_n}\,\dd\nu .
+\]
+Here $H$ is the Hellinger affinity. If $k_p=|v_p(m)-v_p(n)|$,
+then
+\begin{align}
+ K(m,n)&=\sum_p\left(k_p-
+   \frac{2p(1-p^{-k_p})}{p^2-1}\right)\log p,\label{K}\\
+ H(m,n)&=\prod_p p^{-k_p/2}
+       \left(1+\frac{p-1}{p+1}k_p\right).\label{H}
+\end{align}
+In particular relative entropy is symmetric on this
+family. In the general matrix case the same formulas
+hold with $k_p$ the distance between the two roots
+at $p$. Indeed, view the path of length $k$ from the
+first root to the second under the first uniform law.
+For the common initial length $j$ of this path and a
+random boundary ray,
+$\Pr(j\ge i)=1/((p+1)p^{i-1})$ for $1\le i\le k$.
+The density ratio is $p^{2j-k}$. Taking expected negative
+logarithm and expected square root gives \eqref{K}
+and \eqref{H}, respectively, by summing the tails.
+The diagonal kernels lie on a single ray at each prime.
+
+\begin{proposition}\label{galprop}
+Fix $s>0$. On any finite set of distinct positive
+integers, the largest eigenvalue and the sum of entries
+of $(\exp(-sK(m,n)))$ are each within factors depending
+only on $s$ of the corresponding quantity for the
+G\'al matrix $((\gcd(m,n)^2/(mn))^s)$.
+\end{proposition}
+\begin{proof}
+The lower comparison is entrywise by \eqref{K}.
+For the upper comparison take a finite box in the prime
+valuations containing the set. At $p$ the G\'al factor
+has entries $t^{|i-j|}$, $t=p^{-s}$. Its smallest eigenvalue
+is at least $(1-t)/(1+t)$ by integrating against the
+Poisson kernel $(1-t^2)/|1-te^{ix}|^2$. The new factor
+differs in operator norm by
+$O_s(p^{-s-1}\log p)$ by the row sum of the off-diagonal
+differences in \eqref{K}. Consequently its quadratic
+form in absolute value is bounded by the old one times
+$1+O_s(p^{-s-1}\log p)$. Conjugate each new matrix by
+the inverse square root of the old one and take the
+tensor product. The norms multiply and the factors
+have bounded product. Restrict back to the original
+set and test also on the all-ones vector.
+\end{proof}
+
+For a sharper comparison of the two statistics on
+squarefree integers let $1/2<s<1$ and write $Q_s(N)$
+for either the supremum of the largest eigenvalue or the
+supremum of the sum of entries divided by $N$ over sets
+of $N$ such integers. Denote the two choices of matrix
+by $Q_s^K$ for $\exp(-sK)$ and $Q_s^H$ for $H^{2s}$,
+with powers taken entrywise. Then the one-exponent
+theorem of the preprint \cite{weighted} gives
+\begin{equation}\label{affinity}
+ \lim_{N\to\infty}\frac{\log Q_s^H(N)}
+                          {\log Q_s^K(N)}=4^s .
+\end{equation}
+Indeed on the primes dividing exactly one of $m,n$
+the two local factors take the form $a_p p^{-s}$ with
+\[
+ a_p=p^{2s/(p+1)}\longrightarrow1,\qquad
+ a_p=(2p/(p+1))^{2s}\longrightarrow4^s,
+\]
+respectively. Both sequences are bounded. That theorem
+asserts for weights tending to $a>0$ that
+$(\log\log N)^s(\log N)^{s-1}\log Q_s(N)$ tends to
+$a$ times the same positive constant depending on $s$.
+This proves \eqref{affinity} conditional on the cited
+result. The bounded-factor comparison of
+Proposition~\ref{galprop} is independent of it.
+
+\section*{Checks and scope}
+The finite calculations accompanying this draft test
+the conditional distribution of pairs of projective
+classes, the coefficients of the full word series, the
+energy at finite depth and the formulas for diagonal
+profiles. They include composite moduli and both
+determinant signs in the word tests. The Lean files
+verify selected algebraic identities and the supporting
+line for $\psi$ under the stated equation for $u$.
+They do not certify the dimension theorems, the general
+entropy inequality or the results quoted from other drafts.
+
+\paragraph{AI disclosure.}
+OpenAI Codex helped develop the proofs, write and revise
+the manuscript, compare the companion arguments, prepare
+the programs and formalize selected steps. Independent
+mathematical and bibliographic review is pending.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{potts}
+D. Gandolfo, J. Ruiz and M. Wouts,
+\href{https://arxiv.org/abs/0811.2735}{Limit theorems and
+coexistence probabilities for the Curie--Weiss Potts model
+with an external field}, arXiv:0811.2735.
+\bibitem{ges} I. M. Gessel,
+\href{https://arxiv.org/abs/2011.03171}{An application of
+the Goulden--Jackson cluster theorem}, arXiv:2011.03171.
+\bibitem{mixed} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.42.0/01-Mixed/Exact-Mixed.pdf}{Exact ordinary and mixed approximation at all primes},
+research draft 1, collected version v1.42.0 (2026).
+\bibitem{grids} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.42.0/09-Counts/Prime-Grids.pdf}{Counting rational approximations on prime-divisible grids},
+research draft 9, collected version v1.42.0 (2026).
+\bibitem{sparse} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.42.0/sparse-primes/38-SparsePrimes/Sparse-Primes.pdf}{Sparse prime sets determine almost every real number up to rational affine maps},
+research draft 38, collected version v1.42.0 (2026).
+\bibitem{ac} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.43.0}{Absolute continuity and integer cusps of the Lagrange dimension function},
+research draft 64, v1.43.0 (2026).
+\bibitem{cusp} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.44.0}{Analytic rigidity and exact cusps at large Lagrange values},
+research draft 65, v1.44.0 (2026).
+\bibitem{gal} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/extremal-gal-sums/releases/tag/v1.0.0}{Extremal G\'al sums and local operator norms},
+research preprint, v1.0.0 (2026).
+\bibitem{weighted} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0}{Which weighted G\'al sums determine a prime distribution?},
+research preprint, v1.0.0 (2026).
+\bibitem{joint} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.45.0}{Joint Lagrange ratios and approximation in congruence classes},
+research draft 66, v1.45.0 (2026).
+\bibitem{lub} A. Lubotzky,
+\href{https://arxiv.org/abs/1105.2389}{Expander graphs in pure
+and applied mathematics}, arXiv:1105.2389.
+\end{thebibliography}
+\end{document}
