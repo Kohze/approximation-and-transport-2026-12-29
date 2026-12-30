@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 61 · Arithmetic and summability of the dimension expansion for bounded continued fractions
+
+[PDF](digit-arithmetic/61-DigitArithmetic/Digit-Arithmetic.pdf) · [Proof and verification notes](digit-arithmetic/61-DigitArithmetic/README.md) · [Immutable release v1.39.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.39.0)
+
+A proposed arithmetic evaluation of the bounded-digit dimension expansion of Das, Fishman, Simmons and Urbański. The draft gives a closed formula for the second constant, evaluates five logarithmic diagonals in zeta data and proposes Borel summability after regrouping, with an exponential truncation bound for the original series.
+
 ## Draft 60 · Equilibrium states and the K-property for badly approximable systems
 
 [PDF](equilibrium-states/60-Equilibrium/Equilibrium-States.pdf) · [Proof and verification notes](equilibrium-states/60-Equilibrium/README.md) · [Immutable release v1.38.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.38.0)
