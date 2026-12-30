@@ -1,0 +1,698 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Power bounds from compact connections}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Power bounds from compact connections}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ddim}{\mathfrak d}
+\newcommand{\Safe}{\mathcal Y}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Power bounds for badly approximable dimensions\\[3pt]from compact connections\par}
+\end{center}
+
+\begin{abstract}
+We propose a local Hölder upper estimate for the dimension
+of badly approximable matrices as a function of the
+approximation constant near zero. Any exponent below one is permitted after shrinking the
+parameter range. Together with a lower
+estimate from a companion draft this would give a locally
+bi-Hölder function. We also obtain a polynomial prefactor
+in separated orbit counts and a power bound for the mass
+of a boundary layer under measures of maximal entropy.
+The main argument replaces the cost of connecting a
+specified future orbit by a volume comparison. The
+power of the required central accuracy in the number
+of connections cancels against the volume of their
+possible targets. We use the abundance theorem for
+compact connections from an earlier research draft.
+\end{abstract}
+
+\section{Results}
+For integers $m,n\ge1$ put $D=m+n$, $N=mn$.
+Let $g$ be positive Lipschitz, of maximum one, on
+$\Theta=\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}$
+with the quotient spherical metrics. Define $f_g(u)$
+as the Hausdorff dimension of the set of real $m$ by
+$n$ matrices $X$ without exact relations for which
+\[
+             |Xq-b|^m|q|^n>u g([Xq-b],[q])
+\]
+outside finitely many integer pairs with $q\ne0$.
+Lengths are Euclidean. This includes arbitrary fixed
+norms $\mu,\nu$ by taking $g$ proportional to
+$(\mu(w)^m\nu(z)^n)^{-1}$ on unit representatives
+and rescaling $u$.
+
+
+\begin{theorem}\label{main}
+For every $0<\alpha<1$ there is $u_*>0$ such that on every compact subinterval
+of $(0,u_*)$ there are $A,c,C>0$ with
+\[
+           c(v-u)^A\le f_g(u)-f_g(v)\le C(v-u)^\alpha
+                      \qquad(u<v).
+\]
+The same result holds for the local Hausdorff and packing
+dimensions in every nonempty open set.
+\end{theorem}
+The lower bound is \cite[Theorem 1]{strict}. The work
+here is the upper bound, improving the proposed
+logarithmic estimate of \cite{log}. The exponents in
+the two bounds need not be equal.
+
+
+
+On the space $\cL=\slg_D(\R)/\slg_D(\Z)$ put
+$a_t=\diag(e^{nt}I_m,e^{-mt}I_n)$, $F=a_1$, and
+\begin{align*}
+ G(w,z)&=\max\left(|w|,|z|,
+ \left(\frac{|w|^m|z|^n}{g([w],[z])}\right)^{1/D}\right),
+ &\lambda(x)&=\min_{v\in x\setminus\{0\}}G(v),\\
+ K_r&=\{x:\lambda(a_t x)\ge r\ \text{for all }t\in\R\},
+ &h(r)&=\Ent(F|_{K_r}).
+\end{align*}
+The quotient is defined to be zero on the axes.
+Write $Z_l(r,b)$ for the maximal cardinality of a
+$b$-separated set in $K_r$ in the Bowen metric at
+integer times $0,\ldots,l-1$. Use a quotient metric
+from a right invariant Riemannian metric on the group.
+
+
+\begin{theorem}\label{finite}
+Fix $0<\alpha<1$. On any compact subinterval of sufficiently
+small positive $r$ the following estimates hold uniformly.
+For each fixed sufficiently small $b>0$,
+\[
+          e^{l h(r)}\le Z_l(r,b)\le C(1+l)^C e^{l h(r)} .
+\]
+For every ergodic invariant probability $\omega$ on
+$K_r$ and every $0<\epsilon<1$,
+\[
+ \omega\{x:\min_{0\le t\le1}\lambda(a_t x)
+               \le r(1+\epsilon)\}
+       \le C\big(\epsilon^\alpha+h(r)-h_\omega(F)\big)
+\]
+with $C$ depending on the compact interval and $\alpha$.
+The boundary estimate holds for
+all maximal entropy measures by ergodic decomposition.
+\end{theorem}
+
+
+\subsection{Parameters and earlier inputs}
+Work on $r_0\le r\le r_1$, $r_0>0$, with $r_1$ to be
+chosen small independently of $r_0$. Write
+\[
+  \rho=e^{-Dk},\qquad s=r+\delta\rho,\qquad
+  0<\delta<r_0/100,\qquad
+  d_i(x)=\min_{0\le t\le1}\lambda(a_{i+t}x)/r-1 ,
+\]
+where $\delta$ is fixed and $k$ a sufficiently large
+integer. Constants in front of estimates may depend
+on the compact interval. We indicate when coefficients
+of $k$ in exponents are independent of $r_0$.
+
+By \cite[Proposition 6]{norm}, $h(r)=Df_g(r^D)$
+is continuous for sufficiently small $r$, tends to $DN$
+at zero and gives the local dimensions after division
+by $D$. The forward survivor has the same entropy.
+The lower bound on $Z_l$ follows from the uniform
+small-cover argument of \cite[Section 1]{log} on
+$K_{r_0}$. These inputs and the connection theorem
+below are companion drafts, so all conclusions depend
+on their verification.
+
+Write $U_B,S_Z$ for upper and lower unipotent block
+translations with off-diagonal entries $B,Z$,
+respectively. Let $H$ be the identity component of the
+block diagonal group of determinant one, with dimension
+$d=m^2+n^2-1$. Write $\Haar$ for Haar probability on
+$\cL$. For $h\in H$ near the identity use
+$\|h-I\|$ for the central error. This is equivalent
+to group distance on our fixed boxes. The function
+$G$ is homogeneous, comparable to length and Lipschitz
+by \cite[Section 3]{norm}. Thus a matrix perturbation
+of size $b$ near the identity has relative effect $O(b)$
+on $G$.
+
+
+\section{Volume of a family of continuations}
+Fix a compact set $Q$ and a small constant $c>0$.
+Let $\Safe$ be a measurable family of initial lattices $y$
+with $y,F^l y\in Q$ for an integer $l\ge1$. Suppose
+that for $0\le t\le l$,
+\begin{equation}\label{safe}
+ \lambda(U_{e^{-D(l-t)}V}\,h S_{e^{-Dt} Z}\,a_t y)\ge s
+\end{equation}
+whenever $|V|\le2c$, $|Z|\le c$, $\|h-I\|\le c\rho$.
+The conclusion below needs both endpoint radii fixed
+as $k\to\infty$.
+
+\begin{lemma}\label{volume}
+For any fixed $\eta>0$, if $s$ is sufficiently small
+in terms of $Q,c,\eta$ and the fixed data, then
+\[
+             \Haar(\Safe)\le C e^{(h(s)-DN)l+\eta k}.
+\]
+\end{lemma}
+\begin{proof}
+Reduce $c$ if necessary and let $Q'$ be a fixed
+compact neighbourhood of $Q$ containing all terminal
+points $h S_{e^{-Dl}Z}F^l y$ in the indicated ranges.
+Take a smaller radius $c'>0$ with $c'<c/4$, small
+also for uniform injectivity over $Q'$.
+
+For any current $x\in Q'$ and each $y\in\Safe$,
+\cite[Theorem 7]{con} gives at least
+\begin{equation}\label{abundant}
+        c_1\rho^d e^{(DN-\xi)T}
+\end{equation}
+choices of $W$ with $|W|<c'$ and
+$a_T U_W x=h S_Z y$, where $|Z|<c'$,
+$\|h-I\|\le c\rho$. They are mutually separated by
+$c_1 e^{-DT}$. All connecting paths stay in one
+compact set.
+
+ Here $T=B k$ for a fixed sufficiently
+large integer $B$ depending only on the block sizes.
+Indeed the permitted central accuracy in that theorem
+goes down to $e^{-c_2 T}$ with $c_2>0$ depending only
+on the sizes. Take $c_2 B>D$ and then $\xi>0$ so that
+$\xi B<\eta$. The minimum time and compact bound
+may depend on $\xi,c',Q'$, which are now fixed.
+
+Cover the possible parameters $W$ by cubes of side
+$e^{-D(T+l)}$. For each cube with centre $W_0$ all
+its target points lie in a set
+\begin{equation}\label{tube}
+       S_{-Z} h^{-1} U_E\,a_T U_{W_0}x,\qquad
+       |Z|<c',\quad\|h-I\|\le c\rho,\quad
+                               |E|\le C e^{-Dl}.
+\end{equation}
+This set has Haar measure at most $C\rho^d e^{-DNl}$
+by smooth multiplication coordinates on the group and
+projection to the lattice space. This upper estimate
+needs no lower bound on injectivity. For each fixed
+$y$ a cube contains at most a bounded number of
+its separated choices. Thus every $y$ belongs to at
+least a constant times \eqref{abundant} distinct tubes,
+using the cubes that contain actual connections.
+Integrating their indicators gives at least
+\[
+        c_3\,\Haar(\Safe) e^{DN l+(DN-\xi)T}
+\]
+occupied cubes. The factor $\rho^d$ cancels.
+This proof uses no measurable choice of connections.
+Taking a bounded thinning of the cubes we get this same
+lower estimate up to a constant for parameters separated
+by $10c e^{-D(T+l)}$, choosing one actual pair
+$(W,y)$ per retained cube.
+
+
+At every stage use the new current point
+$h S_{e^{-Dl}Z}F^l y$. Pulling later expanding
+translations back to the start adds to the initial
+parameter the corresponding shifts with factors
+$e^{-Dj(T+l)}$ at stage $j$, numbering from zero.
+At the end of each stage all later shifts give an
+expanding translation of size at most $2c'$.
+Thus \eqref{safe} applies, and the connecting parts
+are in a fixed compact set even with these shifts,
+so have height above $s$ for small $s$.
+
+For two infinite words first differing at a stage,
+the two starting parameters at that stage differ
+by at least $5c e^{-D(T+l)}$ after all later changes.
+The base point is common and in $Q'$. At some time
+within the stage their orbits have a fixed positive
+separation. Indeed, otherwise unique group tracking
+on the compact forward survivor at $s$ makes the
+initial small translation stay small under all
+conjugations through $T+l$, contradicting its size
+at the end. At the initial time use the injectivity
+over $Q'$ just stipulated, and at subsequent times
+use the compact injectivity radius for the fixed $s$.
+Therefore the number of retained choices guaranteed
+at each stage cannot exceed $e^{h(s)(T+l)}$, by
+extending arbitrary finite words to infinite ones.
+The stated estimate follows since $h(s)\le DN$.
+\end{proof}
+
+
+\section{An upper estimate from effective mixing}
+Here and below $P$ denotes a block lower triangular
+element. The next estimate is in the opposite direction
+to Lemma~\ref{volume}. At a final lattice $z$ thicken
+in the directions $P$ only. For a measurable set $Y$
+inside a fixed compact set, write $Y^-$ for points $z$
+such that $Pz\in Y$ for all $\|P-I\|\le a\rho$, with
+$a>0$ fixed. We use this only for compact $Y$.
+
+\begin{lemma}\label{mix}
+For $x$ in a fixed compact set, $B$ in a fixed bounded
+parameter ball and $T'=B_1 k$ with $B_1$ a sufficiently
+large integer depending only on the block sizes, one has
+\[
+           \Leb^N\{B:a_{T'} U_B x\in Y^-\}
+                                  \le C\Haar(Y)
+\]
+for all large $k$. The starting and target compact sets
+and $a$ may affect $C$ and the minimum $k$.
+\end{lemma}
+\begin{proof}
+Take a smooth probability bump on $P$ of radius
+$a\rho$, and another on the expanding group of fixed
+small radius. Smooth $\mathbf 1_Y$ by
+\[
+             \Phi(z)=\int\mathbf 1_Y(P U_A z)
+                          \phi_\rho(P)\psi(A)\,\dd P\,\dd A
+\]
+using local smooth measures. Its Haar integral is
+$\Haar(Y)$. For every fixed derivative order $j$
+one has
+\begin{equation}\label{normbound}
+               \|\Phi\|_{C^j}\le C_j\rho^{-C_j'}\Haar(Y)
+\end{equation}
+with the exponent depending only on the order and
+the dimensions.
+
+ Indeed the product coordinates give
+a full group convolution kernel supported in a fixed
+compact neighbourhood, with derivatives bounded by a
+fixed power of $\rho^{-1}$. Move derivatives to this
+kernel. Wherever the integral contributes, the base
+point is in a fixed compact set, so the projection from
+the kernel support to lattice space has uniformly bounded
+multiplicity. Integration of the indicator then gives
+the factor $\Haar(Y)$, even for sets of very small volume.
+
+Majorize the integral in the lemma by integrating
+$\Phi(a_{T'} U_B x)$ against a fixed smooth bump at
+least one over the enlarged parameter ball. Indeed
+$U_A$ translates $B$ by $e^{-DT'}A$, and after this
+change of variables every point counted in the lemma
+contributes one to the inner $P$ average.
+By effective mixing \cite[Theorem 2.1]{km} the latter
+smooth integral is $O(\Haar(Y))$. To see the precise
+dependence, thicken the smooth initial plaque in the
+$P$ directions on the left at radius $\rho^p$.
+Conjugation by $a_{T'}$ is bounded on these directions,
+so the change is $O(\rho^p\|\Phi\|_{C^1})$.
+The resulting smooth density on the lattice space has
+Sobolev norm $O(\rho^{-C p})$ in the fixed order
+of the mixing theorem by product coordinates on compact
+sets. The mixing error is therefore
+\[
+           O(e^{-\kappa T'}\rho^{-C p-C'}\Haar(Y))
+\]
+by \eqref{normbound}, since the test is supported in
+a fixed compact set. First take $p$ large, then $B_1$
+large. The time change from \cite{km} is a fixed
+factor depending only on the block sizes. Neither
+exponent choice requires a uniform lower injectivity
+bound as the compact sets change.
+\end{proof}
+
+
+\section{Conditional covers}
+Cover $K_{r_0}$ by finitely many product boxes $P U_Y x_0$
+with $P$ near the identity and $Y$ bounded. Partition
+$P$ at mesh $a_0\rho$ once for the whole argument,
+at cost $O(e^{C k})$. In a fixed cell at time $i\ge k$
+we start with a $Y$-ball of radius $e^{-Di}$ and
+count the number of $Y$-balls of radius $e^{-D(i+n)}$
+needed at the end of an interval of length $n$.
+Points under consideration always belong originally
+to $K_r$. Without conditions this number is at most
+$C e^{DN n}$. A bound for the separated cardinality at
+any sufficiently small fixed Bowen scale over the
+interval also gives an upper bound up to a constant
+by the tracking calculation in \cite[Lemma 4]{log}.
+In detail, after a fixed subdivision the relative element
+at time $i$ is small in the injectivity chart.
+Closeness for $n$ times keeps that element bounded
+after $n-1$ forward conjugations. Removing the two
+bounded triangular factors then bounds the parameter
+difference by $O(e^{-D(i+n)})$.
+
+An interval is clear if $d_j>\rho$ throughout its
+integer indices. Use the start and end tests of
+\cite[Lemma 2]{strict} at $r$ with upper depth $k$.
+A usable start lies in the fixed relatively compact open
+set $Q_0$ there and has $d_j>e^{-Dj}$ for
+$K_0\le j\le k$ relative to that start. A usable end
+meets the reversed test with $d_{-j-1}$. These tests
+are on the actual orbit.
+
+
+\begin{lemma}\label{middle}
+For a free interval of length $T'=B_1k$ followed by
+a clear interval of length $l\ge1$ with usable start
+and end, the number of final balls is at most
+\[
+                         C e^{DN T'+h(s)l+\eta k}.
+\]
+Here $\eta>0$ may be fixed as small as desired before
+the upper threshold $r_1$ is chosen.
+\end{lemma}
+\begin{proof}
+Write $\mathcal C$ for the closure of the set of starts
+of clear $l$-segments with the two usable ends.
+This is a compact subset of $K_r$ and the endpoints
+are in $\overline Q_0$. The closure replaces strict
+lower bounds by weak ones. For $0\le j<l$, still
+\begin{equation}\label{clearance}
+                d_j\ge\max(\rho,e^{-Dj},e^{-D(l-1-j)}).
+\end{equation}
+For the first and last $K_0$ observations use
+compactness of the bounded-time translates of
+$\overline Q_0$ and smallness of $r_1$. For the rest
+use the endpoint tests and clearance.
+
+Let $\Safe$ now be the following compact set, for $a$
+a sufficiently small fixed constant:
+\[
+      \{P U_E y:\ y\in\mathcal C,\ \|P-I\|\le4a\rho,
+                                      \ |E|\le4a e^{-Dl}\}.
+\]
+The two endpoints are in a fixed compact set and
+\eqref{safe} holds when $a,c$ are small fixed constants.
+Indeed the relative change from an original segment at
+time $j\le t\le j+1$ is at most $C(a+c)$ times the
+maximum in \eqref{clearance} by conjugation and
+Lipschitz comparison. Take this coefficient below
+$1/4$, leaving at least half the relative clearance.
+Then $s=r+\delta\rho$ is permitted. Thus
+Lemma~\ref{volume} bounds $\Haar(\Safe)$.
+
+
+At the start of the free interval replace $P$ by the
+block diagonal part $h_*$ of the fixed cell representative.
+At time $i+T'$ the original point and this new point
+differ by a lower triangular factor of size
+$O(a_0\rho+e^{-D(i+T')})$ from the identity. Choose
+$a_0$ small enough and $k$ large enough to have this
+error below $a\rho/10$, reducing constants for smooth
+coordinate changes if needed. At time $i$ the
+substituted points are an expanding plaque $U_B x$
+in which $B$ is a bounded invertible linear change of
+$e^{Di}(Y-Y_*)$ for a fixed choice $Y_*$ among the
+candidates. Its base point is in a fixed compact set
+since the original points lie in $K_{r_0}$ and the
+relative elements are bounded.
+
+Take any successful $B$. For all $B'$ within
+$c_4 e^{-D(T'+l)}$ of it, the point $a_{T'} U_{B'}x$
+belongs to $\Safe^-$ of Lemma~\ref{mix} with a small
+fixed thickening constant. Indeed at this time the new
+point is $U_{E'} P' y$ with $y\in\mathcal C$,
+$|E'|\le c_4 e^{-Dl}$ and $\|P'-I\|<a\rho/10$.
+In the factorization $U_{E'}P'=P''U_{E''}$ the
+triangular displacement is $O(\|P'-I\|)$ and the
+expanding coordinate is $O(|E'|)$, with constants
+near one in small coordinates. This leaves room for
+another triangular multiplication of size $a\rho$
+on taking $c_4$ small enough.
+
+By Lemma~\ref{mix} the union of these small parameter
+balls has volume at most $C\Haar(\Safe)$. Packing
+therefore bounds the required number by
+$C e^{DN(T'+l)}\Haar(\Safe)$. This proves the claim.
+\end{proof}
+
+
+\begin{proposition}\label{clean}
+For any fixed $\epsilon>0$ the number of final balls
+over a clear interval of length $n$ is at most
+$C\exp(h(s)n+\epsilon k)$ for sufficiently small $r_1$.
+\end{proposition}
+\begin{proof}
+A run of $t$ unusable starts or ends costs at most
+\[
+             C \min\{ e^{DN t}, e^{C_* k+(h(s)-\tau)t}\}.
+\]
+This follows from the ambient bound and
+\cite[Lemma 2]{strict} with upper depth $k$ at
+threshold $r$, using the initial tracking observation.
+There the auxiliary lower threshold can be
+$r-e^{-Dk}$. We replaced $h(r)$ by $h(s)$ by uniform
+continuity for large $k$, halving the positive gap.
+The coefficients $C_*,\tau$ are independent of $r_0$.
+Indeed in the proof of that lemma the cost exponential
+in $k$ comes from the dimension of the triangular mesh
+and at most $2k$ extra observations, with constants in
+the shell counts independent of the lower cutoff.
+The compact entropy estimate for time outside $Q_0$
+affects only the prefactor and minimum length.
+
+For any $\eta>0$ take a geometric interpolation with
+small weight $\theta>0$ on the second estimate, with
+$\theta C_*<\eta$. Choose $r_1$ so small that
+$DN-h(s)<\theta\tau/2$. This gives
+\[
+                   C e^{\eta k+(h(s)-\theta\tau/2)t}.
+\]
+
+
+If $n\le T'$ use the ambient bound. Otherwise take
+the first usable start at an index $j\ge T'$ in this
+interval, counting from zero, or $j=n$ if absent.
+Cut next at the last usable end strictly later than
+$j$, giving an empty middle if absent. The suffix has
+no usable ends. If the middle is nonempty, use the
+$T'$ times immediately before $j$ as the free part of
+Lemma~\ref{middle}. Of the earlier indices those
+from $T'$ to $j-T'-1$, when present, are unusable
+starts. Charge the first at most $T'$ times before
+the free interval at the ambient rate. If the middle
+is empty use the same cuts, charging the designated
+free part at the ambient rate too.
+
+There are at most $2T'$ times at the ambient rate,
+including those in Lemma~\ref{middle}. Taking $r_1$
+smaller ensures $2B_1(DN-h(s))<\eta$. The middle
+estimate and the two run estimates each cost at most
+$\eta k$ extra in the logarithm apart from fixed
+factors. For a fixed suffix length the number of
+choices of $j$ with zero charged unusable prefix is
+at most $2T'+1$. For larger $j$ the unusable prefix
+grows by one at each increment. Thus summing over
+the two cuts costs $O(1+k)$ by the two geometric
+gains. Taking $\eta<\epsilon/6$ proves the assertion.
+All choices requiring a small upper threshold used
+only the block sizes, $g$, and $\epsilon$, since the
+mixing and connection times have fixed coefficients
+and the endpoint compact sets are uniform.
+\end{proof}
+
+
+\section{Choosing the first near visit}
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{finite}]
+Fix $0<\alpha<1$ and put $\epsilon=(1-\alpha)D/8$.
+For $l\ge3k$ scan integer times $k\le i<l-k$.
+Select the first index with $d_i(x)\le\rho$ and record
+$[i,i+k)$. Start the scan again at $i+k$, continuing
+this procedure until no index remains. Write $q$ for
+the number selected. The intervals are disjoint.
+They cover all near-visit \emph{starts} in the scan
+range. Thus the remaining gaps in that range are clear,
+and there is only one index to encode per selected
+interval. For fixed $q$ we claim the following upper
+bound on the log of the maximal separated count:
+\begin{equation}\label{charge}
+              l h(s)+C k+l e^{-\alpha D k}-c_6 k q ,
+             \qquad c_6>0 .
+\end{equation}
+
+
+Fix the selected indices and use the mesh of Section 4.
+Each selected interval costs at most $C e^{D(N-1)k}$
+children by the shell calculation in \cite[Lemma 4]{log}.
+The triangular mesh is of order $e^{-Dk}$, the stable
+part at the observation is of that order since $i\ge k$,
+and one column lies in a radial layer of relative
+thickness $O(e^{-Dk})$ about a witness. This saves
+$Dk$ in the logarithm relative to ambient growth.
+Use the ambient rate on the two outside margins,
+removing any part of the last margin already covered
+by a selected interval. Use Proposition~\ref{clean}
+on the at most $q+1$ remaining clear gaps. A last
+bounded subdivision makes the Bowen diameter below $b$.
+For fixed indices this gives the log bound
+\[
+        l h(s)+O(k)+O(q)
+          + (DN-h(s)+\epsilon-D) k q .
+\]
+Choose $r_1$ so $DN-h(s)<\epsilon$.
+Recording the indices costs at most
+\[
+        \log\binom lq\le\alpha D k q+l e^{-\alpha D k}
+\]
+by evaluating $(1+x)^l$ at $x=e^{-\alpha D k}$.
+For large $k$ this proves \eqref{charge}.
+
+Summing over $q$ costs a bounded factor. Letting
+$l\to\infty$ at fixed $k$ gives
+$h(r)-h(s)\ll e^{-\alpha D k}$. Since $s-r=\delta e^{-Dk}$,
+monotonicity between successive gaps and the
+bi-Lipschitz change $r\mapsto r^D$ on our interval
+give the proposed upper power estimate.
+For the count take $k$ a sufficiently large multiple of
+$\log(2+l)$ rounded up and use $h(s)\le h(r)$.
+Bounded lengths are covered by compactness.
+
+
+Finally $kq$ dominates the number of near-boundary
+starts at depth $k$ away from the margins. For almost
+every orbit of an ergodic $\omega$ this count divided
+by $l$ tends to $\omega\{d_0\le e^{-Dk}\}$ at fixed
+$k$. Applying \eqref{charge} to the resulting typical
+sets and using the Brin--Katok entropy theorem \cite{bk} as
+in \cite[Corollary 5]{log}, we obtain
+\[
+        h_\omega(F)\le h(s)+C e^{-\alpha D k}
+                       -c_6\omega\{d_0\le e^{-Dk}\}.
+\]
+Indeed a fixed small Bowen ball on $K_{r_0}$ can be
+covered at any finer radius by a number independent
+of its length by compact tracking, so the same rate
+bound applies at all smaller radii. Use $h(s)\le h(r)$
+and interpolate in the layer width. This proves the
+second assertion of Theorem~\ref{finite}.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+The proof needs the full separated count of
+\cite[Theorem 7]{con}, including its dependence on
+accuracy and its compact bound. Existence of just one
+connection does not suffice for the volume comparison.
+The estimates do not establish differentiability or
+an optimal exponent. The finite checks concern target
+multiplicity, the cuts into free and constrained times
+and the balance of covering costs. The file
+\texttt{WindowVolume.lean} checks selected scalar steps.
+The arguments and their inputs need independent review,
+as does priority. Prepared with OpenAI Codex.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{bk} M. Brin and A. Katok,
+\href{https://akatok.s3.amazonaws.com/pub/OnLocalEntropy.pdf}{On local entropy}.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{norm}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0}{Joint Lagrange spectra across norms and directional lower bounds}.
+Companion draft 55, 2026.
+\bibitem{strict}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0}{Strict decrease of badly approximable dimensions and a local power bound}.
+Companion draft 56, 2026.
+\bibitem{log}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.35.0}{A logarithmic modulus for dimension and finite orbit counts}.
+Companion draft 57, 2026.
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/abs/math/0702433}{On effective equidistribution of expanding translates of certain orbits in the space of lattices},
+arXiv:math/0702433.
+\end{thebibliography}
+\end{document}

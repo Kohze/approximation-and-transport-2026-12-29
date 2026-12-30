@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+6c6e91a6957ed7f0d86d0351aa5b0f662ff8e586f591268f168d5f8706899d38 WindowVolume.lean
+lean -j3 -DwarningAsError=true -o build\WindowVolume.olean WindowVolume.lean
+
+6.1 seconds
+leanchecker -v --fresh WindowVolume
+replaying WindowVolume with --fresh
+
+128.2 seconds
+Kernel replay passed.
