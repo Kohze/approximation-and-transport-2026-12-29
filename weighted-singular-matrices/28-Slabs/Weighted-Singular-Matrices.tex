@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Weighted singular matrices}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted singular matrices}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Res}{\mathcal S}
+\newcommand{\wt}{\omega}
+\newcommand{\RR}{\mathcal E}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Slow divergence and thin slabs\\[3pt]for weighted singular matrices\par}
+\end{center}
+
+\begin{abstract}
+We give Hausdorff dimension lower bounds for weighted
+singular matrices of every nontrivial size. They persist
+under an arbitrarily slow upper envelope on the depth of
+escape. In the vector case this gives the full known
+dimension in every dimension and for all positive weights.
+More generally, one may require escape faster than one
+prescribed sublinear scale and slower than a second,
+sufficiently separated scale. The matrix construction
+uses an auxiliary rescaling at successive changes of
+short vector. In one expanding dimension we prescribe
+two vectors simultaneously, recover the volume loss by
+counting primitive pairs, and bound overlaps using
+quantitative nondivergence on each pair of constraints.
+\end{abstract}
+
+\section{Bounds in the rectangular parameter space}
+Let $m,n\ge1$, $d=m+n\ge3$, and fix weights
+\[
+ a_1\ge\cdots\ge a_m>0,\qquad
+ b_1\ge\cdots\ge b_n>0,\qquad
+ \sum a_i=\sum b_j=1.
+\]
+Write $g_t=\diag(e^{a_i t},e^{-b_jt})$ in block notation
+and $u_X(p,q)=(p+Xq,q)$ for $X\in\R^{m\times n}$.
+Let $\Lambda$ be any unimodular lattice in $\R^d$.
+Use Euclidean successive minima and put
+\[
+ H(t,X)=-\log\lambda_1(g_tu_X\Lambda),\qquad
+ J(t,X)=\max_i|\log\lambda_i(g_tu_X\Lambda)|.
+\]
+For positive functions $f,F$ on a final interval assume
+\begin{equation}\label{band}
+ \inf_{[T,4T]} F\to\infty,\qquad
+ 1+\sup_{[T,4T]}f=o\big(\min(T,\inf_{[T,4T]} F)\big).
+\end{equation}
+Let $\Res$ consist of $X$ for which $H(t,X)\to\infty$
+and, for all sufficiently large $t$,
+\begin{equation}\label{depth}
+               f(t)\le H(t,X)\le J(t,X)\le F(t).
+\end{equation}
+The estimates below use ordinary Euclidean dimension.
+
+\begin{theorem}\label{main}
+In every nonempty open set $U\subset\R^{m\times n}$,
+\[
+ \dimH(\Res\cap U)\ \ge\ mn-
+ \min\left(\sum_{i=1}^{m}\frac{a_i}{a_i+b_1},
+           \sum_{j=1}^{n}\frac{b_j}{a_1+b_j}\right).
+\]
+\end{theorem}
+Taking $f=1$ allows any $F(t)\to\infty$. One may also
+take $f(t)=t^\nu$, $F(t)=t^\nu\log t$, $0<\nu<1$.
+For any prescribed $f(t)=o(t)$ we may take $F(t)=t$.
+The construction actually gives $J(t,X)=o(t)$.
+
+For the standard lattice divergence is the dynamical
+definition of weighted singularity. For example, in the
+column case one seeks, for each $\eps>0$ and all
+sufficiently large $Q$, integers $1\le q\le Q$ and
+$p_i$ with $|qx_i-p_i|\le(\eps/Q)^{a_i}$. This follows
+by using $t=\log Q$ and a sufficiently small shortest
+vector. Conversely, use $Q=\delta e^t$ and
+$\eps\le\delta\min_i\delta^{1/a_i}$ for $0<\delta<1$.
+
+\begin{corollary}\label{vector}
+For $n=1$, $m\ge2$ and $\Lambda=\Z^{m+1}$,
+\[
+ \dimH(\Res\cap U)=\dimP(\Res\cap U)
+                  =m-\frac1{1+a_1}.
+\]
+The dual statement holds for $m=1$. The lower bound
+for general $m,n$ is $mn-1/(a_1+b_1)$ if either
+weight list is constant.
+\end{corollary}
+\begin{proof}
+Each sum in the theorem is at least $1/(a_1+b_1)$,
+with equality for a constant numerator list. For the
+vector upper bound use the singular-on-average result of
+Mirzadeh \cite[Theorem 1.1]{mir}, taking both escape
+proportions equal to one. The Hausdorff upper bound also
+follows from Yang and Zhu \cite{yz}. Transposition uses
+duality as detailed below.
+\end{proof}
+
+\paragraph{Context.}
+For equal weights the classical singular matrix dimension
+is $mn-mn/(m+n)$, see \cite{dfsu}. For general weighted
+vectors compare the lower bound of Kim and Park \cite{kp}
+and the two-dimensional slow divergence theorem of
+Yang \cite{yang}. Mirzadeh \cite[Sections 4--6]{mir}
+uses a thin slab, quantitative nondivergence and
+conditional measures to study escape proportions, including
+moving thresholds with a nonsingular realization. We use
+these ideas. Here escape must persist even while one
+approximation replaces another. The distinction matters
+already when the required escaping proportion is one.
+
+For weighted matrices see Aggarwal and Ghosh \cite{ag}
+on packing dimension upper bounds. The expanding
+horospherical group of $g_t$ also has entries between
+unequal weights of the same sign. A lower bound in that
+larger group does not supply a lower bound on our slice.
+For example, with $a=b=(2/3,1/3)$ the estimate here is
+$4-5/6=19/6$. We do not claim a matching upper bound
+in general.
+
+\section{A block criterion}
+Set $\wt_{ij}=a_i+b_j$. For $s\ge0$ use
+$(D_sY)_{ij}=e^{-\wt_{ij}s}Y_{ij}$, so
+$g_s u_{D_sY}=u_Yg_s$. In a block of length $L$ the
+starting lattice is $\Delta$, the parameter is a bounded
+matrix $Y$, and the next lattice is $g_Lu_Y\Delta$.
+Two auxiliary numbers $h,h'$ at the ends satisfy
+\begin{equation}\label{asym}
+       \min(h,h')\to\infty,\qquad h+h'=o(L).
+\end{equation}
+All block estimates are uniform once the weights
+and the indicated fixed constants are chosen.
+
+\begin{lemma}\label{criterion}
+Suppose there are admissible states at depth $h$, consisting
+of a lattice $\Delta$ and possibly extra data, with
+$\max_i|\log\lambda_i(\Delta)|=O(h)$. For every admissible
+start suppose a Borel transition chooses $Y$ from a fixed
+bounded region, ending in an admissible state at $h'$.
+Require the following properties.
+\begin{enumerate}
+\item Some nonzero $v\in\Delta$ satisfies
+\[
+  \norm{g_su_Yv}\ll e^{-c\min(h,h')}
+             \quad(\theta h\le s\le L)
+\]
+for fixed $c>0$, $0<\theta<1$. Moreover the same vector
+satisfies
+\[
+     \norm{g_{L+s}u_Yv}\ll e^{-ch'}
+                        \quad(0\le s\le\theta h').
+\]
+Its contracting components at the right endpoint are
+$O(e^{-c_0L})$ for some $c_0>0$.
+\item Given a subset $I$ of the entries and any specified
+intervals there of lengths $\le C e^{-\wt_{ij}L}$,
+the conditional probability of hitting them is at most
+\begin{equation}\label{rect}
+ C'\exp\left(-L\sum_{(i,j)\in I}\wt_{ij}
+           +L\sum_{i:(i,1)\in I}a_i+O(h+h')\right).
+\end{equation}
+Here $C'$ may depend on $C$.
+\end{enumerate}
+Assume also one can initialize inside $U$ at arbitrarily
+large times $T$, with the starting depth $h=o(T)$ tending
+to infinity as specified below. More precisely some
+$X_0$ in a fixed compact subset of $U$ must yield an
+admissible lattice $g_Tu_{X_0}\Lambda$. Then
+\[
+      \dimH(\Res\cap U)\ge mn-\sum_i a_i/\wt_{i1}.
+\]
+\end{lemma}
+\begin{proof}
+Choose times $T_0=T$, $T_{k+1}=T_k+L_k$. At $x=T_k$
+let $A=1+\sup_{[x/2,2x]} f$, $B=\min(x,\inf_{[x/2,2x]} F)$
+and $L_k=\sqrt{AB}$. By \eqref{band},
+$A=o(L_k)$, $L_k=o(B)$ and $L_k\to\infty$.
+For $k\ge1$ put
+\[
+ h_k=\sqrt{\min(L_{k-1},L_k)
+          \big(1+\sup_{[T_{k-1},T_{k+1}]} f\big)}.
+\]
+Use just $[T_0,T_1]$ and $L_0$ for $h_0$. Each of the
+two adjacent defining windows for $L$ contains the
+interval in this supremum for large $T$. Thus \eqref{asym}
+holds with $h=h_k$, $h'=h_{k+1}$, and
+$\sup_{[T_k,T_{k+1}]}f=o(\min(h,h'))$.
+
+Apply the transitions successively and take
+$X_{k+1}=X_k+D_{T_k}Y_k$. The $X_k$ converge uniformly
+over the choices to $X\in U$. For $t\le T_k$, replacing
+$X_k$ by $X$ changes the lattice at $t$ by a uniformly
+bounded shear with bounded inverse, since
+\[
+  \left|(X-X_k)_{ij}\right|\ll e^{-\wt_{ij}T_k}.
+\]
+On the block use the first estimate in part 1 with $X_{k+1}$.
+On its initial interval $0\le s\le\theta h_k$, use the
+preceding block's second estimate with $X_k$. In the latter
+case the change to $X$ need not be bounded at positive $s$.
+By part 1 the incoming vector has contracting components
+at time $T_k$ of size $\ll\exp(-c_0 L_{k-1})$.
+The bounded shear at $T_k$ therefore changes its norm
+at $T_k+s$ by at most $O(e^{\theta h_k-c_0 L_{k-1}})$.
+Consequently $H\to\infty$ and $H\ge f$ eventually.
+At $T_k$ the actual minima have logarithms $O(h_k)$.
+Changing time by at most $L_k$ changes each logarithm
+by at most $L_k$, giving $J\le F$ eventually and $J=o(t)$.
+
+Push the path probability to $X$. For a ball of radius
+$e^{-r}$ and a fixed prefix up to $X_k$, a necessary
+condition on $Y_k$ is membership in the intervals of
+\eqref{rect} for
+\[
+                   I_k=\{(i,j):\wt_{ij}T_{k+1}\le r\}.
+\]
+Indeed the ball and the bound on $X-X_{k+1}$ give these
+intervals after rescaling. Multiply the conditional
+bounds. For each entry the included blocks have total
+length $r/\wt_{ij}+o(r)$ since $L_k=o(T_k)$.
+Their number is $o(r)$ and the sum of all endpoint
+errors is $o(r)$ by \eqref{asym}. Uniformly in the ball
+the log probability is at most
+\[
+             -r\left(mn-\sum_i a_i/\wt_{i1}\right)+o(r).
+\]
+The mass distribution principle proves the assertion.
+\end{proof}
+
+\section{Nondivergence on a parameter ball}
+Here is the form of quantitative nondivergence we need.
+Use coefficient norms on exterior powers in the standard
+bases. Constants may absorb fixed changes between
+Euclidean and maximum norms.
+
+\begin{lemma}\label{km}
+Let the entries of $M(x)\in\mathrm{SL}_d(\R)$ be affine
+on $\R^l$, and $B$ a ball. Suppose for every primitive
+subgroup of a unimodular lattice $\Delta$ its basis
+wedge $\xi$ of rank $1\le r\le d$ satisfies
+\[
+       \sup_{x\in B}\norm{(\wedge^r M(x))\xi}_\infty\ge\rho,
+       \qquad 0<\rho\le1/d .
+\]
+Then on at least half the ball,
+$\lambda_1(M(x)\Delta)\ge c_{d,l}\rho$.
+\end{lemma}
+\begin{proof}
+Apply Kleinbock--Margulis \cite[Theorem 5.2]{km}
+after absorbing a basis matrix for $\Delta$ on the right.
+The subgroup functions are maxima of absolute polynomials
+of degree at most $d$. On every subball in the required
+enlargement choose one polynomial attaining the supremum
+in absolute value on the closure. Its sublevel set at
+a fraction $\delta$ of the supremum occupies
+$O_{d,l}(\delta^{1/d})$ of the volume. Indeed on a ray
+from the maximum point inside the ball, a subset occupying
+a fraction $\gamma$ of the radial length contains $d+1$
+points with mutual separations at least
+$\gamma/(2d+2)$ times that length. Lagrange interpolation
+at those points bounds the original maximum by
+$O_d(\gamma^{-d})$ times the maximum there. Integrating
+in polar coordinates proves the volume bound, also for
+a boundary point. This verifies uniform goodness. The
+cited theorem gives the conclusion on choosing a sufficiently
+small fixed fraction of $\rho$.
+\end{proof}
+
+All polynomial coefficient extractions below use only the
+equivalence of the supremum norm on a fixed ball and the
+coefficient norm in bounded degree, even if a coefficient
+is evaluated using a point outside the ball. We use the
+following elementary observation with a rectangular
+variable matrix $B$ of size $m\times k$. For
+$W=\R^m\oplus\R^k$, consider
+\[
+                       (p,q)\mapsto(p+Bq,q).
+\]
+For an $r$-vector on $W$ the projections of its image to
+the minors with $\min(r,m)$ positive rows determine it as
+polynomials in $B$. To see this, for an input basis wedge
+with $u$ positive and $r-u$ negative entries retain
+$(r-m)_+$ of its negative rows. Keep all its positive
+rows and assign distinct unused positive rows to the
+remaining negative entries. The monomial of the assigned
+matrix entries in that output coordinate detects exactly
+the chosen input wedge, up to sign. This gives a uniform
+lower bound on the supremum by a constant times the input
+norm. We include degree zero and $k=0$ in this observation.
+
+\section{At least two expanding coordinates}\label{multiple}
+Let $m\ge2$ and choose
+\[
+          a_m<\sigma<\theta<1,\qquad
+ A_h=\diag(1,\ldots,1,e^{\sigma h},
+                       e^{-\sigma b_1h},\ldots,e^{-\sigma b_nh}).
+\]
+Admissibility means $\lambda_1(A_h\Delta)\ge\kappa$,
+with fixed small $\kappa$ from Lemma~\ref{km} at $\rho=1/d$,
+decreased if necessary. This gives the required bounds
+on all minima by compactness. Choose a primitive
+$v=(p,q)\in\Delta$ with
+\begin{equation}\label{v}
+  |q_1|\asymp e^{\sigma b_1h},\qquad
+  |q_j|\ll e^{\sigma b_j h},\qquad |p_i|\ll1.
+\end{equation}
+Indeed, among a bounded basis of $A_h\Delta$ some
+vector has the first contracting component bounded away
+from zero by the determinant condition.
+
+Use a unit parameter ball in $(B,Z)$, with $B$ the
+last $n-1$ columns of $Y$, and solve for its first column by
+\begin{equation}\label{one}
+             p_i+Y_iq=e^{-a_iL-u_i h'}Z_i,\qquad
+             u_m=\sigma,\quad u_i=2\ (i<m).
+\end{equation}
+Here $Y_i$ denotes a row. The matrices are bounded
+since $b_j\le b_1$. For $s\ge\theta h$ through $L$
+the contracting entries are $O(e^{-b_n(\theta-\sigma)h})$
+and the expanding entries $O(e^{-\sigma h'})$.
+Up to $\theta h'$ beyond $L$ the latter are still
+$O(e^{-c h'})$ since $u_i>a_i\theta$. The contracting
+entries are exponentially small in $L$ at the endpoint.
+
+\begin{lemma}\label{many}
+At least half the parameter ball has admissible endpoint.
+\end{lemma}
+\begin{proof}
+We verify Lemma~\ref{km} for $M=A_{h'}g_Lu_Y$. In the
+input basis consisting of the positive axes, $v$ and
+the last $n-1$ negative axes, write a subgroup wedge
+$\xi=\xi_0+v\wedge\xi_1$ with both coefficients on
+$W=\R^m\oplus\R^{n-1}$. The change of basis and inverse
+cost $e^{O(h)}$ in all exterior norms, by \eqref{v}.
+Every nonzero lattice wedge has norm at least $e^{-O(h)}$
+by compactness after $A_h$.
+
+For $r\le m$ project to $r$ positive rows. The part
+constant in $Z$ detects $\xi_0$ with gain at least
+$e^{r a_m L}$ up to fixed factors by the polynomial
+observation. The coefficient of $Z_i$ uses one positive
+row $i$ and the remaining $r-1$ positive rows detect
+$\xi_1$. Each set of $r-1$ rows has some unused $i$.
+The gain is at least $e^{(r-1)a_m L-O(h')}$.
+These estimates suffice for $r\ge2$. For $r=1$, if
+$\xi$ is not parallel to $v$, the nonzero lattice
+wedge $v\wedge\xi$ gives $\norm{\xi_0}\ge e^{-O(h)}$.
+For a nonzero multiple of $v$ use primitivity and the
+$m$th output entry, a nonzero integer multiple of $Z_m$.
+
+For $m<r<d$ project to all positive rows and $r-m$
+negative rows. At $Z=0$, before applying the diagonal
+maps, $v$ maps to $(0,q)$. Change the negative basis
+to $q$ and the last $n-1$ axes. The components omitting
+$q$ detect $\xi_0$ and those containing $q$ detect
+$\xi_1$ by the same polynomial observation, since
+$r-1\ge m$. This costs at most $e^{O(h)}$ on the
+unscaled projected space. In standard coordinates
+\emph{every} such minor gains at least
+$e^{b_n L-O(h')}$ under the diagonal maps. There is
+no conjugation of the basis change by the flow.
+Full rank uses determinant one. This proves the
+required lower bounds, hence the lemma.
+\end{proof}
+
+Use normalized volume on the good subset. For fixed
+free columns the first-column widths in \eqref{one}
+are $O(e^{-a_iL})$. The total volume in $Y$ is at
+least $e^{-L-O(h+h')}$ by the constant Jacobian.
+In the numerator of a restricted volume use the specified
+interval lengths in $I$, and for each first-column entry
+outside $I$ use its width. Fubini gives \eqref{rect}.
+
+\section{One expanding coordinate}\label{single}
+Now $m=1$, $n\ge2$ and $a_1=1$. The interval for
+$\sigma$ in Section~\ref{multiple} is empty. Instead
+we track a primitive vector $v=(p,q)\in\Delta$ as part
+of the state. Require
+\begin{equation}\label{state}
+ \lambda_1(\Delta)\ge e^{-3h},\quad
+ |p|\le 1,\quad 1\le q_1\le 5,\quad
+ 1\le q_n\le 11/10,\quad |q_j|\le 1\ (1<j<n).
+\end{equation}
+All successive minima satisfy the criterion by Minkowski's
+second theorem. Set $R_j=e^{b_jL}$. We first count
+prospective successors $w=(P,Q)$ before imposing any
+constraint on $Y$.
+
+\begin{lemma}\label{pairs}
+There are $\gg e^{(1+b_1)L}$ choices of $w\in\Delta$
+such that $v,w$ span a primitive rank-two subgroup,
+\begin{gather}
+ |P|\le R_1,\quad
+  Q_1/R_1\in[1,5],\quad Q_n/R_n\in[1,11/10],
+       \quad |Q_j|\le R_j\ (1<j<n),\label{window}\\
+                  |q_nQ_1-q_1Q_n|\gg R_1.\label{det}
+\end{gather}
+\end{lemma}
+\begin{proof}
+If $b_1>b_n$ then \eqref{det} is automatic for large
+$L$. If they coincide, choose one of two fixed smaller
+intervals near $1$ and $5$ for $Q_1/R_1$, keeping the
+ratio $Q_1/Q_n$ a fixed positive distance from $q_1/q_n$.
+In either case work in a rectangular box with fixed
+margins in the scaled coordinates.
+
+Project along $v$ by subtracting $(Q_n/q_n)v$ and
+discarding the last entry. The projected lattice $\Gamma$
+has covolume $1/q_n$, since $v$ is primitive. Its last
+successive minimum is $\le e^{O(h)}$ by projection of
+independent short vectors. Every nonzero projected
+vector has length $\ge e^{-O(h)}$ by wedging with $v$.
+Scale the remaining coordinates by the reciprocals of
+$R_1,R_1,R_2,\ldots,R_{n-1}$, the first factor acting
+on $P$, and call the resulting lattice $\Gamma'$.
+In these coordinates the projection of the box contains
+a fixed-size box $D$ in a bounded region, all of whose
+points have a fiber interval of length $\gg R_n$ in
+$Q_n$. Indeed fix the midpoint of the $Q_n$ interval,
+take central subintervals for all other coordinates and
+then vary $Q_n$ by a sufficiently small fixed fraction
+of $R_n$. All the induced translations are bounded in
+scaled units since $R_n\le R_j$.
+
+For clarity, let $\mu_i$ be the successive minima of
+$\Gamma'$, $\delta$ its covolume. We have
+\[
+  \mu_n\le e^{-b_nL+O(h)},\quad
+  \mu_1\ge e^{-b_1L-O(h)},\quad
+  \delta^{-1}=q_n R_1 e^L/R_n .
+\]
+There are $\gg\delta^{-1}$ primitive vectors in $D$.
+Here are details uniform for this varying lattice.
+For each fixed $k$ the count in $k\Gamma'\cap D$
+is $(|D|+o(1))/(k^n\delta)$ by tiling with fundamental
+cells of diameter $O(k\mu_n)$, for instance Voronoi
+cells. In a bounded ball the count is
+$\ll\prod_i(1+(k\mu_i)^{-1})$. Indeed in the span of
+the points of the ball the last minimum is bounded,
+the cells have bounded diameter, and Minkowski's second
+theorem there bounds the reciprocal covolume by the
+product of the reciprocal minima in that span.
+For nonzero points sum this bound over $K<k\ll1/\mu_1$.
+After multiplication by $\delta$ the terms using all
+$n$ factors give $O(\sum_{k>K}k^{-n})$.
+Terms of degrees $1$ through $n-1$ give
+$O(\mu_n(1+|\log\mu_1|))$, and the constant term gives
+$O(\mu_n^{n-1})$. These tend to zero apart from the
+arbitrarily small first tail. For fixed $2\le k\le K$
+use the volume estimate and $\sum_{k\ge2} k^{-n}<1$.
+This proves the assertion by removing nonprimitive
+points and the origin.
+
+Each primitive projected point has $\gg R_n$ lifts,
+since the step in $Q_n$ is $q_n$. The projection identifies
+$\Delta/\Z v$ with $\Gamma$ before scaling, so each lift
+gives the required primitive pair. This proves the count.
+\end{proof}
+
+For each such $w$ take parameters $(B,Z,W)$ on a unit
+ball, with $B$ the $n-2$ middle entries of $Y$. Solve
+\begin{equation}\label{pair}
+      p+Yq=e^{-L-h'} Z,\qquad P+YQ=e^{-L} W
+\end{equation}
+for the two outer entries. The matrices $Y$ are uniformly
+bounded by \eqref{det}. The vector $v$ satisfies part 1
+of Lemma~\ref{criterion} with $\theta=1/2$. At the
+endpoint $g_Lu_Y w$ satisfies the coordinate conditions
+in \eqref{state} and is primitive. It remains to enforce
+the lattice condition without losing too much volume.
+
+\begin{lemma}\label{overlap}
+For each pair at least half the parameter ball has
+$\lambda_1(g_Lu_Y\Delta)\ge e^{-3h'}$. The union of the
+good images in $Y$-space has volume $\ge e^{-L-O(h')}$.
+\end{lemma}
+\begin{proof}
+Write $S=\mathrm{span}(v,w)$. Use the bounded input
+basis
+\[
+ v,\quad w/R_1,\quad e_+,\quad e_2,\ldots,e_{n-1},
+\]
+where $e_+$ is the positive axis and the last list is
+negative. Its inverse is uniformly bounded by \eqref{det}.
+The negative coordinates $q,Q/R_1,e_2,\ldots,e_{n-1}$
+likewise form a uniformly controlled basis.
+At $Z=W=0$ the unscaled positive output functional in
+the input basis is $(0,0,1,B)$. Consequently, for an
+$r$-vector $\xi$, the projection of $(\wedge^r u_Y)\xi$
+to one positive and $r-1$ negative rows, viewed as a
+polynomial in $B$, detects all coefficients of $\xi$
+except those in $\wedge^r S$. In fact the constant term
+detects every wedge containing $e_+$, and the coefficient
+of a middle variable detects the wedges without $e_+$
+containing that middle axis. This uses the indicated
+negative basis before scaling. The diagonal map then
+gains at least $e^{b_n L}$ in every such standard
+coordinate for $r<d$.
+
+For $3\le r<d$ this suffices, as a nonzero lattice
+wedge has norm $\ge e^{-O(h)}$ by \eqref{state}.
+For $r=1$ and $\xi\notin S$, the wedge $v\wedge w\wedge\xi$
+gives a lower bound $\gg e^{-O(h)}/R_1$ on the size of
+the coefficients outside $S$. The positive entry gains
+$e^L$, sufficient since $b_1<1$.
+
+For $r=2$, if $v\wedge\xi\ne0$, its norm is at least
+$e^{-O(h)}$, so the coefficients outside $\wedge^2 S$
+already have this lower bound up to constants. If
+$v\wedge\xi=0$ and $\xi\notin\wedge^2 S$, then
+$\xi=v\wedge u$ and $w\wedge\xi\ne0$. Thus the
+coefficients of $u$ outside $S$ have size at least
+$\gg e^{-O(h)}/R_1$. Here we use specifically the
+positive row and the $n$th negative row. At $Z=W=0$
+their minor is, up to sign, $q_n$ times the positive
+functional on $u$. Its supremum after scaling is
+\[
+               \gg e^{(1-b_n-b_1)L-O(h)} .
+\]
+This suffices if $n>2$. If $n=2$ the nonzero
+$w\wedge\xi$ is of full rank and has norm at least one.
+Hence the factor $e^{-O(h)}$ in this last bound can be
+replaced by one, and $1-b_n-b_1=0$ is allowed.
+
+Finally, inside $S$ all lattice vectors are integral
+combinations of $v,w$, by primitivity of the pair.
+Their first output coordinate is the corresponding
+combination of $e^{-h'} Z,W$. Its supremum is at least
+$e^{-h'}$ for a nonzero vector. In rank two the
+coefficient of $Z$ in the minor with the first negative
+row is $e^{-h'}Q_1/R_1$ for $v\wedge w$, and a nonzero
+integer multiple for any lattice basis wedge on that
+plane. Full rank is automatic. Lemma~\ref{km} now
+applies with $\rho=c e^{-h'}$ for some fixed small $c$,
+and gives the first assertion for large $h'$.
+
+By \eqref{pair} the Jacobian for each good image is
+$e^{-2L-h'}/|q_nQ_1-q_1Q_n|$. The sum of their volumes
+is therefore $\gg e^{-L-h'}$ by Lemma~\ref{pairs}.
+At any common point all the corresponding distinct
+successors are vectors of bounded length in one lattice
+of minimum $\ge e^{-3h'}$. Packing bounds their number
+by $O(e^{3dh'})$. This proves the union estimate.
+\end{proof}
+
+Use normalized volume on the union and choose the first
+good witness in a fixed enumeration. This union lies
+inside the single slab $|p+Yq|\le e^{-L-h'}$, of width
+$\ll e^{-L}$ in the first entry given the others.
+Exactly the same numerator estimate as in
+Section~\ref{multiple} proves \eqref{rect}.
+
+\section{Initialization and duality}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+All transitions above are Borel. Carry an ordered basis
+of the lattice along the path and enumerate integer
+vectors in a fixed order. Vector tests, minima, and
+membership in the images of parameter balls are Borel,
+using the explicit inverse affine substitutions.
+Choose the first suitable starting vector when needed,
+with fixed constants in \eqref{v}. The normalized
+densities are Borel by integration. This justifies the
+iterated probability used in Lemma~\ref{criterion}.
+
+It remains to start the process inside $U$. Fix
+$X_*\in U$ and a small closed ball about it in $U$.
+Use $\Delta=u_{X_*}\Lambda$ for one preliminary block
+of length $T$ ending at the prescribed $h_0=o(T)$.
+We need just one endpoint. For $m\ge2$ choose a fixed
+primitive $v\in\Delta$ with $q_1\ne0$, $\norm{q}/|q_1|$
+bounded and $\norm{p}/|q_1|$ as small as desired.
+Such directions are dense by applying a basis matrix to
+rational directions. In \eqref{one} restrict the free
+columns to a sufficiently small fixed ball, leaving
+$Z$ of unit scale, so $X_*+Y$ stays in the chosen ball.
+Equivalently use the unit parameter ball and multiply
+$B$ by a small fixed constant. The proof of
+Lemma~\ref{many} still applies because all starting basis and
+lattice constants are fixed and every growing factor
+still tends to infinity. The exceptional line retains
+the full $Z_m$ coefficient.
+
+For $m=1$ choose a fixed primitive $v$ with $q_n>0$,
+$q_1/q_n$ close to $1$, the other ratios $q_j/q_n$
+bounded, and $|p|/q_n$ sufficiently small. In
+Lemma~\ref{pairs} take $Q_1/R_1$ near $5$,
+$|P|\le\delta R_1$ with small fixed $\delta>0$.
+The same proof works with constants depending on $v$
+and $\delta$. Restrict the middle variables of
+\eqref{pair} by a small fixed factor. The determinant
+of the two equations after division by $q_n,R_1$,
+respectively, is bounded away from zero. Thus $X_*+Y$
+stays in the prescribed ball. Lemma~\ref{overlap}
+still applies with fixed starting constants, so we get
+an admissible endpoint. This proves initialization
+in either case.
+
+We have proved the first estimate in the minimum.
+The dual lattice of $g_tu_X\Lambda$ is
+$g_t^{-1}u_X^{-\mathsf T}\Lambda^*$. Interchanging the
+blocks gives the same problem with lists $b,a$ and
+parameter $-X^{\mathsf T}$ at the permuted dual lattice.
+The logarithmic minima of a lattice and its dual in
+reverse order sum to $O_d(1)$ by transference. Thus
+$J$ changes by $O_d(1)$ and the depth $H$ on either
+side is at least the other depth divided by $d-1$,
+up to $O_d(1)$ by Minkowski's second theorem. Apply
+the first estimate to the dual with lower threshold
+$2d(1+f)$ and upper threshold $F/2$.
+Condition \eqref{band} persists and the original
+thresholds follow. Transposition and sign preserve
+dimension, proving the theorem.
+\end{proof}
+
+\section{Checks and scope}
+The file \texttt{slabs.py} tests exterior coefficient
+recovery in finite dimensions, the two-column substitution
+and the primitive projection count in examples.
+\texttt{ThinSlabs.lean} checks selected scalar identities
+and inequalities. These checks do not certify the
+measure construction, uniformity of the geometric
+estimates or external results. Prepared with OpenAI Codex
+for independent proof and priority review.
+
+\paragraph{Bibliographic correction to companion draft 27.}
+The background reference to arXiv:2410.09742 for a
+vector upper bound in that draft should be replaced
+by \cite{yz,mir}. That preprint was withdrawn.
+The proof in draft 27 uses Solan's full-group result
+for its upper bound. The matrix paper \cite{ag} below
+is a separate work.
+
+\begin{thebibliography}{9}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2412.11658}{On the packing
+dimension of weighted singular matrices on fractals},
+arXiv:2412.11658.
+\bibitem{dfsu}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1901.06602}{A variational
+principle in the parametric geometry of numbers},
+Adv. Math. 437 (2024), 109435.
+\bibitem{kp}
+T. Kim and J. Park,
+On a lower bound of Hausdorff dimension of weighted
+singular vectors, Mathematika 70 (2024), e12252.
+\bibitem{km}
+D. Kleinbock and G. Margulis,
+\href{https://arxiv.org/abs/math/9810036}{Flows on
+homogeneous spaces and Diophantine approximation on
+manifolds}, Ann. of Math. 148 (1998), 339--360.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{yang}
+B. Yang,
+\href{https://arxiv.org/abs/2607.24161}{Slowly Divergent
+Trajectories for Weighted Singular Vectors in $\R^2$},
+arXiv:2607.24161.
+\bibitem{yz}
+B. Yang and T. Zhu,
+\href{https://arxiv.org/abs/2609.35009v1}{Hausdorff Dimension
+of Weighted Singular Vectors}, arXiv:2609.35009v1.
+\end{thebibliography}
+\end{document}

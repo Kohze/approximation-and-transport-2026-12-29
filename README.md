@@ -1,5 +1,13 @@
 # Approximation and transport
 
+## Draft 28 · Weighted singular matrices and slow divergence
+
+[PDF](weighted-singular-matrices/28-Slabs/Weighted-Singular-Matrices.pdf) · [Proof and verification notes](weighted-singular-matrices/28-Slabs/README.md) · [Immutable release v1.6.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0)
+
+The proposed lower bound for weighted singular matrices is preserved between two separated escape rates. It gives the full known dimension in the vector case. The general matrix upper bound remains open here.
+
+**Citation correction for draft 27.** The background reference to arXiv:2410.09742 was withdrawn. Use [Yang and Zhu](https://arxiv.org/abs/2609.35009v1) and [Mirzadeh](https://arxiv.org/abs/2612.00721) for the weighted vector upper bound. Draft 27 uses Solan’s theorem for its own upper bound.
+
 ## Draft 27 · Slow divergence in the standard metric
 
 [PDF](slow-divergence/27-Escape/Slow-Divergence.pdf) · [Proof and verification notes](slow-divergence/27-Escape/README.md) · [Immutable release v1.5.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.5.0)
