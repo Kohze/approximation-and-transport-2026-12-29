@@ -1,0 +1,3 @@
+Counterexample, large-gap and equal-score formulas passed.
+26364 line identities passed.
+All checks passed. 139263 constant-direction intervals. Namespace(trials=18500, max_d=18, seed=241973)

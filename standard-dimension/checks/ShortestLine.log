@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+96fcfe6b4850976961bb1b3431cfa92e52cdc9d68bcc6233087fafaac3b49d85 ShortestLine.lean
+lean -j3 -DwarningAsError=true -o build\ShortestLine.olean ShortestLine.lean
+
+6.1 seconds
+leanchecker -v --fresh ShortestLine
+replaying ShortestLine with --fresh
+
+136.8 seconds
+Kernel replay passed.

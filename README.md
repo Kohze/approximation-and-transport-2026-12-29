@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 24 · Standard dimension of trajectory sets
+
+[PDF](standard-dimension/24-Standard/Standard-Dimension.pdf) · [Proof and verification notes](standard-dimension/24-Standard/README.md) · [Immutable release v1.2.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.2.0)
+
+A proposed counterexample to Conjecture 3.2 of Solan’s general-flow preprint gives standard dimension one where the proposed formula gives 7/4. The example uses a permanent rational flag. The expansion-dimension theorem is unaffected. Independent review remains open.
+
 **Public research drafts · 30 December 2026**
 
 ## Drafts 15–23
