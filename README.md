@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 43 · Selective rational approximation and the sharp cost of exclusion
+
+[PDF](selective-approximation/43-Selective/Selective-Approximation.pdf) · [Proof and verification notes](selective-approximation/43-Selective/README.md) · [Immutable release v1.21.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.21.0)
+
+Countably many requests for rational approximations can be combined with exclusions outside the selected pairs. Each request has its own divergent Hausdorff gauge sum. The proposed universal exclusion cost is volume for n ≥ 2 and volume times log log q for n = 1, with counterexamples to every little-oh replacement.
+
 ## Draft 42 · Liminf sets in simultaneous approximation above the Dirichlet threshold
 
 [PDF](liminf-sets/42-LiminfSets/Liminf-Sets.pdf) · [Proof and verification notes](liminf-sets/42-LiminfSets/README.md) · [Immutable release v1.20.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.20.0)
