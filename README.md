@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 44 · Exact rational approximation in the Duffin–Schaeffer convergence case
+
+[PDF](exact-windows/44-ExactWindows/Exact-Windows.pdf) · [Proof and verification notes](exact-windows/44-ExactWindows/README.md) · [Immutable release v1.22.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.22.0)
+
+The proposed zero or infinite Hausdorff measure test for exact approximation uses the primitive volume convergence hypothesis alone. It includes arbitrary nonmonotone radii, complete normalized error sets and the unrestricted version after maximizing over multiples. The proof uses Proposition 7.2 of Koukoulopoulos, Maynard and Yang.
+
 ## Draft 43 · Selective rational approximation and the sharp cost of exclusion
 
 [PDF](selective-approximation/43-Selective/Selective-Approximation.pdf) · [Proof and verification notes](selective-approximation/43-Selective/README.md) · [Immutable release v1.21.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.21.0)
