@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 7 · Revision 2 · Recovering lattice orbits from two transport costs in the central limit theorem
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](transport-orbits-r2/07-Orbits-R2/Transport-Orbits.pdf) · [Proof and verification notes](transport-orbits-r2/07-Orbits-R2/README.md) · [Release v1.48.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.48.0) · [Paper index](PAPERS.md)
+
+Revision 2 of draft 7 characterizes number fields by approximate returns of two perturbed quadratic costs. It gives a sharp Fourier tail, recovers limiting transport profiles and bounds the packing dimension of directions returning in mean. Sparse changes of continued fraction digits preserve the distribution of all bounded observation windows while destroying the field condition. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 5 · Revision 2 · Least dilations on the Dirichlet fibre of the intermediate spectrum
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)

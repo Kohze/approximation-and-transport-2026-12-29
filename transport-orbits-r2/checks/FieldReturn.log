@@ -1,0 +1,17 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+55ed0f4d9bc8cea05c01ad1eebe0a640db5227307b3f35a907b7cfe5e135f41c FieldReturn.lean
+lean -j3 -DwarningAsError=true -o build\FieldReturn.olean FieldReturn.lean
+'FieldReturn.goldenDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldReturn.digitObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldReturn.expandingBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.9 seconds
+leanchecker -v --fresh FieldReturn
+replaying FieldReturn with --fresh
+
+130.7 seconds
+Kernel replay passed.
