@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={A logarithmic modulus for survivor dimension}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A logarithmic modulus for survivor dimension}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\Ray}{\mathcal R}
+\newcommand{\Orb}{\mathcal A}
+\newcommand{\lvl}{\mathcal E}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{covol}}
+
+\newcommand{\LIM}{\mathsf L}
+\newcommand{\Sph}{\Theta}
+\newcommand{\LL}{\mathrm{Lip}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\costs}{\mathsf p}
+\newcommand{\Nm}{\mathcal N}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} A logarithmic modulus for dimension\\[3pt]and finite orbit counts\par}
+\end{center}
+
+\begin{abstract}
+We propose a local logarithmic modulus of continuity
+for the dimension of badly approximable matrices at
+small positive thresholds. We also obtain a power saving
+in the error in the logarithm of finite separated orbit
+counts. The argument groups near-boundary visits into
+nested unions of time intervals. Inside such unions a
+shell constraint saves entropy. On each complementary
+interval we compare the number of possibilities to the
+entropy for a tighter constraint, paying a connection
+cost once per interval. A choice among geometrically
+spaced depths balances the two contributions. We use
+the compact connection and dimension results of companion
+research drafts.
+\end{abstract}
+
+\section{Notation and results}
+Fix positive integers $m,n$ and put $N=mn$, $D=m+n$.
+Let $g$ be positive Lipschitz on the product of
+projective spheres
+$\Theta=\mathbb{RP}^{m-1}\times\mathbb{RP}^{n-1}$
+with maximum one. Use the quotient spherical metrics.
+Write $f_g(u)$ for the Hausdorff dimension of matrices
+$X\in\Mat_{m,n}(\R)$ satisfying
+\[
+ |Xq-b|^m|q|^n>u g([Xq-b],[q])
+\]
+for all but finitely many integer pairs $(b,q)$ with
+$q\ne0$, excluding exact relations. The reference
+lengths are Euclidean. This includes arbitrary fixed
+norms by taking $g([w],[z])$ proportional to
+$(\mu(w)^m\nu(z)^n)^{-1}$ on unit representatives
+and rescaling $u$.
+
+
+\begin{theorem}\label{main}
+There is $u_*>0$ such that on each compact subinterval
+of $(0,u_*)$ there are $A,\alpha,c,C>0$ with
+\[
+  c(v-u)^A\le f_g(u)-f_g(v)\le
+             \frac{C}{(1+\log(1/(v-u)))^\alpha}
+                 \qquad(u<v).
+\]
+The lower bound is the result of \cite{strict}. The
+upper bound holds also for the local packing and
+Hausdorff dimensions.
+\end{theorem}
+
+On the space $\cL=\slg_D(\R)/\slg_D(\Z)$ put
+$a_t=\diag(e^{nt}I_m,e^{-mt}I_n)$, $F=a_1$, and
+\begin{align*}
+ G(w,z)&=\max\left(|w|,|z|,
+ \left(\frac{|w|^m|z|^n}{g([w],[z])}\right)^{1/D}\right),
+ &\lambda(x)&=\min_{v\in x\setminus\{0\}}G(v),\\
+ K_r&=\{x:\lambda(a_t x)\ge r\ \text{for all }t\in\R\},
+ &h(r)&=\Ent(F|_{K_r}).
+\end{align*}
+The quotient is defined to be zero on the axes.
+Write $Z_l(r,b)$ for the maximal cardinality of a
+$b$-separated set in $K_r$ in the Bowen metric at
+integer times $0,\ldots,l-1$. Use a quotient metric
+from a right invariant Riemannian metric on the group.
+
+\begin{theorem}\label{count}
+On any compact subinterval of sufficiently small
+positive $r$, for each fixed sufficiently small $b>0$
+there is $\beta>0$ such that uniformly for $l\ge1$,
+\[
+           0\le \log Z_l(r,b)-l h(r)\le C l^{1-\beta}.
+\]
+\end{theorem}
+
+
+We work on $r\in[r_0,r_1]$ in this range with
+$r_0>0$; all counting constants may depend on the
+interval and the fixed metric scale. The choices that
+require smallness of $r_1$ will be independent of $r_0$.
+We use \cite[Proposition 6]{norm}, which gives
+$f_g(r^D)=h(r)/D$ also for local Hausdorff and packing
+dimensions and $h(r)\to DN$ as $r\to0$. The entropy is
+unchanged for the forward survivor. By compactness and
+the tracking argument of \cite[Lemma 2]{cont}, one
+sufficiently small mesh computes the full entropy on each
+$K_r\subset K_{r_0}$. Thus $Z_l(r,b)\ge e^{lh(r)}$
+for $b$ below the Lebesgue number of such a finite open
+cover, as in \cite[Lemma 3]{strict}.
+
+For all large integers $J$ take
+\[
+        s=r+\epsilon_J,\qquad
+        \epsilon_J=c_0 e^{-DJ},\qquad 0<c_0<r_0/100.
+\]
+We allow a slightly larger small interval for $s$.
+Our goal is the single estimate, for some $\alpha>0$,
+\begin{equation}\label{both}
+       \log Z_l(r,b)\le l h(s)+C J+C l J^{-\alpha}
+                               \qquad(l\ge 3J).
+\end{equation}
+
+\section{An interval with clearance}
+For $x\in K_r$ and integer $i$ define
+$d_i(x)=\min_{0\le t\le1}\lambda(a_{i+t}x)/r-1$.
+For integer $k\le J$ call a segment of length $n$
+clear at depth $k$ when $d_i(x)>e^{-Dk}$ for
+$0\le i<n$.
+
+
+\begin{lemma}\label{clear}
+For each small fixed $\rho>0$, all sufficiently large
+$k\le J$, and every $n\ge1$, the maximal $\rho$-separated
+cardinality for clear segments from $K_r$ is at most
+\[
+                        C e^{C k+n h(s)} .
+\]
+\end{lemma}
+\begin{proof}
+Use the endpoint tests in \cite[Section 2]{strict}
+at threshold $r$ with upper depth $k$. Explicitly a
+usable start belongs to a fixed relatively compact
+open set $Q$ and satisfies $d_j>e^{-Dj}$ for
+$K_0\le j\le k$ with $K_0$ fixed. The terminal point
+must meet the reversed test with $d_{-j-1}$.
+By \cite[Lemma 2]{strict}, runs with no usable start,
+and similarly no usable end, have separated counts at
+any fixed small scale bounded by
+$C e^{C k+(h(r)-\tau)n}$ for a fixed $\tau>0$.
+In that lemma one can take the auxiliary lower threshold
+$r-e^{-Dk}$, remaining above $r_0/2$. By continuity
+of $h$ on the compact range this bound is at most
+$C e^{C k+(h(s)-\tau/2)n}$ for large $J$.
+
+Consider clear segments with both endpoints usable.
+The argument of \cite[Section 5]{strict} now allows
+them to be joined at threshold $s$, which is \emph{higher}
+than $r$. We detail the change of margin. Write $U_V,S_Z$
+for the upper and lower unipotent block translations
+and $h_0$ for a block diagonal element of determinant
+one near the identity. At elapsed time $t$ in a
+segment starting at $y$, allow perturbations
+\[
+           U_{e^{-D(n-t)}V} h_0 S_{e^{-Dt} Z} a_t y,
+       \quad |V|\le2c,\quad |Z|\le c,\quad
+                       \|h_0-I\|\le c e^{-Dk}.
+\]
+
+
+Here $c>0$ is fixed small. Over $[i,i+1]$ the relative
+change in $G$ is $O(c(e^{-Dk}+e^{-Dj}))$ with
+$j=\min(i,n-1-i)$ by the Lipschitz comparison in
+\cite{norm}. When $j\ge K_0$ the relative clearance
+is at least $\max(e^{-Dk},e^{-Dj})$ by the endpoint
+tests and the clear-segment condition. This leaves
+at least half that relative margin for $c$ small.
+When $j<K_0$ use compactness at the endpoints and
+smallness of $r_1$.
+
+The connection theorem \cite[Theorem 1]{con} gives
+a common connecting time $T\le C(1+k)$ with the indicated
+accuracies, in a compact region independent of $k$.
+Specifically from the current point $x$ it gives
+$a_T U_W x=h_0 S_Z y$ with $|W|\le c$, using an
+equivalent small central accuracy. Use the resulting
+endpoint $h_0 S_{e^{-Dn}Z} F^n y$ as the next current
+point. All current points stay in one fixed compact
+neighbourhood of $\overline Q$. For a sequence of
+choices add the expanding translations pulled back
+to the start, $\sum_{i\ge0}e^{-Di(n+T)}W_i$.
+The resulting changes are exactly of the permitted
+form since the total future translation at each segment
+end has size at most $2c$. The perturbed connections
+also remain in a fixed compact set so their height is
+above $s$ for small $r_1$.
+
+
+At any fixed separation scale, discard a bounded factor
+of the choices so that separation persists in the middle,
+as in \cite[Section 5]{strict}. Indeed the perturbations
+there are arbitrarily small for large $k$ after deleting
+a fixed number of observations at both ends. Those
+observations are covered by a fixed finite number of
+sets of small diameter on $K_{r_0}$. Bounded $n$ are
+handled by compactness. Free concatenation and the
+entropy of the forward survivor bound the separated
+count for these clear segments with usable endpoints
+by $C e^{(n+T)h(s)}$.
+
+Finally cut any clear segment at its first usable start
+and last subsequent usable end, allowing an empty middle.
+The middle is clear. Using a quarter of the given scale
+in each piece and pulling the spanning covers back
+bounds the count by the convolution of the three bounds
+above, as in \cite[Lemma 3]{strict}. The two outer
+geometric sums with exponent $-\tau/2$ prove the claim.
+\end{proof}
+
+
+\section{Nested intervals of near-boundary visits}
+Fix $l\ge3J$. For each $x\in K_r$ and
+$J\le i<l-J$ put
+\[
+  j_i=\max\big(\{0\}\cup\{1\le j\le J:d_i(x)\le e^{-Dj}\}\big).
+\]
+Use the nested unions of half-open intervals
+\[
+       E_k=\bigcup_{j_i\ge k}[i,i+j_i),\qquad
+       L_k=|E_k|,\qquad p_k=\#\{\text{components of }E_k\}.
+\]
+Touching intervals belong to the same component. All
+intervals lie in $[0,l)$. If $A$ is a positive integer
+and $Ak\le J$, then
+\begin{equation}\label{components}
+          k p_k\le L_k/A + L_k-L_{Ak}.
+\end{equation}
+Indeed a component meeting $E_{Ak}$ has length at
+least $Ak$, while all other components have length at
+least $k$ and are contained in the difference.
+
+
+\begin{lemma}\label{charge}
+For fixed sufficiently large $k\le J$ and fixed
+integers $L_k=L$, $p_k=p$, the log of the maximal
+$b$-separated cardinality is at most
+\[
+           l h(s)+C J+C k p-c_1 L+C l e^{-c_2 k}
+\]
+with $c_1,c_2>0$. Empty classes are omitted.
+\end{lemma}
+\begin{proof}
+Fix the components and also a disjoint subfamily of the
+defining intervals of $E_k$ whose lengths sum to at
+least $L/3$, obtained greedily by decreasing length.
+Write $q$ for its size. We have $p,q\le L/k$.
+All the complementary gaps inside $[J,l-J)$ are clear
+at depth $k$. We use the saving on the $q$ selected
+intervals, the count of Lemma~\ref{clear} on clear gaps,
+and the ambient growth bound on the unused parts of
+$E_k$ and the two outside margins. A selected interval
+crossing into the right margin is used in full, removing
+it from that margin.
+
+Here is the covering procedure justifying multiplication
+of these bounds. Cover $K_{r_0}$ by finitely many
+product boxes $P U_Y x_0$, with $P$ block lower
+triangular near the identity. Subdivide $P$ at mesh
+$c_b e^{-DJ}$ \emph{once}, at cost $C e^{C J}$,
+with $c_b$ sufficiently small. In each cell maintain
+parameter balls of radius $e^{-Di}$ in $Y$ upon
+reaching time $i$. Use $C e^{DN t}$ children at time
+$i+t$ over any unrestricted interval of length $t$.
+
+
+On a selected interval $[i,i+j)$, the number of children
+is at most $C e^{D(N-1)j}$ by the proof of
+\cite[Lemma 2]{strict}. For clarity, changing $P$
+to a fixed representative costs $O(e^{-DJ})$ relatively.
+At time $i$ remove the lower unipotent part, at cost
+$O(e^{-Di})$. Both are $O(e^{-Dj})$ since $J,i\ge j$.
+In the remaining expanding coordinates at time $i$,
+the witness product to the power $1/D$ divided by
+$g^{1/D}$ lies within relative $O(e^{-Dj})$ of $r$.
+This follows by balancing the original vector on the full
+orbit in $K_r$ and using that at the observation both
+components have lengths comparable to $r$. They remain
+comparable over one unit of time. Only boundedly many
+vectors can witness the test by packing, and varying a
+column with denominator coordinate comparable to $r$
+gives a layer of relative thickness $O(e^{-Dj})$
+by radial slicing. The same holds for the layer thickened
+by this order in expanding coordinates by the Lipschitz
+property. This gives the stated saving by packing.
+
+On a clear gap of length $t$ one may use
+$C e^{C k+t h(s)}$ children. To justify this when
+the $P$ coordinate varies, subdivide the current
+$Y$-ball by a fixed factor. For two remaining points
+$P U_Y x_0$ and $P' U_{Y'} x_0$ the relative element
+at time $i$ is
+\[
+      (a_iP'a_{-i})\,U_{e^{Di}(Y'-Y)}\,
+                                    (a_iP a_{-i})^{-1}.
+\]
+It is inside a compact injectivity chart by this
+subdivision and the mesh in $P$.
+
+ If the two orbit segments
+lie in one sufficiently small Bowen ball on this gap,
+compact tracking makes the same relative element
+conjugated forward to time $i+t-1$ bounded in the group,
+by \cite[Lemma 2]{cont}. The outer triangular factors
+and inverses are uniformly bounded. Thus
+$|Y'-Y|\ll e^{-D(i+t)}$. Lemma~\ref{clear} and a final
+bounded subdivision give the desired children. At time
+$l$ one last fixed subdivision ensures Bowen diameter
+below $b$ over the whole word by the same product
+formula. All counts concern sets of points satisfying
+the specified conditions, so centres may be chosen
+from the actual constrained points.
+
+There are at most $p+1$ clear gaps and $O(1+p+q)$
+intervals in the procedure. Multiplying gives the log
+bound for fixed placements
+\[
+          l h(s)+O(J)+C k p+O(L/k)
+                     +(DN-h(s))L-DL/3 .
+\]
+Take $r_1$ small so $DN-h(s)<D/12$ and $k$ large
+to absorb $O(L/k)$ in $DL/24$.
+
+It remains to count placements. Each list of disjoint
+intervals with integer endpoints is determined by a
+nondecreasing list of endpoints. No individual depth
+outside the selected intervals needs to be recorded.
+For $a$ intervals there are at most
+$\binom{l+2a}{2a}$ lists. For any fixed $\eta>0$ the
+logarithm is at most
+$2\eta k a+C_\eta l e^{-\eta k}$ for large $k$, by
+bounding the coefficient of $x^{2a}$ in
+$(1-x)^{-l-1}$ at $x=e^{-\eta k}$. The same bound with
+$a$ replaced by $\lfloor L/k\rfloor$ counts all list
+lengths up to that size by summing with this weight.
+Use this twice with small $\eta$, preserving a fixed
+multiple of $L$ as saving. This proves the lemma.
+\end{proof}
+
+
+\section{Choosing the depth}
+\begin{proof}[Proof of \eqref{both} and the theorems]
+Increase $C$ in Lemma~\ref{charge} so $C>c_1$ and
+choose an integer $A>2C/c_1$. With
+$\xi=1-c_1/(2C)\in(0,1)$, \eqref{components} gives
+\[
+           C k p_k-c_1 L_k\le C(\xi L_k-L_{Ak}).
+\]
+Start at $k_0=\lceil\sqrt J\rceil$ and take $k_i=A^i k_0$
+up to the last $k_t\le J$. For each orbit, if
+$L_{k_{i+1}}\ge\xi L_{k_i}$ for some $i<t$, take that
+$k_i$. The contribution on the left is nonpositive.
+Otherwise $L_{k_t}\le \xi^t l$. Use $k_t$ itself,
+where $k_t p_{k_t}\le L_{k_t}$. Thus for every orbit
+some allowed depth gives contribution at most
+$C' l J^{-\alpha}$ with
+\[
+                    \alpha=\frac{\log(1/\xi)}{2\log A}>0 .
+\]
+Since $k_i\ge\sqrt J$, the exponential error of
+Lemma~\ref{charge} is smaller. Classify the orbits
+of a separated set by the selected $k,L_k,p_k$.
+There are at most $(J+1)(l+1)^2$ classes. Their logarithmic
+overhead is absorbed by $O(J+l J^{-\alpha})$, proving
+\eqref{both}.
+
+Letting $l\to\infty$ at fixed $J$ gives
+$h(r)-h(r+\epsilon_J)\ll J^{-\alpha}$.
+Monotonicity interpolates between successive
+$\epsilon_J$, and $r\mapsto r^D$ is bi-Lipschitz
+on our compact interval. This proves Theorem~\ref{main}.
+For Theorem~\ref{count}, use $h(s)\le h(r)$ in
+\eqref{both} and $J=\lfloor l^{1/(1+\alpha)}\rfloor$
+for large $l$. This gives $\beta=\alpha/(1+\alpha)$.
+\end{proof}
+
+
+\section{A consequence for invariant probabilities}
+The charge also controls how often a near-maximal
+entropy measure can encounter the boundary.
+\begin{corollary}
+For any ergodic invariant probability $\omega$ on $K_r$,
+uniformly on the same compact range,
+\[
+   \omega\{x:\min_{0\le i<J}d_i(x)\le e^{-DJ}\}
+       \ll J^{-\alpha}+h(r)-h_\omega(F).
+\]
+\end{corollary}
+\begin{proof}
+For fixed $J$ and $k\le J$ let $e_k$ be the probability
+that the origin is in the stationary union defined like
+$E_k$ but using all integer starts. By the ergodic
+theorem $L_k/l\to e_k$ almost surely as $l\to\infty$,
+since the two margins affect only $O(J)$ positions.
+Using this at $k,Ak$ and the component bound, Lemma~\ref{charge}
+gives
+\[
+  h_\omega(F)\le h(s)+C(\xi e_k-e_{Ak})+C e^{-c_2 k}.
+\]
+Indeed cover the set where both frequencies are within
+$\epsilon$ of their limits, of measure tending to one.
+The separated counts there bound entropy from above by
+the Brin--Katok local entropy theorem \cite{bk}, taking
+arbitrarily small separation and then $\epsilon\to0$.
+Here the counting constants stay fixed: by compact
+tracking, a length-$l$ Bowen ball at our sufficiently
+small fixed scale on $K_{r_0}$ is covered at any
+smaller scale by a number independent of $l$
+\cite[Lemma 2]{cont}. Thus the exponential growth
+bound on those typical sets holds at every finer scale.
+
+Iterate $e_{Ak}\le\xi e_k+C'(h(r)-h_\omega(F)+e^{-c_2 k})$
+along the geometric sequence above. Since $e_{k_0}\le1$,
+we obtain the desired bound for $e_{k_t}$ and hence
+$e_J$. By stationarity $e_J$ is the probability in
+the statement.
+\end{proof}
+
+
+\paragraph{Limitations and checks.}
+The upper estimate does not give a Hölder modulus.
+The exponents depend on estimates in the companion
+drafts. Finite tests check interval selection, component
+counts, depth choices and the placement estimates.
+\texttt{ClearanceScales.lean} checks scalar implications
+of the counting argument. The full proof, its inputs
+and priority require independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{bk} M. Brin and A. Katok,
+\href{https://akatok.s3.amazonaws.com/pub/OnLocalEntropy.pdf}{On local entropy}.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\bibitem{cont}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0}{Continuity of badly approximable dimensions at small positive constants}.
+Companion draft 53, 2026.
+\bibitem{norm}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0}{Joint Lagrange spectra across norms and directional lower bounds}.
+Companion draft 55, 2026.
+\bibitem{strict}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0}{Strict decrease of badly approximable dimensions and a local power bound}.
+Companion draft 56, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 57 · A logarithmic modulus for dimension and finite orbit counts
+
+[PDF](logarithmic-modulus/57-Modulus/Logarithmic-Modulus.pdf) · [Proof and verification notes](logarithmic-modulus/57-Modulus/README.md) · [Immutable release v1.35.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.35.0)
+
+A proposed local logarithmic upper modulus for the dimension of badly approximable matrices at small constants, with a sublinear power error in logarithmic finite orbit counts. Includes a boundary estimate for invariant measures near maximal entropy. Uses drafts 52, 53, 55 and 56.
+
 ## Draft 56 · Strict decrease of badly approximable dimensions and a local power bound
 
 [PDF](strict-decrease/56-StrictDecrease/Strict-Decrease.pdf) · [Proof and verification notes](strict-decrease/56-StrictDecrease/README.md) · [Immutable release v1.34.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0)

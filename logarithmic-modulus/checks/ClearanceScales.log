@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+9a5453e653d5510001238f76b5d85a292be2e503484cd5f8c58190d5c7f502d7 ClearanceScales.lean
+lean -j3 -DwarningAsError=true -o build\ClearanceScales.olean ClearanceScales.lean
+
+5.8 seconds
+leanchecker -v --fresh ClearanceScales
+replaying ClearanceScales with --fresh
+
+127.2 seconds
+Kernel replay passed.
