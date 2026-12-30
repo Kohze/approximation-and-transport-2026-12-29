@@ -1,0 +1,26 @@
+2 {'partitions': 3, 'weights': 1}
+3 {'partitions': 84, 'weights': 8}
+4 {'partitions': 1560, 'weights': 36}
+5 {'partitions': 22686, 'weights': 120, 'ambiguities': 15}
+6 {'partitions': 213881, 'weights': 330, 'ambiguities': 97}
+7 {'partitions': 1569508, 'weights': 792, 'ambiguities': 368}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 234226, 'feasible_paths': 73701, 'trials': 5000, 'blocked': 704}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 485000, 'feasible_paths': 154219, 'trials': 10000, 'blocked': 1389}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 725851, 'feasible_paths': 232708, 'trials': 15000, 'blocked': 2077}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 967736, 'feasible_paths': 311726, 'trials': 20000, 'blocked': 2750}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 1218326, 'feasible_paths': 390729, 'trials': 25000, 'blocked': 3419}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 1446555, 'feasible_paths': 466156, 'trials': 30000, 'blocked': 4095}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 1712035, 'feasible_paths': 545832, 'trials': 35000, 'blocked': 4799}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 1948443, 'feasible_paths': 617468, 'trials': 40000, 'blocked': 5456}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 2215812, 'feasible_paths': 698138, 'trials': 45000, 'blocked': 6143}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 2473802, 'feasible_paths': 774584, 'trials': 50000, 'blocked': 6804}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 2711436, 'feasible_paths': 849145, 'trials': 55000, 'blocked': 7458}
+{'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 2977610, 'feasible_paths': 928098, 'trials': 60000, 'blocked': 8171}
+cycle 25 finite maximum 3461/125
+cycle 50 finite maximum 3368/125
+cycle 100 finite maximum 6643/250
+cycle 200 finite maximum 13193/500
+cycle 400 finite maximum 26293/1000
+cycle 800 finite maximum 52493/2000
+cycle 1600 finite maximum 104893/4000
+All checks passed. {'partitions': 1569508, 'weights': 792, 'ambiguities': 368, 'paths': 3153692, 'feasible_paths': 991061, 'trials': 64000, 'blocked': 8731, 'cycles': 7} Namespace(max_d=7, height=6, trials=64000, seed=260613)

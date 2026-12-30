@@ -1,0 +1,11 @@
+{
+  "failure": "minorant",
+  "rank": 1,
+  "run": [
+    11,
+    198
+  ],
+  "sample": 12,
+  "defect": "1/2",
+  "epsilon": "2/5"
+}

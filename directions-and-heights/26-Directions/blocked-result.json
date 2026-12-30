@@ -1,0 +1,8 @@
+{
+  "epsilon": "1/5",
+  "max_width": 3,
+  "stages": 540,
+  "failure": "path",
+  "stage": 270,
+  "value": null
+}

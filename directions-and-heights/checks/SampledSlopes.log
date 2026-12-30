@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+b33769091169b3d45fcbcab2f400c9c4b913cc1a6afe6a0d2913cf4ae6766de1 SampledSlopes.lean
+lean -j3 -DwarningAsError=true -o build\SampledSlopes.olean SampledSlopes.lean
+
+6.7 seconds
+leanchecker -v --fresh SampledSlopes
+replaying SampledSlopes with --fresh
+
+133.2 seconds
+Kernel replay passed.

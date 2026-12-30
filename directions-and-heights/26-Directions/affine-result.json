@@ -1,0 +1,27 @@
+{
+  "epsilon": "1/5",
+  "max_width": 2,
+  "stages": 599,
+  "witness": [
+    {
+      "flag": [],
+      "score": "38",
+      "count": 67
+    },
+    {
+      "flag": [
+        [
+          2,
+          [
+            "-7/5",
+            "3/5"
+          ]
+        ]
+      ],
+      "score": "26",
+      "count": 532
+    }
+  ],
+  "retained": 1131,
+  "value": "16378/599"
+}

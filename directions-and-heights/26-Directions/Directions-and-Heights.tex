@@ -1,0 +1,801 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Directions and heights for diagonal flows}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Directions and heights for diagonal flows}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HHN}{\mathsf H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Flag}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\Fup}{\overline F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\orb}{Y_{\Lambda,\Fam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\spn}{\operatorname{spr}}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\Ys}{\mathcal Y}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} What do the heights determine\\[3pt]for a diagonal flow?\par}
+\end{center}
+
+\begin{abstract}
+For a general one-parameter diagonal flow, we compute the
+Hausdorff dimension in the expansion semi-metric of an
+individual template class by a resolution limit. We give
+a finite test on the weights for the answer to depend only
+on the height functions up to bounded error. Failure of the
+test produces a continuum of dimensions at identical heights.
+This first occurs in rank five. For arbitrary Lipschitz target
+heights we give a second formula using a graph of uniformly
+bounded width and scalar tests on sampled intervals. It
+decides realizability in the sense of an explicit sequence
+of finite tests, including when weight sums coincide.
+The geometric input is Solan's general-flow variational
+principle.
+\end{abstract}
+
+\section{Two kinds of information}
+Let $\om$ be a multiset of $n$ real weights of sum zero
+with at least two distinct values. Use
+$g_t=\diag(e^{\eta t}:\eta\in\om)$ in increasing weight
+order and its expanding subgroup
+$H=\{h:g_{-t}hg_t\to I\}$. Fix a unimodular lattice
+$\Lambda$ in $\R^n$. All dimensions in this paper are
+Hausdorff dimensions on $H$ for the expansion semi-metric
+$d_\varphi$ of \cite[Section 4.2]{solan}. This choice
+matters for flows with more than two weights
+\cite{ordinary}.
+
+For a lattice, the heights at the integer ranks are the
+ordinates of the lower convex hull of all points
+$(\rk\Gamma,\log\covol\Gamma)$ from sublattices $\Gamma$.
+They differ by $O_n(1)$ from the partial sums of the
+successive logarithmic minima. Indeed independent vectors
+realizing those minima give the upper estimate. Minkowski's
+second theorem applied to sublattices gives the reverse
+estimate before taking the convex hull, which preserves
+it by convexity of the partial sums.
+
+A second piece of information is the direction at each
+strict rank, recorded by a multiset of weights. The
+corresponding slope is their sum. At resonances the sum
+may fail to identify the multiset. The necessity of keeping
+direction data in the general-flow correspondence was
+already explained by Solan \cite[Remark 2.25 and the following
+examples]{solan}. Our question is different. When can
+directions change the \emph{dimension} of a class without
+changing the heights at all?
+
+\subsection{The template conventions}
+Write $\wt(E)=\sum_{x\in E} x$ with multiplicities. For
+multisets of the same size write $E\ord E'$ when each
+sorted element of $E$ is at most the corresponding one
+of $E'$. Equivalently, counts above every real threshold
+are ordered. We use the description by increasing individual
+entries in \cite[p.~7]{solan}. Testing only positive
+thresholds as printed there would not distinguish two
+negative singletons.
+
+We use the following form of \cite[Definitions 2.17--2.21
+and Remark 2.19]{solan}. A template has continuous locally
+piecewise affine heights $F_0,\ldots,F_n$, with $F_0=F_n=0$
+and
+\[
+             b_j=F_{j-1}-2F_j+F_{j+1}\ge0 .
+\]
+Equivalently the row $(F_i-F_{i-1})_i$ is ordered.
+At regular times each strict rank $j$ (meaning $b_j>0$)
+has a direction $E_j\subseteq\om$ of cardinality $j$.
+Include $E_0=\varnothing$, $E_n=\om$. These multisets
+are nested in order of rank, and
+\[
+                         F_j'=\wt(E_j)
+\]
+at the indicated ranks. Directions are piecewise constant
+with locally finite changes, increasing weakly under
+$\ord$ along any interval where the rank stays strict.
+A zero gap permits a reset. In particular a prefix on
+a strict interval is convex. On any interval of fixed
+data the speeds of the ordered row are means of the
+successive multiset differences. Thus for
+$M=\max(1,\max_{\eta\in\om}|\eta|)$ the row has speeds
+bounded by $M$ in absolute value, and the gaps are
+$2M$-Lipschitz.
+
+Equivalence requires bounded differences of the heights
+(or, equivalently, of the gaps) and the following additional
+test with some common $C>0$. On any interval where one
+template has gap at least $C$ at $j$ and constant direction
+there, the other agrees in that direction after trimming
+length $C$ from each end. Use both orders of the templates
+and ignore the vacuous test on intervals of length less
+than $2C$. We use one-sided versions at endpoints, which
+only changes the choice of constant.
+
+\subsection{The geometric input and the first formula}
+For successive retained ranks $i<j$ form a word by listing
+$E_j\setminus E_i$ in decreasing order, concatenating the
+blocks from left to right. For a word $v$ put
+\[
+           S(v)=\sum_{i<j}(v_i-v_j)_+,\qquad
+                  D=S(\text{decreasing list of }\om).
+\]
+For a template $f=(F,E)$ write $D_s(f,t)$ for this score
+retaining just the endpoints and the cuts with $b_j(t)>s$,
+where $s\ge0$. At zero resolution this is exactly
+$\delta_f(t)$ of \cite[Definition 2.30]{solan}: for each
+new block the sum counts positive differences from
+earlier blocks and all positive differences within that
+block. Set
+\[
+  \Delta_0(f)=\liminf_{T\to\infty}
+                T^{-1}\int_0^T\delta_f(t)\,\dd t.
+\]
+
+For each equivalence-closed family $\Fam$ write $\Ys(\Fam)$
+for those $h\in H$ whose trajectory $g_t h\Lambda$ has
+matching template in $\Fam$. By \cite[Definition 2.23,
+Theorems 2.28 and 2.31, Corollary 2.35]{solan} the
+template exists, is unique up to equivalence, and its
+heights agree with the lattice heights up to bounded
+error. Every class is realized and
+\begin{equation}\label{solan}
+              \dimH\Ys(\Fam)=\sup_{f\in\Fam}\Delta_0(f).
+\end{equation}
+We use this theorem as an external input. Write $d(f)$
+for $\dimH\Ys([f])$ where $[f]$ denotes the equivalence
+class.
+
+\begin{theorem}[Resolution of a class]\label{one}
+For every template $f$,
+\begin{equation}\label{resolution}
+            d(f)=\lim_{s\to\infty}\liminf_{T\to\infty}
+                    T^{-1}\int_0^T D_s(f,t)\,\dd t .
+\end{equation}
+\end{theorem}
+
+The right side only uses one representative. This extends
+the bounded-error part of \cite{classes} beyond two weights. The shift in
+the proof is from the height-shift construction of
+\cite[Section 5.1]{solan}. The comparison uses a common
+delay to account for different times of direction changes.
+
+\begin{lemma}\label{words}
+Suppose that at each cut used to form a word $v$ the
+multiset of the corresponding prefix of a second word
+$u$ is below or equal to that of $v$ under $\ord$.
+If $v$ is sorted decreasingly within its blocks then
+$S(u)\le S(v)$. In particular deleting cuts increases
+the score weakly.
+\end{lemma}
+\begin{proof}
+Replace each letter by its indicator of being greater
+than a fixed real $r$. The prefix counts for $v$ dominate
+those of $u$ at the retained cuts. Between cuts $a,b$,
+if $v$ has counts $h_a,h_b$ at them, it has count
+$\min(h_a+j-a,h_b)$ at $j$, still dominating the count
+for $u$. The number of one-before-zero pairs is the sum
+of the prefix counts at $1,\ldots,n-1$ minus
+$\binom{k}{2}$ for total count $k$. Integrate in $r$,
+since the indicator of $v_i>r\ge v_j$ integrates to
+$(v_i-v_j)_+$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+The outer limit exists by Lemma~\ref{words}. Suppose
+$g\sim f$. Enlarge $C\ge1$ in the equivalence test to
+bound every gap difference. Take $K$ larger than the
+number of submultisets of $\om$ and put $\tau=4KC$,
+$s=2C+2M\tau$. At a retained cut of $f$ at $t+\tau$,
+the gaps in both templates stay positive on $[t,t+\tau]$,
+and the gap in $f$ exceeds $C$. Its direction takes
+at most $K$ successive constant pieces there, so some
+piece contains an interval of length $3C$. Equivalence
+supplies a time in this interval when the directions
+agree. Monotonicity in the two templates then gives
+\[
+                   E_j^g(t)\ord E_j^f(t+\tau)
+\]
+almost everywhere for each such cut. Lemma~\ref{words}
+yields $\delta_g(t)\le D_s(f,t+\tau)$. The fixed time
+translation has no effect on the lower average, giving
+one inequality by \eqref{solan}.
+
+Conversely, at each time take the lower convex hull
+in $j$ of the points
+\[
+            (j,Z_j),\qquad Z_j=F_j+\tfrac12s j(n-j).
+\]
+Its ordinates $Y_j$ satisfy $F_j\le Y_j\le Z_j$.
+At a strict interior vertex $Y_j=Z_j$ and
+\[
+  0<Y_{j-1}-2Y_j+Y_{j+1}\le b_j-s .
+\]
+Keep the original directions at such vertices. This is
+a template: on strict intervals the heights have the
+original derivatives, the restrictions of the multisets
+are nested and the time transitions are inherited. The
+hull has locally finite linear pieces by the finite
+number of chords. The new template is equivalent to $f$,
+since gap differences are bounded and at sufficiently
+large gaps the directions agree exactly. Its score
+dominates $D_s(f,t)$ by deletion of cuts. Apply
+\eqref{solan} and let $s\to\infty$.
+\end{proof}
+
+\section{When are dimensions determined by heights?}
+For a multiset $A$ write $\spn(A)$ for the sum of absolute
+differences over unordered pairs of different occurrences.
+For disjoint submultisets $A,B$ of the same size and the
+same sum consider the test
+\begin{equation}\label{test}
+           \sum_{x\in A}|x-z|=\sum_{y\in B}|y-z|
+                       \quad(z\in\om\setminus(A\sqcup B)).
+\end{equation}
+All selections are by occurrences.
+
+\begin{theorem}[A test on the weights alone]\label{testtheorem}
+The following are equivalent:
+\begin{enumerate}
+\item Test \eqref{test} holds for all such $A,B$.
+\item For every ordered partition of the weights into
+blocks, the score after sorting within each block depends
+only on the ordered list of block sizes and sums.
+\item Whenever two templates have heights differing
+boundedly, their individual classes have the same dimension.
+\end{enumerate}
+When the test fails, some single height path, with no error
+allowed in its template heights, admits a nondegenerate
+interval of individual class dimensions.
+\end{theorem}
+
+\begin{proof}
+For a word $v$ sorted within ordered blocks $C_1,\ldots,C_l$,
+\begin{equation}\label{spread}
+      S(v)=\frac12\spn(\om)+\frac12
+                          \sum_{i=1}^n(n+1-2i)v_i .
+\end{equation}
+The linear sum is the sum of signed differences over all
+earlier-later pairs. Between blocks these signed differences
+depend only on sizes and sums. Within a block they add to
+$\spn(C_j)$.
+
+Suppose \eqref{test} holds. Put
+$W(x)=\sum_{y\in\om}|x-y|$. For two possible blocks $C,C'$
+of the same size and sum take $A=C\setminus C'$,
+$B=C'\setminus C$ by cancelling common occurrences.
+Cross terms with the common part cancel by \eqref{test}, so
+\[
+  \spn(C)-\spn(C')=\spn(A)-\spn(B)
+      =\frac12\left(\sum_{x\in C}W(x)-\sum_{x\in C'}W(x)\right).
+\]
+For the last equality use \eqref{test} on the complement
+of $A\sqcup B$ and cancel the cross terms between $A,B$.
+Summing the right side over the whole partition gives
+zero for any two choices. This proves assertion 2.
+Conversely a failing triple $A,B,z$ gives two partitions
+starting with
+\[
+         (A\sqcup\{z\}, B),\qquad (B\sqcup\{z\}, A)
+\]
+and the same remaining blocks. Their scores differ by
+half the difference in \eqref{test}, by \eqref{spread}.
+
+Suppose assertion 2 holds and $f,g$ have heights within
+$E\ge1$. At resolution $s>8E$ retain the cuts of $f$.
+These are also strict cuts of $g$. If the prefix slopes
+agree at all the retained cuts, deleting the other cuts of
+$g$ gives the same block sizes and sums, whence
+$\delta_g(t)\le D_s(f,t)$.
+
+To bound exceptions fix $j$. Consider components of
+$\{b_j^f>s/2\}$ meeting $\{b_j^f>s\}$ up to time $T$,
+truncated to $[0,T]$. Their number is $O_M(1+T/s)$
+by the gap speed bound. On each component both prefixes
+are convex with slopes in a common finite list.
+Subdivide at all changes of the two slopes. There are
+boundedly many subintervals per component, and one with
+unequal slopes has length $O_\om(E)$ since distinct sums
+have positive minimum separation. Thus
+\[
+        \int_0^T\delta_g\,\dd t\le \int_0^T D_s(f,t)\,\dd t
+                                  +O_\om(E(1+T/s)).
+\]
+The same argument applies to every representative of
+$[g]$ with its own fixed $E$. First let $T$ and then $s$
+tend to infinity, and take the supremum in \eqref{solan}.
+Theorem~\ref{one} gives $d(g)\le d(f)$. Reverse the roles
+for equality.
+
+It remains to show what happens when assertion 2 fails.
+Choose two witnessing partitions. We construct two finite
+template loops with identical heights whose scores differ
+on an interval of length one. On this interval assign each
+block a common velocity equal to the block mean. At its
+start choose equal heights within blocks, with consecutive
+block heights separated by more than $2M+1$, translated to
+total zero. Thus through the interval the block boundaries
+stay strict. The directions are the successive unions of
+blocks in the chosen partition. The two ordered rows
+coincide throughout, since the block means agree.
+
+Here is an explicit connection to and from the zero row.
+Starting at any ordered row of total zero, assign the
+weights in decreasing order, averaging them in each group
+of equal entries. At every collision merge the groups and
+repeat. The group speeds are nonincreasing down the row.
+Unless there is just one group the extreme speeds differ,
+since the weights are nonconstant. Consequently a collision
+occurs in finite time, and finitely many mergers give zero.
+At every strict rank the direction throughout this motion
+is the largest possible multiset of that size. The
+connection is admissible and can follow any incoming
+direction at the same row. To enter a given row, apply
+this construction with negated weights from that row
+to zero, then run it backwards with the weights negated
+again. All strict directions on entry are now the least
+possible. This connects the central interval to zero
+at both ends, with the same connections in both choices.
+
+Let the duration be $L$ and the two mean scores $s_0<s_1$.
+Concatenate copies of the loop, dilating both time and
+height of the $j$th copy by $j$. For any $\theta\in[0,1]$
+choose the second loop when
+$\lfloor j\theta\rfloor-\lfloor(j-1)\theta\rfloor=1$.
+The time-weighted proportion tends to $\theta$ by partial
+summation, with unfinished loops negligible. For fixed
+resolution $r$ the normalized integral on a copy is
+the corresponding average at resolution $r/j$ on the
+original loop. It tends to the zero-resolution average
+by bounded convergence. Thus Theorem~\ref{one} gives
+$(1-\theta)s_0+\theta s_1$. All the templates have
+identical heights. This proves the final assertion and
+completes the equivalence.
+\end{proof}
+
+\begin{example}[The first possible rank]
+For $n\le4$ a nontrivial test needs two equal-sum groups
+of size at least two and one more occurrence, so every
+weight list passes. For $n=5$ take
+\[
+                        (-4,-1,1,2,4)
+\]
+before centering to sum zero. The pairs $\{-4,4\}$ and
+$\{-1,1\}$ have equal sum but give eight and four in
+\eqref{test} with $z=2$. There is even an affine example:
+take a group of size two with mean zero followed by a group
+of size three with mean $2/3$, before centering. Start
+at zero and use either pair for the first group. The two
+words before centering are
+\[
+                (4,-4,2,1,-1),\qquad (1,-1,4,2,-4).
+\]
+Their scores are $24$ and $26$, respectively. The gap
+grows linearly, so the scores are the dimensions of the
+two individual classes by Theorem~\ref{one}. Thus even a
+constant choice of direction on the positive half-line
+can matter.
+\end{example}
+
+\section{A graph for arbitrary target heights}
+We now forget the directions altogether in the input.
+Let $P=(P_i)_{i=1}^n$ be an ordered Lipschitz row on
+$[0,\infty)$ with zero sum. Write $F_j=\sum_{i\le j}P_i$
+and $b_j=P_{j+1}-P_j$. Here these symbols refer to the
+target, without any template assumption. Let $\Ys_P$ be
+the set of $h\in H$ for which the successive logarithmic
+minima of $g_t h\Lambda$ equal $P$ up to bounded error.
+The formulas so far do not give a procedure from an
+arbitrary input $P$ to $\dimH\Ys_P$. Even for legitimate
+template heights there may be many choices of directions.
+
+For $1\le j<n$ form the finite lists
+\[
+  \Sigma_j=\{\wt(E): E\subseteq\om,\ |E|=j\}.
+\]
+Fix $0<\eps<1$ so that distinct values in each list are
+more than $4\eps$ apart. Repetitions of a sum count as
+one value. Let $s>0$ be a mesh size. We use only the
+samples at times $ks$, $k\ge0$. At stage $k$ call a rank
+$j$ active when
+\begin{equation}\label{active}
+                       b_j(ks)>10Ms .
+\end{equation}
+Write $y_{j,k}=F_j(ks)/s$ and
+$u_{j,k}=y_{j,k+1}-y_{j,k}$.
+
+\subsection{Scalar tests}
+For every finite interval of stages $[a,b]$ on which
+$j$ is active, use the function
+\[
+   C_{j,a,b}(x)=\max_{\beta\in\Sigma_j}
+      \left(\beta x+\min_{a\le i\le b+1}
+                           (y_{j,i}-\beta i)\right) .
+\]
+The inner minimum is over integers. Require
+\begin{equation}\label{minor}
+    y_{j,i}-\eps\le C_{j,a,b}(i)\le y_{j,i}
+                         \quad(a\le i\le b+1).
+\end{equation}
+The second inequality always holds. This is the largest
+convex function given by these allowed supporting slopes
+below the indicated samples. For any finite horizon it
+suffices to check each maximal active run in that horizon,
+by restriction. If $P$ is already a template row, all tests
+hold with equality: on such a run its gap stays positive
+on the entire covered interval by the speed bound, and
+its convex prefix has the allowed slopes.
+
+\subsection{Finite states and transitions}
+A state at stage $k$ is a nested family of directions $E_{j,k}$
+of sizes $j$ at the active ranks, including the two external
+ranks by convention. For each active internal rank require
+\begin{align}
+  \wt(E_{j,k})&\ge u_{j,k}-\eps,                           \label{left}\\
+  \wt(E_{j,k})&\le u_{j,k+1}+\eps
+              &&\text{if $j$ is active at $k+1$}.           \label{right}
+\end{align}
+Connect consecutive states when
+\begin{equation}\label{edge}
+      E_{j,k}\ord E_{j,k+1}
+          \quad\text{at each rank active in both stages}.
+\end{equation}
+The score $d_k$ is $S$ of the decreasing-within-block
+word of the state. If any scalar test fails, declare
+the whole graph infeasible.
+
+Let $V_s$ be the supremum of
+$\liminf_{K\to\infty}K^{-1}\sum_{k<K}d_k$ over infinite
+paths, with value $-\infty$ in case of infeasibility or
+no infinite path. The number of states per stage is bounded
+solely in terms of $\om$.
+
+\begin{theorem}[Height formula]\label{graph}
+The set $\Ys_P$ is nonempty if and only if $V_s\ge0$
+for some $s>0$, equivalently for every sufficiently large
+$s$. In the nonempty case
+\begin{equation}\label{graphformula}
+                  \dimH\Ys_P=\sup_{s>0}V_s
+                                =\lim_{s\to\infty}V_s .
+\end{equation}
+Integers $s\ge1$ suffice for the supremum and limit.
+\end{theorem}
+
+Here the limit is a real assertion and monotonicity of the
+graphs in $s$ is not needed. The value at fixed mesh can
+also be written using only finite problems. For horizons
+$K\ge A\ge1$ let
+\[
+  V_s(A,K)=\max_{\text{paths of length }K}
+      \ \min_{A\le j\le K}\ \frac1j\sum_{k<j}d_k ,
+\]
+using the scalar tests through stage $K-1$ and the same
+empty convention. All state constraints are those of the
+infinite graph, including the one-step look-ahead
+\eqref{right}. Then
+\begin{equation}\label{finite}
+                     V_s=\sup_A\inf_{K\ge A}V_s(A,K).
+\end{equation}
+Indeed, for fixed $A$ the finite tests with a prescribed
+lower bound on all these averages are prefix closed,
+and arbitrarily long paths give an infinite path by finite
+branching. Taking the supremum over $A$ proves the formula.
+This uses a limit of finite tests and does not promise a
+finite stopping rule on arbitrary infinite data.
+
+\section{Proof of the height formula}
+\subsection{From geometry to states}
+Use \eqref{solan} on the family of all templates with
+heights at bounded distance from $F$. It is closed under
+equivalence. By the matching property its geometric set is
+exactly $\Ys_P$.
+
+Let $(G,E)$ be any such template, with prefix error at most
+$A_0$. For every $s$ so large that $2A_0/s<\eps$, the gap
+of $G$ at any active rank is positive on the whole closed
+stage $[ks,(k+1)s]$. Indeed it starts above $10Ms-4A_0$
+and loses at most $2Ms$. Over a run the prefix is therefore
+convex with slopes in $\Sigma_j$. Its rescaling
+$G_j(sx)/s-A_0/s$ is below the target samples and within
+$\eps$ of them. Each linear piece on the run gives an
+available supporting line, so the scalar tests pass.
+
+Use as state directions the original directions immediately
+before $(k+1)s$. They are nested. The slope there dominates
+the preceding secant, and is bounded above by the next
+secant whenever the next stage is active at this rank.
+The secants of $G$ differ from the observed ones by at
+most $2A_0/s$. Thus \eqref{left}--\eqref{edge} hold.
+At any regular time of the stage the template's direction
+at each selected rank is below or equal to that in the
+state. Lemma~\ref{words} shows that $d_k$ bounds the
+template score from above throughout the stage almost
+everywhere. We conclude
+\[
+             \liminf_{s\to\infty} V_s\ge\Delta_0(G,E).
+\]
+Importantly the threshold for $s$ can depend on the chosen
+template. Taking its supremum in \eqref{solan} gives the
+desired lower bound on the limiting graph values.
+
+\subsection{From states to geometry}
+Suppose an infinite path passes the tests at mesh $s$.
+We construct a template realizing at least its lower average.
+First integrate the chosen slopes on each active run.
+Explicitly, for rank $j$ initialize $W_j(as)=F_j(as)$
+at the beginning of a maximal run starting at $a$, and set
+\[
+         W_j'(t)=\wt(E_{j,k})
+                   \qquad(ks<t<(k+1)s)
+\]
+on its stages. At nodes not used by any run for this rank
+put $W_j=F_j$. Interpolate linearly on inactive stages.
+Use $W_0=W_n=0$.
+
+\begin{lemma}\label{integrate}
+There is a constant $C$ depending only on the weights
+and a Lipschitz bound for $P$ such that
+\[
+              |W_j(t)-F_j(t)|\le Cs\qquad(j,t).
+\]
+\end{lemma}
+\begin{proof}
+Inspect any finite prefix $[a,b]$ of a run.
+The polygon $C_{j,a,b}$ is convex with at most
+$|\Sigma_j|$ affine pieces. If it has constant slope
+$\beta$ on $[k,k+2]$ for $a\le k<b$, then the two
+observed secants $u_{j,k},u_{j,k+1}$ are within $\eps$
+of $\beta$ by \eqref{minor}. Conditions
+\eqref{left}--\eqref{right} put the chosen sum within
+$2\eps$ of $\beta$, hence equal to it. This use of
+quantization concerns sums, not the underlying multisets.
+
+Except for the last stage, a discrepancy can thus occur
+only if a polygon break is strictly inside $[k,k+2]$.
+Each break affects at most two such stages. The integral
+difference between the selected slopes and the polygon
+slopes in scaled time is bounded by
+$2nM(1+2|\Sigma_j|)$ on the whole prefix in absolute
+value, even with absolute values inside the integral.
+The initial and terminal samples are within $\eps$ of
+the polygon. Scaling back bounds the error at the final
+node of this arbitrary prefix by a constant times $s$.
+This also handles infinite runs. Inactive nodes obey
+the same estimate. Linearity of $W_j$ between nodes and
+the Lipschitz bound of $F_j$ finish the proof.
+\end{proof}
+
+Choose a constant $A>0$ large enough that
+\[
+              2A>4C+10M+2\operatorname{Lip}(P)
+\]
+using the maximum norm. At each time take the lower hull
+$Y_j$ in the index of
+\[
+                     Z_j=W_j+Asj(n-j).
+\]
+Since $F$ is convex in the index, the convex sequence
+$F_j-Cs$ lies below every $Z_j$, so
+\[
+               F_j-Cs\le Y_j\le F_j+Cs+Asj(n-j).
+\]
+At a strict interior vertex of the hull,
+\[
+  Y_j=Z_j,\qquad
+  0<Y_{j-1}-2Y_j+Y_{j+1}\le b_j+4Cs-2As.
+\]
+Thus $b_j$ at the start of every incident stage exceeds
+$10Ms$, even at a shared node. In particular every strict
+vertex has an available direction in the state.
+
+Retain these directions at the strict vertices of $Y$.
+They are nested, with correct derivatives since the shifts
+are constant. On the interior of a stage the data at a
+surviving rank stay fixed. At a node with strict gap the
+two state directions satisfy \eqref{edge}. These are exactly
+the required transitions. The hull has only finitely many
+changes on a stage by the finitely many affine chords.
+Hence $Y$ with these labels is a template, and it has the
+required height accuracy. Its score dominates $d_k$
+on each stage by Lemma~\ref{words}. The scores are bounded
+so that cutting off a partial last stage cannot affect
+a limiting average. Apply \eqref{solan} to get
+$\dimH\Ys_P\ge V_s$ and nonemptiness whenever a path
+exists. Together with the first half this proves
+Theorem~\ref{graph}.\hfill$\square$
+
+\section{A local maximum that cannot be used}
+The same rank-five weights as above give a case where
+the transitions in the graph are essential for the
+dimension, even when the target is realizable.
+Before centering take $\om=(-4,-1,1,2,4)$, then subtract
+$2/5$ from each entry. Prescribe only one strict rank,
+$j=2$. With endpoints at ranks zero and five of height
+zero, interpolate the heights linearly in the rank index
+on either side of rank two. The prescribed second height
+starts at zero and in cycle $m=1,2,\ldots$ has slopes and
+durations
+\[
+  \begin{array}{c|rrr}
+     \text{duration}&m&7m&2m\\ \hline
+     \text{slope}&-14/5&-4/5&21/5\\
+     \text{pair before centering}&(-4,2)&
+                 (-4,4)\text{ or }(-1,1)&(1,4).
+  \end{array}
+\]
+The second height stays negative inside each cycle and
+returns to zero. The first and last pairs are unique.
+In the middle phase only $(-4,4)$ can follow $(-4,2)$
+in the order $\ord$, and it can precede $(1,4)$. Hence
+these choices give a template. The respective scores
+are $20,24,37$, compared to $26$ for the unavailable
+middle choice.
+
+In fact the height set has dimension
+\[
+                \frac{20+7\cdot24+2\cdot37}{10}
+                 =\frac{131}5,
+\]
+while independent pointwise maximization gives $138/5$.
+For the lower bound use the displayed template.
+For the upper bound take any template at bounded height
+distance. Outside fixed-length end portions of each cycle
+its second cut is strict, by the linear growth of the
+gap on entry and exit. On each phase outside fixed-length
+neighbourhoods of the endpoints the second prefix has
+the specified slope. Indeed a different slope persists
+in one direction by convexity and contradicts bounded
+error, since the finite list of slopes is separated.
+The first phase therefore forces the unique first pair,
+which forbids the higher score in the middle phase.
+Additional cuts can only decrease the score at fixed
+second direction. The total exceptional length through
+$m$ cycles is $O(m)$ against time of order $m^2$.
+Unfinished cycles are negligible. Apply \eqref{solan}.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.46cm,y=1cm,font=\small]
+\node[ink] at (0,1.63) {first phase};
+\node[ink] at (3.4,1.63) {middle phase};
+\node[ink] at (6.8,1.63) {last phase};
+\node[draw=sea,fill=sea!5,rounded corners,inner sep=6pt] (a)
+                 at (0,0) {$(-4,2)$};
+\node[draw=sea,fill=sea!5,rounded corners,inner sep=6pt] (b)
+                 at (3.4,.74) {$(-4,4)$};
+\node[draw=gray,rounded corners,inner sep=6pt] (c)
+                 at (3.4,-.74) {$(-1,1)$};
+\node[draw=sea,fill=sea!5,rounded corners,inner sep=6pt] (d)
+                 at (6.8,0) {$(1,4)$};
+\draw[->,thick,sea] (a)--(b);
+\draw[->,thick,sea] (b)--(d);
+\draw[->,gray] (c)--(d);
+\draw[densely dashed,gray] (a)--(c)
+     node[midway,below=4pt,ink] {$2>1$};
+\node[below=4pt,ink] at (c.south) {higher score};
+\end{tikzpicture}
+\caption{The two middle pairs have the same sum. The dashed
+transition would decrease the larger entry of a direction
+at a strict rank. It is forbidden throughout the excursion.}
+\end{figure}
+
+\paragraph{Finite readings.}
+The check on a \emph{single} cycle uses the large-gap
+threshold in \eqref{active}. In time units of one mesh step,
+the finite objective with $A=K=10m$ gives
+\[
+\begin{array}{c|rrrr}
+    m&100&400&800&1600\\ \hline
+    V_1(K,K)&26.572&26.293&26.2465&26.22325
+\end{array}
+\]
+by the program below, using the zero row on the extra
+look-ahead step. The small excess is possible near the
+ends of the cycle where no cut is active, and during a
+bounded number of transition steps. This experiment uses
+a changing finite input. The infinite statement above
+follows from the direct slope argument.
+
+\section{Scope and checking}
+The formulas concern the expansion dimension. The graph
+does not remove the need for the general-flow variational
+principle. It removes the search over real-valued template
+heights when the target is given. The limit in
+\eqref{graphformula} uses a fixed mesh on an entire
+half-line before taking larger meshes. Neither formula
+asserts attainment by one representative at finite
+resolution.
+
+The program \texttt{directions.py} implements the finite
+tests with rational data. The accompanying checks include
+a direct enumeration of score ambiguities and comparisons
+against exhaustive finite paths. The file
+\texttt{SampledSlopes.lean} checks the two-secant
+quantization, the sum of errors with marked exceptional
+cells, and the activation inequality. The rest of the
+proof, the geometric inputs and the priority of the
+claims require independent review. Prepared with OpenAI
+Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{solan}
+O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707v2}{Parametric Geometry
+of Numbers with General Flow}, arXiv:2106.01707v2.
+\bibitem{ordinary}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0}{Returning trajectories and the standard
+dimension conjecture for diagonal flows}, companion draft
+25, 30 December 2026.
+\bibitem{classes}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.1.0}{Dimensions of individual template classes for systems of
+linear forms}, companion draft 17, 30 December 2026.
+\end{thebibliography}
+\end{document}

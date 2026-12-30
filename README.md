@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 26 · Directions and heights for diagonal flows
+
+[PDF](directions-and-heights/26-Directions/Directions-and-Heights.pdf) · [Proof and verification notes](directions-and-heights/26-Directions/README.md) · [Immutable release v1.4.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.4.0)
+
+This draft gives a proposed test for when equal heights force equal expansion dimensions. It gives a rank-five obstruction and a finite graph procedure at each resolution. The metric is the expansion semi-metric.
+
 ## Draft 25 · Returning trajectories and the standard dimension conjecture
 
 [PDF](returning-classes/25-Returns/Returning-Classes.pdf) · [Proof and verification notes](returning-classes/25-Returns/README.md) · [Immutable release v1.3.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0)
