@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 50 · Higher-order dimension asymptotics for badly approximable matrices at a fixed constant
+
+[PDF](fixed-constant/50-FixedConstant/Fixed-Constant.pdf) · [Proof and verification notes](fixed-constant/50-FixedConstant/README.md) · [Immutable release v1.28.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0)
+
+The draft proposes an expansion of the dimension deficit at a small fixed approximation constant for any two norms. In lattice dimension at least three, the quadratic term is strictly positive and the expansion continues through degree m+n−1. For one linear form in one variable the draft evaluates the constant at order two after the logarithmic correction.
+
 ## Draft 49 · Rank corrections to the Hausdorff gauge for rational avoidance
 
 [PDF](rank-volumes/49-RankVolumes/Rank-Volumes.pdf) · [Proof and verification notes](rank-volumes/49-RankVolumes/README.md) · [Immutable release v1.27.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.27.0)

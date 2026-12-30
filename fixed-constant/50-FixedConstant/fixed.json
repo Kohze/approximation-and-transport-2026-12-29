@@ -1,0 +1,6 @@
+{
+  "conditional_factors": 14400,
+  "norm_comparisons": 5000,
+  "variable_length_trees": 16935,
+  "weighted_interval_expansions": 480
+}
