@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 60 · Equilibrium states and the K-property for badly approximable systems
+
+[PDF](equilibrium-states/60-Equilibrium/Equilibrium-States.pdf) · [Proof and verification notes](equilibrium-states/60-Equilibrium/README.md) · [Immutable release v1.38.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.38.0)
+
+A proposed uniqueness and completely positive entropy theorem for equilibrium states of the time-one map on compact lattice survivors at small thresholds. The argument allows small-oscillation Hölder potentials on finite products and depends on companion drafts 52, 53, 55, 56, 58 and 59.
+
 ## Draft 59 · Dimension loss under directional changes of an approximation threshold
 
 [PDF](directional-changes/59-AngularCost/Directional-Changes.pdf) · [Proof and verification notes](directional-changes/59-AngularCost/README.md) · [Immutable release v1.37.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.37.0)

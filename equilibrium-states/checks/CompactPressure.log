@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+e95d7457af487f5dfa80e587b5f26a38359152dcfde8618395c834dcf5454f7c CompactPressure.lean
+lean -j3 -DwarningAsError=true -o build\CompactPressure.olean CompactPressure.lean
+
+6.2 seconds
+leanchecker -v --fresh CompactPressure
+replaying CompactPressure with --fresh
+
+132.8 seconds
+Kernel replay passed.

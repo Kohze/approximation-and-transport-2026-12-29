@@ -1,0 +1,9 @@
+{
+  "ambiguous_whole_piece_tests": 11270,
+  "joint_targets": 1536,
+  "marked_words": 139859,
+  "nonempty_erosions": 734,
+  "relative_joinings": 600,
+  "switch_pairs": 331012,
+  "thinnings": 1200
+}
