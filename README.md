@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 34 · Escape spectra of weighted matrices and the distribution of depth
+
+[PDF](escape-spectrum/34-EscapeSpectrum/Escape-Spectrum.pdf) · [Proof and verification notes](escape-spectrum/34-EscapeSpectrum/README.md) · [Immutable release v1.12.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.12.0)
+
+This draft proposes a piecewise linear joint spectrum for all positive weights. It also treats simultaneous fixed and moving thresholds, distributions of escape depths with slowly varying mean mass and compact connected families of limits.
+
 ## Draft 33 · The Hausdorff and packing dimensions of weighted singular matrices
 
 [PDF](all-weights/33-AllWeights/All-Weights.pdf) · [Proof and verification notes](all-weights/33-AllWeights/README.md) · [Immutable release v1.11.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.11.0)

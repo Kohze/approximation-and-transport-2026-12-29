@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+79944103f87c7f3bff28f8557caba9b1b7911daedac8e6ca91bea2b1c67fa1e1 EscapeSpectrum.lean
+lean -j3 -DwarningAsError=true -o build\EscapeSpectrum.olean EscapeSpectrum.lean
+
+5.7 seconds
+leanchecker -v --fresh EscapeSpectrum
+replaying EscapeSpectrum with --fresh
+
+137.2 seconds
+Kernel replay passed.
