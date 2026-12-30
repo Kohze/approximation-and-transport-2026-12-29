@@ -6,6 +6,8 @@
 
 A proposed Hall ray for matrix Lagrange spectra with arbitrary fixed norms, and an exact local Hausdorff and packing dimension formula at every sufficiently small positive constant. The same dimension is proposed with strict eventual avoidance and a prescribed closed set of limiting directions. Uses drafts 52 and 53.
 
+**Literature update, 30 December 2026.** The immutable draft omitted [Yuming Wei and Bohan Yang, *Hall’s ray and level sets in weighted Lagrange spectra*, arXiv:2612.44598v1](https://arxiv.org/abs/2612.44598v1), submitted 28 December. Their Theorems 1.1 and 1.2 already give a Hall ray and a Hausdorff dimension lower bound tending to full dimension for weighted simultaneous approximation in every dimension at least two and every norm. Their equal-weight constant is exactly the product constant of draft 54 with one denominator variable and the absolute value denominator norm. We claim no priority for those conclusions. Draft 54 proposes the exact dimension identity, rectangular systems and prescribed extremal directions in the unweighted setting. It does not cover unequal weights. These extensions require independent verification and priority review.
+
 ## Draft 53 · Continuity of badly approximable dimensions at small positive constants
 
 [PDF](continuity/53-Continuity/Continuity.pdf) · [Proof and verification notes](continuity/53-Continuity/README.md) · [Immutable release v1.31.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0)
