@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+b693119f67063b4c9239c2a2760f0928589c3b649ff5db67fe3f28832c492ae7 Steering.lean
+lean -j3 -DwarningAsError=true -o build\Steering.olean Steering.lean
+
+5.6 seconds
+leanchecker -v --fresh Steering
+replaying Steering with --fresh
+
+140.0 seconds
+Kernel replay passed.

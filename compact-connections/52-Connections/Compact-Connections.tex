@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Compact connections for diagonal flows}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Compact connections for diagonal flows}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Compact connections for diagonal flows\\[3pt]on the space of lattices\par}
+\end{center}
+
+\begin{abstract}
+We propose a uniform connection theorem for two-block
+diagonal flows. Given a compact set of unimodular lattices
+and fixed small expanding and contracting plaques, an orbit
+starting on the first plaque can end on the second up to a
+central displacement of size $\epsilon$, in time
+$O(\log(1/\epsilon))$. The connecting orbit stays in a
+fixed compact set independent of the requested accuracy.
+We also give a lower count at every sufficiently large
+time, with arbitrarily small loss in the exponential rate
+in addition to the volume factor for central accuracy.
+The main step is a Sobolev estimate for products of
+matrix factors with arbitrary dependence inside each
+factor. It uses only near-full dimension of two marginal
+distributions. This allows for the loss of branches
+incurred by keeping long returns in a compact set.
+\end{abstract}
+
+\section{An orbit connection with a uniform compact bound}
+Let $m,n\ge1$, $D=m+n$, $N=mn$ and
+$\cL=\slg_D(\R)/\slg_D(\Z)$. Use
+\[
+ a_t=\diag(e^{nt}I_m,e^{-mt}I_n),\qquad
+ U_u=\begin{pmatrix}I_m&u\\0&I_n\end{pmatrix},
+ \qquad S_v=\begin{pmatrix}I_m&0\\v&I_n\end{pmatrix}.
+\]
+Write $\Uv=\Mat_{m,n}(\R)$, $\Sv=\Mat_{n,m}(\R)$,
+and $H$ for the identity component of the block diagonal
+subgroup in $\slg_D(\R)$. Use Euclidean matrix norms
+and a distance on $H$ from a left invariant metric.
+
+\begin{theorem}\label{bridge}
+Given a compact $Q\subset\cL$ and $r>0$, there exist
+a compact $Q'\subset\cL$ and $B>0$ with the following
+property. For each $0<\eps<1/2$ one can choose an integer
+$1\le T\le B\log(1/\eps)$, common to all $x,y\in Q$,
+such that for some $u\in\Uv$, $v\in\Sv$ and $h\in H$,
+\[
+ a_T U_u x=h S_v y,\qquad
+ |u|,|v|<r,\quad d(h,I)<\eps,\qquad
+ a_t U_u x\in Q'\quad(0\le t\le T).
+\]
+\end{theorem}
+The compact set may depend on the plaque radius. This is
+important for endpoints whose own orbits leave compact sets.
+The common time allows several different connections to
+be used in an orbit construction without changing the
+lengths of words.
+
+
+By itself, effective mixing can produce a short connection,
+but the estimate at its endpoints does not impose a compact
+bound at all intermediate times. We use mixing
+\cite[Theorem 2.1]{km} only over fixed lengths, to
+construct large finite trees of controlled returns.
+Then an interaction between consecutive returns produces
+a gain of regularity in $H$. Here and below a central
+factor means an element of the centralizer of $a_t$, which
+need not commute with the other central factors.
+
+\subsection{The interaction and the proof strategy}
+At a junction we need to move $S_v$ by left multiplication
+by an expanding element until the rightmost expanding
+coordinate equals $u$. For $u,v$ near zero put
+\[
+  w=(I-uv)^{-1}u,\quad
+  \CF(u,v)=\diag((I-uv)^{-1},I-vu)\in H .
+\]
+Block multiplication gives the exact identity
+\begin{equation}\label{cross}
+         U_w S_v=S_{v(I-uv)}\,\CF(u,v)\,U_u .
+\end{equation}
+The determinant assertion is Sylvester's determinant
+identity. A long return is represented by
+$a_L U_{u_i} x_i=z_i S_{v_i} x_{i+1}$. On joining $b$
+such returns, the principal central coordinate is
+\begin{equation}\label{word}
+       z_1\CF(u_2,v_1)z_2\cdots\CF(u_b,v_{b-1})z_b .
+\end{equation}
+The error is $O_b(e^{-DL})$ on the small boxes we use.
+
+The central coordinate $z_i$ can be strongly dependent
+on both endpoints of the return. To handle this, we
+first prove a regularity result for a pair of independent
+draws with arbitrary dependence inside each draw.
+We then insert fixed returns between the pairs. The
+resulting product has a uniformly continuous density
+after a tiny perturbation of the discrete data. One last
+return places a region of positive density at the desired
+target. Its accuracy needs to be fixed only once.
+
+\section{Smoothing in the centralizer}
+We use two independent random pairs $(A,v)$ and $(u,B)$
+with $A,B$ in a fixed compact subset of $H$, $u,v$ in
+fixed sufficiently small closed balls about zero.
+Write $d=\dim H=m^2+n^2-1$. Use Haar measure on $H$,
+which is unimodular, and local $L^2$ Sobolev norms
+$H^s$ using smooth charts on fixed compact sets.
+
+\begin{proposition}\label{smooth}
+There are $\eta,\sigma>0$ depending only on the block
+sizes with the following property. Suppose the marginal
+laws of $u$ and $v$ give every ball of radius $0<r\le1$
+mass at most $M r^{N-\eta}$. Let $\lambda$ be the law
+of $A\CF(u,v)B$. Then
+\[
+ R_\lambda f(z)=\int f(z h)\,\dd\lambda(h)
+             \quad\text{maps}\quad H^s\longrightarrow H^{s+\sigma}
+\]
+for each real $s$ on compactly supported inputs. The bound
+is uniform given $s$, $M$ and the compact sets for the
+variables and the input support.
+\end{proposition}
+
+
+\subsection{An operator with Lebesgue parameters}
+Choose real smooth cutoffs $\chi_1,\chi_2$ supported on
+slightly larger small balls in $\Uv,\Sv$ and equal to one
+near the allowed parameters. Consider the bounded operator
+from $L^2(\Uv\times H)$ to $L^2(\Sv\times H)$
+\[
+  \mathcal T F(v,z)=\chi_2(v)
+    \int\chi_1(u) F(u,z\CF(u,v))\,\dd u .
+\]
+For inputs supported in a fixed compact set in the
+$H$ coordinate we claim that, for some $\alpha>0$,
+\begin{equation}\label{gain}
+  \|\mathcal T F\|_2\ll
+     \|F\|_2^{1-\alpha}\|F\|_{L^2_u H^{-1}_z}^{\alpha}.
+\end{equation}
+We give details, since differentiability with respect to
+the matrix parameter $u$ is unavailable.
+
+Set $k=N$ and $\mathcal P=(\mathcal T^*\mathcal T)^k$.
+By invariance of Haar measure, $\mathcal P F(u_0,z)$
+integrates $F(u_k,zW)$ against a fixed smooth compactly
+supported weight over $u_1,\ldots,u_k,v_1,\ldots,v_k$, with
+\[
+             W=\prod_{i=1}^k
+     \CF(u_{i-1},v_i)^{-1}\CF(u_i,v_i)
+\]
+in the displayed order. At $v_1=\cdots=v_k=0$ the
+differential in the $i$-th lower matrix is
+\[
+ V\longmapsto
+     \big((u_i-u_{i-1})V,\ -V(u_i-u_{i-1})\big)\in\lh ,
+ \qquad
+ \lh=\{(P,Q):\tr P+\tr Q=0\}.
+\]
+Take the differences to be small multiples of a basis of
+$\Uv$. These images together span $\lh$. In fact products
+of matrix units give each off-diagonal unit in either
+block and all differences between a diagonal unit of the
+first block and one of the second. Hence some $d$ columns
+of the differential in the $v$ variables have nonzero
+determinant after left translation to the identity, at
+one choice of the parameters. Fix those columns.
+
+Let $\Delta$ be this minor in a fixed basis. It is
+rational with no poles on the support. For some $\gamma>0$
+the volume there of $|\Delta|\le 2t$ is $O(t^\gamma)$,
+$0<t<1$. To see this clear denominators and use a direction
+where the top homogeneous term of the resulting nonzero
+polynomial does not vanish. Along each such parallel line
+its leading coefficient is constant. Factoring over
+$\mathbb C$ bounds the length of a small sublevel set
+by a constant times the sublevel size to the reciprocal
+degree. A nonzero constant polynomial is immediate.
+
+
+Split the integral using a smooth cutoff to $|\Delta|\le2t$
+equal to one at $|\Delta|\le t$. The small-minor part
+has norm $O(t^{\gamma/2})$ on $L^2$. Indeed take norms
+in $z$ first, where every translation is isometric.
+The resulting scalar kernel from $u_k$ to $u_0$ is
+bounded and has $L^1$ norm $O(t^\gamma)$, so its
+Hilbert--Schmidt norm suffices.
+
+On the rest we have a bound $O(t^{-C})$ from
+$L^2_u H^{-1}_z$ to $L^2$ for a fixed $C$. Here is
+an explicit justification. With $X_j$ a basis of
+left invariant vector fields on $H$, write
+\[
+          F=F_0+\sum_{j=1}^d X_j F_j,\qquad
+          \sum_{j=0}^d\|F_j\|_2\ll\|F\|_{L^2_u H^{-1}_z}.
+\]
+This follows locally from the Fourier representation
+of an $H^{-1}$ distribution as an $L^2$ function plus
+first derivatives of $L^2$ functions, using the
+multipliers $(1+|\xi|^2)^{-1}$ and
+$-\ii\xi_j(1+|\xi|^2)^{-1}$. Localize again with a
+cutoff equal to one on the input support and change the
+frame of derivatives, absorbing coefficient derivatives
+in $F_0$. These operations are linear in each $u$-slice.
+Now $(X_j F_j)(u_k,zW)$ is a linear combination of the
+selected $v$ derivatives of $F_j(u_k,zW)$, since the
+left logarithmic differential of $zW$ with respect to
+$v$ is that of $W$. By the inverse minor formula the
+coefficients and their first derivatives are bounded by
+a fixed power of $t^{-1}$. Integrate by parts in $v$,
+also differentiating the smooth cutoffs, and use the same
+translation estimate as above. The calculation on smooth
+inputs extends by approximation.
+
+Thus
+\[
+ \|\mathcal P F\|_2\ll
+     t^{\gamma/2}\|F\|_2+t^{-C}\|F\|_{L^2_u H^{-1}_z}.
+\]
+Optimizing $t$ and using the spectral theorem in the form
+$\|\mathcal T F\|_2\le
+\|\mathcal P F\|_2^{1/(2k)}\|F\|_2^{1-1/(2k)}$
+gives \eqref{gain}. All exponents can be taken to depend
+only on the block sizes.
+
+
+\subsection{Rough parameters and arbitrary attached factors}
+\begin{proof}[Proof of Proposition~\ref{smooth}]
+Take an input $f$ given in one chart by a function in a
+dyadic frequency annulus $|\xi|\asymp L\ge2$ multiplied
+by a fixed smooth compact cutoff. Write $b$ for its
+$L^2$ norm before the cutoff. Thus $\|f\|_{H^j}\ll_j
+L^j b$ for each real $j$. Add independent smooth noise
+of radius $\ell=c L^{-2}$ to $u,v$ in $\CF$ only, keeping
+$A,B$ unchanged. The change in $R_\lambda f$ in $L^2$
+is $O(\ell L b)$ by the first derivative estimate and
+compactness. Choose $c$ small enough to stay inside the
+cutoffs in $\mathcal T$.
+
+Denote the two probability bumps by $\phi_\ell$, with
+the variable indicating the parameter space. Factor the
+perturbed operator as $\mathcal A\mathcal T\mathcal B$,
+where
+\[
+ \mathcal B f(u',z)=\E_{u,B}
+           [\phi_\ell(u'-u) f(zB)],\qquad
+ \mathcal A F(z)=\E_{A,v}\int
+          \phi_\ell(v'-v)F(v',zA)\,\dd v'.
+\]
+Independence between the two draws suffices for this
+identity. Both smoothed marginal densities are bounded
+by $O(M\ell^{-\eta})$. Cauchy--Schwarz gives
+\[
+ \|\mathcal A\|_{2\to2}\ll_M L^\eta,\qquad
+ \|\mathcal B f\|_{L^2_{u'}H^j_z}
+           \ll_M L^\eta L^j b\qquad(j=0,-1),
+\]
+using uniform boundedness of compact families of
+translations on local Sobolev spaces. For instance,
+square the norm of the average at $u'$, bounding by the
+smoothed density times the average of squared norms with
+the same bump, and integrate in $u'$.
+By \eqref{gain},
+\begin{equation}\label{annulus}
+       \|R_\lambda f\|_2\ll_M (L^{-1}+L^{2\eta-\alpha}) b .
+\end{equation}
+Choose $\eta<\min(\alpha/4,N/2)$.
+
+
+Here are details on summing the annuli for all $s$.
+In smooth compact input and output charts the map
+between frequency indices $j,i\ge0$ has $L^2$ norm
+$\ll 2^{-\alpha_0 j}$ for some $\alpha_0>0$ by
+\eqref{annulus}, using frequency $2^j$ with a low
+frequency piece at zero. It also has norm
+$\ll_p 2^{-p|i-j|}$ for every positive integer $p$.
+Indeed $R_\lambda$ is bounded with these cutoffs on
+$H^p$ and $H^{-p}$ by averaging smooth translations on
+compact sets. Use the first bound for $i\ge j$ and the
+second for $i<j$ in this last assertion. The geometric
+mean of the annular and off-diagonal bounds, multiplied
+by $2^{(s+\sigma)i-sj}$, is summable in $i-j$ uniformly
+in $i,j$ for $\sigma=\alpha_0/4$ and $p$ large depending
+on $s$. The $L^2$ dyadic characterization of Sobolev
+norms and a finite partition of unity prove the result.
+\end{proof}
+
+\begin{corollary}\label{density}
+There is an integer $p$ depending only on the block
+sizes such that a product of $p$ independent factors
+of the form in Proposition~\ref{smooth} has a $C^1$
+density with a uniform bound given the compact sets and
+$M$. Fixed compact factors may be inserted between
+successive factors or at either end.
+\end{corollary}
+\begin{proof}
+Choose $s_0>d/2+1$ and $p\sigma>s_0+d/2$.
+The expectation of a test function of the product is the
+evaluation at the identity of the composite of the right
+averages, with translations for fixed insertions. Insert
+a cutoff on the input equal to one on a neighbourhood
+of the product support. All intermediate supports then
+lie in fixed compact sets. The composite sends $H^{-s_0}$
+to $H^{p\sigma-s_0}$, where point evaluation is bounded.
+Duality gives an $H^{s_0}$ density, hence the $C^1$
+bound by Sobolev embedding.
+\end{proof}
+
+
+\section{Many returns with a compact orbit bound}
+A branch of length $L$ from $x$ to $y$ consists of
+$(u,z,v)$ satisfying
+\[
+                     a_L U_u x=z S_v y .
+\]
+We require the entire segment, including noninteger
+times, to lie in a fixed compact set. For the reverse
+flow the corresponding branch starts with $S_v y$,
+since $a_{-L}S_v y=z^{-1} U_u x$.
+
+\begin{lemma}\label{trees}
+Let $Q$ be compact. Given sufficiently small $\rho>0$
+and $0<\eta<N$, there exist an integer $b_0\ge1$ and
+constants $M_0$ and a compact $Q_0$ as follows.
+For $x,y\in Q$ and every positive multiple $L$ of $b_0$
+there is a finite probability distribution on branches
+with
+\[
+       |u|,|v|,d(z,I)<\rho,\qquad
+       a_t U_u x\in Q_0\quad(0\le t\le L).
+\]
+Its $u$ marginal gives all balls of radius
+$e^{-DL}\le s\le1$ mass at most $M_0 s^{N-\eta}$.
+Alternatively one can arrange the same for the $v$
+marginal.
+\end{lemma}
+\begin{proof}
+For later use recall that, for a fixed open ball in
+$\Uv$ and a fixed open target in $\cL$, a uniformly
+positive volume of the parameters in that ball sends
+each point of a given compact set into the target by
+$a_b U_u$, for all large $b$. Indeed average a smooth
+probability supported inside the ball and test by a
+nonnegative smooth compactly supported function inside
+the target of positive integral. Thicken the plaque by
+left multiplication in the block lower triangular
+subgroup in an arbitrarily small fixed neighbourhood.
+This changes the test arbitrarily little after $a_b$
+since conjugation is bounded there for $b\ge0$.
+The thickened averages tend uniformly to the Haar
+integral by mixing \cite[Theorem 2.1]{km}: the thickened
+measures have smooth densities with uniformly bounded
+Sobolev norms by local product coordinates on compact
+sets (split the bump over finitely many injective charts).
+The lower bound follows. It applies also to finitely many
+targets simultaneously in the sense of a common bound
+and starting time.
+
+
+Take $0<c<\rho/4$ small. At each step start at $x$
+or at a point $z S_v y$ with $d(z,I),|v|\le\rho/2$.
+Use $|w|<c$ and the open target
+\[
+     U_e z S_v y,\qquad
+     |e|<c,\quad d(z,I), |v|<\rho/2 .
+\]
+The lower bound just proved is uniform in $y$: by
+compactness a finite family of fixed open targets
+suffices, since the product coordinates are locally
+open and the target contains a uniform neighbourhood of
+$y$. Subtract $e^{-Db}e$ from each successful parameter
+$w$ to give an exact return. By packing the original
+successful parameters at separation $20c e^{-Db}$ one
+gets at least $c_1 e^{DN b}$ corrected choices separated
+by $18c e^{-Db}$ and of size at most $2c$. Here $c_1>0$
+is independent of large $b$. Fix $b=b_0$ so large that
+$e^{-Db}<1/4$ and we may keep at each step exactly
+$J\ge e^{D(N-\eta)b}$ choices.
+
+Iterate $q=L/b$ times, equally weighting the children.
+The combined parameter at the beginning is exactly
+$\sum_{i=1}^q e^{-D(i-1)b} w_i$ using corrected choices,
+by conjugation and commutativity of the expanding group.
+It has length below $\rho$. The unperturbed single-step
+paths are in a compact set because their duration is fixed.
+All later modifications of such a path at times within
+that step are left expanding translations by a parameter
+of length at most $3c$. Thus one compact set works.
+Descendants of distinct depth-$i$ nodes are separated
+by at least $10c e^{-Dib}$, by summing the remaining
+tails after their first difference. For
+$e^{-D(i+1)b}<s\le e^{-Dib}$ a ball meets boundedly
+many depth-$i$ families of mass $J^{-i}$, proving the
+claim including the last scale. Apply the argument to
+the reverse flow with the two blocks exchanged for the
+other marginal, reducing $\rho$ to control inversion
+and enlarging the compact set by bounded central
+translations. Take a common multiple of the two step
+lengths if necessary.
+\end{proof}
+
+
+\begin{corollary}\label{coarse}
+For $x,y$ in a fixed compact set, $h$ in a given compact
+part of $H$, and any fixed $\tau>0$, one can arrange a
+branch with $|u|,|v|<\tau$ and $d(z,h)<\tau$ for all
+positive multiples of a fixed integer. The compact orbit
+bound is uniform in $x,y,h,L$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{trees} with small enough radius and
+target point $h y$, and write $z' S_{v'} h$ as
+$z'h S_v$ by conjugation. All constants are uniform on
+the indicated compact sets.
+\end{proof}
+
+\section{Joining the branches}
+\begin{lemma}\label{join}
+Fix the number $b$ of branches of common length $L$
+from $x_i$ to $x_{i+1}$, with parameters in sufficiently
+small fixed neighbourhoods of $0,I,0$ and all paths
+in a fixed compact set. There is a branch from $x_1$
+to $x_{b+1}$ of length $bL$ whose initial and terminal
+matrix parameters are $u_1+O(e^{-DL})$ and
+$v_b+O(e^{-DL})$ and whose central parameter differs
+from \eqref{word} by $O(e^{-DL})$. The orbit lies in
+a fixed compact set. All constants are uniform for
+large $L$.
+\end{lemma}
+
+
+\begin{proof}
+Suppose the first $i$ branches have given an endpoint
+$z S_v x_{i+1}$. With $u=u_{i+1}$ choose $w$ as in
+\eqref{cross}. Left multiply this endpoint by
+$z U_w z^{-1}$, which changes the initial expanding
+parameter by $O(e^{-DiL})$. The new endpoint is
+\[
+           z\CF(u,v) S_s U_u x_{i+1},
+\]
+where $s$ is bounded and obtained by moving the
+contracting factor in \eqref{cross} through $\CF$.
+After the next $L$ steps this becomes
+\[
+     z\CF(u,v) S_{e^{-DL}s} z_{i+1} S_{v_{i+1}} x_{i+2}.
+\]
+Thus the new central factor is exactly $z\CF(u,v)z_{i+1}$
+and the new terminal parameter is $v_{i+1}+O(e^{-DL})$.
+Smoothness and the fixed number of steps prove the
+claimed errors. The previous segment changed only by
+a bounded expanding translation, largest at its end.
+The new segment is a bounded central and contracting
+translate of the prescribed segment. Iterating finitely
+many times proves the compact bound.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{bridge}]
+Take $p,\eta$ from the smoothing results. Choose a
+small $\rho<r/4$ so that all interactions are inside
+the permitted coordinate balls. First use $3p$ branches
+from $x$ to itself in groups of three, with the last
+branch of each triple deterministic. Use Lemma~\ref{trees}
+at a common length $L$, drawing all random branches
+independently. In each triple require the $v$ estimate on
+the first branch and the $u$ estimate on the second.
+The third branch is any fixed one supplied by the lemma.
+
+Form \eqref{word} for these $3p$ branches, adding
+independent uniform ball noise of radius $e^{-DL}$ to
+each of the two indicated variables per triple only.
+This changes the word by $O(e^{-DL})$ and gives
+the marginal bounds of Proposition~\ref{smooth} at
+all scales. Indeed, at or above the noise scale double
+the ball radius, and below it use the density bound
+$O(e^{D\eta L})$ that follows from the mass at the
+noise scale.
+
+To see the factorization explicitly, number the random
+branches of a triple $i,i+1$. Its contribution, including
+the two incident interactions, is
+\[
+ \underbrace{\CF(u_i,v_{i-1})z_i}_{A}\,
+       \CF(\widetilde u_{i+1},\widetilde v_i)\,
+ \underbrace{z_{i+1}\CF(u_{i+2},v_{i+1})}_{B}.
+\]
+Omit the first interaction when $i=1$. Tildes denote
+the perturbed parameters. The neighbouring deterministic
+branches supply the fixed parameters $v_{i-1},u_{i+2}$,
+and their central factors are fixed insertions. Thus
+$(A,\widetilde v_i)$ and $(\widetilde u_{i+1},B)$ are
+independent and different triples are independent.
+
+By Corollary~\ref{density} this perturbed word has a
+probability density on a fixed compact set $K\subset H$
+with uniformly bounded first derivatives, independently
+of $L$ and the endpoints. Hence some ball $B(h_0,\delta)$
+with $h_0\in K$ and fixed $\delta>0$ has positive density
+throughout. Indeed the maximum is at least the reciprocal
+of the volume of a fixed compact neighbourhood of $K$,
+and the derivative bound is uniform.
+
+
+Append one last branch from $x$ to $y$ with parameters
+$(u_*,z_*,v_*)$ near $(0,h_0^{-1},0)$, using
+Corollary~\ref{coarse}. Its tolerance $\tau<\rho$ may be
+fixed so that
+\[
+             \big(\CF(u_*,v_{3p})z_*\big)^{-1}
+                      \in B(h_0,\delta/2).
+\]
+Here $v_{3p}$ is deterministic. The compact $K$ can
+be chosen inside an arbitrarily small fixed neighbourhood
+of $I$ by reducing $\rho$ at the outset, since $p$ was
+chosen first. Thus this final branch also lies in the
+range of Lemma~\ref{join}. The choice of $\tau$ depends
+only on the uniform constants, so we may require $L$
+to be a multiple of both fixed step lengths from the
+beginning.
+
+The perturbed word for the first $3p$ branches can now
+approach the displayed inverse within $e^{-DL}$, by
+positivity of the density. Remove the noise for such
+a choice. The complete unperturbed word differs from $I$
+by $O(e^{-DL})$. Lemma~\ref{join} constructs the actual
+orbit in a fixed compact set with central error of this
+same order and plaque parameters below $r$. Choose $L$
+a sufficiently large common multiple of the step lengths
+of order $1+\log(1/\eps)$ so that the error is strictly
+less than $\eps$. Then $T=(3p+1)L$ works simultaneously
+as a time for every pair. The individual choices of
+branches need not be the same.
+\end{proof}
+
+
+\section{Abundance at every sufficiently large time}
+The construction also counts separated connections. The
+cost in the exponent can be made arbitrarily small at the
+expense of enlarging the compact set. There is a further
+volume factor for the required central accuracy.
+
+\begin{theorem}\label{many}
+There is $c>0$ depending only on $m,n$ such that for any
+compact $Q$, $r>0$ and $\xi>0$, there are a compact $Q'$,
+$c_0>0$ and $T_0>0$ as follows. For all real $T\ge T_0$,
+$x,y\in Q$ and $e^{-cT}\le s\le1$, one can choose at least
+\[
+                  c_0\,s^d e^{(DN-\xi)T}
+\]
+distinct parameters $u$ satisfying the conclusion of
+Theorem~\ref{bridge} at time $T$ with accuracy $s$.
+These parameters can be taken pairwise separated by
+$c_0 e^{-DT}$.
+\end{theorem}
+
+\begin{proof}
+Reduce $\eta$ in Lemma~\ref{trees} so that $D\eta<\xi$.
+The resulting measures still meet the smoothing requirement.
+Each atom in the tree has mass at most
+$e^{-D(N-\eta)L}$, by the branching number and separation.
+There is a corresponding version of Corollary~\ref{coarse}
+giving at least $c_1 e^{D(N-\eta)L_*}$ distinct branches
+for every sufficiently large real duration $L_*$. In
+fact use the forward construction with step $b_0$ for the
+smaller radius of that corollary, replacing the last step
+by a real duration in $[b_0,2b_0)$. The same uniform
+positive volume estimate applies. One corrected choice
+suffices at the last step. All preceding choices still
+give distinct parameters by the tail estimate, and
+only bounded time has been lost in the count.
+
+Take $L$ the largest multiple of the tree step for the
+first $3p$ branches below or equal to $T/(3p+1)$, and
+$L_*=T-3pL$. Thus $L_*\ge L$ and $L_*-L$ is bounded.
+The joining calculation is unchanged with this longer
+last step. Choose the $p$ separating branches first, using
+all possible tree choices. For each such tuple, the
+density argument for the other $2p$ branches gives a
+uniform positive lower bound throughout a ball of fixed
+radius, whose centre may depend on the tuple.
+Use all the final coarse branches targeted as in the
+proof of Theorem~\ref{bridge}. For each of these, the
+probability that the perturbed word for the first $3p$
+branches is within $c_2 s$ of the required inverse is
+$\gg s^d$ for small fixed $c_2$. Right multiplication
+by the last factors is uniformly Lipschitz on the compact
+sets in use, so choose $c_2$ to leave an error at most
+$s/3$ after this multiplication. The noise removal and
+joining errors are $O(e^{-DL})$, below $s/3$ for all large
+$T$ if $c=D/(2(3p+1))$. By the bound on atom masses this
+gives $\gg s^d e^{2pD(N-\eta)L}$ distinct random tuples.
+Multiplication by the counts for separating and final
+branches gives the required number of words.
+
+It remains to show that words stay distinguishable after
+joining. Choose all coordinate radii at the outset so small
+that the following lifts are unique, using a uniform
+injectivity neighbourhood over $Q$. At a junction write
+the actual point as $g_i x_i$, including the two ends.
+All $g_i$ are uniformly near $I$ by the construction
+with fixed word length. Moreover for a step of length
+$\ell_i$ the lift evolves by
+\[
+  g_{i+1}=
+   (a_{\ell_i} g_i U_{-u_i} a_{-\ell_i})\,z_i S_{v_i}.
+\]
+Indeed the factor in parentheses is small in distance
+to $I$ by the join: the initial correction for the step
+is central and contracting, while all later corrections
+are expanding translations small even at the end of
+that step. This also follows by keeping these lifts
+through the induction in Lemma~\ref{join}.
+
+If two joined initial parameters differ by less than
+$c_0 e^{-DT}$, the two lifted points at every junction
+differ by left multiplication by the corresponding
+expanded translation, of size at most $c_0$, by uniqueness
+of the lifts. Consequently
+$g_i^{-1}a_{-\ell_i}g_{i+1}$ agrees for the two words.
+This element equals
+$U_{-u_i} a_{-\ell_i} z_i S_{v_i}$, whose three block
+parameters are unique by block triangular factorization.
+Thus all branches agree. Taking $c_0$ small enough proves
+separation and finishes the argument.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The compact set for the connecting path is an output
+of the proof and depends on the fixed plaque radii. The numerical
+companion checks the block factorization, spanning rank
+and finite concatenation formulas. The file
+\texttt{Steering.lean} verifies the algebra of the block
+factorization assuming a two-sided inverse. The analytic
+estimates and full theorem require independent review.
+Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/abs/math/0702433}{On effective equidistribution of expanding translates of certain orbits in the space of lattices},
+arXiv:math/0702433.
+\end{thebibliography}
+\end{document}

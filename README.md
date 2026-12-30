@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 52 · Compact connections for diagonal flows on the space of lattices
+
+[PDF](compact-connections/52-Connections/Compact-Connections.pdf) · [Proof and verification notes](compact-connections/52-Connections/README.md) · [Immutable release v1.30.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0)
+
+A proposed connection theorem for two-block diagonal flows with logarithmic time cost and a compact bound independent of central accuracy. Includes a count of separated connections at every sufficiently large time and a smoothing estimate for products of dependent matrix coordinates.
+
 ## Draft 51 · Fine variation of the dimension of badly approximable sets near zero
 
 [PDF](resolution/51-Resolution/Resolution.pdf) · [Proof and verification notes](resolution/51-Resolution/README.md) · [Immutable release v1.29.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.29.0)
