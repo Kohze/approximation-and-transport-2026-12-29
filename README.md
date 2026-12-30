@@ -12,6 +12,8 @@ A proposed two-sided estimate for the dimension lost on tightening a directional
 
 A proposed locally bi-Hölder dimension function at small positive thresholds. Each upper exponent below one is permitted after shrinking the threshold range. Also gives a polynomial prefactor in finite orbit counts and a boundary estimate for measures of maximal entropy. Uses the separated connection count of draft 52.
 
+**Clarification for Lemma 4** · [Measurability of target sets and an outer measure version](notes/draft-58-targets.md). All applications use compact targets.
+
 ## Draft 57 · A logarithmic modulus for dimension and finite orbit counts
 
 [PDF](logarithmic-modulus/57-Modulus/Logarithmic-Modulus.pdf) · [Proof and verification notes](logarithmic-modulus/57-Modulus/README.md) · [Immutable release v1.35.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.35.0)
