@@ -1,0 +1,18 @@
+3 {'matching': 7, 'lists': 7, 'bridges': 7, 'phases': 21}
+4 {'matching': 34, 'lists': 49, 'bridges': 49, 'phases': 147, 'chains': 43, 'layers': 16, 'balls': 2}
+5 {'matching': 102, 'lists': 210, 'bridges': 210, 'phases': 630, 'chains': 927, 'layers': 213, 'balls': 26}
+6 {'matching': 244, 'lists': 700, 'bridges': 700, 'phases': 2100, 'chains': 3532, 'layers': 607, 'balls': 67}
+7 {'matching': 513, 'lists': 1981, 'bridges': 1981, 'phases': 5943, 'chains': 16506, 'layers': 1728, 'balls': 175}
+8 {'matching': 984, 'lists': 4977, 'bridges': 4977, 'phases': 14931, 'chains': 46004, 'layers': 4127, 'balls': 404}
+9 {'matching': 1764, 'lists': 11404, 'bridges': 11404, 'phases': 34212, 'chains': 122512, 'layers': 9509, 'balls': 910}
+10 {'matching': 3000, 'lists': 24265, 'bridges': 24265, 'phases': 72795, 'chains': 326037, 'layers': 21016, 'balls': 1953}
+11 {'matching': 4893, 'lists': 48565, 'bridges': 48565, 'phases': 145695, 'chains': 777193, 'layers': 43947, 'balls': 4007}
+random 1000 {'matching': 5087, 'lists': 49565, 'bridges': 48565, 'phases': 145695, 'chains': 1470614, 'layers': 61112, 'balls': 5007}
+random 2000 {'matching': 5274, 'lists': 50565, 'bridges': 48565, 'phases': 145695, 'chains': 2172032, 'layers': 78448, 'balls': 6007}
+random 3000 {'matching': 5457, 'lists': 51565, 'bridges': 48565, 'phases': 145695, 'chains': 2920124, 'layers': 96324, 'balls': 7007}
+random 4000 {'matching': 5663, 'lists': 52565, 'bridges': 48565, 'phases': 145695, 'chains': 3649197, 'layers': 113913, 'balls': 8007}
+random 5000 {'matching': 5856, 'lists': 53565, 'bridges': 48565, 'phases': 145695, 'chains': 4417659, 'layers': 131692, 'balls': 9007}
+random 6000 {'matching': 6053, 'lists': 54565, 'bridges': 48565, 'phases': 145695, 'chains': 5175790, 'layers': 149380, 'balls': 10007}
+random 7000 {'matching': 6278, 'lists': 55565, 'bridges': 48565, 'phases': 145695, 'chains': 5837312, 'layers': 166237, 'balls': 11007}
+random 8000 {'matching': 6484, 'lists': 56565, 'bridges': 48565, 'phases': 145695, 'chains': 6599924, 'layers': 183917, 'balls': 12007}
+All checks passed. {'matching': 6611, 'lists': 57265, 'bridges': 48565, 'phases': 145695, 'chains': 7128347, 'layers': 196422, 'balls': 12707} Namespace(max_d=11, height=8, trials=8700, seed=271112)

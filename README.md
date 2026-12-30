@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 27 · Slow divergence in the standard metric
+
+[PDF](slow-divergence/27-Escape/Slow-Divergence.pdf) · [Proof and verification notes](slow-divergence/27-Escape/README.md) · [Immutable release v1.5.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.5.0)
+
+The proposed ordinary dimension formula for slow divergence in the full expanding group is sharp when the positive weights are all equal or the negative weights are all equal. The argument includes neutral weights. Independent proof and priority review are needed.
+
 ## Draft 26 · Directions and heights for diagonal flows
 
 [PDF](directions-and-heights/26-Directions/Directions-and-Heights.pdf) · [Proof and verification notes](directions-and-heights/26-Directions/README.md) · [Immutable release v1.4.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.4.0)

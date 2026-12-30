@@ -1,0 +1,632 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Slow divergence in the standard metric}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Slow divergence in the standard metric}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HHN}{\mathsf H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Flag}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\Fup}{\overline F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\orb}{Y_{\Lambda,\Fam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Div}{\mathcal D}
+\newcommand{\X}{\Xi}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Slow divergence in the standard metric\\[3pt]on expanding horospherical groups\par}
+\end{center}
+
+\begin{abstract}
+Let a diagonal flow have at least three distinct weights
+of sum zero. We give two lower bounds for the ordinary
+Hausdorff dimension of its divergent set in the full
+expanding horospherical subgroup, starting at an arbitrary
+unimodular lattice. If all positive weights coincide or
+all negative weights coincide, the larger lower bound
+matches the upper comparison from Solan's expansion
+dimension theorem. This includes flows with zero weights.
+In these cases a single class of arbitrarily slowly
+divergent trajectories has full divergent-set dimension.
+The proof estimates how many expansion boxes can meet an
+ordinary ball by tracking a shortest vector across long
+excursions. The initial slope makes its fastest contracting
+component large enough to control a whole column of the
+box coordinates.
+\end{abstract}
+
+\section{Ordinary and expansion dimensions}
+Let $\eta_1\le\cdots\le\eta_n$ be real weights of sum zero
+with at least three distinct values. Write
+\[
+  a=\eta_1<0<c=\eta_n,\quad
+  g_t=\diag(e^{\eta_i t}),\quad
+  H=\{I+(u_{ij}):u_{ij}=0\ \text{unless }\eta_i>\eta_j\}.
+\]
+List the positive differences $\zeta_{ij}=\eta_i-\eta_j$
+once for each allowed entry. Write $N$ for their number,
+$D$ for their sum, $m$ for their minimum and $M=c-a$
+for their maximum. Put
+\[
+   \X=\sum_{\eta_i>0}\eta_i=\sum_{\eta_i<0}(-\eta_i),
+   \quad B_+=\sum_{\eta_i>0}\frac{\eta_i}{\eta_i-a},
+   \quad B_-=\sum_{\eta_i<0}\frac{-\eta_i}{c-\eta_i}.
+\]
+For a unimodular lattice $\Lambda$, let $\Div$ consist of
+$h\in H$ such that $g_t h\Lambda$ eventually leaves every
+compact set of unimodular lattices. Equivalently its first
+Euclidean minimum tends to zero by Mahler's criterion.
+Given any function $A(t)\to\infty$ define
+\[
+ \Div_A=\{h\in\Div:\max_i|\log\lambda_i(g_t h\Lambda)|
+                              \le A(t)\text{ eventually}\}.
+\]
+No monotonicity of $A$ is needed. We use $d_H$, the standard
+metric from a right-invariant Riemannian metric on the
+ambient Lie group. Dimensions in this metric agree with
+those in the ordinary matrix coordinates.
+
+\begin{theorem}\label{main}
+For every $\Lambda$ and $A$ as above,
+\begin{equation}\label{estimate}
+  N-\min(B_+,B_-)
+       \le\dimH(\Div_A;d_H)\le\dimH(\Div;d_H)
+       \le \Fup(D-\X)\le N-\frac{\X}{M},
+\end{equation}
+where $\Fup$ interpolates the successive partial sums of
+the positive differences in increasing order to their
+counts, starting with $\Fup(0)=0$. The first lower bound
+already holds on one equivalence class of templates,
+chosen independently of $\Lambda$.
+
+If the positive weights are all equal or the negative
+weights are all equal, then
+\begin{equation}\label{sharp}
+       \dimH(\Div_A;d_H)=\dimH(\Div;d_H)
+                             =N-\frac{\X}{c-a}.
+\end{equation}
+\end{theorem}
+
+\begin{example}\label{example}
+For weights $(-1,0,1)$ the dimension in \eqref{sharp} is
+$5/2$. For weights $-1,0,1$ of multiplicities $p,q,p$,
+respectively, it is $p^2+2pq-p/2$. In contrast, the
+individual returning examples of \cite{returns} can have
+ordinary dimension strictly below their upper comparison.
+The restriction to the divergent set in \eqref{sharp}
+is essential to our argument.
+\end{example}
+
+\paragraph{Relation to the literature.}
+The upper bound and the expansion dimension of the
+divergent set are due to Solan \cite[Theorem 2.31 and
+Corollaries 2.32 and 2.34]{solan}. The last inequality
+of \eqref{estimate} holds since $\Fup(D)=N$ and the
+smallest slope of $\Fup$ is $1/M$.
+Solan's Section 11.3 already uses long rank-one excursions
+and short rank-two connections to attain maximal expansion
+dimension among divergent trajectories. We use a variant
+with an initial phase of prescribed extreme slope, including
+when zero is a weight. The new step proposed here is a lower estimate in the
+ordinary metric on a carefully chosen single class.
+For weighted simultaneous approximation, see
+\cite{ag} for the sharp upper bound and background,
+\cite{yang} for slow divergence in two dimensions and
+\cite{mir} for joint escape proportions. The parameter
+group in the present result is the \emph{full} expanding
+group, including the entries between different weights
+of the same sign. Our theorem alone gives no dimension
+on a prescribed proper subgroup.
+
+\section{A class at maximal expansion dimension}
+Here and below constants may depend on the weights.
+We recall precisely what we use from \cite{solan}.
+A template is described by an ordered row $P$ of sum
+zero and the directions at its strict cuts. The row is
+continuous locally piecewise linear. At each gap
+$P_i<P_{i+1}$ a multiset $E_i$ of $i$ weights gives the
+slope of the prefix $\sum_{j\le i}P_j$ by its sum.
+Directions are nested across ranks and increase in the
+order of sorted entries while their gaps stay positive.
+They may reset at a tie. Use $E_0=\varnothing$ and $E_n$
+the entire multiset. List successive multiset differences
+in decreasing order within each block to get the word $v$.
+The score is
+\[
+                        \delta=\sum_{i<j}(v_i-v_j)_+.
+\]
+These are the conventions of \cite[Definitions 2.17,
+2.21, 2.23 and 2.30]{solan}, using the order by increasing
+individual entries.
+
+Let $E$ denote the set of parameters whose matching
+template belongs to the equivalence class constructed
+below. The general-flow theorem of Solan gives
+\begin{equation}\label{input}
+   \dimH(E;d_\varphi)\ \ge\
+                \liminf_{T\to\infty}\frac1T\int_0^T
+                                \delta(t)\,\dd t .
+\end{equation}
+Here $d_\varphi$ is the expansion semi-metric.
+Moreover every $h\in E$ satisfies
+\begin{equation}\label{tracking}
+   |\log\lambda_i(g_t h\Lambda)-P_i(t)|\le C_h
+                                           \quad(1\le i\le n,\ t\ge0).
+\end{equation}
+Indeed matching gives this comparison for prefix heights
+and Harder--Narasimhan heights. The latter differ from
+partial sums of logarithmic minima by $O_n(1)$: independent
+short vectors give the upper bound, Minkowski's second
+theorem on sublattices gives the lower bound, and the
+partial sums are convex in the rank index. Thus the same
+estimate holds after taking the lower convex hull of the
+log covolumes in the definition of the heights.
+
+\subsection{The excursions}
+Put $b=\max\{\eta_i:\eta_i\le0\}$ and
+$d=\min\{\eta_i:\eta_i>0\}$. In particular $b=a$ or
+$d=c$ is allowed. During a main interval use the row
+\begin{equation}\label{form}
+                  (p,-p/(n-1),\ldots,-p/(n-1)),\quad p<0.
+\end{equation}
+Choose numbers $r_j\ge1$ increasing weakly to infinity with
+$r_j\le j^{1/4}$, to be specified below. At the start
+$s_j$ of interval $j$ the depth $-p$ is positive and
+$O(r_j)$. Use in succession the following slopes of $p$:
+\begin{enumerate}
+\item $a$ for time $K r_j$ with fixed $K>2/|a|$,
+\item $b$ for time $r_j^2$,
+\item $d$ until $p=-r_j$.
+\end{enumerate}
+The third duration is positive. Write $t_j$ for this
+ending time and $\ell_j=t_j-s_j$. Thus
+$r_j^2\le\ell_j\ll r_j^2$. The sole strict rank has
+nondecreasing singleton directions.
+
+\subsection{Reset without a compact return}
+Compare the connecting template of
+\cite[Lemma 11.8]{solan}. Here the exterior weights are
+used on the connection so that we can launch the next
+initial phase at speed $a$. We describe the bridge after $t_j$. Write $r=r_j$ and
+$u=-(a+c)/(n-2)$. We have
+\[
+             a<u<c,\qquad a+c/(n-1)<0
+\]
+since there are at least three distinct weights.
+Start at $(-r,r/(n-1),\ldots,r/(n-1))$ with velocities
+$(c,a,u,\ldots,u)$ until the first two entries meet.
+This takes time
+\[
+             x=\frac{r+r/(n-1)}{c-a}.
+\]
+The meeting level $-r+cx$ is strictly negative. Now use
+velocities $(a,c,u,\ldots,u)$ until the second entry
+meets the upper group, after a further time
+$(u-a)x/(c-u)$. The row is again of type \eqref{form}
+with depth $\beta r$ for a fixed $\beta>0$.
+This is the next start $s_{j+1}$. Initialize $s_1=0$
+with depth $\beta$.
+
+The first direction increases from $d$ to $c$ on entry
+to the bridge. It resets at the first tie to $a$.
+The second direction is $\{a,c\}$ throughout the open
+bridge and its gap vanishes at both ends. These checks,
+including the constant total and mean speed in the
+remaining block, prove admissibility of the joins.
+The bridge takes $O(r_j)$ time, and the depth of the
+first entry stays at least a fixed positive multiple
+of $r_j$ on it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=.73cm,font=\small]
+\draw[ink,->] (-.45,0)--(9.38,0) node[right] {$t$};
+\draw[gray,densely dotted] (0,-3.3)--(0,1.8);
+\draw[gray,densely dotted] (6,-3.3)--(6,1.8);
+\draw[gray,densely dotted] (7.5,-3.3)--(7.5,1.8);
+\draw[very thick,sea] (0,-1)--(1.7,-2.7)--(4.3,-2.7)--(6,-1)
+   --(6.75,-.25)--(7.5,-1)--(9,-2.5);
+\draw[ink,thick] (0,.5)--(1.7,1.35)--(4.3,1.35)--(6,.5)
+   --(6.75,-.25)--(7.5,.5)--(9,1.25);
+\draw[ink,thick] (6,.5)--(7.5,.5);
+\node[above] at (0,1.85) {$s_j$};
+\node[above] at (6,1.85) {$t_j$};
+\node[above] at (7.5,1.85) {$s_{j+1}$};
+\node[below] at (3,-2.72) {middle part};
+\node[below] at (6.75,-1.38) {reset};
+\fill[ink] (6.75,-.25) circle (1.7pt);
+\end{tikzpicture}
+\caption{A main interval and reset for $(-1,0,1)$, with
+lengths schematic. The first tie in the reset occurs below
+zero and allows a different vector on the next interval.}
+\end{figure}
+
+\subsection{Depth and score}
+The minimum tends to $-\infty$ in logarithmic coordinates
+through the main intervals and bridges. All entries on
+cycle $j$ are $O(r_j^2)$ in absolute value. Since
+$s_j\ge j-1$, choose $r_j\to\infty$ so slowly that
+$r_j^2=o(\inf_{t\ge j-1}A(t))$. This is possible by taking
+a minimum with the fourth root of that tail infimum once
+it is positive and large. By \eqref{tracking}, $E\subseteq
+\Div_A$.
+
+When the singleton has direction $v$ in \eqref{form},
+the score loss is $Q(v)=\sum_i(\eta_i-v)_+$. This is
+the loss from placing $v$ first instead of sorting the
+whole list. On $[b,d]$,
+\[
+                 Q(v)=\X-kv,\qquad k=\#\{i:\eta_i>0\},
+\]
+since no weight lies strictly between $b$ and $d$.
+During the two phases with these slopes the integral of
+$p'$ is $O(r_j)$ since the endpoint depths are $O(r_j)$.
+The initial phase and bridge each take $O(r_j)$ time.
+Consequently the integrated loss on a complete cycle
+differs from $\X(s_{j+1}-s_j)$ by $O(r_j)$. The sum
+of these errors is of smaller order than total time
+since $r_j\to\infty$. A partial cycle at time $T$ has
+length $O(\sqrt{T+1})$. We obtain
+\begin{equation}\label{weighted}
+              \dimH(E;d_\varphi)=D-\X
+\end{equation}
+from \eqref{input} and the upper bound for divergence in
+\cite[Corollary 2.32]{solan}.
+
+\section{A column of constraints}
+For a regularity constant $C$ restrict attention to
+$E_C\subseteq E$ with $\norm h,\norm{h^{-1}}\le C$ and
+$C_h\le C$ in \eqref{tracking}. We use all positive
+integers $C$. Define expansion boxes by
+\[
+ \BB_s(h,R)=\{(I+U)h\in H:\ |U_{il}|\le R e^{-\zeta_{il}s}
+                   \text{ at every allowed entry}\}.
+\]
+Fixed-radius boxes have $d_\varphi$-diameter $O_R(e^{-s})$
+by conjugation and right invariance, or directly from
+the exit-time definition in \cite[Section 4.2]{solan}.
+Lebesgue measure in entry coordinates is right invariant
+since right translation is triangular with diagonal one.
+Thus their volumes are $(2R)^N e^{-Ds}$. All matrix norm
+estimates below allow constants depending on $C$, the
+weights and a fixed box parameter.
+
+\begin{lemma}\label{column}
+Fix $R\ge1$ and $h_0\in E_C$. Consider a sufficiently
+late main interval $[s,t]=[s_j,t_j]$. For every
+$h\in E_C\cap\BB_s(h_0,R)$ there is a vector
+$v\in\Lambda\setminus\{0\}$ from a list of bounded size
+depending on $h_0,s$ such that
+\[
+  \max_{\eta_l=a}|(h_0v)_l|\gg e^{-as-O(r_j)},\qquad
+  |(h'v)_i|\ll e^{-\eta_i t}
+       \quad(\eta_i>0,\ h'\in\BB_t(h,1)).
+\]
+In particular the bound on list size is uniform in $j,h_0$.
+\end{lemma}
+\begin{proof}
+The first gap in \eqref{form} tends uniformly to infinity
+on main intervals. By \eqref{tracking} the shortest vector
+is unique up to sign throughout $[s,t]$ for all late
+intervals. Its pullback $v$ to $\Lambda$ is constant up
+to sign, since it is locally constant there by discreteness
+and the strict gap. The beginning and ending lengths are
+comparable to $e^{p(s)}$ and $e^{p(t)}$ respectively.
+In particular $\norm{g_t h v}\ll1$, also after replacing
+$h$ by any $h'\in\BB_t(h,1)$, since the relative map after
+conjugation is bounded. This proves the second estimate.
+
+At $s$, the vector $g_s h_0v$ has norm $O(e^{p(s)})$
+since the conjugated relative map and its inverse are
+bounded. The shortest length in $g_s h_0\Lambda$ is at
+least a constant times $e^{p(s)}$. Packing disjoint
+Euclidean balls gives the asserted bounded list.
+
+Finally write $w=g_s h v$. The length of $w$ is
+$\gg e^{p(s)}$ and the first phase gives
+\[
+  |w_i|\ll e^{p(s)-(\eta_i-a)Kr_j}
+                                  \quad(\eta_i>a)
+\]
+by evaluating the same vector at $s+Kr_j$. Thus at least
+one coordinate of weight $a$ has absolute value
+$\gg e^{p(s)}$. The corresponding rows are unchanged by
+every relative transformation in $H$. Since
+$p(s)=-O(r_j)$ this proves the first assertion.
+\end{proof}
+
+\section{Covering an ordinary ball}
+Work in entry coordinates. Let $B$ be an ordinary ball of
+radius $e^{-L}$, with $L$ large. Set
+\[
+                        S=L/M,\qquad T=L/m .
+\]
+Our aim is to cover $B\cap E_C$ by expansion boxes at
+time $T$. Initially one box at time $S$ of fixed parameter
+suffices if the intersection is nonempty: center it at
+a point of the intersection and use the bounded inverse.
+Use a partition of $[S,T]$ by the endpoints of main
+intervals and bridges, clipping the first and last pieces
+to this interval.
+
+\begin{lemma}[One step]\label{volume}
+For a step from $s$ to $t$, and a parent $\BB_s(h_0,R)$
+centered in $B\cap E_C$, the part of $B\cap E_C$ in the
+parent can be covered by boxes $\BB_t(h,R)$ centered
+there. For a sufficiently large fixed $R$ the logarithm
+of their number, when nonempty, is at most
+\begin{equation}\label{base}
+   \sum_{\zeta}\big((\zeta t-L)_+-(\zeta s-L)_+\big)+O(1),
+\end{equation}
+where the sum uses multiplicities. For a complete main
+interval $[s_j,t_j]$ one can subtract from \eqref{base}
+\begin{equation}\label{saving}
+        (t-s)\sum_{\substack{\eta_i>0\\(\eta_i-a)s\ge L}}\eta_i
+                                                        -O(r_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a maximal disjoint collection of $\BB_t(h,1)$ at
+eligible centers. Such a collection is finite by volume.
+Enlarging the parameter to a fixed $R$ covers all centers:
+this follows after conjugation to time zero, using that
+products and inverses of the unit boxes are bounded. Choose
+$R$ also large enough for the initial cover. It is fixed
+throughout, since this enlargement is independent of the
+parent size.
+
+Measure the union of disjoint boxes in coordinates relative
+to $h_0$. Write $h=(I+U)h_0$ and $h'=(I+V)h$ for a point
+in a disjoint box. Then $h'=(I+W)h_0$ with
+\[
+         W=U+V+VU,\qquad
+         |U_{il}|\ll\min(e^{-L},e^{-\zeta_{il}s}),
+             \qquad |V_{il}|\le e^{-\zeta_{il}t}.
+\]
+The ordinary bound on $U$ uses both centers in $B$.
+For a cross term $V_{ik}U_{kl}$ we have the bound
+$O(e^{-L})$ and also
+\[
+       O(e^{-\zeta_{ik}t-\zeta_{kl}s})
+                         =O(e^{-\zeta_{il}s}),
+\]
+since root speeds add. Thus at a coordinate of speed
+$\zeta$ the available width in $W$ is at most a constant
+times
+\[
+                \exp(-\min(\max(L,\zeta s),\zeta t)).
+\]
+Multiplying the widths and dividing by the child volume
+$2^N e^{-Dt}$ proves \eqref{base}, since
+\[
+  \zeta t-\min(\max(L,\zeta s),\zeta t)
+                         =(\zeta t-L)_+-(\zeta s-L)_+.
+\]
+
+On a complete main interval use Lemma~\ref{column}.
+Split the disjoint boxes into a bounded number of
+collections with the same $v$ and a common index $l$ of
+weight $a$ giving the lower bound. Put $z=h_0v$. Every
+point in the corresponding union obeys
+\[
+                     |z_i+\sum_k W_{ik}z_k|
+                               \ll e^{-\eta_i t}\qquad(\eta_i>0).
+\]
+Fix all entries except $W_{il}$ for those rows of positive
+weight with $(\eta_i-a)s\ge L$. These entries are available
+independently in $H$. Each is restricted to an interval
+of length at most
+\[
+             \exp(-\eta_i t+a s+O(r_j)).
+\]
+Its previous width bound was a constant times
+$\exp(-(\eta_i-a)s)$. Fubini's theorem therefore permits
+the saving of $\eta_i(t-s)-O(r_j)$ in the logarithmic
+upper bound for each such row. The same choice of column
+works in every row. Summing over the bounded list proves
+\eqref{saving}.
+\end{proof}
+
+\begin{proposition}[Local count]\label{count}
+Uniformly over ordinary balls $B$ of radius $e^{-L}$ the
+set $E_C\cap B$ has a cover by at most
+\[
+          \exp\big((D-\X)T-(N-B_+)L+o(L)\big)
+\]
+sets of $d_\varphi$-diameter $O(e^{-T})$, where $T=L/m$.
+\end{proposition}
+\begin{proof}
+Iterate Lemma~\ref{volume}. Without the savings the
+main sum telescopes from $S$ to $T$, giving $DT-NL$.
+There are $o(L)$ steps: the main lengths tend to infinity
+and $T=O(L)$. The sum of the $O(r_j)$ errors and of all
+bridge lengths is $o(L)$ since each full main length is
+at least $r_j^2$. The longest cycle meeting $[S,T]$ is
+$O(\sqrt{L})$. For each positive row $i$ we may therefore
+use \eqref{saving} from $L/(\eta_i-a)$ to $T$, except for
+bridges, the cycle intersecting the threshold and endpoint
+pieces of total length $o(L)$. The threshold lies between
+$S$ and $T$ since $\eta_i-a$ is a root speed. The total
+saving is at least
+\[
+                 \sum_{\eta_i>0}\eta_i
+                    \left(T-\frac L{\eta_i-a}\right)-o(L)
+                      =\X T-B_+L-o(L).
+\]
+Subtracting proves the claim. All errors are uniform at
+fixed $C$.
+\end{proof}
+
+\section{Transferring the Hausdorff estimate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $\dimH(E;d_H)<N-B_+$ and choose $s$ strictly
+between these numbers. Choose $\eps>0$ so small that
+$s<N-B_+-\eps/m$ and $\eps<D-\X$. For each $C$, take
+ordinary covers of $E_C$ of arbitrarily small mesh and
+arbitrarily small total $s$-cost. Replace every ball of
+radius $e^{-L}$ in such a cover by the cover of
+Proposition~\ref{count}. Its total $(D-\X-\eps)$-cost
+in $d_\varphi$ is at most
+\[
+      O(1)\exp\big(-(N-B_+)L+\eps T+o(L)\big)
+                              \le e^{-sL}
+\]
+for all sufficiently large $L$. The new mesh tends to zero.
+Thus every $E_C$ has expansion dimension at most
+$D-\X-\eps$. Countable stability contradicts
+\eqref{weighted}. This proves the claim with $B_+$.
+
+For $B_-$ apply the same proof to $-\eta_n,\ldots,-\eta_1$
+and the reversed dual lattice $J\Lambda^*$ where $J$ is
+coordinate reversal. The map $h\mapsto Jh^{-{\mathsf T}}J$
+is a smooth isomorphism between the expanding groups
+and preserves ordinary dimension. Duality reverses the
+rank order of the Harder--Narasimhan heights by pairing
+primitive sublattices with their annihilators in the
+dual. The covolumes in this pairing agree by complementary
+minors, as the full lattice has determinant one.
+Logarithmic minima are consequently negated and reversed
+up to a bounded error. In our construction the first
+entry tends to $-\infty$, the last tends to $+\infty$
+by the zero sum, and all entries are $o(A(t))$. Hence
+the transferred trajectories are in $\Div_A$.
+
+To see explicitly that one class still suffices in this
+second argument, reverse and negate the template row.
+At rank $n-i$ use the negative of the complementary
+multiset at rank $i$. These are valid directions: taking
+complements reverses the multiset order at a fixed size
+and negation reverses it again. The prefix derivatives
+and scores are preserved under this transformation, the
+word being reversed and negated. Use \eqref{input} for
+this reflected class and the ordinary ball estimate above
+on its dual lattices. The latter uses only \eqref{tracking}
+and thus holds on the dual image, with the bounded error
+enlarged by a dimensional constant. Equivalently, on each
+bounded chart the isomorphism is bi-Lipschitz in $d_H$ and
+also in the expansion semi-metrics: it intertwines the
+flows, and bounded identity neighbourhoods with interior
+give exit times differing by a bounded amount. The same
+cover transfer therefore yields $N-B_-$ on this one class.
+
+Finally, when all positive weights coincide,
+$B_+=\X/(c-a)$, and when all negative weights coincide,
+$B_-=\X/(c-a)$. In either case \eqref{estimate} implies
+\eqref{sharp}.
+\end{proof}
+
+\section{Limits of the estimate}
+When both signs have several distinct weights, the two
+bounds in \eqref{estimate} can differ. For instance take
+$(-2,-1,1,2)$. Here $N=6$, $D=14$, $\X=3$, $M=4$ and
+$B_+=B_-=5/6$. This gives
+\[
+            31/6\le\dimH(\Div_A;d_H)
+                   \le\dimH(\Div;d_H)\le21/4 .
+\]
+In the ordinary-ball argument the two positive rows start
+to give savings at different times, namely $L/3$ and $L/4$.
+Counting both from the earlier time without a further
+argument would overstate the lower bound.
+
+The program \texttt{escape.py} checks the reset dynamics,
+the score integrals on each phase, and the coordinate
+and volume exponents of the box comparison on finite
+examples. The Lean file \texttt{ExpansionBoxes.lean}
+checks selected scalar identities and inequalities in
+the reset and covering arguments. These checks do not
+establish the geometric constructions, variational input
+or Hausdorff limit arguments. Prepared with OpenAI Codex.
+Independent proof and priority review are needed.
+
+\begin{thebibliography}{9}\small
+\bibitem{ag}
+G. Aggarwal and A. Ghosh,
+\href{https://arxiv.org/abs/2410.09742}{On the Hausdorff
+dimension of weighted singular vectors}, arXiv:2410.09742.
+\bibitem{mir}
+S. Mirzadeh,
+\href{https://arxiv.org/abs/2612.00721}{Dimension spectra
+of weighted singularity and escape of mass}, arXiv:2612.00721.
+\bibitem{solan}
+O. N. Solan,
+\href{https://arxiv.org/abs/2106.01707v2}{Parametric Geometry
+of Numbers with General Flow}, arXiv:2106.01707v2.
+\bibitem{yang}
+B. Yang,
+\href{https://arxiv.org/abs/2607.24161}{Slowly Divergent
+Trajectories for Weighted Singular Vectors in $\R^2$},
+arXiv:2607.24161.
+\bibitem{returns}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0}{Returning trajectories and the standard
+dimension conjecture for diagonal flows}, companion draft
+25, 30 December 2026.
+\end{thebibliography}
+\end{document}
