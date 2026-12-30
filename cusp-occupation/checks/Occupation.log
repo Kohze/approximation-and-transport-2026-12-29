@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+a7b189c280d43260c63a1d6069223b9d8c3e409459fe323f5f27eecc15e39576 Occupation.lean
+lean -j3 -DwarningAsError=true -o build\Occupation.olean Occupation.lean
+
+5.8 seconds
+leanchecker -v --fresh Occupation
+replaying Occupation with --fresh
+
+133.2 seconds
+Kernel replay passed.

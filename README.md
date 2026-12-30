@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 30 · Cusp occupation and rigidity for weighted matrices
+
+[PDF](cusp-occupation/30-Occupation/Occupation-and-Rigidity.pdf) · [Proof and verification notes](cusp-occupation/30-Occupation/README.md) · [Immutable release v1.8.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.8.0)
+
+This draft prescribes distributions of escape depths, including arbitrary time dependence and compact connected families of limits. The dimension formulas use the expansion metric for all weights and the Euclidean metric when either list is constant. A separate argument gives a strict loss below the escape bound for a fixed non-Haar distribution on the finite part.
+
 ## Draft 29 · Escape of mass for weighted matrices
 
 [PDF](middle-rank/29-Drift/Middle-Rank.pdf) · [Proof and verification notes](middle-rank/29-Drift/README.md) · [Immutable release v1.7.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0)
