@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 47 · A local test at the critical Hausdorff gauge for systems of linear forms
+
+[PDF](recent-history/47-RecentHistory/Recent-History.pdf) · [Proof and verification notes](recent-history/47-RecentHistory/README.md) · [Immutable release v1.25.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0)
+
+The proposed finite-history criterion covers volume per unit logarithmic time bounded by a negative power, however small, under the block regularity of the paper. Above power 1/2 the integrated volume alone gives the critical gauge to bounded factors. The paper also treats exact approximation and prescribed sets of limit errors.
+
 ## Draft 46 · Critical Hausdorff gauges for avoidance in systems of linear forms
 
 [PDF](matrix-gauge/46-MatrixGauge/Matrix-Gauge.pdf) · [Proof and verification notes](matrix-gauge/46-MatrixGauge/README.md) · [Immutable release v1.24.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0)

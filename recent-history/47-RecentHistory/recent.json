@@ -1,0 +1,12 @@
+{
+  "boolean_identities": 131070,
+  "conditional_interval_checks": 15,
+  "last_block_conditional_by_start": [
+    0.5015333107589293,
+    0.5018504962909502,
+    0.5007879766539194,
+    0.4964668705753267,
+    0.4766623668788389
+  ],
+  "normalization_ratios": 60000
+}

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+89302fa10fea90d188f1fa107b0b64ec4275d79e5a9956feda691f22162a83bb RecentHistory.lean
+lean -j3 -DwarningAsError=true -o build\RecentHistory.olean RecentHistory.lean
+
+6.2 seconds
+leanchecker -v --fresh RecentHistory
+replaying RecentHistory with --fresh
+
+130.6 seconds
+Kernel replay passed.

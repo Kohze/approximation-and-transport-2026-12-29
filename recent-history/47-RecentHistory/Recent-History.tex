@@ -1,0 +1,741 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Recent history and rational avoidance}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Recent history and rational avoidance}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ex}{\operatorname{Exact}}
+\newcommand{\Gg}{\operatorname{SL}}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Haar}{\mathfrak m}
+\newcommand{\Opp}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} A local test at the critical Hausdorff gauge\\[3pt]for systems of linear forms\par}
+\end{center}
+
+\begin{abstract}
+For rational approximation in any matrix size we express
+the critical gauge for avoidance in terms of finite volumes
+using only the last $\lceil(\log j)^2\rceil$ unit blocks at
+logarithmic time $j$. For regular rates with volume per
+block $O(j^{-p})$, any $p>0$, this gives a multiplicative
+test even at equality in the logarithmic criterion. For
+$p>1/2$ the correction from nearby hits is summable and the
+test reduces to the exponential of the integrated volume.
+We also treat exact approximation and prescribed sets of
+normalized limit errors. The key estimate is a summable
+bound on the influence of older events, including its effect
+on the spatial distribution of survivors.
+\end{abstract}
+
+\section{Statement}
+Use supremum norms. Let $m,n\ge1$, $N=mn$, $D=m+n$,
+$\beta=1+n/m$ and $\kappa=n2^{D-1}/\zeta(D)$. For
+$X\in\Mat_{m,n}(\R)$ call $(b,q)\in\Z^m\times\Z^n$
+a success if the combined vector is primitive, $q\ne0$
+has positive first nonzero coordinate and
+\begin{equation}\label{hit}
+           |Xq-b|<\psi(|q|),\qquad
+           \psi(u)=u^{-n/m}h(\log u).
+\end{equation}
+Assume $h\ge0$ is Lipschitz with a common constant on
+the separate unit intervals $[j,j+1)$ for integers $j\ge1$
+and
+\begin{equation}\label{rate}
+     h(t)^m\ll t^{-p},\qquad 0<p\le1,\qquad
+                         \int_1^\infty h(t)^m\,\dd t=\infty .
+\end{equation}
+Allow arbitrary initial values. Write $B$ for eventual
+avoidance, meaning only finitely many successes. Write
+$\Ex$ for infinitely many successes but only finitely
+many after each fixed contraction of the radii. For a
+nonempty compact $K\subset[-1,1]^m$ write $E_K$ for
+infinitely many successes with precisely $K$ as the limit
+set of $(Xq-b)/\psi(|q|)$ along them.
+
+Block $j$ means $j\le\log|q|<j+1$. Put
+\[
+  v_j=\kappa\int_j^{j+1}h(t)^m\,\dd t,\quad
+  V_j=\sum_{i=1}^j v_i,\qquad
+  J(r)=\lfloor\beta^{-1}\log(1/r)\rfloor .
+\]
+Let $A_j$ be the event of a success in block $j$.
+For all sufficiently large $j$ define
+\begin{equation}\label{defz}
+ w_j=\lceil(\log j)^2\rceil,\quad
+ z_j=\Pr\left(A_j\,\middle|\,\bigcap_{i=j-w_j}^{j-1} A_i^c\right),
+ \qquad T_j=\sum_{i=j_0}^j-\log(1-z_i).
+\end{equation}
+The probability is ordinary volume on the unit matrix torus.
+These are finite-volume calculations, each using a finite
+union of polyhedra. Take $j_0$ sufficiently large. Its choice
+changes $T_j$ by a constant.
+
+
+\begin{theorem}\label{main}
+For every continuous nondecreasing gauge $g$ vanishing
+at zero and positive elsewhere,
+\[
+   \HH^g(B)=
+   \begin{cases}
+     0 & \text{if }\displaystyle\liminf_{r\downarrow0}
+                          g(r)r^{-N} e^{-T_{J(r)}}=0,\\
+     \infty & \text{otherwise}.
+   \end{cases}
+\]
+Moreover $T_j=V_j+o(V_j)$ and if $p>1/2$ then
+$T_j=V_j+O(1)$. For any proper $K$ put $d=1-|K|/2^m$
+using Lebesgue volume. Then
+\[
+  \HH^g(E_K)=
+  \begin{cases}
+   0 &\text{if }\displaystyle\liminf_{r\downarrow0}
+                \frac{\log(g(r)/r^N)}{V_{J(r)}}<d,\\
+   \infty &\text{otherwise}.
+  \end{cases}
+\]
+The latter test holds for $\Ex$ with $d=1$. The whole
+cube as $K$ gives full volume. All conclusions are local
+in each nonempty open set.
+\end{theorem}
+
+For eventually nonincreasing $\psi$, $B$ and $\Ex$ give
+the same measure conclusions without primitivity by reduction
+away from the null family of exact rational relations.
+These lie in countably many proper affine subspaces.
+For the zero conclusions the gauges have a subsequence
+$r^{N+o(1)}$ or smaller, so these subspaces are null there
+as well. The sign convention has no effect on $B$ or $\Ex$.
+
+\paragraph{Scope.}
+Simmons \cite[Theorem 1.4]{sim} gives a broader result on
+the two sides of the critical value under monotonicity,
+leaving equality undecided in that statement. In his notation
+and the present norms the first-order threshold corresponds
+to $V_{J(r)}$ since
+$\sum_{2\le l\le x}l^{n-1}\psi(l)^m
+=\int_1^{\log x} h(t)^m\,\dd t+O(1)$ by integral comparison
+on each unit logarithmic block. Our test uses finite recent
+histories also at equality. It need not be efficient to
+compute. We do not assert bounded error for the volume
+approximation to $T_j$ when $p\le1/2$. For instance
+$h(t)^m=\gamma t^{-1/2}$ gives $V_j=2\kappa\gamma
+\sqrt{j}+O(1)$, but at that leading gauge our test calls
+for the actual $T_j$.
+
+Companion draft \cite{matrix} proves the volume criterion
+for $p>2/3$. Its two delays are too expensive at smaller
+$p$. We obtain errors relative to survival using a recursion
+on short vectors and boundary layers. We then expand a finite
+sequence of adjacent time intervals, stopping when the
+unexpanded term requires many separated hits.
+
+
+\section{Inputs on the space of lattices}
+Allow $A_j$ to require normalized error in a forbidden
+region $F_j\subset(-1,1)^m$, a union of at most $j^C$
+boxes for a fixed $C$, with arbitrary Borel conventions on
+faces. Use \eqref{defz} with these events and put
+$t_j=v_j|F_j|/2^m$. All estimates below are uniform in
+this choice. Use the torus $\tor$ and let $\Haar$ denote
+Haar probability on $\cL=\Gg_D(\R)/\Gg_D(\Z)$. Put
+\[
+  u_X=\begin{pmatrix}I_m&X\\0&I_n\end{pmatrix},\qquad
+  a_t=\operatorname{diag}(e^{nt/m}I_m,e^{-t} I_n),\qquad
+  \Lambda_t(X)=a_t u_X\Z^D .
+\]
+An event is a primitive hit of $\Lambda_j$ in
+\[
+ W_j=\{(w,v):1\le|v|<e,\ v>_{\rm lex}0,\
+                w\in |v|^{-n/m}h(j+\log|v|) F_j\},
+\]
+omitting zero radii. Its boundary has $\epsilon$-neighbourhood
+of volume $O(j^{C'}\epsilon)$ for $\epsilon<1$ by the
+Lipschitz faces, including the zero section, shell and sign
+faces. Write $a_j^*=\sup_{j\le t<j+1}h(t)^m\ll j^{-p}$.
+
+We use the following consequences of standard estimates,
+recording the quantitative details needed below.
+\begin{enumerate}
+\item On Haar lattices the hit at $j$ has probability
+$t_j+O(v_j a_j^*)$ and the joint probability of hits
+at $i<j$, with the diagonal motion between them, is
+$O(v_j a_i^*)$. Indeed Siegel's formula gives expectation
+$|W_j|/\zeta(D)=t_j$. In a pair of distinct primitive
+hits the vectors are independent, by signs and the disjoint
+denominator shells at different times. Unfold the first
+vector in $W_j$ and enclose the earlier window, moved to
+time $j$, in an axis-parallel box of volume $O(a_i^*)$.
+The conditional expected number of independent vectors
+there is $O(a_i^*)$ by the calculation in
+\cite[Lemma 3]{matrix}. For $D\ge3$ this follows by
+averaging the shear along the marked vector and applying
+Siegel's formula in the quotient. For $D=2$ and marked
+vector $z$, there are at most $2(|z_1|S+|z_2|R)$ nonzero
+integer determinants meeting a centred box with half-sides
+$R,S$. After averaging the shear each contributes at most
+$2\min(R/|z_1|,S/|z_2|)$. The same proof bounds distinct
+hits at a single time, giving the stated first moment error.
+
+
+\item By effective equidistribution
+\cite[Theorem 2.3 and proof]{km}, with the normalization
+in \cite[Section 3]{matrix},
+\begin{equation}\label{mix}
+ \left|\int f_r(Y)\Phi(a_bu_Y\Lambda)\,\dd Y-\Haar(\Phi)\right|
+    \ll L(r+r^{-c_0} e^{-c_1 b}).
+\end{equation}
+Here $c_0,c_1>0$, $f_r$ is a fixed smooth probability
+bump rescaled to radius $r$ in the expanding group and
+$L\ge1$ bounds the test and a fixed finite number of group
+derivatives. The group chart at $\Lambda$ must be injective
+to radius $2r$. If the shortest vector is $\ge e^{-s}$,
+radius $\gg e^{-Ds}$ suffices by Minkowski's second
+theorem, since $D$ independent vectors of length
+$O(e^{(D-1)s})$ must be fixed by sufficiently small
+stabilizers.
+
+\item A test specified by any Boolean combination of events
+from $i$ to $i+b$ with $b\le i$, based at time $i$, has
+smooth majorant and minorant in $[0,1]$ with integral gap
+$O(e^{-M})$ and derivative bound $\exp(O(M+b))$ for
+$M\ge C_0\log(2i)$. To see this, enlarge and erode each
+window at its own time by $e^{-3M}$, increasing $C_0$ to
+absorb polynomial factors. Allow either truth value in
+the resulting ambiguous cases, and take the maximum or
+minimum of the Boolean function over the possible values.
+The ambiguity has small Haar measure by Siegel and the
+boundary estimate. Convolve on the group with a bump
+of radius $e^{-C_1(M+b)}$ at the base time. The adjoint
+action over time $b$ costs at most an exponential in $b$,
+so the bounds remain pointwise and derivatives satisfy
+the claim. In the same way, the event of a vector of
+length below $e^{-M}$, or a primitive vector within
+$O(e^{-M})$ of $\partial W_i$, has a smooth majorant
+with integral $\ll e^{-3M/4}$ and derivatives
+$\exp(O(M))$. For these last tests use a fixed
+enlargement factor and the ordinary Siegel bound.
+\end{enumerate}
+
+
+\section{Short vectors and boundaries after conditioning}
+Write $S_{l,t}=\bigcap_{l\le i\le t} A_i^c$ and
+$P_{l,t}=|S_{l,t}|$, with the whole torus before $l$.
+We first work under the provisional bounds
+\begin{equation}\label{boot}
+                  P_{l,t}/P_{l,t-1}\ge e^{-\epsilon}
+\end{equation}
+through the last conditioning time, for a sufficiently
+small fixed $\epsilon>0$. We prove these bounds below.
+
+Let $D_i(M)$ be the union of the following two events at
+time $i$.
+\begin{itemize}
+\item $\Lambda_i$ has a nonzero vector shorter than $e^{-M}$.
+\item A vector with the prescribed denominator in block
+$i$ lies within $C_2 e^{-M}$ in the $w$ coordinates of a
+boundary of a nonempty forbidden section of $W_i$, at
+its actual fixed $v$. Here $C_2$ is a sufficiently large
+fixed constant.
+\end{itemize}
+The second test includes all possible changes in $A_i$
+under matrix shifts of size $e^{-\beta i-M}$. Its
+unconditional probability is $O(i^{C'}e^{-M})$:
+for fixed nonzero $q$, $Xq$ modulo one is uniform,
+the section boundary layer costs
+$O(i^{C'} e^{-ni}e^{-M})$ and there are $O(e^{ni})$
+denominators. We use only horizontal boundaries here,
+so lattice points on denominator faces cause no difficulty.
+The first probability is $O(e^{-DM})$ by counting
+$0<|q|<e^{i-M}$ and requiring $|Xq-b|<e^{-ni/m-M}$.
+These bounds also hold when $M$ greatly exceeds $i$.
+
+\begin{lemma}\label{short}
+Under \eqref{boot} through time $t$, uniformly for $t\le i$
+and $M\ge C_3\log(2i)$,
+\[
+                 \Pr(D_i(M)\mid S_{l,t})\le e^{-M/3}.
+\]
+\end{lemma}
+\begin{proof}
+Use induction on $i$ with all such $M$ simultaneously.
+Choose $d=\lceil K M\rceil$, with $K$ a large fixed
+constant. If $s=i-d<l$, the unconditional bound divided
+by $P_{l,t}$ suffices since the loss is at most
+$e^{\epsilon(d+1)}$. Otherwise condition first through
+$u=\min(t,s)$ and pay the same factor at the end.
+
+
+Average shifts $\Delta=e^{-\beta s}Y$ with bump radius
+$r=e^{-B M}$ in $Y$. These act by $u_Y$ at time $s$.
+Outside $D_s(6M)$ use \eqref{mix} on the majorant from
+Section 2. First take $B$ large enough for injectivity,
+the derivative bound times $r$ to be $\ll e^{-M}$ and
+$B>12$, then $K$ large for the mixing term to be
+$\ll e^{-M}$. The shifted probability averaged under
+$S_{l,u}$ is $O(e^{-3M/4})+e^{-2M}$ by induction at $s$.
+
+To undo the shift, a change in $S_{l,u}$ has a first
+changed test $a\le u$, with all earlier tests avoided
+at the original point. It forces $D_a(BM+\beta(s-a))$.
+The relative cost is at most
+\[
+  \sum_{a=l}^u \frac{P_{l,a-1}}{P_{l,u}}
+        e^{-(BM+\beta(s-a))/3}
+     \le\sum_{a=l}^u e^{\epsilon(u-a+1)}
+                   e^{-(BM+\beta(s-a))/3}\ll e^{-2M}
+\]
+by induction. This bounds the symmetric difference for
+each shift. Take $\epsilon$ so small that
+$\epsilon(K+2)<1/10$ and $\epsilon<\beta/10$, then $C_3$
+large to absorb all fixed factors. This proves the claim.
+\end{proof}
+
+\subsection{A relative mixing estimate}
+We give a version retaining spatial localization. For any
+mesh $\delta$ that is a negative power of two, let
+$\cP_\delta(y)$ be the torus grid translated by a uniform
+$y\in\tor$. For a signed measure $\nu$ put
+\[
+       \|\nu\|_\delta=\int_{\tor}
+                 \sum_{P\in\cP_\delta(y)}|\nu(P)|\,\dd y .
+\]
+This controls total mass in absolute value. Grids at distinct
+levels with the same shift are nested.
+
+
+\begin{lemma}\label{rel}
+Fix $H>0$. Suppose $E$ is a Boolean test over times
+$[i,i+b]\subset[j/2,j]$, $b\le H\log j$. Write $a(E)$
+for its Haar probability based at $i$. There is $K_H$
+such that if $s\ge j/3$, $i-s\ge K_H\log j$, and
+$U=S_{l,u}$ with $u\le s$, then under \eqref{boot}
+through $u$, for $\delta\ge e^{-\beta s}$,
+\[
+  \left\|\1_{U\cap G}(\1_E-a(E))\,\dd X\right\|_\delta
+                                     \ll j^{-12}|U|.
+\]
+Here $G$ may be the whole torus or any Boolean combination
+of at most $j$ tests at times from $\max(l,u+1)$ through
+$s$.
+\end{lemma}
+\begin{proof}
+Repeat the shift calculation with $M=C_4\log j$ large,
+$r=e^{-BM}$, at time $s$. Lemma~\ref{short} bounds the
+exceptional short lattices in $U$. Section 2 supplies the
+two smooth bounds, now with derivatives $\exp(O_H(M))$.
+Choose $C_4,B$ large enough and then $K_H$ large enough
+to give error $\ll j^{-13}$ outside a set of relative
+volume $O(j^{-13})$. Undo the shift of $U$ as before,
+using Lemma~\ref{short}. For changes in $G$ on $U$ use
+that lemma conditioned through $u$ at each later test
+time with parameter $BM+\beta(s-a)$. Finally the mean
+over shifts of the grid of the volume in $U$ crossing
+cell faces is $O(|U| e^{-\beta s}r/\delta)$ by translation
+invariance and Fubini. Sum over the disjoint cells,
+counting each crossing at most twice. This proves the
+estimate.
+\end{proof}
+
+To close \eqref{boot}, proceed by induction over $j\ge l$
+with $l$ large. In Lemma~\ref{rel} take the single event
+$A_j$ and truncate the history at
+$s=j-\lceil K_1\log j\rceil$. It gives
+\[
+      \Pr(A_j\mid S_{l,j-1})
+       \ll (j^{-p}+j^{-12})\,P_{l,s}/P_{l,j-1}.
+\]
+Initially the ratio is $\le \exp(\epsilon\lceil K_1\log
+j\rceil)$. The choices in Lemmas~\ref{short} and \ref{rel}
+work uniformly for smaller $\epsilon$, so take
+$\epsilon K_1<p/4$. The resulting $O(j^{-p/2})$ bound
+closes the induction. Using this improved estimate over
+the omitted range shows the ratio is $1+o(1)$ and hence
+\begin{equation}\label{haz}
+    \Pr(A_j\mid S_{l,j-1})\ll j^{-p},\qquad
+    P_{l,j-b}/P_{l,j}=1+o(1)\quad(0\le b\le 2w_j).
+\end{equation}
+All assertions are uniform for $l$ sufficiently large.
+
+
+\section{Expanding successive intervals of recent history}
+Fix an integer $k$ so large that $kp/2>8$. Moving
+backwards from $j-1$, partition a stretch of times into
+$2k$ consecutive intervals $I_1,\ldots,I_{2k}$ in that
+order, each of length $\lceil C_d\log j\rceil$ for fixed
+constants $C_d$. Let $s_0=j-1$ and $s_d$ be the time
+just before $I_d$. Write $H_d$ for at least one hit in
+$I_d$, and
+\[
+           E_0=A_j,\qquad E_d=A_j\cap H_1\cap\cdots\cap H_d .
+\]
+Choose $C_d$ successively so Lemma~\ref{rel} applies to
+$E_{d-1}$ with past cutoff $s_d$: its test length is
+already fixed before choosing $C_d$. Also require every
+length at least $2K_1\log j$.
+
+Take $l\le s_{2k}$ and $S_a=S_{l,a}$. The exact identity
+\begin{equation}\label{expand}
+   \1_{S_{j-1}}\1_{A_j}
+    =\sum_{d=1}^{2k}(-1)^{d-1}\1_{S_{s_d}}\1_{E_{d-1}}
+                 +\1_{S_{s_{2k}}}\1_{E_{2k}}
+\end{equation}
+follows by repeatedly using $1-\1_{H_d}$ for an empty
+interval. The last term has integral $O(j^{-6}P_{l,j-1})$.
+Indeed choose one hit in each of $I_1,I_3,\ldots,I_{2k-1}$
+and ignore the other requirements beyond $s_{2k}$. These
+times are separated by an intervening interval, including
+one before the earliest chosen time. Bound their joint
+probability on $S_{s_{2k}}$ by removing the latest hit
+successively using Lemma~\ref{rel} with that single test.
+Use $U=S_{s_{2k}}$ and $G$ given by the remaining chosen
+hits, with cutoff just after the latest of those remaining,
+or $s_{2k}$ when there are none. Each step multiplies by
+$O(j^{-p})$ with additive error $O(j^{-12}P_{l,s_{2k}})$.
+There are $O((\log j)^k)$ choices, proving the bound by
+\eqref{haz}.
+
+For $\delta\ge e^{-\beta s_{2k}}$ Lemma~\ref{rel}
+therefore gives
+\begin{equation}\label{rec}
+ \left\|\1_{S_{j-1}}\1_{A_j}\,\dd X-
+     \sum_{d=1}^{2k} c_{j,d}\1_{S_{s_d}}\,\dd X\right\|_\delta
+                         \ll j^{-6}P_{l,j-1},
+\end{equation}
+where $c_{j,d}=(-1)^{d-1}a(E_{d-1})$. These coefficients
+are independent of $l$ and $|c_{j,d}|\ll j^{-p}$ since
+every $E_{d-1}$ requires a hit at $j$.
+
+
+\subsection{Forgetting the earlier blocks}
+Put $u_{l,j}=\Pr(A_j\mid S_{l,j-1})$. For any two
+sufficiently late starts $l,l'$ with
+$\max(l,l')\le j-C_5\log j$, for $C_5$ sufficiently large,
+\begin{equation}\label{forget}
+                   |u_{l,j}-u_{l',j}|\ll j^{-4}.
+\end{equation}
+Indeed, taking totals in \eqref{rec} gives
+\[
+ u_{l,j}=\sum_{d=1}^{2k} c_{j,d}
+                  \prod_{a=s_d+1}^{j-1}(1-u_{l,a})^{-1}
+                  +O(j^{-6}).
+\]
+By \eqref{haz} the products are bounded by two for large
+$j$. The difference of two such products is bounded by
+a constant times the sum of the differences of their
+arguments, by telescoping. Thus the difference at $j$
+is at most
+\[
+       O(j^{-6})+O(j^{-p}\log j)
+               \max_{j-C_6\log j\le a<j}
+                         |u_{l,a}-u_{l',a}|
+\]
+for a fixed $C_6$. Iterate a fixed $b>6/p$ times,
+starting with the trivial bound one at the deepest level.
+All indices lie within $O_b(\log j)$ of $j$, so choosing
+$C_5$ large enough makes the use of \eqref{rec} legitimate
+at every step and proves \eqref{forget}.
+
+In particular the conditional probability $z_j$ defined
+from the finite history in \eqref{defz} can replace
+$u_{l,j}$. The first $O(\log l)$ terms after starting
+at $l$ cost $O(l^{-p}\log l)$ in total by \eqref{haz}.
+Consequently for $l$ sufficiently large,
+\begin{equation}\label{vol}
+    P_{l,j}=(1+o_{l\to\infty}(1))
+                   \exp(T_{l-1}-T_j)\quad(j\ge l)
+\end{equation}
+uniformly. Here and below $j_0$ in \eqref{defz} can be
+chosen uniformly for the complexity bound.
+
+\subsection{Comparison with the integrated volume}
+Under unconditioned torus volume,
+\[
+   \Pr(A_j)=t_j+O(v_j j^{-p}+j^{-10}),\qquad
+   \Pr(A_i\cap A_j)\ll v_j j^{-p}+j^{-10}
+                         \quad(j-w_j\le i<j).
+\]
+For the pair use the mask-free averaging argument of
+Lemma~\ref{rel} with cutoff $\lfloor j/2\rfloor$,
+smoothing parameter a large multiple of $\log j$ and
+derivative bound $\exp(O(w_j+\log j))$. Use bump radius
+$\exp(-C_7(w_j+\log j))$ with $C_7$ large. There is no
+mask to undo, and the unconditional short-vector bound
+makes the discarded volume $O(j^{-12})$. The same
+argument treats a single test. Apply the Haar estimates
+of Section 2.
+
+
+Subtract all pair probabilities as a bound for the
+numerator loss in \eqref{defz}. Its conditioning event
+has volume $1-O(w_j j^{-p})$. We obtain
+\begin{equation}\label{cost}
+       -\log(1-z_j)=t_j+O(v_j w_j j^{-p}+j^{-8}).
+\end{equation}
+The errors sum to $o(V_j)$ and are absolutely summable
+if $p>1/2$. This proves the claimed comparisons for
+$B$, using $t_j=v_j$.
+
+\section{Spatial variation}
+Set $\mu_{l,j}=\1_{S_{l,j}}\,\dd X/P_{l,j}$. There is
+a constant $C_8$ such that at dyadic mesh $\delta_j$ in
+\[
+  [e^{-\beta(j-C_8\log j)},2e^{-\beta(j-C_8\log j)})
+\]
+the variation satisfies
+\begin{equation}\label{spatial}
+ \|\mu_{l,j}-\mu_{l,j-1}\|_{\delta_j}
+   \ll\begin{cases}
+     j^{-p}& j-l<C_8\log j,\\
+     j^{-4}& j-l\ge C_8\log j.
+   \end{cases}
+\end{equation}
+The first bound follows in total variation by \eqref{haz}.
+For the second, subtract the total version of \eqref{rec}
+times $\mu_{l,j-1}$ from \eqref{rec} and divide by $P_{l,j}$.
+At any admissible fixed mesh $\delta$, writing
+$D_a=\|\mu_{l,a}-\mu_{l,a-1}\|_\delta$, this gives
+\[
+        D_j\ll j^{-6}
+              +j^{-p}\sum_{a=s_{2k}+1}^{j-1}D_a .
+\]
+Indeed each earlier normalized measure differs from
+$\mu_{l,j-1}$ by a telescoping sum, and \eqref{haz}
+controls all ratios. Iterate $b>6/p$ times as before,
+using $D_a\le2$ at the last level. Throughout use the
+\emph{same} mesh $\delta_j$. Taking $C_8$ large ensures
+this mesh is coarse enough and the start is early enough
+for every application of \eqref{rec}. This proves
+\eqref{spatial}. In particular the sum of these bounds
+over $j\ge l$ tends to zero as $l\to\infty$.
+
+
+\subsection{Local size of the limiting measure}
+Choose a single translated dyadic grid for each $l$ with
+total variation sum at the indicated levels at most twice
+the mean sum, possible by integration. The partitions are
+nested for large $l$. Denote the actual variations by
+$b_{l,j}$. Thus $\sum_{j\ge l} b_{l,j}=o_{l\to\infty}(1)$.
+Take a subsequential weak limit $\mu_l$. It charges no
+affine hyperplane. Indeed an open strip of width $\delta_i$
+can be covered by cells of that mesh of total volume
+$O(\delta_i)$ in a fundamental domain, and its limit mass
+is bounded above by
+\[
+           O(\delta_i/P_{l,i-1})+\sum_{j\ge i}b_{l,j}\to0
+\]
+by telescoping and $T_i=o(i)$. Hence finite survival sets
+and grid cells are continuity sets. We have
+$\mu_l(S_{l,\infty})=1$, where $S_{l,\infty}=\bigcap_{j\ge l}S_{l,j}$.
+Any fixed open cube has uniformly positive mass for large
+$l$, by using the cells of mesh $\delta_l$ inside it
+and the small total variation sum.
+
+For each small grid cell $P$ of side $r$ let $i(P)$
+be the first $i\ge l$ with $\delta_i\le r$. Then
+$i(P)=J(r)+O(\log J(r))$ for sufficiently small $r$
+at fixed $l$. For disjoint cells with $i(P)\ge h$,
+\[
+   \sum_P\big(\mu_l(P)-|P|/P_{l,i(P)-1}\big)_+
+                       \le\sum_{j\ge h} b_{l,j}.
+\]
+Indeed telescope from $i(P)$ for each cell and use
+disjointness among the active cells at each step.
+First use finite collections and then take the supremum.
+Maximal violating cells with $\mu_l(P)>2|P|/P_{l,i(P)-1}$
+have mass at most twice this tail. Let $h\to\infty$.
+By \eqref{vol} and \eqref{haz}, almost every point
+eventually satisfies
+\begin{equation}\label{dens}
+           \mu_l(P)\ll r^N\exp(T_{J(r)}-T_{l-1})
+\end{equation}
+on its grid path. In a fixed open cube retain half its
+mass with a common small-scale cutoff. For the restricted
+measure the same bound holds on arbitrary cubes by
+covering with a bounded number of grid cells of side in
+$(r/2,r]$ meeting the retained set. Constants are uniform
+in large $l$.
+
+
+\section{The covering test}
+When $T_j\to\infty$ the test in Theorem~\ref{main} for
+$B$ applies to the eventual survivors of any such forbidden
+regions, using their own $T_j$. For the upper bound put
+$J=J(r)$, $h=J-\lceil C_9\log J\rceil$ with $C_9$
+large. The $r$-neighbourhood of $S_{l,h}$ has volume
+$O(P_{l,h})$. To verify this, a point outside $S_{l,h}$
+near a survivor has a first failed test $a$ and belongs to
+\[
+            S_{l,a-1}\cap D_a\big(\beta(J-a)-1\big).
+\]
+Here the statement holds for a fixed multiple of $r$ as
+well by adjusting the constant. Since the parameter is
+at least $C_3\log(2a)$, Lemma~\ref{short} and
+\eqref{boot} bound the extra volume divided by $P_{l,h}$
+by
+\[
+       \ll \sum_{a=l}^h e^{\epsilon(h-a+1)}
+                              e^{-\beta(J-a)/3}\ll1 .
+\]
+By \eqref{vol} and \eqref{haz}, the volume is
+$O_l(e^{-T_J})$. Using a grid of side $r$ therefore proves
+the zero conclusion for fixed $l$ by taking a sequence
+realizing the lower limit. Take the countable union in $l$.
+
+For a positive lower limit take $c>0$ such that
+$g(r)\ge c r^N e^{T_{J(r)}}$ at small radii. Apply
+\eqref{dens} to the retained positive mass in any fixed
+open cube. Covering gives measure at least a constant
+times $c e^{T_{l-1}}$ for the survivors there, uniformly
+in large $l$. Let $l\to\infty$. This proves the claimed
+test and in particular the assertion for $B$.
+
+\subsection{Prescribed errors}
+For $E_K$ write $L$ for the logarithmic lower limit
+in Theorem~\ref{main}. If $L<d$ forbid a finite union of
+boxes at positive distance from $K$ with relative volume
+strictly between $\max(L,0)$ and $d$. Points in $E_K$
+eventually avoid them. By \eqref{cost} and the preceding
+test the measure is zero. For $\Ex$ use a concentric open
+cube in the same argument with $d=1$.
+
+For $L\ge d>0$, set
+\[
+ a_j=\sup_{J(r)=j}(d-\log(g(r)/r^N)/V_j)_+.
+\]
+At late stages take $\xi_j$ to be the maximum of
+$2\sup_{k\ge j} a_k$, $(1+V_j)^{-1/2}$ and $j^{-p/2}$.
+Then $\xi_j\downarrow0$, $\sum\xi_j v_j=\infty$ and
+$w_j j^{-p}=o(\xi_j)$. Use finite open box neighbourhoods
+of $K$ intersected with the open error cube as the allowed
+regions, tending to $K$ arbitrarily slowly. More precisely
+list the ambient rational open boxes meeting $K$ in a
+sequence. Before using the $b$th neighbourhood, wait until
+its complement inside the error cube has at most $j$ boxes,
+its relative volume as an allowed region exceeds
+$1-d+\xi_j$, and its intersection with each of the first
+$b$ boxes has relative volume at least $\xi_j$. Each is
+possible by openness and because $K$ is proper, nonempty
+and closed. Use arbitrary initial regions. Thus for $J(r)=j$
+\[
+   \log(g(r)/r^N)-T_j
+       \ge -a_j V_j+(1-o(1))\sum_{i\le j}\xi_i v_i-O(1)
+                          \longrightarrow\infty
+\]
+by \eqref{cost} and monotonicity of $\xi_i$.
+
+
+Almost every survivor for $\mu_l$ hits each listed box
+infinitely often. Fix one box and count it as additionally
+forbidden only on blocks $a$ through $j$, with $a$ fixed
+and late. The additional costs $t'_i-t_i$ are at least
+$\xi_i v_i$ eventually in that range. For $k\ge j$ the
+$\mu_{l,k}$-mass avoiding it on that range is the ratio
+of the two survival volumes through $k$. By \eqref{vol}
+it is $\ll_l \exp(T_k-T'_k)$, with uniform constants
+since the complexities have a common polynomial bound.
+Up to block $j$, \eqref{cost} gives
+\[
+           T'_j-T_j\ge(1-o(1))\sum_{a\le i\le j}\xi_i v_i-O_a(1).
+\]
+After block $j$ the changes in the finite histories last
+only $O(w_j)$ steps, costing $O(w_j j^{-p})$ in total
+by \eqref{haz}. Thus the ratio tends to zero uniformly
+in $k\ge j$. First pass to the weak limit in $k$ at fixed
+$j$, using null boundaries, then let $j\to\infty$ and
+take the countable union in $a$. The claimed infinite
+hits follow. They give exactly $K$ because the allowed
+regions approach it. Estimate \eqref{dens} now gives
+restricted masses $o(g(r))$ on a set of positive mass
+in any prescribed open cube for large enough $l$.
+This proves infinite measure. A singleton on the unit
+sphere suffices for $\Ex$. For the entire cube take no
+forbidden regions and apply the same extra-box argument
+to a countable basis with fixed positive relative volumes,
+giving full Lebesgue measure. Integer translations give
+the asserted localization.
+
+\paragraph{Verification scope.}
+Finite checks test interval expansion, normalization and
+the dependence of conditional probabilities on the cut.
+The accompanying \texttt{RecentHistory.lean} checks selected
+scalar implications. The argument relies on the stated
+homogeneous dynamics inputs. The proof, cited results and
+priority need independent review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/abs/math/0702433}{On effective equidistribution of expanding translates of certain orbits in the space of lattices},
+arXiv:math/0702433, Theorem 2.3.
+\bibitem{matrix}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0}{Critical Hausdorff gauges for avoidance in systems of linear forms}.
+Companion draft 46, 2026.
+\end{thebibliography}
+\end{document}
