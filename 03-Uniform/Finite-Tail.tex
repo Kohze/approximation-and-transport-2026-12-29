@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={The large finite part of the mixed intermediate spectrum}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={The large finite part of the mixed intermediate spectrum}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}The mixed intermediate spectrum}
@@ -45,6 +45,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} The large finite part of the mixed\\[4pt] intermediate spectrum\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 \begin{abstract}
 We study which finite ordinary intermediate exponents occur over a
@@ -699,6 +705,7 @@ therefore $O_{k,M}(1+\log^+(1/\sigma))$. There are boundedly many
 such rises, proving the upper bound.
 \end{proof}
 
+\clearpage
 \paragraph{Scope.}
 The threshold \eqref{threshold} is sufficient and generally large.
 No classification of the whole bounded region is claimed.
@@ -708,9 +715,10 @@ the positivity and adjacent assumptions.
 The file \texttt{Peak.lean} checks the aggregate run
 inequality \eqref{growth} and strict adjacency from its stated scalar
 hypotheses. The geometric interpretation, construction and remaining
-claims use the written proofs. This draft was prepared with OpenAI
-Codex for mathematical review. Authorship, priority and the arguments
+claims use the written proofs. Priority and the arguments
 require independent assessment.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}
 \bibitem{uniform} R. Gounder and S. Schmidt.

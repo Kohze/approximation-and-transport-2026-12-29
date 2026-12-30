@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Recurrence and logarithmic frequencies}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Recurrence and logarithmic frequencies}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Recurrence and logarithmic frequencies}
@@ -61,6 +61,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Recurrence and logarithmic frequencies\\[4pt] of successive minima\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -886,8 +892,9 @@ periods whose realized exponents can be inspected separately.
 The Lean module \texttt{Levels.lean} checks discrete clipping,
 guard and preparation identities used by the projection and lift.
 It does not certify the graph enumeration, trajectory or compactness
-arguments. This research draft was developed with OpenAI Codex.
-Authorship, novelty and the mathematical claims require review.
+arguments. Novelty and the mathematical claims require review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}\small
 \bibitem{royPGN} D. Roy.

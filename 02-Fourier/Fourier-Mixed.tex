@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Fourier spectra of exact mixed approximation}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Fourier spectra of exact mixed approximation}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Fourier spectra of mixed approximation}
@@ -47,6 +47,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Fourier spectra of exact mixed approximation\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 \begin{abstract}
 Let the ordinary exponent be $t$ and prescribe a gap $\delta_p$ at
@@ -1278,10 +1284,11 @@ probability gives the required Hausdorff lower bound.
 \paragraph{Scope and status.}
 Theorems~\ref{compactThm} and \ref{sharpcompact} leave the sharp compact-support spectrum
 outside their stated equality ranges unresolved. We make no claim of optimality
-for the sufficient sumset condition. This research draft was prepared
-with OpenAI Codex. Its harmonic analysis and its conclusions require
+for the sufficient sumset condition. Its harmonic analysis and its conclusions require
 independent review. The formal checks attached to the companion
 manuscript address different statements.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begingroup
 \small

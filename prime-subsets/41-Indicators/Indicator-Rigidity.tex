@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Prime-subset tests and the dimension of a fibre}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Prime-subset tests and the dimension of a fibre}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Prime-subset tests and the dimension of a fibre}
@@ -69,6 +69,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} How much do prime-subset tests determine?\\[3pt]Sharp dimension bounds at every finite order\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -375,7 +381,9 @@ The accompanying \texttt{Indicators.lean} checks the threshold,
 cost, monotonicity and comparison inequalities. The finite
 tests concern the common cost estimate, clipping and deletion
 of primes. The proofs, including the cited lower construction,
-and novelty need independent review. Prepared with OpenAI Codex.
+and novelty need independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}\small
 \bibitem{fibers} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0}{Sharp dimension bounds for fibres of mixed approximation profiles}.

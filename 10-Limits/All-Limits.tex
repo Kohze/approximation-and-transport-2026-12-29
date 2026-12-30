@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Limits of rational approximation counts}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Limits of rational approximation counts}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Limits of rational approximation counts}
@@ -61,6 +61,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} All limits of rational approximation counts\\[3pt] with congruence conditions\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -1502,9 +1508,9 @@ finite increases in the scale gaps. It gives no effective
 waiting time for a prescribed pattern. The Lean file
 \texttt{Labels.lean} checks the residue coordinate calculation
 and injectivity from the classes on line one over a commutative
-ring. The limiting measures and dimension results rely on the written arguments.
-This research draft
-was prepared with OpenAI Codex. The results, authorship and priority require independent review.
+ring. The limiting measures and dimension results rely on the written arguments. The results and priority require independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}
 \bibitem{BDV} V. Beresnevich, D. Dickinson and S. Velani.

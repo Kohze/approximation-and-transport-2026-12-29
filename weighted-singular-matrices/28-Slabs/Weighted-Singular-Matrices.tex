@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Weighted singular matrices}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Weighted singular matrices}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Weighted singular matrices}
@@ -72,6 +72,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Slow divergence and thin slabs\\[3pt]for weighted singular matrices\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -682,8 +688,9 @@ and the primitive projection count in examples.
 \texttt{ThinSlabs.lean} checks selected scalar identities
 and inequalities. These checks do not certify the
 measure construction, uniformity of the geometric
-estimates or external results. Prepared with OpenAI Codex
-for independent proof and priority review.
+estimates or external results.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps. The full proof requires independent review.
 
 \paragraph{Bibliographic correction to companion draft 27.}
 The background reference to arXiv:2410.09742 for a

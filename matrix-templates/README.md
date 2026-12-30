@@ -1,6 +1,6 @@
 # Matrix templates and successive minima
 
-**Seven research drafts · 30 December 2026 · 78 pages**
+**Seven research drafts · 30 December 2026 · 79 pages**
 
 These manuscripts propose results for independent review. Prepared with OpenAI Codex. The written proofs, priority and significance remain open to scrutiny. No full theorem about Hausdorff or packing dimension is certified by the checks here.
 

@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Joint frequencies of successive minima}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Joint frequencies of successive minima}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Joint frequencies of successive minima}
@@ -77,6 +77,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Joint divergence frequencies\\[3pt] for windows of successive minima\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -833,9 +839,10 @@ The formulas use lower and upper time limits before sending
 the depth to infinity. Permanent divergence is a different
 requirement even when the lower frequency is one. The finite
 checks optimize over decorated partitions by dynamic programming.
-The file \texttt{windows.py} computes exact rational primal and dual certificates, including infeasibility certificates. The module \texttt{WindowCost.lean} proves the two list inequalities and the identity transferring the two-block support line to three blocks. The file \texttt{WindowGap.lean} checks the scalar concavity and rounding estimates of Theorem~\ref{maxgap}. These checks do not prove the passage to unbounded time.
-This manuscript was prepared with OpenAI Codex. Both priority
+The file \texttt{windows.py} computes exact rational primal and dual certificates, including infeasibility certificates. The module \texttt{WindowCost.lean} proves the two list inequalities and the identity transferring the two-block support line to three blocks. The file \texttt{WindowGap.lean} checks the scalar concavity and rounding estimates of Theorem~\ref{maxgap}. These checks do not prove the passage to unbounded time. Both priority
 and the written arguments require independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}\small
 \bibitem{dfsu}

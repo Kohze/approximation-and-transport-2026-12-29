@@ -1,44 +1,56 @@
 # Approximation and transport
 
+## Revised manuscripts · v1.42.0
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[Browse all 63 papers and the supplement](PAPERS.md) · [Download PDFs](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Manuscripts-v1.42.0.zip) · [Download the full source and evidence archive](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.42.0/Research-v1.42.0.zip) · [Release and checksums](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.42.0)
+
+This edition adds bylines, affiliations, contact information and expanded AI disclosures. OpenAI Codex helped develop the arguments, write the drafts and prepare the checks. Each paper describes the scope of its evidence. Independent review of the proofs and priority is pending.
+
+The paper links below open the revised files. Earlier release links preserve the original versions and dates.
+
 ## Draft 63 supplement · A disjoint-arc approximation for positive dimension increments
 
-[PDF](increments-supplement/63-ArcSupplement/Disjoint-Arcs.pdf) · [Proof and verification notes](increments-supplement/63-ArcSupplement/README.md) · [Immutable release v1.41.1](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.1)
+[PDF](increments-supplement/63-ArcSupplement/Disjoint-Arcs.pdf) · [Proof and verification notes](increments-supplement/63-ArcSupplement/README.md) · [Original release v1.41.1](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.1)
 
 Supplement to [draft 63](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0) with a quantitative approximation for the positive increment law and a finite computation through denominator 16,777,216. The parent release remains unchanged.
 
 ## Draft 63 · Typical increments and rational spikes in the dimension at large Lagrange values
 
-[PDF](dimension-increments/63-Increments/Dimension-Increments.pdf) · [Proof and verification notes](dimension-increments/63-Increments/README.md) · [Immutable release v1.41.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0)
+[PDF](dimension-increments/63-Increments/Dimension-Increments.pdf) · [Proof and verification notes](dimension-increments/63-Increments/README.md) · [Original release v1.41.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.41.0)
 
 A proposed fifth-order logarithmic refinement of draft 62. The paper derives different laws for typical and large increments of the normalized remainder, including a Gaussian law after recovering a rational denominator, a second term for positive change and an arithmetic formula for correlations.
 
 ## Draft 62 · Rational transitions in the dimension of badly approximable sets
 
-[PDF](rational-transitions/62-Oscillations/Rational-Transitions.pdf) · [Proof and verification notes](rational-transitions/62-Oscillations/README.md) · [Immutable release v1.40.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.40.0)
+[PDF](rational-transitions/62-Oscillations/Rational-Transitions.pdf) · [Proof and verification notes](rational-transitions/62-Oscillations/README.md) · [Original release v1.40.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.40.0)
 
 A proposed uniform fourth-order dimension expansion for fixed approximation products and exact large Lagrange values. It includes a phase correction with jumps at every rational in the limit, explicit continuous profiles at scale 1/N and a logarithmic cusp in each rational profile.
 
 ## Draft 61 · Arithmetic and summability of the dimension expansion for bounded continued fractions
 
-[PDF](digit-arithmetic/61-DigitArithmetic/Digit-Arithmetic.pdf) · [Proof and verification notes](digit-arithmetic/61-DigitArithmetic/README.md) · [Immutable release v1.39.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.39.0)
+[PDF](digit-arithmetic/61-DigitArithmetic/Digit-Arithmetic.pdf) · [Proof and verification notes](digit-arithmetic/61-DigitArithmetic/README.md) · [Original release v1.39.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.39.0)
 
 A proposed arithmetic evaluation of the bounded-digit dimension expansion of Das, Fishman, Simmons and Urbański. The draft gives a closed formula for the second constant, evaluates five logarithmic diagonals in zeta data and proposes Borel summability after regrouping, with an exponential truncation bound for the original series.
 
 ## Draft 60 · Equilibrium states and the K-property for badly approximable systems
 
-[PDF](equilibrium-states/60-Equilibrium/Equilibrium-States.pdf) · [Proof and verification notes](equilibrium-states/60-Equilibrium/README.md) · [Immutable release v1.38.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.38.0)
+[PDF](equilibrium-states/60-Equilibrium/Equilibrium-States.pdf) · [Proof and verification notes](equilibrium-states/60-Equilibrium/README.md) · [Original release v1.38.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.38.0)
 
 A proposed uniqueness and completely positive entropy theorem for equilibrium states of the time-one map on compact lattice survivors at small thresholds. The argument allows small-oscillation Hölder potentials on finite products and depends on companion drafts 52, 53, 55, 56, 58 and 59.
 
 ## Draft 59 · Dimension loss under directional changes of an approximation threshold
 
-[PDF](directional-changes/59-AngularCost/Directional-Changes.pdf) · [Proof and verification notes](directional-changes/59-AngularCost/README.md) · [Immutable release v1.37.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.37.0)
+[PDF](directional-changes/59-AngularCost/Directional-Changes.pdf) · [Proof and verification notes](directional-changes/59-AngularCost/README.md) · [Original release v1.37.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.37.0)
 
 A proposed two-sided estimate for the dimension lost on tightening a directional lower bound. It uses the integral of the change in threshold over both direction spaces. The exponents approach one as the permissible scale shrinks. The proof depends in particular on drafts 52, 53, 54, 55, 56 and 58.
 
 ## Draft 58 · Power bounds for badly approximable dimensions from compact connections
 
-[PDF](power-bounds/58-PowerBounds/Power-Bounds.pdf) · [Proof and verification notes](power-bounds/58-PowerBounds/README.md) · [Immutable release v1.36.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.36.0)
+[PDF](power-bounds/58-PowerBounds/Power-Bounds.pdf) · [Proof and verification notes](power-bounds/58-PowerBounds/README.md) · [Original release v1.36.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.36.0)
 
 A proposed locally bi-Hölder dimension function at small positive thresholds. Each upper exponent below one is permitted after shrinking the threshold range. Also gives a polynomial prefactor in finite orbit counts and a boundary estimate for measures of maximal entropy. Uses the separated connection count of draft 52.
 
@@ -46,25 +58,25 @@ A proposed locally bi-Hölder dimension function at small positive thresholds. E
 
 ## Draft 57 · A logarithmic modulus for dimension and finite orbit counts
 
-[PDF](logarithmic-modulus/57-Modulus/Logarithmic-Modulus.pdf) · [Proof and verification notes](logarithmic-modulus/57-Modulus/README.md) · [Immutable release v1.35.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.35.0)
+[PDF](logarithmic-modulus/57-Modulus/Logarithmic-Modulus.pdf) · [Proof and verification notes](logarithmic-modulus/57-Modulus/README.md) · [Original release v1.35.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.35.0)
 
 A proposed local logarithmic upper modulus for the dimension of badly approximable matrices at small constants, with a sublinear power error in logarithmic finite orbit counts. Includes a boundary estimate for invariant measures near maximal entropy. Uses drafts 52, 53, 55 and 56.
 
 ## Draft 56 · Strict decrease of badly approximable dimensions and a local power bound
 
-[PDF](strict-decrease/56-StrictDecrease/Strict-Decrease.pdf) · [Proof and verification notes](strict-decrease/56-StrictDecrease/README.md) · [Immutable release v1.34.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0)
+[PDF](strict-decrease/56-StrictDecrease/Strict-Decrease.pdf) · [Proof and verification notes](strict-decrease/56-StrictDecrease/README.md) · [Original release v1.34.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.34.0)
 
 A proposed strict decrease theorem at small positive thresholds with locally Hölder inverse for matrix approximation dimensions. Includes positive Lipschitz directional constraints. Uses a count of segments with usable endpoints, variable lengths and a short-vector marker. Depends on drafts 52 to 55.
 
 ## Draft 55 · Joint Lagrange spectra across norms and directional lower bounds
 
-[PDF](norm-profiles/55-NormProfiles/Norm-Profiles.pdf) · [Proof and verification notes](norm-profiles/55-NormProfiles/README.md) · [Immutable release v1.33.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0)
+[PDF](norm-profiles/55-NormProfiles/Norm-Profiles.pdf) · [Proof and verification notes](norm-profiles/55-NormProfiles/README.md) · [Original release v1.33.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.33.0)
 
 A proposed compatibility criterion for small positive Lagrange profiles on any compact family of norm pairs. Includes an inverse formula for the family of all norms, exact local dimensions in the compact case and a classification of extremal directions. Uses drafts 52 to 54 and records the prior result of Wei and Yang on weighted simultaneous approximation.
 
 ## Draft 54 · Exact levels and directions in matrix Lagrange spectra
 
-[PDF](exact-levels/54-ExactRay/Exact-Levels.pdf) · [Proof and verification notes](exact-levels/54-ExactRay/README.md) · [Immutable release v1.32.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0)
+[PDF](exact-levels/54-ExactRay/Exact-Levels.pdf) · [Proof and verification notes](exact-levels/54-ExactRay/README.md) · [Original release v1.32.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.32.0)
 
 A proposed Hall ray for matrix Lagrange spectra with arbitrary fixed norms, and an exact local Hausdorff and packing dimension formula at every sufficiently small positive constant. The same dimension is proposed with strict eventual avoidance and a prescribed closed set of limiting directions. Uses drafts 52 and 53.
 
@@ -72,157 +84,157 @@ A proposed Hall ray for matrix Lagrange spectra with arbitrary fixed norms, and 
 
 ## Draft 53 · Continuity of badly approximable dimensions at small positive constants
 
-[PDF](continuity/53-Continuity/Continuity.pdf) · [Proof and verification notes](continuity/53-Continuity/README.md) · [Immutable release v1.31.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0)
+[PDF](continuity/53-Continuity/Continuity.pdf) · [Proof and verification notes](continuity/53-Continuity/README.md) · [Original release v1.31.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0)
 
 A proposed positive answer near zero to the continuity question after Theorem 1.3 of Simmons. For arbitrary fixed norms and all matrix sizes the draft identifies local Hausdorff and packing dimension with compact survivor entropy in this range. Depends on the compact connection theorem in draft 52. The full positive range remains outside the result.
 
 ## Draft 52 · Compact connections for diagonal flows on the space of lattices
 
-[PDF](compact-connections/52-Connections/Compact-Connections.pdf) · [Proof and verification notes](compact-connections/52-Connections/README.md) · [Immutable release v1.30.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0)
+[PDF](compact-connections/52-Connections/Compact-Connections.pdf) · [Proof and verification notes](compact-connections/52-Connections/README.md) · [Original release v1.30.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0)
 
 A proposed connection theorem for two-block diagonal flows with logarithmic time cost and a compact bound independent of central accuracy. Includes a count of separated connections at every sufficiently large time and a smoothing estimate for products of dependent matrix coordinates.
 
 ## Draft 51 · Fine variation of the dimension of badly approximable sets near zero
 
-[PDF](resolution/51-Resolution/Resolution.pdf) · [Proof and verification notes](resolution/51-Resolution/README.md) · [Immutable release v1.29.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.29.0)
+[PDF](resolution/51-Resolution/Resolution.pdf) · [Proof and verification notes](resolution/51-Resolution/README.md) · [Original release v1.29.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.29.0)
 
 A finite Haar history estimates the dimension of fixed-constant badly approximable matrices with error smaller than any power of the threshold. Includes a two-point slope estimate, bounds on jumps and intervals of constancy and a consequence for attainable approximation constants. Continuity at positive thresholds remains open here.
 
 ## Draft 50 · Higher-order dimension asymptotics for badly approximable matrices at a fixed constant
 
-[PDF](fixed-constant/50-FixedConstant/Fixed-Constant.pdf) · [Proof and verification notes](fixed-constant/50-FixedConstant/README.md) · [Immutable release v1.28.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0)
+[PDF](fixed-constant/50-FixedConstant/Fixed-Constant.pdf) · [Proof and verification notes](fixed-constant/50-FixedConstant/README.md) · [Original release v1.28.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.28.0)
 
 The draft proposes an expansion of the dimension deficit at a small fixed approximation constant for any two norms. In lattice dimension at least three, the quadratic term is strictly positive and the expansion continues through degree m+n−1. For one linear form in one variable the draft evaluates the constant at order two after the logarithmic correction.
 
 ## Draft 49 · Rank corrections to the Hausdorff gauge for rational avoidance
 
-[PDF](rank-volumes/49-RankVolumes/Rank-Volumes.pdf) · [Proof and verification notes](rank-volumes/49-RankVolumes/README.md) · [Immutable release v1.27.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.27.0)
+[PDF](rank-volumes/49-RankVolumes/Rank-Volumes.pdf) · [Proof and verification notes](rank-volumes/49-RankVolumes/README.md) · [Original release v1.27.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.27.0)
 
 For m+n at least three, this draft proposes a polynomial expansion of the critical gauge through degree m+n−1. The quadratic coefficient is strictly positive in every such size. The bounded remainder in the exponent holds for the stated monotone profiles above decay power 1/(m+n).
 
 ## Draft 48 · The second term in the Hausdorff gauge for rational avoidance
 
-[PDF](second-term/48-SecondTerm/Second-Term.pdf) · [Proof and verification notes](second-term/48-SecondTerm/README.md) · [Immutable release v1.26.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.26.0)
+[PDF](second-term/48-SecondTerm/Second-Term.pdf) · [Proof and verification notes](second-term/48-SecondTerm/README.md) · [Original release v1.26.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.26.0)
 
 In dimension one the draft computes the second-order correction to the critical Hausdorff gauge for eventual avoidance, with bounded total error in the exponent for the stated rates above power 1/3. At inverse square-root decay the correction changes the measure at the integrated-volume gauge.
 
 ## Draft 47 · A local test at the critical Hausdorff gauge for systems of linear forms
 
-[PDF](recent-history/47-RecentHistory/Recent-History.pdf) · [Proof and verification notes](recent-history/47-RecentHistory/README.md) · [Immutable release v1.25.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0)
+[PDF](recent-history/47-RecentHistory/Recent-History.pdf) · [Proof and verification notes](recent-history/47-RecentHistory/README.md) · [Original release v1.25.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.25.0)
 
 The proposed finite-history criterion covers volume per unit logarithmic time bounded by a negative power, however small, under the block regularity of the paper. Above power 1/2 the integrated volume alone gives the critical gauge to bounded factors. The paper also treats exact approximation and prescribed sets of limit errors.
 
 ## Draft 46 · Critical Hausdorff gauges for avoidance in systems of linear forms
 
-[PDF](matrix-gauge/46-MatrixGauge/Matrix-Gauge.pdf) · [Proof and verification notes](matrix-gauge/46-MatrixGauge/README.md) · [Immutable release v1.24.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0)
+[PDF](matrix-gauge/46-MatrixGauge/Matrix-Gauge.pdf) · [Proof and verification notes](matrix-gauge/46-MatrixGauge/README.md) · [Original release v1.24.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0)
 
 A proposed critical measure test in every matrix size for the supremum norms, including equality for the logarithmic family of Simmons’s Example 1.6. Under the rate assumptions of the draft, exact approximation and avoidance can have different measures at the same first-order threshold.
 
 ## Draft 45 · The critical gauge for rational avoidance and exact approximation
 
-[PDF](critical-gauge/45-Survival/Survival.pdf) · [Proof and verification notes](critical-gauge/45-Survival/README.md) · [Immutable release v1.23.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.23.0)
+[PDF](critical-gauge/45-Survival/Survival.pdf) · [Proof and verification notes](critical-gauge/45-Survival/README.md) · [Original release v1.23.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.23.0)
 
 For a slowly divergent class the draft proposes a sharp Hausdorff measure test for eventual avoidance, including a subclass of the equality regime in Simmons’s Theorem 1.4. At equality the answer for exact approximation can differ. The draft also prescribes the entire set of normalized limit errors.
 
 ## Draft 44 · Exact rational approximation in the Duffin–Schaeffer convergence case
 
-[PDF](exact-windows/44-ExactWindows/Exact-Windows.pdf) · [Proof and verification notes](exact-windows/44-ExactWindows/README.md) · [Immutable release v1.22.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.22.0)
+[PDF](exact-windows/44-ExactWindows/Exact-Windows.pdf) · [Proof and verification notes](exact-windows/44-ExactWindows/README.md) · [Original release v1.22.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.22.0)
 
 The proposed zero or infinite Hausdorff measure test for exact approximation uses the primitive volume convergence hypothesis alone. It includes arbitrary nonmonotone radii, complete normalized error sets and the unrestricted version after maximizing over multiples. The proof uses Proposition 7.2 of Koukoulopoulos, Maynard and Yang.
 
 ## Draft 43 · Selective rational approximation and the sharp cost of exclusion
 
-[PDF](selective-approximation/43-Selective/Selective-Approximation.pdf) · [Proof and verification notes](selective-approximation/43-Selective/README.md) · [Immutable release v1.21.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.21.0)
+[PDF](selective-approximation/43-Selective/Selective-Approximation.pdf) · [Proof and verification notes](selective-approximation/43-Selective/README.md) · [Original release v1.21.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.21.0)
 
 Countably many requests for rational approximations can be combined with exclusions outside the selected pairs. Each request has its own divergent Hausdorff gauge sum. The proposed universal exclusion cost is volume for n ≥ 2 and volume times log log q for n = 1, with counterexamples to every little-oh replacement.
 
 ## Draft 42 · Liminf sets in simultaneous approximation above the Dirichlet threshold
 
-[PDF](liminf-sets/42-LiminfSets/Liminf-Sets.pdf) · [Proof and verification notes](liminf-sets/42-LiminfSets/README.md) · [Immutable release v1.20.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.20.0)
+[PDF](liminf-sets/42-LiminfSets/Liminf-Sets.pdf) · [Proof and verification notes](liminf-sets/42-LiminfSets/README.md) · [Original release v1.20.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.20.0)
 
 For any infinite set of denominators, the proposed extension of Adiceam’s liminf dimension formula covers every τ > 1+1/n. A Jordan totient series tests Hausdorff measure, even after prescribing the accumulation set of normalized errors in an annulus.
 
 ## Draft 41 · How much do prime-subset tests determine? Sharp dimension bounds at every finite order
 
-[PDF](prime-subsets/41-Indicators/Indicator-Rigidity.pdf) · [Proof and verification notes](prime-subsets/41-Indicators/README.md) · [Immutable release v1.19.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.19.0)
+[PDF](prime-subsets/41-Indicators/Indicator-Rigidity.pdf) · [Proof and verification notes](prime-subsets/41-Indicators/README.md) · [Original release v1.19.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.19.0)
 
 The proposed maximum Hausdorff dimension for a single list of prime-subset orders is 1/(1+t) at every finite ordinary order t. This removes intermediate weights from the exact conclusion of draft 40. A sharp one-sided comparison with error δ covers t=1 and δ<t−1.
 
 ## Draft 40 · Sharp dimension bounds for fibres of mixed approximation profiles
 
-[PDF](mixed-fibers/40-Fibers/Mixed-Fibers.pdf) · [Proof and verification notes](mixed-fibers/40-Fibers/README.md) · [Immutable release v1.18.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0)
+[PDF](mixed-fibers/40-Fibers/Mixed-Fibers.pdf) · [Proof and verification notes](mixed-fibers/40-Fibers/README.md) · [Original release v1.18.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0)
 
 A proposed sharp bound for every finite ordinary order t. The largest Hausdorff dimension for a single bounded-weight profile is 1/(1+t). At order one, even the sparse indicator tests give a sharp stability law of (1+δ)/2 for diameter at most δ.
 
 ## Draft 39 · Mixed exponents on the full prime weight cube and the largest extension of a profile
 
-[PDF](maximal-profiles/39-MaximalProfiles/Maximal-Profiles.pdf) · [Proof and verification notes](maximal-profiles/39-MaximalProfiles/README.md) · [Immutable release v1.17.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0)
+[PDF](maximal-profiles/39-MaximalProfiles/Maximal-Profiles.pdf) · [Proof and verification notes](maximal-profiles/39-MaximalProfiles/README.md) · [Original release v1.17.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.17.0)
 
 A proposed largest extension formula for all profiles on prime weights tending to zero. At ordinary order t, every realizable profile attaining t+1 on all infinite prime sets has Hausdorff dimension 1/(1+t) and packing dimension one. This gives a positive-dimensional exception to the rigidity in draft 38.
 
 ## Draft 38 · Sparse prime sets determine almost every real number up to rational affine maps
 
-[PDF](sparse-primes/38-SparsePrimes/Sparse-Primes.pdf) · [Proof and verification notes](sparse-primes/38-SparsePrimes/README.md) · [Immutable release v1.16.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0)
+[PDF](sparse-primes/38-SparsePrimes/Sparse-Primes.pdf) · [Proof and verification notes](sparse-primes/38-SparsePrimes/README.md) · [Original release v1.16.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0)
 
 A proposed rigidity theorem for mixed approximation exponents over infinite sets of primes. One binary threshold over arbitrarily sparse sets distinguishes the rational affine orbit of almost every reference number among all irrationals. A second theorem prescribes the orders of a typical countable sequence independently on one sparse support.
 
 ## Draft 37 · Failure of primitive counts without empty subsequences
 
-[PDF](contact-sets/37-ContactSets/Contact-Sets.pdf) · [Proof and verification notes](contact-sets/37-ContactSets/README.md) · [Immutable release v1.15.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.15.0)
+[PDF](contact-sets/37-ContactSets/Contact-Sets.pdf) · [Proof and verification notes](contact-sets/37-ContactSets/README.md) · [Original release v1.15.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.15.0)
 
 A proposed geometric dimension formula distinguishing pointwise and uniform exclusion of empty subsequences. Smooth hypersurfaces satisfy a rigidity condition on their normals. On one prime interval a single covering step can serve two ends of a gap, with every effective base between a and a squared possible.
 
 ## Draft 36 · A variational principle for critical counts on prime-divisible grids
 
-[PDF](peak-schedules/36-PeakSchedules/Peak-Schedules.pdf) · [Proof and verification notes](peak-schedules/36-PeakSchedules/README.md) · [Immutable release v1.14.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.14.0)
+[PDF](peak-schedules/36-PeakSchedules/Peak-Schedules.pdf) · [Proof and verification notes](peak-schedules/36-PeakSchedules/README.md) · [Original release v1.14.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.14.0)
 
 A proposed dimension formula above an explicit threshold for simultaneous prescriptions of empty subsequences and failures of full counts. Includes a maximal dimension criterion for constant peaks and a four-prime dimension spectrum. The sufficient covering base in draft 35 decreases from 64 to 64/5.
 
 ## Draft 35 · Exponential covers and the dimension of exact prescriptions on prime grids
 
-[PDF](cover-rates/35-CoverRates/Cover-Rates.pdf) · [Proof and verification notes](cover-rates/35-CoverRates/README.md) · [Immutable release v1.13.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.13.0)
+[PDF](cover-rates/35-CoverRates/Cover-Rates.pdf) · [Proof and verification notes](cover-rates/35-CoverRates/README.md) · [Original release v1.13.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.13.0)
 
 A proposed answer to the smaller-family question of draft 16. For exponential covering base R greater than 64 the Hausdorff dimension is (R−2)/(2R−2) and the packing dimension is one. Every such base occurs. Below 13/5 there are no realizations.
 
 ## Draft 34 · Escape spectra of weighted matrices and the distribution of depth
 
-[PDF](escape-spectrum/34-EscapeSpectrum/Escape-Spectrum.pdf) · [Proof and verification notes](escape-spectrum/34-EscapeSpectrum/README.md) · [Immutable release v1.12.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.12.0)
+[PDF](escape-spectrum/34-EscapeSpectrum/Escape-Spectrum.pdf) · [Proof and verification notes](escape-spectrum/34-EscapeSpectrum/README.md) · [Original release v1.12.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.12.0)
 
 This draft proposes a piecewise linear joint spectrum for all positive weights. It also treats simultaneous fixed and moving thresholds, distributions of escape depths with slowly varying mean mass and compact connected families of limits.
 
 ## Draft 33 · The Hausdorff and packing dimensions of weighted singular matrices
 
-[PDF](all-weights/33-AllWeights/All-Weights.pdf) · [Proof and verification notes](all-weights/33-AllWeights/README.md) · [Immutable release v1.11.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.11.0)
+[PDF](all-weights/33-AllWeights/All-Weights.pdf) · [Proof and verification notes](all-weights/33-AllWeights/README.md) · [Original release v1.11.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.11.0)
 
 For arbitrary positive weights and every nontrivial matrix size, the proposed dimension loss is the fractional number of largest expansion speeds needed to reach total one. The manuscript includes the upper estimate and a construction with a bounded history of approximation equations. It covers both ordinary dimensions, arbitrary initial lattices, divergence on average and arbitrarily slow divergence.
 
 ## Draft 32 · Weighted singular matrices with two rows or two columns
 
-[PDF](two-row-spectrum/32-TwoEntries/Two-Row-Spectrum.pdf) · [Proof and verification notes](two-row-spectrum/32-TwoEntries/README.md) · [Immutable release v1.10.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.10.0)
+[PDF](two-row-spectrum/32-TwoEntries/Two-Row-Spectrum.pdf) · [Proof and verification notes](two-row-spectrum/32-TwoEntries/README.md) · [Original release v1.10.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.10.0)
 
 For all weights with two rows or two columns, this draft proposes an exact dimension formula involving the two largest expansion speeds. When the largest speed falls below one the second speed enters the loss. The proof includes arbitrarily slow divergence.
 
 ## Draft 31 · The dimension of weighted singular two-by-two matrices
 
-[PDF](fast-fibers/31-Fibers/Fast-Fibers.pdf) · [Proof and verification notes](fast-fibers/31-Fibers/README.md) · [Immutable release v1.9.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0)
+[PDF](fast-fibers/31-Fibers/Fast-Fibers.pdf) · [Proof and verification notes](fast-fibers/31-Fibers/README.md) · [Original release v1.9.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.9.0)
 
 This draft gives a proposed exact dimension for all weighted two-by-two matrices and for two-row matrices when the largest weights sum to at least one. It combines a count in a single coordinate with the upper estimate of [draft 29](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0). Deleting the fastest entry gives a projection of full Hausdorff dimension.
 
 ## Draft 30 · Cusp occupation and rigidity for weighted matrices
 
-[PDF](cusp-occupation/30-Occupation/Occupation-and-Rigidity.pdf) · [Proof and verification notes](cusp-occupation/30-Occupation/README.md) · [Immutable release v1.8.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.8.0)
+[PDF](cusp-occupation/30-Occupation/Occupation-and-Rigidity.pdf) · [Proof and verification notes](cusp-occupation/30-Occupation/README.md) · [Original release v1.8.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.8.0)
 
 This draft prescribes distributions of escape depths, including arbitrary time dependence and compact connected families of limits. The dimension formulas use the expansion metric for all weights and the Euclidean metric when either list is constant. A separate argument gives a strict loss below the escape bound for a fixed non-Haar distribution on the finite part.
 
 ## Draft 29 · Escape of mass for weighted matrices
 
-[PDF](middle-rank/29-Drift/Middle-Rank.pdf) · [Proof and verification notes](middle-rank/29-Drift/README.md) · [Immutable release v1.7.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0)
+[PDF](middle-rank/29-Drift/Middle-Rank.pdf) · [Proof and verification notes](middle-rank/29-Drift/README.md) · [Original release v1.7.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.7.0)
 
 This draft proposes a finite-time upper bound for rectangular weighted matrix trajectories with arbitrary initial lattice. Together with [draft 28](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0) it gives matching dimensions for singular matrices when either weight list is constant, including under arbitrarily slow divergence.
 
 ## Draft 28 · Weighted singular matrices and slow divergence
 
-[PDF](weighted-singular-matrices/28-Slabs/Weighted-Singular-Matrices.pdf) · [Proof and verification notes](weighted-singular-matrices/28-Slabs/README.md) · [Immutable release v1.6.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0)
+[PDF](weighted-singular-matrices/28-Slabs/Weighted-Singular-Matrices.pdf) · [Proof and verification notes](weighted-singular-matrices/28-Slabs/README.md) · [Original release v1.6.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.6.0)
 
 The proposed lower bound for weighted singular matrices is preserved between two separated escape rates. It gives the full known dimension in the vector case. The general matrix upper bound remains open here.
 
@@ -230,25 +242,25 @@ The proposed lower bound for weighted singular matrices is preserved between two
 
 ## Draft 27 · Slow divergence in the standard metric
 
-[PDF](slow-divergence/27-Escape/Slow-Divergence.pdf) · [Proof and verification notes](slow-divergence/27-Escape/README.md) · [Immutable release v1.5.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.5.0)
+[PDF](slow-divergence/27-Escape/Slow-Divergence.pdf) · [Proof and verification notes](slow-divergence/27-Escape/README.md) · [Original release v1.5.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.5.0)
 
 The proposed ordinary dimension formula for slow divergence in the full expanding group is sharp when the positive weights are all equal or the negative weights are all equal. The argument includes neutral weights. Independent proof and priority review are needed.
 
 ## Draft 26 · Directions and heights for diagonal flows
 
-[PDF](directions-and-heights/26-Directions/Directions-and-Heights.pdf) · [Proof and verification notes](directions-and-heights/26-Directions/README.md) · [Immutable release v1.4.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.4.0)
+[PDF](directions-and-heights/26-Directions/Directions-and-Heights.pdf) · [Proof and verification notes](directions-and-heights/26-Directions/README.md) · [Original release v1.4.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.4.0)
 
 This draft gives a proposed test for when equal heights force equal expansion dimensions. It gives a rank-five obstruction and a finite graph procedure at each resolution. The metric is the expansion semi-metric.
 
 ## Draft 25 · Returning trajectories and the standard dimension conjecture
 
-[PDF](returning-classes/25-Returns/Returning-Classes.pdf) · [Proof and verification notes](returning-classes/25-Returns/README.md) · [Immutable release v1.3.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0)
+[PDF](returning-classes/25-Returns/Returning-Classes.pdf) · [Proof and verification notes](returning-classes/25-Returns/README.md) · [Original release v1.3.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.3.0)
 
 A proposed classification for the upper comparison in Solan’s Conjecture 3.2. With three or more distinct weights a single class can give strict inequality even with a positive lower frequency of compact returns. The exact ordinary dimensions of these examples remain open.
 
 ## Draft 24 · Standard dimension of trajectory sets
 
-[PDF](standard-dimension/24-Standard/Standard-Dimension.pdf) · [Proof and verification notes](standard-dimension/24-Standard/README.md) · [Immutable release v1.2.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.2.0)
+[PDF](standard-dimension/24-Standard/Standard-Dimension.pdf) · [Proof and verification notes](standard-dimension/24-Standard/README.md) · [Original release v1.2.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.2.0)
 
 A proposed counterexample to Conjecture 3.2 of Solan’s general-flow preprint gives standard dimension one where the proposed formula gives 7/4. The example uses a permanent rational flag. The expansion-dimension theorem is unaffected. Independent review remains open.
 
@@ -265,9 +277,9 @@ These are research drafts prepared with OpenAI Codex. The results and their nove
 
 ## Drafts 01–14
 
-**Public research drafts · 29 December 2026 · v1.0.0**
+**First released 29 December 2026 · v1.0.0**
 
-Fourteen manuscripts on Diophantine approximation, successive minima and quadratic transport. Prepared with OpenAI Codex. The results are proposed for independent review. The Lean replays cover specific statements. Authorship and priority remain open.
+Fourteen manuscripts on Diophantine approximation, successive minima and quadratic transport. Prepared with OpenAI Codex. The results are proposed for independent review. The Lean replays cover specific statements. Priority remains open.
 
 **[Collected reader](Collected-Drafts.pdf)** · **[Research guide](00-Guide/Research-Guide.pdf)** · [Source](00-Guide/Research-Guide.tex) · [How to verify the evidence](checks/README.md)
 

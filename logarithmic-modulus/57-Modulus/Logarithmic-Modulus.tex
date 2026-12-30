@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={A logarithmic modulus for survivor dimension}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={A logarithmic modulus for survivor dimension}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}A logarithmic modulus for survivor dimension}
@@ -103,6 +103,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} A logarithmic modulus for dimension\\[3pt]and finite orbit counts\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -509,6 +515,7 @@ the statement.
 \end{proof}
 
 
+\clearpage
 \paragraph{Limitations and checks.}
 The upper estimate does not give a Hölder modulus.
 The exponents depend on estimates in the companion
@@ -517,9 +524,10 @@ counts, depth choices and the placement estimates.
 \texttt{ClearanceScales.lean} checks scalar implications
 of the counting argument. The full proof, its inputs
 and priority require independent review.
-Prepared with OpenAI Codex.
 
-\begin{thebibliography}{9}\small
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{bk} M. Brin and A. Katok,
 \href{https://akatok.s3.amazonaws.com/pub/OnLocalEntropy.pdf}{On local entropy}.
 \bibitem{con}

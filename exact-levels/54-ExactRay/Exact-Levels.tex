@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Exact levels in matrix Lagrange spectra}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Exact levels in matrix Lagrange spectra}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Exact levels in matrix Lagrange spectra}
@@ -96,6 +96,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Exact levels and directions\\[3pt]in matrix Lagrange spectra\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -550,7 +556,9 @@ The companion tests check the scalar product bound,
 the block corrections and the growth of the insertion
 schedule. \texttt{ExactRay.lean} checks selected scalar
 steps. The proof, its dependencies and priority require
-independent review. Prepared with OpenAI Codex.
+independent review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
 
 \begin{thebibliography}{9}\small
 \bibitem{cwz} Y. Cheung, Z. W. Wang and R. Zhang,

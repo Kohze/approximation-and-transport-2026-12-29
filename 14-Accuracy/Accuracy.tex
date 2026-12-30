@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Accuracy and dimension of successive minima}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Accuracy and dimension of successive minima}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Accuracy and dimension of successive minima}
@@ -60,6 +60,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} The dimension of directions with successive minima\\[3pt] prescribed to a given accuracy\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -688,8 +694,9 @@ of distinct dimensions between the two accuracy classes.
 \paragraph{Scope.}
 The accompanying calculations check finite cycles and the numerical
 example. The variational argument and the simultaneous prescription
-are written proofs. This draft was prepared with OpenAI Codex and
-requires independent mathematical and bibliographic review.
+are written proofs. Independent proof and literature review remain pending.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps. The full proof requires independent review.
 \begin{thebibliography}{9}\small
 \bibitem{dfsu} T. Das, L. Fishman, D. Simmons and M. Urbański.
 \href{https://arxiv.org/abs/1901.06602}{A variational principle

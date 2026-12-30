@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Fixed constants and successive minima}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Fixed constants and successive minima}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Fixed constants and successive minima}
@@ -71,6 +71,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} Fixed constants in the approximation\\[3pt] of successive minima\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -870,8 +876,8 @@ The module \texttt{Obstacles.lean} proves the distance bounds,
 zero-set test and tent formula under explicit endpoint hypotheses.
 The finite checks examine obstacle configurations and block
 joins. Neither covers the limiting dimension assertions.
-Research draft prepared with OpenAI Codex for independent
-proof and priority review.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps. The full proof requires independent review.
 
 \begin{thebibliography}{9}\small
 \bibitem{dfsu}

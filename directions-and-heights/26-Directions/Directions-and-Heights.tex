@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Directions and heights for diagonal flows}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Directions and heights for diagonal flows}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Directions and heights for diagonal flows}
@@ -83,6 +83,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} What do the heights determine\\[3pt]for a diagonal flow?\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -774,6 +780,7 @@ half-line before taking larger meshes. Neither formula
 asserts attainment by one representative at finite
 resolution.
 
+\clearpage
 The program \texttt{directions.py} implements the finite
 tests with rational data. The accompanying checks include
 a direct enumeration of score ambiguities and comparisons
@@ -782,10 +789,11 @@ against exhaustive finite paths. The file
 quantization, the sum of errors with marked exceptional
 cells, and the activation inequality. The rest of the
 proof, the geometric inputs and the priority of the
-claims require independent review. Prepared with OpenAI
-Codex.
+claims require independent review.
 
-\begin{thebibliography}{9}\small
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the computational tests and Lean checks for selected steps.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{solan}
 O. N. Solan,
 \href{https://arxiv.org/abs/2106.01707v2}{Parametric Geometry

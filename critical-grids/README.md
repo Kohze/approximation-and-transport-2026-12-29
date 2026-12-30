@@ -1,6 +1,6 @@
 # Critical directions on prime-divisible grids
 
-**Two research drafts · 29 December 2026 · 22 pages**
+**Two research drafts · 29 December 2026 · 23 pages**
 
 These are follow-ups to [draft 09 in the immutable release](https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/09-Counts/Prime-Grids.pdf). Prepared with OpenAI Codex. Both contain proposed results and written proofs. Independent proof checking and a systematic novelty review remain outstanding.
 

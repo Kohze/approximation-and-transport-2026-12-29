@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{123D57}
 \definecolor{sea}{HTML}{006862}
 \usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Simultaneous failures of primitive counts}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Simultaneous failures of primitive counts}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Simultaneous failures of primitive counts}
@@ -64,6 +64,12 @@
 \begin{center}
 {\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\\[12pt]
 {\LARGE\bfseries\color{ink} A zero--infinity law for simultaneous failures\\[3pt] of primitive lattice counts\par}
+\vspace{7pt}
+{\large\bfseries Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\par}
+\vspace{3pt}
+{\small\textsuperscript{1}Vaionex Corporation\quad
+\textsuperscript{2}Cornell University\par}
+{\small Correspondence\enspace\href{mailto:robin@vaionex.com}{robin@vaionex.com}\par}
 \end{center}
 
 \begin{abstract}
@@ -722,9 +728,10 @@ sets. The companion study of critical directions addresses
 prescriptions away from a fixed maximum.
 The module \texttt{Scales.lean} checks scalar inequalities for
 the lifted cost, the two-scale exponent and the radius.
-The measure arguments are written mathematics. Prepared with
-OpenAI Codex. Independent mathematical and bibliographic review
+The measure arguments are written mathematics. Independent mathematical and bibliographic review
 is pending.
+
+\noindent\textbf{AI disclosure.} OpenAI Codex helped develop the arguments, draft the text and write the Lean checks for selected steps.
 
 \begin{thebibliography}{9}\small
 \bibitem{grids} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/blob/v1.0.0/09-Counts/Prime-Grids.pdf}{Counting rational approximations on prime-divisible grids}.

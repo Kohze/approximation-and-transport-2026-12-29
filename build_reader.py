@@ -75,10 +75,18 @@ put(48,43,"RESEARCH DRAFTS      /      MATHEMATICS",9,sea,"hebo")
 put(451,43,"29 DECEMBER 2026",9,muted)
 line(55)
 put(48,97,"Approximation and transport",30,ink,"hebo")
-put(48,123,"Fourteen manuscripts and a guide to their main claims, dependencies and evidence.",12,muted,"tiro")
-put(48,145,"Select a title to open it. Use the contents link on any page to return.",10,muted)
-put(494,145,"PAGE",9,sea,"hebo")
-y=156
+put(48,121,"Robin Gounder",12,ink,"hebo")
+put(137,116,"1",8,sea,"hebo")
+put(151,121,"and Samuel Schmidt",12,ink,"hebo")
+put(272,116,"1,2",8,sea,"hebo")
+put(48,141,"1  Vaionex Corporation       2  Cornell University",10,ink)
+put(339,141,"Correspondence   robin@vaionex.com",10,sea)
+external.append((0,pdf.Rect(419,128,514,146),"mailto:robin@vaionex.com"))
+front.insert_link(dict(kind=pdf.LINK_URI,uri=external[-1][2],**{"from":external[-1][1]}))
+put(48,166,"Fourteen manuscripts and a guide to their main claims, dependencies and evidence.",12,muted,"tiro")
+put(48,185,"Select a title to open it. Use the contents link on any page to return.",10,muted)
+put(494,185,"PAGE",9,sea,"hebo")
+y=196
 for heading,group in items:
     y+=27
     put(48,y,heading,14,ink,"hebo")
@@ -95,9 +103,9 @@ for heading,group in items:
     y+=4
 assert y<746,y
 front.draw_rect(pdf.Rect(48,731,547,800),color=None,fill=(.92,.96,.96))
-put(61,751,"STATUS OF THE RESULTS",9,sea,"hebo")
+put(61,751,"AI disclosure and review status",9,sea,"hebo")
 put(61,769,"Independent mathematical review is pending. The recorded Lean replays cover selected claims.",10,ink)
-put(61,786,"The guide separates the formal results, finite computations and written arguments.",10,ink)
+put(61,786,"OpenAI Codex helped develop the arguments, write the drafts and prepare the checks.",10,ink)
 for i in range(1,len(out)):
     page=out[i]
     y=page.rect.height-20
@@ -107,7 +115,7 @@ for i in range(1,len(out)):
 for a,rect,b,pos in internal:
     out[a].insert_link(dict(kind=pdf.LINK_GOTO,page=b,to=pos,**{"from":rect}))
 out.set_toc(toc,collapse=1)
-out.set_metadata(dict(title="Approximation and transport | Collected research drafts",subject="Public research drafts, 29 December 2026"))
+out.set_metadata(dict(author="Robin Gounder and Samuel Schmidt",title="Approximation and transport | Collected research drafts",subject="Public research drafts, 29 December 2026"))
 target=root/"Collected-Drafts.pdf"
 out.save(target,garbage=4,deflate=True)
 out.close()
