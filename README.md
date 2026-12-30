@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 53 · Continuity of badly approximable dimensions at small positive constants
+
+[PDF](continuity/53-Continuity/Continuity.pdf) · [Proof and verification notes](continuity/53-Continuity/README.md) · [Immutable release v1.31.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.31.0)
+
+A proposed positive answer near zero to the continuity question after Theorem 1.3 of Simmons. For arbitrary fixed norms and all matrix sizes the draft identifies local Hausdorff and packing dimension with compact survivor entropy in this range. Depends on the compact connection theorem in draft 52. The full positive range remains outside the result.
+
 ## Draft 52 · Compact connections for diagonal flows on the space of lattices
 
 [PDF](compact-connections/52-Connections/Compact-Connections.pdf) · [Proof and verification notes](compact-connections/52-Connections/README.md) · [Immutable release v1.30.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0)

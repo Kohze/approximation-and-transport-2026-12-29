@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Continuity at small approximation constants}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Continuity at small approximation constants}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\slg}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Uv}{\mathsf U}
+\newcommand{\Sv}{\mathsf V}
+\newcommand{\lh}{\mathfrak h}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CF}{\mathsf C}
+\newcommand{\op}{\operatorname{op}}
+
+\newcommand{\BadM}{\mathcal B}
+\newcommand{\Ent}{h_{\rm top}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\tor}{\mathbb T^N}
+\newcommand{\len}{\lambda}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Continuity of badly approximable dimensions\\[3pt]at small positive constants\par}
+\end{center}
+
+\begin{abstract}
+Fix norms on the domain and range of a real matrix.
+We propose a positive answer near zero to the continuity
+question following Theorem 1.3 of Simmons. For every
+sufficiently small positive constant the Hausdorff and
+packing dimensions of the corresponding badly approximable
+set agree locally and equal a compact survivor entropy
+divided by the expansion rate. This common dimension is
+continuous throughout that interval. The main step is
+lower semicontinuity under tightening the shortest-vector
+constraint. High entropy forces most endpoints to have
+enough clearance to permit a stable or unstable perturbation.
+The central component is controlled by a compact connection
+theorem from a companion draft. The threshold up to which
+the argument applies is not effective here.
+\end{abstract}
+
+\section{The dimension function}
+Fix $m,n\ge1$, put $N=mn$ and $D=m+n$, and let $\mu,\nu$
+be norms on $\R^m,\R^n$ respectively. For $u>0$
+let $\BadM(u)$ be the set of matrices $X\in\Mat_{m,n}(\R)$ satisfying
+\[
+       \mu(Xq-b)^m\nu(q)^n>u
+       \quad\text{for all but finitely many }(b,q)
+           \in\Z^m\times(\Z^n\setminus\{0\}).
+\]
+Put $f(u)=\dimH\BadM(u)$. Simmons \cite[Theorem 1.3 and
+subsequent remark]{sim} proved a linear first-order
+asymptotic at zero and asked if $f$ is continuous,
+discussing the one-dimensional work of Moreira.
+We study the small positive parameter range in every
+matrix size.
+
+On the space $\cL=\slg_D(\R)/\slg_D(\Z)$ of unimodular
+lattices let $\len$ be shortest nonzero length in
+$|(w,z)|_*=\max(\mu(w),\nu(z))$. Use
+\[
+   a_t=\diag(e^{nt}I_m,e^{-mt}I_n),\quad F=a_1,\quad
+   K_r=\{x:\len(a_t x)\ge r\ \text{for all }t\in\R\},
+\]
+and put $\hh(r)=\Ent(F|_{K_r})$, using zero entropy for the empty set. All survivor sets
+with the time-zero bound are relatively compact by Mahler's
+criterion.
+
+\begin{theorem}\label{main}
+There is $u_0>0$ depending on the fixed data such that for
+every $0<u<u_0$ and every nonempty open set $I$ in matrix space,
+\[
+   \dimH(\BadM(u)\cap I)=\dimP(\BadM(u)\cap I)
+                       =f(u)=\frac{\hh(u^{1/D})}{D}.
+\]
+The function $f$ is continuous on $(0,u_0)$.
+\end{theorem}
+
+
+The same formula holds with $\BadM(u)$ replaced by
+the set on which
+$\liminf_{\nu(q)\to\infty}\min_b\mu(Xq-b)^m\nu(q)^n
+\ge u$, by sandwiching between nearby parameters.
+We do not infer strict monotonicity. The substantial
+external input specific to this argument is the compact
+connection theorem of \cite{con}, also a research draft.
+We use its uniformity in the required central accuracy.
+
+\section{Entropy comparisons}
+Write $U_Y,S_Z$ for upper and lower unipotent block
+matrices with off-diagonal blocks $Y,Z$, respectively.
+The block diagonal group $H$ will mean its identity
+component in $\slg_D(\R)$. On $\cL$ take a metric from a
+right invariant Riemannian metric on $\slg_D(\R)$.
+By a Bowen ball of length $L$ and radius $b$ we mean
+closeness to within $b$ at times $0,1,\ldots,L-1$.
+Write $K_r^+$ for the forward survivor with $t\ge0$.
+
+\begin{lemma}\label{left}
+The entropy on $K_r^+$ equals $\hh(r)$ and is left
+continuous in $r>0$. For any $r>0$,
+\[
+                 \dimP\BadM(r^D)\le \hh(r)/D .
+\]
+\end{lemma}
+\begin{proof}
+Both sets are compact. Every invariant probability
+on $K_r^+$ is supported on $\bigcap_{j\ge0}F^j K_r^+=K_r$,
+so the entropies agree by the variational principle.
+On $K_{r/2}^+$ a sufficiently small fixed Bowen radius
+$b$ allows unique tracking by a single group displacement:
+if $x,y$ are close for $L$ times and $y=g x$ with $g$
+small, then $a_i g a_{-i}$ stays small at each of those
+times. Indeed one step changes the size by at most a fixed
+factor, so uniqueness below the compact injectivity radius
+allows induction. In the coordinates $g=h S_Z U_Y$ this
+gives
+\[
+           d(h,I_D), |Z|\ll b,\qquad
+                   |Y|\ll b e^{-D(L-1)} .
+\]
+
+
+Consequently such a ball on this set can be covered at
+any smaller Bowen radius by a number independent of $L$,
+by subdividing the bounded scaled coordinates.
+Any finite open cover of mesh below $b$ therefore computes
+the full entropy on each $K_s^+$ for $s\ge r/2$, by
+comparison with separated sets. For each fixed length
+the minimum subcover of its iterated join on $K_r^+$
+still covers $K_s^+$ for $s<r$ near $r$, by nested
+compactness. Taking the infimum of normalized logarithms
+over lengths proves left continuity by subadditivity,
+also when the limiting set is empty.
+
+If $X\in\BadM(r^D)$, then $F^j U_X\Z^D\in K_r^+$ for
+some integer $j\ge0$. Indeed a shorter vector would
+give a smaller product, and the finitely many exceptions
+have nonzero expanding component since exact relations
+give infinitely many by multiplication. The same growth
+eliminates all $q=0$ at late times. For fixed $j$, split
+matrix space into countably many sufficiently small bounded
+boxes so the initial displacement $U_{e^{Dj}(X'-X)}$ is
+in the tracking chart. The preimage of a Bowen ball of
+sufficiently small radius in such a box on this fixed-start
+set has diameter $O_j(e^{-DL})$, by applying tracking to
+two points of the ball. Hence the upper box dimension of
+each piece is bounded by $\hh(r)/D$. Countable stability
+of packing dimension proves the claim.
+\end{proof}
+
+By \cite[Theorem 1.3]{sim} we have $f(r^D)\to N$ as
+$r\downarrow0$, so $\hh(r)$ approaches the maximal value
+$DN$. The upper bound $DN$ also follows from the leaf
+dimension formula below.
+
+
+\begin{lemma}\label{leaf}
+If $\omega$ is an $F$-invariant ergodic probability on
+$K_r$ of entropy $h$, then its conditional probabilities
+on local expanding plaques $U_Y x$ are exact dimensional
+of dimension $h/D$ in $Y$. The same holds for contracting
+plaques with the roles of the blocks reversed.
+For $0<r<s$ and $I$ as in Theorem~\ref{main},
+\[
+                 \dimH(\BadM(r^D)\cap I)\ge\hh(s)/D .
+\]
+\end{lemma}
+\begin{proof}
+We detail the use of the entropy formula in
+\cite[Sections 6 and 7, Theorem 7.6]{el}. Inversion
+identifies left and right quotient conventions.
+The full horospherical subgroup can be taken to be the
+upper group by selecting the time direction contracting
+it. Its action is free on $K_r$ since a stabilizer would
+contract to the identity along a compact orbit. The
+leafwise measures $\omega_x^U$ are equivariant up to scale
+under $F$ and give the local conditional measures by
+restriction and normalization. Their logarithmic growth
+on balls of radii $e^{Dk}$ divided by $k$ equals $h$
+in the limit almost everywhere, by the full horospherical
+case of the entropy formula.
+
+For clarity let $b(x)=\log(\omega_x^U(B_{e^D})/
+\omega_x^U(B_1))\ge0$, with balls centred at the leaf
+identity. By equivariance, the log ratio from radius one
+to $e^{Dk}$ is $\sum_{i=0}^{k-1}b(F^{-i}x)$.
+The ergodic theorem on truncations implies integrability,
+then $\int b\,\dd\omega=h$. The log ratio of mass at
+one to that at $e^{-Dk}$ is $\sum_{i=1}^{k}b(F^i x)$,
+also with average tending to $h$. Interpolation of radii
+and disintegration into local plaques give the asserted
+pointwise dimension there. Use $F^{-1}$ for the other
+group.
+
+
+Take now an ergodic probability on $K_s$ with entropy
+arbitrarily close to $\hh(s)>0$ by the variational principle
+and ergodic decomposition. On an arbitrarily small
+local expanding plaque the parameters of points in
+$K_s$ can be chosen to have Hausdorff dimension at least
+the entropy divided by $D$, by the first part and the mass
+distribution principle. More precisely, take a typical
+conditional in a small product box of positive measure
+and restrict to its full conditional measure subset in $K_s$.
+With a base point $y$ on this plaque these points are
+$U_Y y$ for bounded $Y$.
+
+Fix $X_0$ in $I$. By \cite[Theorem 1]{con} there is
+a connection
+\[
+             a_T U_W U_{X_0}\Z^D = P y,\qquad P=h_0 S_Z
+\]
+with $W$ arbitrarily small and $P$ as near the identity
+as desired. For all small $Y$, choose $B=B(Y)$ so that
+$U_B P=P_Y U_Y$ by block triangular coordinates. The map
+$Y\mapsto B$ is locally bi-Lipschitz by the inverse
+function theorem, uniformly near $P=I_D$, where it is
+the identity. The block lower triangular $P_Y$ stays
+arbitrarily near the identity for $P$ sufficiently small
+in distance to $I_D$, including after all forward conjugations.
+Take the initial plaque small enough for these statements.
+Then
+\[
+  X=X_0+W+e^{-DT}B(Y)\in I,\qquad
+  a_T U_X\Z^D=P_Y U_Y y
+\]
+stays above a fixed shortest length $s'\in(r,s)$ from
+time $T$ on. This gives $X\in\BadM(r^D)$, since a
+denominator of large norm with product at most $r^D$
+would produce a vector of length at most $r$ at
+$t=m^{-1}\log(\nu(q)/r)$. This proves the lower bound.
+\end{proof}
+
+
+\section{Clearance along a typical orbit}
+For integer $i$ and $x\in K_r$ let
+\[
+  \gap_i(x)=\min_{0\le t\le1}\len(a_{i+t}x)/r-1 .
+\]
+This section concerns an ergodic probability $\omega$ on
+$K_r$ with entropy $h$. Constants in the next lemma are
+independent of $r$ and $\omega$.
+
+\begin{lemma}\label{shell}
+In a plaque $U_Y x$ consider a parameter ball of radius
+$e^{-Di}$, $i\ge0$. The part lying in $K_r$ with
+$\gap_i\le e^{-Dk}$ can be covered by at most
+$C e^{D(N-1)k}$ balls of radius $e^{-D(i+k)}$
+for $k\ge1$. With no extra constraint the corresponding
+bound is $C e^{DNk}$. The first assertion holds also
+with $k=0$ on increasing $C$.
+\end{lemma}
+\begin{proof}
+Choose a parameter from the constrained part as centre
+and move it to time $i$. The resulting lattice has
+minimum at least $r$ and all other points of the ball
+are obtained by left translations $U_B$ with $|B|\le2$.
+Put $\delta=e^{-Dk}$. Any witnessing vector comes
+from a vector $(w,z)$ of this lattice of length $O(r)$,
+since observation lasts at most one time unit. There
+are boundedly many such vectors by packing.
+At the constrained point both components of the
+translated vector are nonzero and
+\[
+         r^D\le\mu(w+Bz)^m\nu(z)^n
+                    \le r^D(1+\delta)^D .
+\]
+Indeed minimizing its length over the full real orbit
+gives the $D$-th root of the product. A zero component
+is impossible on $K_r$. Since the two norms are bounded
+above by $O(r)$ they are both comparable to $r$.
+
+
+For fixed $(w,z)$ the allowed values of
+$\mu(w/r+B(z/r))$ lie in an interval of length $O(\delta)$.
+Its $O(\delta)$ enlargement still gives volume $O(\delta)$
+in bounded $B$ coordinates by slicing along a column
+with $|z_j|/r$ bounded below, using the volumes of
+homothetic norm balls. Thus a $\delta$ neighbourhood
+in the parameter $B$ has volume $O(\delta)$.
+Packing and scaling back give the result. The unrestricted
+bound is the usual covering of a Euclidean ball.
+\end{proof}
+
+\begin{lemma}\label{temper}
+For $h>DN-D/4$ and every $\gamma>0$, almost every
+$x$ satisfies
+\[
+        \min_{0\le i<L}\gap_i(x)> e^{-\gamma L}
+                           \qquad\text{for all sufficiently large }L .
+\]
+\end{lemma}
+\begin{proof}
+Work on a typical bounded local expanding plaque with
+conditional probability $\pi$ and let $q=h/D$.
+For any $\epsilon>0$, by Lemma~\ref{leaf} the conditional
+is carried by a countable union of sets on each of which
+\[
+        C^{-1}s^{q+\epsilon}\le\pi(B(Y,s))
+                 \le C s^{q-\epsilon}\qquad (0<s\le1)
+\]
+for a fixed $C$ on that set. Cover one such set by
+$O(e^{Di(q+\epsilon)})$ balls of radius $e^{-Di}$ by
+packing. Applying Lemma~\ref{shell} and the upper mass
+bound, the mass on this set of $\gap_i\le e^{-Dk}$ is
+\[
+               \ll e^{2D\epsilon i-Dk(q-\epsilon-N+1)} .
+\]
+Recenter small balls at points of the set and double
+their radii if necessary. Take $k=\lfloor\gamma L/D\rfloor$,
+sum over $i<L$ and choose $\epsilon$ sufficiently small
+in terms of $\gamma,D$. The bound is summable in $L$,
+so Borel--Cantelli and disintegration prove the lemma.
+\end{proof}
+
+
+\begin{lemma}\label{endpoints}
+There is a fixed integer $K\ge1$ independent of $r$
+such that if $h>DN-D/200$, then
+\[
+  \omega\{x:\gap_k(x)\le e^{-Dk}\text{ for some }k\ge K\}
+                      \le 1/10.
+\]
+The same bound holds with $\gap_{-k-1}$ in place
+of $\gap_k$.
+\end{lemma}
+\begin{proof}
+Suppose the first measure exceeds $1/10$ and restrict
+the union to $K\le k\le J$ for some fixed finite $J$
+while preserving this strict inequality. Along almost
+every orbit more than $M/10$ integer starts $0\le j<M$
+then satisfy $\gap_{j+k}\le e^{-Dk}$ for such a $k$,
+for all sufficiently large $M$, by ergodicity.
+
+From the associated intervals $[j,j+2k)$ choose disjoint
+ones greedily by decreasing length. Their triples about
+their centres cover the original union. Thus
+\begin{equation}\label{selection}
+       \sum k\ge M/60,\qquad
+       b\le (M+2J)/(2K),
+\end{equation}
+where $b$ is the number chosen. For the first estimate
+note that the union contains the disjoint unit intervals
+at the original starts.
+
+Count parameter balls on any bounded local expanding
+plaque. For a fixed disjoint family, advance from time
+zero to $M'=M+2J$ in order. Across each gap and each
+first half use the unrestricted covering estimate.
+Across each second half use the restricted estimate
+of Lemma~\ref{shell}, since its constraint is at
+the beginning of that half. This gives
+\[
+           O_{\rm plaque}(1)\, C^{3b+1}
+                   \exp(DNM'-D\textstyle\sum k)
+\]
+balls of radius $e^{-DM'}$. Here $C$ is independent
+of $r,J,K$. Times shared by adjacent intervals cause
+no difficulty, as the same radius ends one step and
+starts the next.
+
+
+The number of possible disjoint families times
+$C^{3b+1}$, summed by size $b$, is at most
+\[
+            \sum_{0\le b\le M'/(2K)}
+               C^{3b+1}\binom{M'+2b}{2b} .
+\]
+This follows by listing the $2b$ endpoints in
+nondecreasing order with repetitions. The logarithm
+divided by $M'$ is $O(\log K/K)+o(1)$ as $M$ grows.
+Take $K$ so large that this is below $D/300$ for all large
+$M$. Since $J$ is fixed, \eqref{selection} now gives
+at most $\exp((DN-D/100)M')$ balls for all large $M$.
+Points satisfying the orbit condition eventually thus
+have Hausdorff dimension at most $N-1/100$ on each plaque,
+by a countable union over the starting $M$. This
+contradicts Lemma~\ref{leaf} on a typical plaque.
+Apply the same argument to the reverse flow, with the
+two blocks exchanged, enlarging $K$ if necessary.
+\end{proof}
+
+
+\section{Connecting good segments}
+Choose $\delta_0>0$ depending only on the block sizes,
+smaller than $D/200$, so that any ergodic probability
+with $h>DN-\delta_0$ puts mass exceeding $9/10$ on a
+fixed compact set $Q_0$. This follows from
+\cite[Theorem 1.3]{kklm}, which gives
+$h\le (D-1+\omega(Q_0))N+\epsilon$ for any fixed
+$\epsilon>0$ with a corresponding compact set, with the
+time normalization of this paper. Use for example
+$\epsilon=N/40$ and $\delta_0<N/40$.
+
+Call a segment from $y\in K_r$ to $F^L y$ good if both
+endpoints are in $Q_0$, the initial endpoint avoids the
+exceptional set of Lemma~\ref{endpoints} in forward time,
+and the terminal endpoint does so in reverse time. Also
+require $\gap_i(y)>e^{-\gamma L}$ for $0\le i<L$,
+where $0<\gamma<1$ is fixed for now. Good segments
+have initial points of measure at least $1/2$ for all
+large $L$ by invariance and Lemmas~\ref{temper}
+and \ref{endpoints}.
+
+Take $r>0$ sufficiently small independently of $\omega$
+and $\gamma$. In the first and last $K$ units of a good
+segment the shortest length is at least $2r$, by compactness
+of $a_{[-K,K]}Q_0$. Hence for $0\le i<L$ one has
+\begin{equation}\label{margin}
+        \gap_i(y)\ge
+        \max\big(e^{-\gamma L}, e^{-Di}, e^{-D(L-1-i)}\big).
+\end{equation}
+
+
+Fix a compact neighbourhood $Q$ of $Q_0$, and choose a
+small constant $c>0$. Use \cite[Theorem 1]{con} with
+endpoints $x\in Q$, $y\in Q_0$ and plaque radius $c$,
+and central accuracy $c e^{-\gamma L}$. It gives
+\begin{equation}\label{bridge}
+     a_T U_W x=h_0 S_Z y,\quad |W|,|Z|<c,\quad
+          d(h_0,I_D)< c e^{-\gamma L},\qquad
+          T\le B(\gamma L+\log(1/c)).
+\end{equation}
+The integer $T$ is common to all these connections.
+The compact set $Q'$ containing the full connecting paths
+and the constant $B$ depend only on $Q,c$ and the fixed
+data. In particular neither depends on $\gamma,L,r$.
+The unperturbed endpoint after following the good segment is
+\[
+         x'=a_{T+L} U_W x=h_0 S_{e^{-DL}Z}F^L y\in Q
+\]
+for small fixed $c$.
+
+We may perturb the full path by an expanding translation of
+size $2c$ at its terminal time, pulled back by conjugation.
+During the good segment the resulting point at time
+$T+t$ has the form
+\[
+        U_{e^{-D(L-t)}V}\,h_0 S_{e^{-Dt} Z}\,a_t y,
+                   \qquad |V|\le2c .
+\]
+For $i\le t\le i+1$ put $b_i$ equal to the maximum
+in \eqref{margin}. The norm of the inverse of the
+multiplying matrix in $|\cdot|_*$ is at most
+$1+C c b_i$, by smoothness of the product and norm
+equivalence. Take $c$ so small that $C c\le1/4$.
+The shortest length is then at least
+\[
+           r(1+b_i)/(1+b_i/4)\ge
+                     r_L:=r(1+e^{-\gamma L}/2).
+\]
+On the connecting segment we are in the compact set
+$\{U_V z: |V|\le2c,\ z\in Q'\}$, also above $r_L$
+after a further fixed restriction on $r$. This fixes all
+upper restrictions on $r$ for the connection argument.
+
+
+\section{Entropy after tightening the constraint}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $r>0$ small enough for the preceding construction
+and such that $\hh(r)>DN-\delta_0/2$, using
+Lemma~\ref{left} and Simmons's asymptotic. Fix an
+ergodic probability $\omega$ on $K_r$ of entropy
+$h>DN-\delta_0$ arbitrarily close to $\hh(r)$.
+For every small $\gamma>0$ there is $b>0$ such that
+for all large $L$ one can select at least
+$\exp((h-\gamma)L)$ good segments separated at radius
+$10b$ for the Bowen metric of length $L$.
+Indeed the Brin--Katok local entropy theorem \cite{bk} on the
+compact system gives a fixed small radius and a set
+of measure above $3/4$ on which the mass of each such
+ball centred there is at most $e^{-(h-\gamma/2)L}$
+for all large $L$. Intersect with the good initial
+points and take a maximal separated set, taking $10b$
+smaller than this radius.
+
+We may ensure separations of at least $3b$ at times
+$J\le i<L-J$ for any fixed $J$, retaining at least
+$\exp((h-2\gamma)L)$ choices. In fact, a maximal
+$3b$-separated subfamily in this shorter metric spans
+the rest. Points assigned to the same $3b$ centre are within
+$6b$ in the middle. If also in the same pair of
+end sets of diameter below $b$, they contradict the
+original separation. The number of end sets is fixed by
+compactness of $K_r$.
+
+Take $J$ sufficiently large in terms of $b$.
+At these middle times every perturbation allowed in
+Section 4 changes the point by less than $b$ for large $L$,
+since the displacement is
+$O(c e^{-DJ}+c e^{-\gamma L})$. Here the metric error
+is bounded uniformly by the size of the acting element
+by right invariance upstairs.
+
+Now take words of arbitrary length $k$ over the resulting
+family. Fix any initial $x_0\in Q_0$. At stage $j$,
+$0\le j<k$, connect $x_j$ to the initial point of
+the chosen good segment by \eqref{bridge} and let
+$x_{j+1}$ be the unperturbed endpoint $x'$ above.
+Writing $P=T+L$, the actual lattice to start the
+whole path is
+\[
+           U_{\sum_{j=0}^{k-1} e^{-DjP} W_j} x_0 .
+\]
+At the end of stage $j$, the change due to all subsequent
+choices is precisely a left expanding translation with
+parameter
+$\sum_{\ell>j} e^{-D(\ell-j-1)P}W_\ell$, of norm at
+most $2c$. This follows by induction from conjugation
+and addition in the expanding group. Extend each word
+to an infinite sequence using any continuation and use
+the convergent sum. The entire forward orbit then
+satisfies the constraint at $r_L$. Distinct words yield
+points separated by at least $b$ up to time $kP$,
+by looking in the middle of any stage where they differ.
+
+
+Taking $k\to\infty$ at fixed $L$ gives by Lemma~\ref{left}
+\[
+       \hh(r+)\ge\hh(r_L)\ge
+       \frac{(h-2\gamma)L}{L+T}.
+\]
+Let $L\to\infty$ to get the lower bound
+$(h-2\gamma)/(1+B\gamma)$. The constants determining
+$B$ were chosen independently of $\omega$, $\gamma$
+and the separation radius. Let $\gamma\downarrow0$
+and $h$ tend to $\hh(r)$. This proves right continuity.
+Lemma~\ref{left} supplies the other side. Finally
+Lemma~\ref{leaf} with $s\downarrow r$ and the packing
+upper bound of Lemma~\ref{left} give all the equalities.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+The proof uses high entropy to discard endpoint
+obstructions and a uniform compact region for connections.
+It gives no modulus here and does not settle continuity
+for the whole parameter range. Finite tests check the
+interval selection, covering and perturbation estimates.
+\texttt{ContinuityWindow.lean} checks selected scalar
+inequalities. The proof and especially the smoothing
+and connection input of \cite{con} require independent
+review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{bk} M. Brin and A. Katok,
+\href{https://akatok.s3.amazonaws.com/pub/OnLocalEntropy.pdf}{On local entropy}.
+\bibitem{el} M. Einsiedler and E. Lindenstrauss,
+\href{https://math.huji.ac.il/~elon/Publications/TopErgThySp07.pdf}{Diagonal actions on locally homogeneous spaces},
+Sections 6--7.
+\bibitem{kklm} S. Kadyrov, D. Kleinbock, E. Lindenstrauss and G. A. Margulis,
+\href{https://arxiv.org/abs/1407.5310}{Singular systems of linear forms and non-escape of mass in the space of lattices},
+arXiv:1407.5310.
+\bibitem{sim} D. Simmons,
+\href{https://arxiv.org/abs/1509.03885}{A Hausdorff measure version of the Jarn\'ik--Schmidt theorem in Diophantine approximation},
+arXiv:1509.03885.
+\bibitem{con}
+\href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.30.0}{Compact connections for diagonal flows on the space of lattices}.
+Companion draft 52, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+e6610a11c8a09ec59f03f5cb33d3b2e9416bacc8733772d4ee1845deb20f38fe ContinuityWindow.lean
+lean -j3 -DwarningAsError=true -o build\ContinuityWindow.olean ContinuityWindow.lean
+
+6.3 seconds
+leanchecker -v --fresh ContinuityWindow
+replaying ContinuityWindow with --fresh
+
+144.3 seconds
+Kernel replay passed.
