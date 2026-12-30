@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 67 · Revision 2 · An entropy formula for the dimension cost of congruence restrictions
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](congruence-entropy-r2/67-Entropy-R2/Entropy-and-Congruences.pdf) · [Proof and verification notes](congruence-entropy-r2/67-Entropy-R2/README.md) · [Release v1.50.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.50.0) · [Paper index](PAPERS.md)
+
+Revision 2 of draft 67 adds an overlap transition for the equality profiles of the congruence dimension formula. It also gives an explicit additive constant for the logarithms of two spectral extrema. The transition uses the weighted Gál preprint and the sharper comparison uses the weighted cube estimate in the Airy preprint. OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 8 · Revision 2 · Rare perturbations of quadratic transport recover the law of a summand
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)

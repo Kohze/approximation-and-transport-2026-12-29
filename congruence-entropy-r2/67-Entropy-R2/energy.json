@@ -1,0 +1,618 @@
+[
+  {
+    "diagonal_pairs": 3,
+    "m": 2,
+    "n": 3,
+    "roots": 3,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 3,
+    "n": 4,
+    "roots": 4,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 5,
+    "m": 4,
+    "n": 6,
+    "roots": 6,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 5,
+    "n": 6,
+    "roots": 6,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 6,
+    "n": 12,
+    "roots": 12,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 7,
+    "n": 8,
+    "roots": 8,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 7,
+    "m": 8,
+    "n": 12,
+    "roots": 12,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 5,
+    "m": 9,
+    "n": 12,
+    "roots": 12,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 10,
+    "n": 18,
+    "roots": 18,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 11,
+    "n": 12,
+    "roots": 12,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 12,
+    "n": 24,
+    "roots": 24,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 13,
+    "n": 14,
+    "roots": 14,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 14,
+    "n": 24,
+    "roots": 24,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 15,
+    "n": 24,
+    "roots": 24,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 16,
+    "n": 24,
+    "roots": 24,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 17,
+    "n": 18,
+    "roots": 18,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 18,
+    "n": 36,
+    "roots": 36,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 19,
+    "n": 20,
+    "roots": 20,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 20,
+    "n": 36,
+    "roots": 36,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 21,
+    "n": 32,
+    "roots": 32,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 22,
+    "n": 36,
+    "roots": 36,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 23,
+    "n": 24,
+    "roots": 24,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 21,
+    "m": 24,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 5,
+    "m": 25,
+    "n": 30,
+    "roots": 30,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 26,
+    "n": 42,
+    "roots": 42,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 7,
+    "m": 27,
+    "n": 36,
+    "roots": 36,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 28,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 29,
+    "n": 30,
+    "roots": 30,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 30,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 31,
+    "n": 32,
+    "roots": 32,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 11,
+    "m": 32,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 33,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 34,
+    "n": 54,
+    "roots": 54,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 35,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 25,
+    "m": 36,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 37,
+    "n": 38,
+    "roots": 38,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 38,
+    "n": 60,
+    "roots": 60,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 39,
+    "n": 56,
+    "roots": 56,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 21,
+    "m": 40,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 41,
+    "n": 42,
+    "roots": 42,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 42,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 43,
+    "n": 44,
+    "roots": 44,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 44,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 45,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 46,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 47,
+    "n": 48,
+    "roots": 48,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 48,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 5,
+    "m": 49,
+    "n": 56,
+    "roots": 56,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 50,
+    "n": 90,
+    "roots": 90,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 51,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 52,
+    "n": 84,
+    "roots": 84,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 53,
+    "n": 54,
+    "roots": 54,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 21,
+    "m": 54,
+    "n": 108,
+    "roots": 108,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 55,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 21,
+    "m": 56,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 57,
+    "n": 80,
+    "roots": 80,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 58,
+    "n": 90,
+    "roots": 90,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 59,
+    "n": 60,
+    "roots": 60,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 45,
+    "m": 60,
+    "n": 144,
+    "roots": 144,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 61,
+    "n": 62,
+    "roots": 62,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 62,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 63,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 13,
+    "m": 64,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 65,
+    "n": 84,
+    "roots": 84,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 66,
+    "n": 144,
+    "roots": 144,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 67,
+    "n": 68,
+    "roots": 68,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 68,
+    "n": 108,
+    "roots": 108,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 69,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 70,
+    "n": 144,
+    "roots": 144,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 71,
+    "n": 72,
+    "roots": 72,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 35,
+    "m": 72,
+    "n": 144,
+    "roots": 144,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 73,
+    "n": 74,
+    "roots": 74,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 74,
+    "n": 114,
+    "roots": 114,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 75,
+    "n": 120,
+    "roots": 120,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 76,
+    "n": 120,
+    "roots": 120,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 9,
+    "m": 77,
+    "n": 96,
+    "roots": 96,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 78,
+    "n": 168,
+    "roots": 168,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 3,
+    "m": 79,
+    "n": 80,
+    "roots": 80,
+    "sharp_midpoints": 0
+  },
+  {
+    "diagonal_pairs": 27,
+    "m": 80,
+    "n": 144,
+    "roots": 144,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 45,
+    "m": 84,
+    "n": 192,
+    "roots": 192,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 45,
+    "m": 90,
+    "n": 216,
+    "roots": 216,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 33,
+    "m": 96,
+    "n": 192,
+    "roots": 192,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 35,
+    "m": 108,
+    "n": 216,
+    "roots": 216,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 63,
+    "m": 120,
+    "n": 288,
+    "roots": 288,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 15,
+    "m": 128,
+    "n": 192,
+    "roots": 192,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 45,
+    "m": 144,
+    "n": 288,
+    "roots": 288,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 75,
+    "m": 180,
+    "n": 432,
+    "roots": 432,
+    "sharp_midpoints": 3
+  },
+  {
+    "diagonal_pairs": 81,
+    "m": 210,
+    "n": 576,
+    "roots": 576,
+    "sharp_midpoints": 3
+  }
+]
