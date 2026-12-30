@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 38 · Sparse prime sets determine almost every real number up to rational affine maps
+
+[PDF](sparse-primes/38-SparsePrimes/Sparse-Primes.pdf) · [Proof and verification notes](sparse-primes/38-SparsePrimes/README.md) · [Immutable release v1.16.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.16.0)
+
+A proposed rigidity theorem for mixed approximation exponents over infinite sets of primes. One binary threshold over arbitrarily sparse sets distinguishes the rational affine orbit of almost every reference number among all irrationals. A second theorem prescribes the orders of a typical countable sequence independently on one sparse support.
+
 ## Draft 37 · Failure of primitive counts without empty subsequences
 
 [PDF](contact-sets/37-ContactSets/Contact-Sets.pdf) · [Proof and verification notes](contact-sets/37-ContactSets/README.md) · [Immutable release v1.15.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.15.0)

@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\definecolor{ink}{HTML}{123D57}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Rigidity from sparse sets of primes}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rigidity from sparse sets of primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cost}{\mathfrak d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\gamma}
+\newcommand{\ph}{\varphi}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tg}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\pd}{\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\Log}{\operatorname{log}}
+\newcommand{\cut}{\mathcal U}
+\DeclareMathOperator{\lcm}{lcm}
+
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\PT}{\mathfrak P}
+\newcommand{\BadP}{\mathcal R}
+\newcommand{\e}{\mathrm e}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily RESEARCH DRAFT \quad / \quad 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} Sparse prime sets determine almost every\\[3pt]real number up to rational affine maps\par}
+\end{center}
+
+\begin{abstract}
+For a set $S$ of primes let $q_S$ be the part of $q$ supported
+on $S$. We study the limsup of
+$\log(q_S/\|qx\|)/\log q$. At almost every $x$ all finite
+sets give the same answer, one. Allowing arbitrarily sparse
+infinite sets gives a rigidity theorem. Outside a set of
+Hausdorff dimension at most $0.9999$, the answers to a single
+threshold question over these sets determine the rational
+affine orbit of $x$ among all irrationals. In fact one sparse
+set separates the reference point from any prescribed countable
+family off its orbit, with a fixed positive gap. The proof
+combines a metric estimate on large cofactors with a uniform
+prime rotation argument at scales without short rational
+relations. The exceptional set is chosen before the competing
+numbers. For almost every countable sequence we also find
+one sparse support on which the bounded prime weights
+prescribe all the exponents independently in $[1,2]$.
+\end{abstract}
+
+\section{A rigidity theorem}
+Let $\PP$ denote the primes and $\|z\|$ distance to the
+nearest integer. For $S\subset\PP$ and irrational $x$ put
+\[
+ q_S=\prod_{p\in S}p^{\nu_p(q)},\qquad
+ \tau_S(x)=\limsup_{q\to\infty}
+       \frac{\log(q_S/\|qx\|)}{\log q}.
+\]
+Only finitely many factors differ from one for any denominator.
+This is the ordinary approximation exponent for $S=\varnothing$
+and a mixed real and $p$-adic exponent for $S=\{p\}$.
+Write
+\[
+              \orb(x)=\{a x+b:a,b\in\Q,\ a\ne0\}.
+\]
+For a function $g\colon\N\to\N$ let $\PT_g$ consist of infinite
+sets of primes whose increasing enumeration satisfies
+$p_{j+1}>g(p_j)$ for every $j$.
+
+\begin{theorem}\label{main}
+There is a Borel set $E\subset\R$ of Hausdorff dimension at
+most $9999/10000$ with the following property. For every
+irrational $x\notin E$, every $g$ and every countable
+set $Y$ of irrationals outside $\orb(x)$, there is
+$S\in\PT_g$ such that
+\begin{equation}\label{gap}
+       \tau_S(x)\le 1.039,\qquad
+       \tau_S(y)\ge 1.040\quad(y\in Y).
+\end{equation}
+One can also require $\sum_{p\in S}p^{-\epsilon}<\infty$
+for every $\epsilon>0$.
+\end{theorem}
+
+\begin{corollary}\label{orbit}
+For such $x$, any $g$ and any irrational $y$, the following are
+equivalent.
+\begin{enumerate}
+\item $y\in\orb(x)$.
+\item $\tau_S(y)=\tau_S(x)$ for every $S\subset\PP$.
+\item For every $S\in\PT_g$, the answers at $x,y$ to
+the question $\tau_S>1.039$ agree.
+\end{enumerate}
+The same equivalence holds if the third test is restricted
+further to sets whose prime sums converge at all positive powers.
+\end{corollary}
+\begin{proof}
+If $y=(a x+b)/c$ with nonzero integers $a,c$, $c>0$, and
+integer $b$, use denominator $cq$ at $y$. Then
+$\|cq y\|\le|a|\|qx\|$ and $(cq)_S\ge q_S$.
+Taking upper limits and using the inverse affine map gives
+equality, including for infinite values. The last implication
+is Theorem~\ref{main} for a singleton.
+\end{proof}
+
+
+\subsection{Which data carry the information?}
+For $w\in[0,1]^\PP$ let
+\[
+  \tau_w(x)=\limsup_{q\to\infty}
+      \frac{-\log\|qx\|+\sum_p w_p\nu_p(q)\log p}{\log q}.
+\]
+Thus $\tau_S=\tau_{\mathbf1_S}$. These functions are also
+constant on each rational affine orbit by the same denominator
+change. The level set of the entire bounded-weight profile
+of $x\notin E$ is precisely its countable dense orbit, of
+Hausdorff and packing dimension zero. Even the threshold
+profile of Corollary~\ref{orbit} separates different orbits
+by a fixed gap in the underlying values.
+
+\begin{proposition}\label{sep}
+For every fixed family of weights separable in the supremum
+norm, the joint profile on that family is constant on a set
+of full Lebesgue measure. For all weights tending to zero
+along the primes this constant profile is one.
+\end{proposition}
+\begin{proof}
+Each individual order is Borel on the irrationals and invariant
+under addition of rationals. A measurable set on the circle
+invariant under all rational translations is null or conull:
+all nonconstant Fourier coefficients of its indicator vanish.
+Apply this to rational thresholds. Also for every finite $S$
+and $\epsilon>0$ the sum of the measures on the unit interval
+of $\|qx\|<q_S q^{-1-\epsilon}$ converges, since
+\[
+ \sum_{q\ge1} q_S q^{-1-\epsilon}
+        \le \zeta(1+\epsilon)\prod_{p\in S}(1-p^{-\epsilon})^{-1}.
+\]
+By Borel--Cantelli and Dirichlet's theorem all finite sets
+give one simultaneously almost everywhere. In particular
+the ordinary exponent is finite there, so the profile is
+$1$-Lipschitz in $w$ by $\sum_p\nu_p(q)\log p=\log q$.
+Take a countable dense subfamily and use continuity. Weights
+tending to zero are approximated by finite truncations, proving
+the last assertion.
+\end{proof}
+
+The classical mixed setting and a question about ordinary
+and mixed exponents appear in Bugeaud, Haynes and Velani
+\cite{bhv}. The full-dimensional strict inequality result
+of \cite{direct} concerns one fixed prime. The companion
+draft \cite{exact} prescribes the entire function on weights
+tending to zero, with dimension and critical measure formulas.
+The present proof is independent of those drafts. The order
+of quantifiers is crucial. A prime set chosen in advance
+cannot separate two generic inputs. We will first isolate
+a single large set of reference numbers and then select the
+primes after the comparison is specified.
+
+\section{Parameters and proof strategy}
+We use the following exact decimal constants.
+\[
+ \begin{array}{ccl}
+ \toprule
+ a&0.040&\text{gain requested at the competitors}\\
+ b&0.039&\text{gain allowed at the reference point}\\
+ \delta&0.035&\text{cofactor cutoff exponent}\\
+ d&0.9999&\text{dimension used in the metric estimate}\\
+ \bottomrule
+ \end{array}
+\]
+Let $Q$ run through powers of two. We want a prime $Q<p\le2Q$
+with $\|py\|<p^{-a}$. To keep the exponent at $x$ small, we
+must test every multiple $q=pr$, including powers of $p$ and
+products with previously chosen primes. For $r>Q^\delta$
+a metric estimate will discard few primes, uniformly in $y$.
+The remaining cofactors can be tested using exponential sums
+in the two rotations by $x$ and $y$. We only need infinitely
+many good dyadic scales per competitor. If no such scales
+are available, successive short relations must be proportional
+and give an exact relation.
+
+
+\section{Large cofactors at the reference point}
+For a large prime $p$ set
+\[
+      T_p=\{p\}\cup\{\ell\in\PP:\ell\le\log p\}.
+\]
+Write $\BadP_Q(x)$ for the primes $Q<p\le2Q$ for which
+some integer $r>Q^\delta$, with $q=pr$, satisfies
+\begin{equation}\label{bad}
+                  \|qx\|\le q_{T_p}q^{-1-b}.
+\end{equation}
+
+\begin{lemma}\label{metric}
+Outside a Borel set of Hausdorff dimension at most $d$,
+irrational $x$ satisfies both
+\begin{align}
+ &\|qx\|>q_T q^{-1-b}
+   \quad\text{for all sufficiently large $q$, for each fixed
+   finite $T$},\label{finite}\\
+ &\#\BadP_Q(x)\le Q^{1-a-0.00001}
+                            \quad\text{for all large dyadic $Q$}.\label{few}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work on the unit interval with any probability measure
+$\mu$ satisfying $\mu(J)\ll_\mu |J|^d$ on intervals.
+For $q=vt$ where $v=q_T$ we have
+\[
+ \mu\{\|qx\|\le q_T q^{-1-b}\}
+ \ll_\mu q(q^{-1-b}/t)^d
+ \le C_\mu q^{-b_0}/t,\qquad
+ b_0=b-3(1-d)=0.0387.
+\]
+Indeed the radius $q^{-1-b}/t$ is at least $q^{-3}$, so
+the cost relative to the interval length is at most
+$q^{3(1-d)}$. With $T$ fixed the majorant is summable as in
+Proposition~\ref{sep}, proving \eqref{finite} almost surely
+simultaneously for all finite $T$.
+
+For a fixed $p$ write $r=st$ where $s=r_{T_p}$. Thus
+$q_{T_p}=ps$, even if $p$ divides $s$. Take $\gamma=0.038<b_0$.
+Summing the preceding estimate and using
+$1\le (st/Q^\delta)^\gamma$ on this tail gives
+\[
+ \mu\{p\in\BadP_Q(x)\}
+ \ll_\mu p^{-b_0}Q^{-\delta\gamma}
+ \zeta(1+b_0-\gamma)
+ \prod_{\ell\in T_p}(1-\ell^{-(b_0-\gamma)})^{-1}.
+\]
+The product is $Q^{o(1)}$: its logarithm is bounded by a
+constant times $1+\sum_{2\le n\le\log(2Q)}n^{-(b_0-\gamma)}
+=o(\log Q)$. Consequently
+\[
+ \int\#\BadP_Q(x)\,\dd\mu(x)\ll_\mu Q^{1-b_0-\delta\gamma+o(1)},
+ \qquad b_0+\delta\gamma=0.04003.
+\]
+Markov's inequality at the threshold in \eqref{few} gives
+a summable bound $Q^{-0.00002+o(1)}$ on dyadic scales.
+Borel--Cantelli proves both claims for $\mu$-almost every
+$x$. The failure set is Borel. If its dimension exceeded
+$d$, Frostman's lemma for Borel sets \cite{mattila}
+would supply a probability as above concentrated there,
+a contradiction. Take integer translates.
+\end{proof}
+
+In particular the remaining $x$ satisfy
+\begin{equation}\label{type}
+          \|ux\|\gg_x |u|^{-1.1}\qquad(0\ne u\in\Z)
+\end{equation}
+by the empty finite set in \eqref{finite}.
+
+\section{Scales without short relations}
+For $x,y$ call a dyadic $Q$ free if there is no integer
+triple $(u,v,w)$ with
+\begin{equation}\label{relation}
+ 0<\max(|u|,|v|)\le Q^{0.245},\qquad
+                   |u x+v y-w|\le2Q^{-0.84}.
+\end{equation}
+
+\begin{lemma}\label{free}
+If irrational $x$ satisfies \eqref{type} and irrational
+$y\notin\orb(x)$, there are arbitrarily large free $Q$.
+\end{lemma}
+\begin{proof}
+Suppose every sufficiently large dyadic scale has a relation.
+Choose one at each scale. For large $Q$, $v$ cannot be zero,
+by \eqref{type}. Compare its triple with $(u',v',w')$ at
+$2Q$. Eliminating $y$ gives
+\[
+ |(v'u-vu')x-(v'w-vw')|\ll Q^{-0.595},\qquad
+                    |v'u-vu'|\ll Q^{0.490}.
+\]
+A nonzero coefficient contradicts \eqref{type} since
+$1.1\cdot0.490=0.539<0.595$. The remaining integer
+$v'w-vw'$ must also vanish. Thus the rational ratios $u/v$
+and $w/v$ are eventually constant. Divide the relations
+by $v$ and pass to infinity. This gives
+$y=-(u/v)x+w/v$, with nonzero coefficient of $x$ by
+irrationality of $y$.
+\end{proof}
+
+\subsection{Exponential sums on free scales}
+Write $\e(t)=\exp(2\pi\ii t)$. At a free scale, for integers
+$h,k,r$ with
+\[
+  0<\max(|h|,|k|)\le Q^{0.05},\qquad 1\le r\le Q^\delta ,
+\]
+put $\alpha=hy+krx$. Uniformly for these choices,
+\begin{equation}\label{sums}
+ \left|\sum_{Q<p\le2Q}(\log p)\e(p\alpha)\right|
+                       \ll Q^{0.92}(\log Q)^4.
+\end{equation}
+Indeed Dirichlet approximation, reduced to lowest terms,
+gives $1\le l\le Q^{0.84}$ with
+$|l\alpha-j|\le1/\lfloor Q^{0.84}\rfloor$ and
+$|\alpha-j/l|\le l^{-2}$. If $l\le Q^{0.16}$ this gives
+\eqref{relation} with $u=lkr$ and $v=lh$, since
+$0.16+0.05+0.035=0.245$. Hence $Q^{0.16}<l\le Q^{0.84}$.
+The classical estimate via Vaughan's identity
+\cite[Theorem 7]{bell} is
+\[
+ \left|\sum_{n\le N}\Lambda(n)\e(n\alpha)\right|
+  \ll (N l^{-1/2}+N^{4/5}+N^{1/2}l^{1/2})(\log N)^4
+\]
+for the von Mangoldt function $\Lambda$. One may translate
+$\alpha$ by an integer to make $j$ positive. Apply this at
+$Q,2Q$ and remove the prime powers of exponent at least two
+at cost $O(Q^{1/2}\log^2 Q)$. This proves \eqref{sums}.
+No distribution estimate for a fixed competitor across
+all scales is required.
+
+
+\section{Selecting distinguishing primes}
+\begin{lemma}\label{primes}
+For $x$ outside the exceptional set in Lemma~\ref{metric},
+and all sufficiently large free scales for $x,y$, there are
+$\gg Q^{1-a}/\log Q$ primes $Q<p\le2Q$ satisfying
+\begin{equation}\label{good}
+       \|py\|<p^{-a},\qquad
+       \|prx\|>(pr)_{T_p}(pr)^{-1-b}\quad\text{for all }r\ge1
+                         \text{ integral}.
+\end{equation}
+The lower cutoff on $Q$ can be chosen independently of $y$.
+\end{lemma}
+
+\begin{proof}
+Use fixed nonnegative smooth functions $\phi,\psi$ on
+$\R$ with $\phi$ nonzero, bounded by one and supported
+in $(-1/2,1/2)$, and $\psi\ge1$ on $[-1,1]$ supported
+in $(-2,2)$. For such a function write
+\[
+           \phi_\rho(t)=\sum_{n\in\Z}\phi((t-n)/\rho)
+\]
+and similarly for $\psi$. Use $\rho=Q^{-a}$ and $\sigma=Q^{-b}$.
+The Fourier coefficients of $\phi_\rho$ are
+$\rho\widehat\phi(\rho j)$ with the $\e(-jt)$ convention.
+Integration by parts gives a bounded absolute sum and a tail
+beyond $Q^{0.05}$ of $O_A((\rho Q^{0.05})^{-A})$ for any
+$A\ge1$. The same holds for $\psi_\sigma$ at its own scale.
+Thus both series can be cut there with uniform error $O(Q^{-2})$.
+
+By \eqref{sums} with $k=0$ and the prime number theorem,
+\[
+   \sum_{Q<p\le2Q}(\log p)\phi_\rho(py)
+               \sim Q^{1-a}\int\phi .
+\]
+The support forces $\|py\|<p^{-a}$ since $2^{-a}>1/2$.
+For any $1\le r\le Q^\delta$, the two-variable expansion
+instead gives
+\[
+ \sum_{Q<p\le2Q}(\log p)\phi_\rho(py)\psi_\sigma(prx)
+           \ll Q^{1-a-b}+Q^{0.92}(\log Q)^4.
+\]
+Only the constant mode contributes the first term.
+If the second requirement of \eqref{good} fails at such
+$r$, then $\|prx\|\le (pr)^{-b}\le\sigma$, so the second
+factor is at least one. Summing over the small cofactors
+therefore loses at most
+\[
+                 O(Q^{0.956}+Q^{0.955}(\log Q)^4)
+                        =o(Q^{0.960})
+\]
+of the original weight. For $r>Q^\delta$, \eqref{few}
+loses at most $Q^{0.95999}\log(2Q)=o(Q^{0.960})$.
+Dividing by the maximum weight $\log(2Q)$ proves the lemma.
+\end{proof}
+
+\subsection{The thinning step}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $E$ from Lemma~\ref{metric}, including the rationals.
+Choose a sequence $(y_i)$ visiting every member of $Y$
+infinitely often, adding one irrational outside the orbit
+if $Y$ is empty. At stage $i$ use Lemmas~\ref{free}
+and~\ref{primes} for $x,y_i$ to select a prime $p_i$
+satisfying \eqref{good}. Require $p_i>2^i$, and after the
+first step also
+\[
+             p_i>\max(g(p_{i-1}),\exp(p_{i-1})).
+\]
+Put $S=\{p_i:i\ge1\}$. Every $y\in Y$ has infinitely many
+witnesses $q=p_i$ at level $1+a$.
+
+If $q$ is divisible by some member of $S$, take the largest
+such member $p_i$. Then $q_S\le q_{T_{p_i}}$, since all
+earlier chosen primes are at most $\log p_i$ and no later
+one divides $q$. The second half of \eqref{good} applied to
+$r=q/p_i$ excludes $\|qx\|\le q_S q^{-1-b}$. If there is
+no such prime, apply \eqref{finite} for $T=\varnothing$.
+This proves \eqref{gap}, and the imposed growth gives the
+remaining assertions.
+\end{proof}
+
+
+\section{Independent control on a typical sequence}
+The preceding rigidity theorem allows arbitrary competitors
+after a single reference number is fixed. With a joint
+almost-everywhere hypothesis there is an additional conclusion
+at the endpoints of the exponent range.
+
+\begin{theorem}\label{encode}
+For almost every sequence $(x_i)_{i\ge1}$ in the unit interval
+with product Lebesgue measure, for every $g$ there are
+$S\in\PT_g$ and a partition $S=\bigsqcup_{i\ge1} S_i$
+into infinite subsets such that simultaneously for every
+$w\in[0,1]^\PP$ supported on $S$,
+\begin{equation}\label{readout}
+        \tau_w(x_i)=1+\limsup_{\substack{p\to\infty\\p\in S_i}} w_p
+                              \qquad(i\ge1).
+\end{equation}
+In particular the joint range on this one support is
+$[1,2]^\N$. For subsets $T\subset S$ the vector
+$(\tau_T(x_i))_i$ takes exactly the values in $\{1,2\}^\N$.
+\end{theorem}
+
+\begin{proof}
+For almost every $z$ infinitely many primes $p$ satisfy
+$\|pz\|<1/p$. This follows from the Duffin--Schaeffer theorem
+\cite{km} applied with approximation function $1/p$ on primes
+and zero otherwise, since $\sum_p(p-1)/p^2=\infty$.
+Endpoints of the intervals are immaterial.
+
+For $c>0$ call $p$ bad at $z$ if
+$\|prz\|\le (pr)_{T_p}(pr)^{-1-c}$ for some $r\ge1$.
+By ordinary interval length and the factorization in
+Lemma~\ref{metric}, now including every cofactor,
+\[
+ \lambda\{z\in[0,1]:p\text{ is bad at }z\}
+ \ll p^{-c}\zeta(1+c)
+       \prod_{\ell\in T_p}(1-\ell^{-c})^{-1}
+                  =p^{-c+o(1)}
+\]
+where $\lambda$ here denotes one-dimensional Lebesgue measure.
+For two distinct indices $i,j$, independence shows that
+the measures of the events
+\[
+            \|p x_i\|<1/p,\qquad
+                   p\text{ is bad at }x_j
+\]
+are summable over $p$. Take the intersection of the resulting
+full measure sets for all pairs and $c=1/n$, and require also
+the prime hits and the finite-set orders of
+Proposition~\ref{sep} for every coordinate.
+
+Visit each label infinitely often. At step $n$ with label $i$
+choose a prime hitting $x_i$ as above and not bad with
+$c=1/n$ at any $x_j$ with $j\le n$, $j\ne i$.
+These are finitely many restrictions each losing only
+finitely many hits. Impose the growth requirements in the
+proof of Theorem~\ref{main}. This defines the partition.
+
+Fix $i$. For every finite set $P$ of primes,
+\begin{equation}\label{delete}
+                \tau_{(S\setminus S_i)\cup P}(x_i)=1 .
+\end{equation}
+Indeed, if the largest prime divisor in $S\setminus S_i$
+has late index $n$, its set $T_p$ contains $P$ and all
+earlier chosen primes. The order at that denominator is at
+most $1+1/n$. If there is no such late divisor, use the
+finite-set order for $P$ together with the finite prefix.
+First impose any sufficiently large index cutoff and then
+let it tend to infinity.
+
+For arbitrary $w$ in the theorem put
+$l_i=\limsup_{p\in S_i}w_p$. Outside a finite set $P$
+the weights in $S_i$ are at most $l_i+\epsilon$. Their
+contribution to the normalized sum is at most that amount.
+Equation \eqref{delete} bounds the remaining order by one,
+giving the upper bound. Using $q=p$ on the primes labelled
+$i$ gives the lower bound. Constant weights on each part
+give the asserted range, and for indicator weights the
+limsup is one exactly on parts met infinitely often.
+\end{proof}
+
+
+\section{Scope and further questions}
+The exceptional set cannot simply be omitted. For numbers
+of infinite ordinary order, all the orders here are infinite,
+so the full profile need not distinguish rational affine orbits.
+It would be useful to decide whether there are two numbers
+of ordinary order one in distinct orbits with the same profile.
+A second question asks for the largest fixed gap in
+\eqref{gap} outside a null set. The present constants were
+chosen to keep the elimination and cofactor estimates separate.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{SparsePrime.lean} checks the numerical
+margins and the algebra of eliminating one variable. Finite
+computations check factorizations, thinning, and rational
+relations. They do not address convergence at the small
+power savings used here. The proofs and priority require
+independent review. Prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}\small
+\bibitem{bell} J. Bell,
+\href{https://jordanbell.info/LaTeX/mathematics/vinogradov-estimate/}{Vinogradov's estimate for exponential sums over primes},
+2016, Theorem 7. See also H. Davenport, \emph{Multiplicative
+Number Theory}, third edition, Chapters 24--25.
+\bibitem{bhv} Y. Bugeaud, A. Haynes and S. Velani,
+\href{https://arxiv.org/abs/0909.3923}{Metric considerations concerning the mixed Littlewood conjecture},
+\emph{Int. J. Number Theory} \textbf{7} (2011), 593--609.
+\bibitem{direct} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}{Ordinary and mixed approximation exponents differ on a set of full dimension},
+preprint, 2026.
+\bibitem{km} D. Koukoulopoulos and J. Maynard,
+\href{https://arxiv.org/abs/1907.04593}{On the Duffin--Schaeffer conjecture},
+\emph{Ann. of Math.} \textbf{192} (2020), 251--307.
+\bibitem{mattila} P. Mattila, \emph{Geometry of Sets and
+Measures in Euclidean Spaces}, Cambridge University Press,
+1995, Chapter 8.
+\bibitem{exact} \href{https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.0.0}{Exact ordinary and mixed approximation at all primes}.
+Companion draft 01, 2026.
+\end{thebibliography}
+\end{document}

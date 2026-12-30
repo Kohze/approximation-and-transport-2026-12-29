@@ -1,0 +1,7 @@
+{
+  "affine_lifts": 29864,
+  "cofactor_splits": 336000,
+  "eliminations": 30000,
+  "largest_prime_tests": 19865,
+  "repeated_prime": 3319
+}
