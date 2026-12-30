@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 46 · Critical Hausdorff gauges for avoidance in systems of linear forms
+
+[PDF](matrix-gauge/46-MatrixGauge/Matrix-Gauge.pdf) · [Proof and verification notes](matrix-gauge/46-MatrixGauge/README.md) · [Immutable release v1.24.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.24.0)
+
+A proposed critical measure test in every matrix size for the supremum norms, including equality for the logarithmic family of Simmons’s Example 1.6. Under the rate assumptions of the draft, exact approximation and avoidance can have different measures at the same first-order threshold.
+
 ## Draft 45 · The critical gauge for rational avoidance and exact approximation
 
 [PDF](critical-gauge/45-Survival/Survival.pdf) · [Proof and verification notes](critical-gauge/45-Survival/README.md) · [Immutable release v1.23.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.23.0)

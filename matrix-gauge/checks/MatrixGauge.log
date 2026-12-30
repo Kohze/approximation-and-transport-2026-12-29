@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.1 seconds
+86e1262dd765d9cb03c284c1c6c900a612947552167719c24f7f2ad0e71ffb3a MatrixGauge.lean
+lean -j3 -DwarningAsError=true -o build\MatrixGauge.olean MatrixGauge.lean
+
+6.0 seconds
+leanchecker -v --fresh MatrixGauge
+replaying MatrixGauge with --fresh
+
+131.3 seconds
+Kernel replay passed.
