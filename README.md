@@ -1,5 +1,15 @@
 # Approximation and transport
 
+## Draft 65 · Analytic rigidity and exact cusps at large Lagrange values
+
+**Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
+
+Correspondence · robin@vaionex.com
+
+[PDF](cusp-limits/65-CuspLimits/Cusp-Limits.pdf) · [Proof and verification notes](cusp-limits/65-CuspLimits/README.md) · [Release v1.44.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.44.0) · [Paper index](PAPERS.md)
+
+This draft proposes a common normalized limit for the two increments at every sufficiently large threshold, positive exactly at integers. It gives a uniform power error at integers and characterizes analytic maps with overlap of positive critical measure. The proof uses estimates from [draft 64](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.43.0). OpenAI Codex helped develop the arguments, write the draft and prepare the checks. Independent review is pending.
+
 ## Draft 64 · Absolute continuity and integer cusps of the Lagrange dimension function
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)

@@ -1,0 +1,68 @@
+[
+  {
+    "N": 3,
+    "misses": 5186034,
+    "n": 10,
+    "signed_cancellations": 2878779,
+    "states": 1140081,
+    "terminal_identities": 11400810,
+    "truncations": 13318949,
+    "witnesses": 6628955,
+    "words": 59049
+  },
+  {
+    "N": 4,
+    "misses": 24450082,
+    "n": 9,
+    "signed_cancellations": 12443395,
+    "states": 4733437,
+    "terminal_identities": 42600933,
+    "truncations": 65609692,
+    "witnesses": 29611326,
+    "words": 262144
+  },
+  {
+    "N": 5,
+    "misses": 26245076,
+    "n": 8,
+    "signed_cancellations": 13697438,
+    "states": 5474347,
+    "terminal_identities": 43794776,
+    "truncations": 75638320,
+    "witnesses": 30665076,
+    "words": 390625
+  },
+  {
+    "N": 6,
+    "misses": 111848964,
+    "n": 8,
+    "signed_cancellations": 56533754,
+    "states": 22387182,
+    "terminal_identities": 179097456,
+    "truncations": 330009148,
+    "witnesses": 130010840,
+    "words": 1679616
+  },
+  {
+    "N": 7,
+    "misses": 30830930,
+    "n": 7,
+    "signed_cancellations": 17265404,
+    "states": 7851238,
+    "terminal_identities": 54958666,
+    "truncations": 105423958,
+    "witnesses": 34785728,
+    "words": 823543
+  },
+  {
+    "N": 8,
+    "misses": 73935872,
+    "n": 7,
+    "signed_cancellations": 40908891,
+    "states": 18772122,
+    "terminal_identities": 131404854,
+    "truncations": 261699068,
+    "witnesses": 83258598,
+    "words": 2097152
+  }
+]

@@ -1,0 +1,14 @@
+d13f23b723b8a846827a245b89c10fc7d3f11612
+lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+0.0 seconds
+b741fc2c999de036c6877c84e741e1eb900020aa9fd6f1ebdadd530c59da6e4a CuspAlgebra.lean
+lean -j3 -DwarningAsError=true -o build\CuspAlgebra.olean CuspAlgebra.lean
+
+6.7 seconds
+leanchecker -v --fresh CuspAlgebra
+replaying CuspAlgebra with --fresh
+
+141.9 seconds
+Kernel replay passed.

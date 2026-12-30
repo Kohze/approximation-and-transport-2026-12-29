@@ -1,0 +1,56 @@
+[
+  {
+    "N": 3,
+    "identities": 350464,
+    "n": 8,
+    "negative_correction": 55553,
+    "same_block_correction": 77780,
+    "states": 87616,
+    "words": 6561
+  },
+  {
+    "N": 4,
+    "identities": 551139,
+    "n": 7,
+    "negative_correction": 87758,
+    "same_block_correction": 126427,
+    "states": 183713,
+    "words": 16384
+  },
+  {
+    "N": 5,
+    "identities": 377013,
+    "n": 6,
+    "negative_correction": 82049,
+    "same_block_correction": 101540,
+    "states": 125671,
+    "words": 15625
+  },
+  {
+    "N": 6,
+    "identities": 85798,
+    "n": 5,
+    "negative_correction": 15126,
+    "same_block_correction": 20782,
+    "states": 42899,
+    "words": 7776
+  },
+  {
+    "N": 7,
+    "identities": 174444,
+    "n": 5,
+    "negative_correction": 29708,
+    "same_block_correction": 40313,
+    "states": 87222,
+    "words": 16807
+  },
+  {
+    "N": 8,
+    "identities": 321642,
+    "n": 5,
+    "negative_correction": 52889,
+    "same_block_correction": 71182,
+    "states": 160821,
+    "words": 32768
+  }
+]
