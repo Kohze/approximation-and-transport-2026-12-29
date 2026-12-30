@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Zenodo records and citations
+
+[DOI index](DOIS.md) · [BibTeX](citations.bib) · [PDF manifest and checksums](manuscripts.csv) · [Download the collection](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/download/v1.51.0/Approximation-and-Transport.zip)
+
+The index links 40 works by Robin Gounder and Samuel Schmidt. The listed PDFs are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supplement to paper 63 shares the main paper’s DOI. See each manuscript for its AI disclosure and verification scope.
+
 ## Draft 67 · Revision 2 · An entropy formula for the dimension cost of congruence restrictions
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)
