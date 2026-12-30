@@ -1,5 +1,11 @@
 # Approximation and transport
 
+## Draft 41 · How much do prime-subset tests determine? Sharp dimension bounds at every finite order
+
+[PDF](prime-subsets/41-Indicators/Indicator-Rigidity.pdf) · [Proof and verification notes](prime-subsets/41-Indicators/README.md) · [Immutable release v1.19.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.19.0)
+
+The proposed maximum Hausdorff dimension for a single list of prime-subset orders is 1/(1+t) at every finite ordinary order t. This removes intermediate weights from the exact conclusion of draft 40. A sharp one-sided comparison with error δ covers t=1 and δ<t−1.
+
 ## Draft 40 · Sharp dimension bounds for fibres of mixed approximation profiles
 
 [PDF](mixed-fibers/40-Fibers/Mixed-Fibers.pdf) · [Proof and verification notes](mixed-fibers/40-Fibers/README.md) · [Immutable release v1.18.0](https://github.com/Kohze/approximation-and-transport-2026-12-29/releases/tag/v1.18.0)

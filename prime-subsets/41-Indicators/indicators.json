@@ -1,0 +1,6 @@
+{
+  "bin_comparisons": 20000,
+  "lower_comparisons": 8356,
+  "simultaneous_price_updates": 10000,
+  "thresholds": 35000
+}
